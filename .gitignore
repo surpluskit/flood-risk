@@ -1,0 +1,5 @@
+# Big downloaded files are NOT stored on GitHub. The scripts re-download them.
+data/raw/
+__pycache__/
+*.pyc
+.venv/
