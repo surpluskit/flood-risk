@@ -72,3 +72,35 @@ FLOODPLAIN_MAX_M = 150    # the floodplain looked at: out to half the flood widt
 #   above 700: eroded banks very likely
 STREAM_POWER_CLASSES = [(0, "Low"), (230, "Widening likely"), (480, "Major: road fills at risk"),
                         (700, "Severe: banks very likely torn out")]
+
+# ---------------------------------------------------------------- Stage 5 settings: El Niño and La Niña
+# The tropical Pacific swings between warm (El Niño) and cool (La Niña) phases every 2-7 years.
+# Phases are set from the Niño 3.4 sea-surface temperature anomaly (NOAA's Oceanic Niño Index,
+# a 3-month average), at its peak between August and February: the months when it steers the
+# Atlantic hurricane season and the winter storm track over Pennsylvania.
+# (label, lowest peak anomaly in C, highest). NOAA's own thresholds are 0.5 (an event) and
+# 1.5 (strong). "Super" El Niño is the usual name for events at 2.0 or more (1972-73, 1982-83,
+# 1997-98, 2015-16, 2023-24 in the official record). No La Niña has reached -2.0, so a
+# "super" La Niña here means NOAA's strong class, -1.5 or below (1973-74, 1988-89, 2010-11...).
+ENSO_PHASES = [
+    ("Super La Niña", -99.0, -1.5),
+    ("La Niña", -1.5, -0.5),
+    ("Neutral", -0.5, 0.5),
+    ("El Niño", 0.5, 2.0),
+    ("Super El Niño", 2.0, 99.0),
+]
+ENSO_MIN_SEASONS = 5      # NOAA: an event needs 5 overlapping 3-month seasons past +/-0.5 C
+# An "ENSO year" runs June to May: summer and autumn, when an event grows and governs the
+# hurricane season, then the winter and spring when it peaks and fades.
+ENSO_YEAR_START_MONTH = 6
+# Long, mostly natural stream gauges used to check the rain result against floods.
+# (Wallenpaupack Creek at Wilsonville is left out: the dam has controlled it since 1926.)
+ENSO_FLOW_GAUGES = {
+    "01431500": "Lackawaxen River at Hawley (290 sq mi)",
+    "01431000": "Middle Creek near Hawley (78 sq mi)",
+    "01430500": "Lackawaxen River at West Hawley (206 sq mi)",
+}
+# Rain gauges: every NOAA gauge this close to Tafton with this many years. One gauge sees only
+# 3 super El Niños, so gauges across the region are pooled (each against its own typical year).
+ENSO_RAIN_RADIUS_KM = 60
+ENSO_RAIN_MIN_YEARS = 40

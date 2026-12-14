@@ -33,7 +33,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 2: Catchments.** Which land drains to each stream and culvert; first energy ranking
 - [x] **Stage 3: Runoff and peak flow.** How much of a 100/500-year storm runs off (soil and land cover), and the peak flow in every reach
 - [x] **Stage 4: Volumes downstream.** The flood followed hour by hour through the stream network and into the lakes; when each stream peaks; rise in lake level; and what changes when a storm sits over one valley instead of the whole region
-- [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist
+- [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist; how El Niño and La Niña years (regular and super) change it
 - [ ] **Stage 6: Structures.** Flow vs. culvert and bridge capacity; where roads are overtopped and embankments cut
 - [ ] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
 - [ ] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges
@@ -404,6 +404,179 @@ Results: `data/processed/reach_erosion.csv` (every reach: depth, width, speed, f
 stone size, bank and floodplain material, force ratios, erosion class; 10-, 100- and 500-year),
 `erosion_summary.json`, `soil_strength.csv` (material class of every soil).
 
+## Stage 5 results, part 2: El Niño and La Niña
+
+The design storms above come from NOAA Atlas 14, which averages over **all
+years**. But years are not all alike. Every 2 to 7 years the tropical Pacific
+swings warm (**El Niño**) or cool (**La Niña**), and that shifts the jet stream
+and the Atlantic hurricane season. This part asks whether flood rain here is
+heavier or lighter in each phase, and what that does to the erosion picture.
+
+**Right now a super El Niño is under way.** NOAA's index stood at
+**+2.73 °C for September to November 2026**. That is the highest in NOAA's
+official record since 1950 (2015-16 peaked at +2.6) and level with the
+strongest in the reconstructed record back to 1870 (1877-78).
+
+### How it was done (method in `floodrisk/enso.py`)
+
+1. **A phase for every year since 1870.** NOAA's Oceanic Niño Index (the
+   3-month average sea temperature anomaly in the Niño 3.4 box of the Pacific)
+   from 1950, and the same index rebuilt from the HadISST sea temperature record
+   before 1950. The two agree closely where they overlap (correlation 0.99).
+   An "ENSO year" runs June to May. Each year is graded by the event under way
+   between August and February:
+
+   | Phase | Peak anomaly | Years since 1870 | The strongest |
+   |---|---|---|---|
+   | Super La Niña | -1.5 °C or below | 10 | 1955-56, 1973-74, 1988-89, 1998-2000, 2010-11 |
+   | La Niña | -1.5 to -0.5 | 35 | |
+   | Neutral | between | 63 | |
+   | El Niño | 0.5 to 2.0 | 43 | |
+   | Super El Niño | 2.0 or more | 5 | 1877-78, 1888-89, 1982-83, 1997-98, 2015-16 |
+
+   NOAA calls 1.5 and up "strong". "Super El Niño" is the common name for 2.0
+   and up. No La Niña has ever reached -2.0, so "super La Niña" here means
+   NOAA's strong class (-1.5 or below).
+2. **The worst storm of every year at 31 rain gauges.** One gauge sees too few
+   super events (the long Hawley record has 3 super El Niños), so every NOAA
+   gauge within 60 km of Tafton with 40+ years of records is used: 1,844
+   gauge-years, 1880 to 2025. Each gauge is compared with its own typical year,
+   so wet and dry sites can be pooled.
+3. **The ratio** of each phase's average worst storm to the all-years average.
+   The range comes from re-drawing the years at random; a permutation test asks
+   how often chance alone gives a difference that large. The same is done for
+   the highest daily flow of each year on the Lackawaxen River at Hawley (118
+   years of records) as an independent check.
+4. **Through Stage 5 again.** The design rain is multiplied by each phase's
+   ratio; runoff is recomputed with every catchment's Curve Number (runoff grows
+   faster than rain); peak flows scale with runoff; and depth, force and stream
+   power at the new peak are read off the curve each reach's 10-, 100- and
+   500-year results trace. That assumes a phase scales every storm size alike,
+   the standard "index flood" assumption.
+
+### What the phases do to the worst storm of the year
+![ENSO timeline](docs/figures/15_enso_timeline.png)
+![Storm multipliers](docs/figures/16_enso_storm_multipliers.png)
+
+| Phase | Worst 1-day rain of the year | June-November | December-May | Highest daily flow at Hawley | Years with a top-10% storm |
+|---|---|---|---|---|---|
+| **Super La Niña** | **+31%** (+10 to +52%) | **+36%** | +1% | +24% | **1 in 3** |
+| La Niña | +4% | +4% | 0% | -8% | 1 in 7 |
+| Neutral | -4% | -3% | -2% | -9% | 1 in 14 |
+| El Niño | -6% | -7% | +1% | +13% | 1 in 19 |
+| Super El Niño | 0% | -15% | **+25%** | -23% | 1 in 22 |
+
+(Against the average of all years. Bold: clearly more than chance. The
+Super El Niño row rests on only 3 years.)
+
+- **Super La Niña years are the dangerous ones.** It is the only result that is
+  clearly more than chance (p = 0.003), and it holds when any single year is
+  left out (+20% to +38%). All of it comes in **June to November**: La Niña
+  makes the Atlantic hurricane season more active, and tropical remnants make
+  the worst rain here. Three of the region's big storms came in super La Niña
+  years: **Hurricane Diane (August 1955)**, the record flood at Hawley
+  (51,900 cfs); Hurricane Floyd (September 1999); and the storm of
+  30 September to 1 October 2010 (remnants of Tropical Storm Nicole). The June
+  1973 flood, the 9th largest at Hawley, also came in a super La Niña year.
+- **Ordinary El Niño and La Niña years barely differ from normal** (within
+  about 6%, not clearly more than chance). The flood record says the same:
+  the 2nd and 3rd largest floods at Hawley (May 1942, June 2006) came in El
+  Niño years. **A big flood can happen in any phase.**
+- **Super El Niño years move the danger into winter and spring.** Their
+  worst storm of the year is no bigger, but it comes in December to May in
+  half of them (in other years three quarters come June to November). Their
+  winter-spring storms average 86% of the year-round worst storm, against 67%
+  in a normal winter. Only 3 super El Niños fall within the rain records
+  (1982-83, 1997-98, 2015-16), so this is a pattern to watch, not a firm
+  number.
+
+### Today's design storms in each phase
+
+In a year whose storms run heavier, today's 100-year storm comes round more often:
+
+| Phase | 10-year storm (4.1 in) comes round once in | 100-year storm (6.9 in) | 500-year storm (10.0 in) |
+|---|---|---|---|
+| **Super La Niña** | **3 years** (2-6) | **31 years** (16-65) | **156 years** (80-325) |
+| La Niña | 8 | 84 | 418 |
+| Neutral | 12 | 118 | 588 |
+| El Niño | 13 | 129 | 642 |
+| Super El Niño | 10 | 102 (68-178) | 508 |
+
+![Odds and erosion by phase](docs/figures/17_enso_odds_and_erosion.png)
+
+### What it does to erosion
+
+| Scenario | Design rain | Peak flows (median reach) | Major or Severe miles: 10-year | 100-year | 500-year | Banks overpowered (100-year) |
+|---|---|---|---|---|---|---|
+| All years (Stage 5 as published) | x1.00 | | 132 | 159 | 177 | 81% |
+| **Super La Niña** | **x1.31** | **+45%** | **147** (138-155) | **173** (162-184) | **207** (185-217) | 83% |
+| La Niña | x1.04 | +6% | 134 | 160 | 180 | 82% |
+| Neutral | x0.96 | -6% | 130 | 157 | 176 | 81% |
+| El Niño | x0.94 | -8% | 129 | 156 | 174 | 81% |
+| Super El Niño (whole year) | x1.00 | -1% | 132 | 159 | 177 | 81% |
+| Super El Niño winter-spring, wet or frozen ground | x0.86 | +24% (10-yr), +8% (100-yr) | 140 | 161 | 178 | 82% |
+
+(Miles of the 662 assessed. Brackets: the range of the rain multiplier.)
+
+- **In a super La Niña year, a 100-year storm puts 15 more miles of stream
+  (81 reaches) into the Major or Severe classes**, mostly short tributaries
+  that were one class short in Stage 5 (map below). Under the 500-year storm it
+  is 30 more miles, and the gentle streams' Severe miles double (13 to 27).
+- **The totals move less than the flows** because most steep streams are
+  already in the top class in Stage 5. The change is at the margin: gentle
+  streams and the reaches just below a threshold.
+- **The coming winter and spring (December 2026 to May 2027).** Winter storms
+  are smaller than summer ones, but they fall on ground that is frozen,
+  saturated or covered in melting snow, so far more of the rain runs off. This
+  scenario takes the super El Niño winter-spring storm (86% of the year-round
+  design rain) on wet ground (NRCS "antecedent condition III" Curve Numbers).
+  The result: **10-year peak flows 24% above the year-round 10-year flood**,
+  and 8 more miles in Major or Severe in a 10-year storm. For the more common floods (the size
+  that undermines culverts and road shoulders), this winter carries more risk
+  than a normal year.
+- **After a super El Niño, a La Niña often follows.** Of the 5 super El Niños
+  since 1870, 3 were followed by a La Niña, 2 of them super La Niñas (1889-90
+  and 1998-99). If that happens, the 2027 hurricane season (June to November
+  2027) is the season the super La Niña results above describe. NOAA's ENSO
+  outlook (Climate Prediction Center, updated monthly) is the place to watch.
+
+### Where a super La Niña tips streams into the top classes
+![Super La Niña map](docs/figures/18_enso_super_la_nina_map.png)
+
+### Read these numbers with care
+
+- **Small samples.** Over 150 years there are only 10 super La Niñas and 5 super
+  El Niños, and only 9 and 3 of them fall within the rain records. The super
+  La Niña result is solid; the super El Niño results are suggestive.
+- **Pooled gauges are not independent.** One storm hits many gauges at once;
+  the ranges and tests re-draw whole years to allow for that.
+- **The same ratio for every storm size is an assumption.** For super La Niña
+  the evidence suggests the biggest storms grow even more (1 in 3 such years
+  has a top-10% storm, against 1 in 10 overall), so the 100- and 500-year
+  results may be on the low side.
+- **Daily rain gauges** record calendar-day totals, which understate the worst
+  24 hours. The ratios are not affected much; the absolute depths still come
+  from Atlas 14.
+- **Hawley's flow** has been partly controlled by Prompton Dam since 1960, and
+  reflects snowmelt and ice as well as rain. It agrees on super La Niña but not
+  for ordinary El Niño (+13% flow, -6% rain), which is a reminder that winter
+  floods are about more than rain.
+- **Frozen ground in the winter scenario is modelled crudely**, as the
+  standard wet-ground Curve Number. Snowmelt on top of the rain is not added,
+  so real rain-on-snow floods (January 1996) can be larger.
+- **The scenarios read flows off each reach's three Stage 5 results** rather
+  than re-solving the hydraulics. Super La Niña 500-year flows go beyond the
+  500-year result and are extended from its last segment.
+- **A warming climate** is a separate shift, not included here. Atlas 14 assumes
+  the past climate holds.
+
+Results: `enso_years.csv` (phase and peak of every year since 1870),
+`enso_multipliers.csv`, `enso_yearly_rain_maxima.csv`, `enso_big_floods.csv`,
+`reach_erosion_enso.csv` (every reach: peak flow, stream power and erosion class
+in each scenario and storm), `enso_summary.json`. Index and gauge downloads:
+`enso_oni.csv`, `enso_nino34_long.csv`, `enso_rain_stations.csv`,
+`usgs_annual_peaks.csv`, `usgs_daily_flow_*.csv`.
+
 ## Where the data comes from
 
 All sources are public and need no account.
@@ -424,6 +597,10 @@ All sources are public and need no account.
 | Lakes and ponds (10 acres and up) | Found in the land-cover map in Stage 4 | `data/processed/lakes.csv` |
 | Soil layers, stones, depth to bedrock | USDA soil survey (SSURGO) | `data/processed/soil_strength.csv`, `data/raw/soil_material.tif` |
 | How much force each material withstands | US Army Corps of Engineers, Fischenich (2001), ERDC TN-EMRRP-SR-29 | `floodrisk/erosion.py` |
+| El Niño / La Niña index, 1950-today | NOAA Climate Prediction Center, Oceanic Niño Index | `data/processed/enso_oni.csv` |
+| Niño 3.4 sea temperature, 1870-today | HadISST, via NOAA Physical Sciences Laboratory | `data/processed/enso_nino34_long.csv` |
+| Daily rain, 31 regional gauges | NOAA GHCN-Daily | `data/raw/enso_rain/` (re-downloaded), `data/processed/enso_rain_stations.csv` |
+| Yearly flood peaks and daily flows | USGS peak-flow file and Water Services | `data/processed/usgs_annual_peaks.csv`, `usgs_daily_flow_*.csv` |
 
 ## How to run it
 
@@ -445,13 +622,16 @@ python scripts/13_stage4_figures.py
 python scripts/14_fetch_soil_strength.py
 python scripts/15_erosive_force.py
 python scripts/16_stage5_figures.py
+python scripts/17_fetch_enso.py
+python scripts/18_enso_analysis.py
+python scripts/19_enso_figures.py
 ```
 
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce |

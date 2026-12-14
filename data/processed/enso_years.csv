@@ -1,0 +1,157 @@
+enso_year,label,phase,peak_index,source
+1870,1870-71,La Niña,-0.51,HadISST (relative to 30-yr climate)
+1871,1871-72,Neutral,-0.38,HadISST (relative to 30-yr climate)
+1872,1872-73,La Niña,-0.7,HadISST (relative to 30-yr climate)
+1873,1873-74,La Niña,-0.84,HadISST (relative to 30-yr climate)
+1874,1874-75,La Niña,-1.04,HadISST (relative to 30-yr climate)
+1875,1875-76,La Niña,-0.8,HadISST (relative to 30-yr climate)
+1876,1876-77,El Niño,0.73,HadISST (relative to 30-yr climate)
+1877,1877-78,Super El Niño,2.71,HadISST (relative to 30-yr climate)
+1878,1878-79,Neutral,-0.36,HadISST (relative to 30-yr climate)
+1879,1879-80,Neutral,-0.71,HadISST (relative to 30-yr climate)
+1880,1880-81,El Niño,0.65,HadISST (relative to 30-yr climate)
+1881,1881-82,Neutral,-0.16,HadISST (relative to 30-yr climate)
+1882,1882-83,Neutral,-0.49,HadISST (relative to 30-yr climate)
+1883,1883-84,Neutral,0.27,HadISST (relative to 30-yr climate)
+1884,1884-85,El Niño,0.62,HadISST (relative to 30-yr climate)
+1885,1885-86,El Niño,1.1,HadISST (relative to 30-yr climate)
+1886,1886-87,La Niña,-1.1,HadISST (relative to 30-yr climate)
+1887,1887-88,El Niño,0.62,HadISST (relative to 30-yr climate)
+1888,1888-89,Super El Niño,2.06,HadISST (relative to 30-yr climate)
+1889,1889-90,Super La Niña,-1.86,HadISST (relative to 30-yr climate)
+1890,1890-91,La Niña,-1.18,HadISST (relative to 30-yr climate)
+1891,1891-92,Neutral,-0.45,HadISST (relative to 30-yr climate)
+1892,1892-93,La Niña,-1.41,HadISST (relative to 30-yr climate)
+1893,1893-94,La Niña,-1.16,HadISST (relative to 30-yr climate)
+1894,1894-95,La Niña,-0.79,HadISST (relative to 30-yr climate)
+1895,1895-96,Neutral,0.56,HadISST (relative to 30-yr climate)
+1896,1896-97,El Niño,1.65,HadISST (relative to 30-yr climate)
+1897,1897-98,Neutral,-0.5,HadISST (relative to 30-yr climate)
+1898,1898-99,Neutral,-0.68,HadISST (relative to 30-yr climate)
+1899,1899-00,El Niño,1.44,HadISST (relative to 30-yr climate)
+1900,1900-01,El Niño,0.87,HadISST (relative to 30-yr climate)
+1901,1901-02,Neutral,-0.36,HadISST (relative to 30-yr climate)
+1902,1902-03,El Niño,1.61,HadISST (relative to 30-yr climate)
+1903,1903-04,La Niña,-0.76,HadISST (relative to 30-yr climate)
+1904,1904-05,El Niño,0.91,HadISST (relative to 30-yr climate)
+1905,1905-06,El Niño,1.32,HadISST (relative to 30-yr climate)
+1906,1906-07,Neutral,-0.61,HadISST (relative to 30-yr climate)
+1907,1907-08,Neutral,-0.25,HadISST (relative to 30-yr climate)
+1908,1908-09,La Niña,-0.8,HadISST (relative to 30-yr climate)
+1909,1909-10,La Niña,-1.3,HadISST (relative to 30-yr climate)
+1910,1910-11,La Niña,-1.06,HadISST (relative to 30-yr climate)
+1911,1911-12,El Niño,1.04,HadISST (relative to 30-yr climate)
+1912,1912-13,Neutral,-0.23,HadISST (relative to 30-yr climate)
+1913,1913-14,El Niño,0.73,HadISST (relative to 30-yr climate)
+1914,1914-15,El Niño,0.63,HadISST (relative to 30-yr climate)
+1915,1915-16,Neutral,-0.46,HadISST (relative to 30-yr climate)
+1916,1916-17,Super La Niña,-1.71,HadISST (relative to 30-yr climate)
+1917,1917-18,Neutral,-0.95,HadISST (relative to 30-yr climate)
+1918,1918-19,El Niño,1.36,HadISST (relative to 30-yr climate)
+1919,1919-20,El Niño,0.59,HadISST (relative to 30-yr climate)
+1920,1920-21,Neutral,-0.5,HadISST (relative to 30-yr climate)
+1921,1921-22,Neutral,-0.65,HadISST (relative to 30-yr climate)
+1922,1922-23,Neutral,-0.67,HadISST (relative to 30-yr climate)
+1923,1923-24,El Niño,0.93,HadISST (relative to 30-yr climate)
+1924,1924-25,La Niña,-0.92,HadISST (relative to 30-yr climate)
+1925,1925-26,El Niño,1.38,HadISST (relative to 30-yr climate)
+1926,1926-27,Neutral,-0.36,HadISST (relative to 30-yr climate)
+1927,1927-28,Neutral,-0.16,HadISST (relative to 30-yr climate)
+1928,1928-29,Neutral,-0.2,HadISST (relative to 30-yr climate)
+1929,1929-30,Neutral,0.4,HadISST (relative to 30-yr climate)
+1930,1930-31,El Niño,1.57,HadISST (relative to 30-yr climate)
+1931,1931-32,Neutral,-0.34,HadISST (relative to 30-yr climate)
+1932,1932-33,Neutral,-0.33,HadISST (relative to 30-yr climate)
+1933,1933-34,La Niña,-1.13,HadISST (relative to 30-yr climate)
+1934,1934-35,Neutral,-0.33,HadISST (relative to 30-yr climate)
+1935,1935-36,Neutral,0.42,HadISST (relative to 30-yr climate)
+1936,1936-37,Neutral,0.44,HadISST (relative to 30-yr climate)
+1937,1937-38,Neutral,0.22,HadISST (relative to 30-yr climate)
+1938,1938-39,La Niña,-0.85,HadISST (relative to 30-yr climate)
+1939,1939-40,El Niño,1.24,HadISST (relative to 30-yr climate)
+1940,1940-41,El Niño,1.37,HadISST (relative to 30-yr climate)
+1941,1941-42,El Niño,1.34,HadISST (relative to 30-yr climate)
+1942,1942-43,La Niña,-1.15,HadISST (relative to 30-yr climate)
+1943,1943-44,Neutral,-0.32,HadISST (relative to 30-yr climate)
+1944,1944-45,Neutral,-0.52,HadISST (relative to 30-yr climate)
+1945,1945-46,Neutral,-0.62,HadISST (relative to 30-yr climate)
+1946,1946-47,Neutral,0.27,HadISST (relative to 30-yr climate)
+1947,1947-48,Neutral,-0.57,HadISST (relative to 30-yr climate)
+1948,1948-49,Neutral,0.24,HadISST (relative to 30-yr climate)
+1949,1949-50,La Niña,-1.32,NOAA ONI
+1950,1950-51,La Niña,-0.79,NOAA ONI
+1951,1951-52,El Niño,1.03,NOAA ONI
+1952,1952-53,Neutral,0.5,NOAA ONI
+1953,1953-54,El Niño,0.78,NOAA ONI
+1954,1954-55,Neutral,-0.83,NOAA ONI
+1955,1955-56,Super La Niña,-1.59,NOAA ONI
+1956,1956-57,Neutral,-0.52,NOAA ONI
+1957,1957-58,El Niño,1.69,NOAA ONI
+1958,1958-59,Neutral,0.64,NOAA ONI
+1959,1959-60,Neutral,-0.23,NOAA ONI
+1960,1960-61,Neutral,0.19,NOAA ONI
+1961,1961-62,Neutral,-0.32,NOAA ONI
+1962,1962-63,Neutral,-0.33,NOAA ONI
+1963,1963-64,El Niño,1.19,NOAA ONI
+1964,1964-65,La Niña,-0.8,NOAA ONI
+1965,1965-66,El Niño,1.82,NOAA ONI
+1966,1966-67,Neutral,-0.48,NOAA ONI
+1967,1967-68,Neutral,-0.73,NOAA ONI
+1968,1968-69,El Niño,0.98,NOAA ONI
+1969,1969-70,Neutral,0.81,NOAA ONI
+1970,1970-71,La Niña,-1.36,NOAA ONI
+1971,1971-72,La Niña,-0.86,NOAA ONI
+1972,1972-73,El Niño,1.84,NOAA ONI
+1973,1973-74,Super La Niña,-2.04,NOAA ONI
+1974,1974-75,La Niña,-0.88,NOAA ONI
+1975,1975-76,Super La Niña,-1.58,NOAA ONI
+1976,1976-77,El Niño,0.84,NOAA ONI
+1977,1977-78,El Niño,0.84,NOAA ONI
+1978,1978-79,Neutral,-0.44,NOAA ONI
+1979,1979-80,Neutral,0.64,NOAA ONI
+1980,1980-81,Neutral,-0.42,NOAA ONI
+1981,1981-82,Neutral,-0.23,NOAA ONI
+1982,1982-83,Super El Niño,2.14,NOAA ONI
+1983,1983-84,La Niña,-0.96,NOAA ONI
+1984,1984-85,La Niña,-1.06,NOAA ONI
+1985,1985-86,Neutral,-0.4,NOAA ONI
+1986,1986-87,El Niño,1.21,NOAA ONI
+1987,1987-88,El Niño,1.49,NOAA ONI
+1988,1988-89,Super La Niña,-1.85,NOAA ONI
+1989,1989-90,Neutral,-0.36,NOAA ONI
+1990,1990-91,Neutral,0.35,NOAA ONI
+1991,1991-92,El Niño,1.54,NOAA ONI
+1992,1992-93,Neutral,0.31,NOAA ONI
+1993,1993-94,Neutral,0.22,NOAA ONI
+1994,1994-95,El Niño,0.97,NOAA ONI
+1995,1995-96,La Niña,-1.05,NOAA ONI
+1996,1996-97,Neutral,-0.41,NOAA ONI
+1997,1997-98,Super El Niño,2.37,NOAA ONI
+1998,1998-99,Super La Niña,-1.51,NOAA ONI
+1999,1999-00,Super La Niña,-1.53,NOAA ONI
+2000,2000-01,La Niña,-0.78,NOAA ONI
+2001,2001-02,Neutral,-0.33,NOAA ONI
+2002,2002-03,El Niño,1.19,NOAA ONI
+2003,2003-04,Neutral,0.34,NOAA ONI
+2004,2004-05,El Niño,0.71,NOAA ONI
+2005,2005-06,La Niña,-0.86,NOAA ONI
+2006,2006-07,El Niño,0.88,NOAA ONI
+2007,2007-08,Super La Niña,-1.76,NOAA ONI
+2008,2008-09,La Niña,-0.89,NOAA ONI
+2009,2009-10,El Niño,1.5,NOAA ONI
+2010,2010-11,Super La Niña,-1.57,NOAA ONI
+2011,2011-12,La Niña,-1.02,NOAA ONI
+2012,2012-13,Neutral,0.39,NOAA ONI
+2013,2013-14,Neutral,-0.34,NOAA ONI
+2014,2014-15,El Niño,0.8,NOAA ONI
+2015,2015-16,Super El Niño,2.59,NOAA ONI
+2016,2016-17,Neutral,-0.51,NOAA ONI
+2017,2017-18,La Niña,-0.76,NOAA ONI
+2018,2018-19,El Niño,1.05,NOAA ONI
+2019,2019-20,El Niño,0.75,NOAA ONI
+2020,2020-21,La Niña,-1.11,NOAA ONI
+2021,2021-22,La Niña,-0.91,NOAA ONI
+2022,2022-23,La Niña,-0.89,NOAA ONI
+2023,2023-24,El Niño,1.99,NOAA ONI
+2024,2024-25,Neutral,-0.46,NOAA ONI
+2025,2025-26,Neutral,-0.61,NOAA ONI
