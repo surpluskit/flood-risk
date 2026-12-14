@@ -20,7 +20,7 @@ Pike and Wayne counties).
 ## Progress
 
 - [x] **Stage 1: Data.** Rain history, design storms, terrain, streams, culverts, bridges, gauges
-- [ ] **Stage 2: Catchments.** Work out which land drains to each stream and crossing
+- [x] **Stage 2: Catchments.** Which land drains to each stream and culvert; first energy ranking
 - [ ] **Stage 3: Runoff and flow.** Rain-to-runoff (SCS Curve Number) and channel flow (Manning's equation)
 - [ ] **Stage 4: Erosion.** Water force on the stream bed vs. what each soil type can resist
 - [ ] **Stage 5: Structures.** Peak flow vs. culvert and bridge capacity
@@ -37,6 +37,67 @@ Pike and Wayne counties).
 ### Design storms
 ![Design storms](docs/figures/03_design_storms.png)
 
+## Stage 2 results
+
+Stage 2 traces where water flows across the terrain. For every stream reach
+and every culvert it works out the **catchment area** (how much land drains
+there) and the **channel slope**.
+
+It then gives each 300 m reach a first-pass **energy index**:
+
+```
+energy index = channel slope x square root of catchment area
+```
+
+Steep channels fed by big catchments score highest. This is a stand-in for
+the physics, good for ranking only. Stage 3 replaces it with real flow depths,
+speeds, and forces.
+
+### Where the energy is
+![Stream energy map](docs/figures/04_stream_energy_map.png)
+
+### Slope against catchment size
+![Slope vs catchment](docs/figures/05_slope_vs_catchment.png)
+
+### Top 10 minor streams (catchment under 10 square miles)
+
+| # | Stream | Slope | Catchment | Drop over reach | Location (lat, lon) |
+|---|---|---|---|---|---|
+| 1 | Decker Creek | 8.8% | 1,676 acres | 89 ft in 1010 ft | 41.4363, -75.1518 |
+| 2 | Unnamed tributary | 17.2% | 431 acres | 169 ft in 981 ft | 41.3612, -75.2765 |
+| 3 | Decker Creek | 4.8% | 4,961 acres | 39 ft in 807 ft | 41.4645, -75.1248 |
+| 4 | Unnamed tributary | 9.6% | 1,015 acres | 93 ft in 968 ft | 41.2954, -75.1378 |
+| 5 | Unnamed tributary | 9.0% | 1,103 acres | 95 ft in 1056 ft | 41.4879, -75.0922 |
+| 6 | Unnamed tributary | 7.9% | 1,133 acres | 92 ft in 1161 ft | 41.3535, -75.2400 |
+| 7 | Unnamed tributary | 8.2% | 1,068 acres | 73 ft in 896 ft | 41.3404, -75.3135 |
+| 8 | Unnamed tributary | 4.1% | 4,166 acres | 50 ft in 1214 ft | 41.4844, -75.3970 |
+| 9 | Unnamed tributary | 7.0% | 1,422 acres | 74 ft in 1053 ft | 41.3524, -75.3881 |
+| 10 | Unnamed tributary | 20.2% | 161 acres | 198 ft in 981 ft | 41.4741, -75.1548 |
+
+Full list: `data/processed/reach_ranking.csv` (4,007 reaches).
+
+### Does the model match reality?
+
+USGS publishes the catchment area of each stream gauge. Comparing ours:
+
+| USGS gauge | USGS area (sq mi) | Model area (sq mi) | Difference |
+|---|---|---|---|
+| Lackawaxen River At West Hawley, | 206 | 3.38 | catchment extends beyond our terrain |
+| Middle Creek Near Hawley, | 78.4 | 41.99 | catchment extends beyond our terrain |
+| Lackawaxen River At Hawley, | 290 | 49.7 | catchment extends beyond our terrain |
+| Ariel Creek Near Ledgedale, | 15.6 | 15.58 | -0.1% |
+| Mill Brook Nearupack, | 4.84 | 4.84 | +0.0% |
+| Unnamed Trib To Purdy Creek Near Lakeville, | 0.34 | 0.54 | +58.8% |
+| Purdy Creek At Lakeville, | 8.18 | 8.57 | +4.8% |
+| Wallenpaupack Creek At Wilsonville | 228 | 226.77 | -0.5% |
+| Lackawaxen River Near Baoba, | 542 | 296.56 | catchment extends beyond our terrain |
+
+### Culverts
+
+Each of the 2,524 PennDOT pipes now has a catchment area and local slope
+(`data/processed/culvert_catchments.csv`). 424 of them sit on a real
+channel (25+ acres draining to them); the rest are roadside cross-drains.
+
 ## Where the data comes from
 
 All sources are public and need no account.
@@ -50,6 +111,8 @@ All sources are public and need no account.
 | Culverts and pipes | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
 | Bridges | PennDOT open data | `data/processed/bridges_*.geojson` |
 | Stream gauges | USGS Water Services | `data/processed/stream_gauges.csv` |
+| Stream reaches and ranking | Calculated in Stage 2 | `data/processed/stream_reaches.geojson`, `reach_ranking.csv` |
+| Culvert catchments | Calculated in Stage 2 | `data/processed/culvert_catchments.csv` |
 
 ## How to run it
 
@@ -59,18 +122,26 @@ python scripts/01_fetch_rain.py
 python scripts/02_fetch_terrain.py
 python scripts/03_fetch_features.py
 python scripts/04_make_figures.py
+python scripts/05_catchments.py
+python scripts/06_stage2_figures.py
 ```
 
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings and helpers |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce |
 
 ## Known limits
+
+- The energy index is a ranking stand-in, not a physical quantity. It does not yet know about soil, bedrock, channel width, or vegetation.
+- The 10 m terrain cannot see a culvert under a road embankment, so the model sometimes treats an embankment as a small dam. Slopes right at road crossings can be off.
+- A culvert is matched to the largest channel within 20 m (capped at 10 km2). Where a road runs beside a stream, a small cross-drain can be wrongly credited with the stream's catchment. Treat the top of the culvert list as "check these", not as findings.
+- Very small catchments are less reliable: the one small gauged basin (0.34 sq mi) came out 59% too large.
+- Streams entering from the north (Lackawaxen River, Middle Creek) start outside our terrain, so their catchments are marked `area_is_minimum`.
 
 - PennDOT culvert data covers **state roads only**; township and private road culverts are missing.
 - Culvert height (pipe diameter) and length are recorded for nearly all 2,524 pipes, but PennDOT's erosion rating is filled in for only 423 of them.

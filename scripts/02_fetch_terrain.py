@@ -13,16 +13,16 @@ import rasterio
 from rasterio.windows import from_bounds
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import BBOX
+from floodrisk.config import TERRAIN_BBOX
 
 URL = ("https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/"
        "current/n42w076/USGS_13_n42w076.tif")
 OUT = Path("data/raw/dem.tif")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
-print("Downloading elevation for the study area (about a minute)...")
+print("Downloading elevation for the lake's whole watershed (a minute or two)...")
 with rasterio.open(URL) as src:
-    window = from_bounds(*BBOX, transform=src.transform).round_offsets().round_lengths()
+    window = from_bounds(*TERRAIN_BBOX, transform=src.transform).round_offsets().round_lengths()
     elevation = src.read(1, window=window)          # metres above sea level
     profile = src.profile
     profile.update(height=elevation.shape[0], width=elevation.shape[1],

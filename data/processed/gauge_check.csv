@@ -1,0 +1,10 @@
+site_no,name,lat,lon,usgs_sq_mi,model_sq_mi,difference_pct,area_is_minimum
+01430500,"Lackawaxen River at West Hawley, PA",41.4862001,-75.1871189,206.0,3.38,-98.4,True
+01431000,"Middle Creek near Hawley, PA",41.48481115,-75.2218422,78.4,41.99,-46.4,True
+01431500,"Lackawaxen River at Hawley, PA",41.4762002,-75.1721186,290.0,49.7,-82.9,True
+01431673,"Ariel Creek near Ledgedale, PA",41.382032,-75.3201802,15.6,15.58,-0.1,False
+01431680,"Mill Brook near Paupack, PA",41.3875894,-75.2385112,4.84,4.84,0.0,False
+01431683,"Unnamed Trib to Purdy Creek near Lakeville, PA",41.4661993,-75.2782332,0.34,0.54,58.8,False
+01431685,"Purdy Creek at Lakeville, PA",41.4281442,-75.2685113,8.18,8.57,4.8,False
+01432000,WALLENPAUPACK CREEK AT WILSONVILLE PA,41.4598114,-75.1857304,228.0,226.77,-0.5,False
+01432055,"Lackawaxen River near Baoba, PA",41.46941667,-75.1089444,542.0,296.56,-45.3,True

@@ -5,6 +5,15 @@
 # and the hills that drain into it.
 BBOX = (-75.42, 41.28, -75.08, 41.50)
 
+# A wider rectangle used ONLY for terrain. Water flowing into the lake starts
+# well outside the study area, so the terrain must cover the lake's whole
+# watershed or catchment sizes come out too small.
+TERRAIN_BBOX = (-75.56, 41.13, -75.05, 41.52)
+
+# The projected map system used for measuring in metres (UTM zone 18 North)
+UTM = "EPSG:26918"
+CELL_M = 10          # terrain grid cell size in metres
+
 # A reference point: Tafton, PA (longitude, latitude)
 TAFTON = (-75.1877, 41.3987)
 
