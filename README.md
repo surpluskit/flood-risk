@@ -766,6 +766,8 @@ flags), `structures_summary.json`.
 ## Where the data comes from
 
 All sources are public and need no account.
+Most are public domain; ESA WorldCover (CC BY 4.0), PennDOT and the HadISST Niño 3.4 series
+(non-commercial licence) carry conditions. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
 | Data | Source | File |
 |---|---|---|
