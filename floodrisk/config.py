@@ -27,3 +27,32 @@ RAIN_STATIONS = {
 # Unit conversions
 MM_PER_INCH = 25.4
 FT_PER_M = 3.28084
+
+# ---------------------------------------------------------------- Stage 4 settings
+# The large water body the study is about. Its level is reported hour by hour.
+# It is treated as a MANAGED reservoir: the model holds all inflow (no release),
+# because what the operator would release is a decision, not physics.
+MAIN_LAKE = "Lake Wallenpaupack"
+
+# Flood routing ("tuning knobs" to be checked against measured floods in Stage 8)
+ROUTE_STEP_MIN = 5            # time step of the flood simulation, minutes
+CHANNEL_ROUGHNESS = 0.05      # Manning's n inside the banks (rough, bouldery streams)
+VALLEY_ROUGHNESS = 0.10       # Manning's n over the valley floor (woods and brush)
+# Channel size from catchment size (Bieger et al. 2015, fitted to streams across the US):
+BANKFULL_WIDTH = (2.70, 0.352)   # width (m) = a * catchment(km2)^b
+BANKFULL_DEPTH = (0.30, 0.213)   # bank height (m) = a * catchment(km2)^b
+LAKE_MIN_HA = 4               # ponds smaller than this (10 acres) are not modelled one by one
+WEIR_COEF = 1.7               # spillway formula: outflow = coef * width * depth^1.5  (metric)
+
+# Storm types. A real storm has a footprint: heaviest at its centre, fading
+# outward. Small thunderstorm cells are short and local; big storms are long
+# and cover everything.
+#   hours          how long the storm lasts
+#   half_radius_km distance from the centre at which the rain depth has halved
+#                  (None = the same rain over the whole region)
+STORM_TYPES = {
+    "one_valley":      dict(label="One-valley storm (a single thunderstorm cell)", hours=3, half_radius_km=5),
+    "several_valleys": dict(label="Several-valley storm (a cluster of cells)", hours=6, half_radius_km=12),
+    "region":          dict(label="Region-wide storm (e.g. a tropical remnant)", hours=24, half_radius_km=None),
+}
+PLACEMENT_SPACING_KM = 2.5    # the "worst placement" search tries a storm centre every 2.5 km

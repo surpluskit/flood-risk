@@ -1,0 +1,127 @@
+{
+  "lake": "Lake Wallenpaupack",
+  "placements_tried": 289,
+  "spacing_km": 2.5,
+  "types": {
+    "one_valley": {
+      "label": "One-valley storm (a single thunderstorm cell)",
+      "hours": 3,
+      "half_radius_km": 5,
+      "storms": {
+        "100yr": {
+          "rain_at_centre_in": 3.44,
+          "worst_for_lake": {
+            "storm_type": "one_valley",
+            "storm": "100yr",
+            "centre_lon": -75.2711,
+            "centre_lat": 41.4166,
+            "rain_at_centre_in": 3.44,
+            "avg_rain_over_lake_catchment_in": 0.58,
+            "lake_inflow_acft": 2056,
+            "lake_rise_ft": 0.39,
+            "streams_peak_cfs": 6480.0
+          },
+          "region_wide_inflow_acft": 46235,
+          "share_of_region_wide_volume_pct": 4
+        },
+        "500yr": {
+          "rain_at_centre_in": 4.78,
+          "worst_for_lake": {
+            "storm_type": "one_valley",
+            "storm": "500yr",
+            "centre_lon": -75.2711,
+            "centre_lat": 41.4166,
+            "rain_at_centre_in": 4.78,
+            "avg_rain_over_lake_catchment_in": 0.8,
+            "lake_inflow_acft": 3592,
+            "lake_rise_ft": 0.68,
+            "streams_peak_cfs": 12100.0
+          },
+          "region_wide_inflow_acft": 77156,
+          "share_of_region_wide_volume_pct": 5
+        }
+      }
+    },
+    "several_valleys": {
+      "label": "Several-valley storm (a cluster of cells)",
+      "hours": 6,
+      "half_radius_km": 12,
+      "storms": {
+        "100yr": {
+          "rain_at_centre_in": 4.3,
+          "worst_for_lake": {
+            "storm_type": "several_valleys",
+            "storm": "100yr",
+            "centre_lon": -75.3307,
+            "centre_lat": 41.3714,
+            "rain_at_centre_in": 4.3,
+            "avg_rain_over_lake_catchment_in": 2.74,
+            "lake_inflow_acft": 12282,
+            "lake_rise_ft": 2.32,
+            "streams_peak_cfs": 18520.0
+          },
+          "region_wide_inflow_acft": 46235,
+          "share_of_region_wide_volume_pct": 27
+        },
+        "500yr": {
+          "rain_at_centre_in": 6.01,
+          "worst_for_lake": {
+            "storm_type": "several_valleys",
+            "storm": "500yr",
+            "centre_lon": -75.3307,
+            "centre_lat": 41.3714,
+            "rain_at_centre_in": 6.01,
+            "avg_rain_over_lake_catchment_in": 3.82,
+            "lake_inflow_acft": 21667,
+            "lake_rise_ft": 4.09,
+            "streams_peak_cfs": 34320.0
+          },
+          "region_wide_inflow_acft": 77156,
+          "share_of_region_wide_volume_pct": 28
+        }
+      }
+    }
+  },
+  "median_share_of_region_wide_peak_by_stream_size": [
+    {
+      "catchment": "under 1 sq mi",
+      "reaches": 3069,
+      "one_valley_pct_of_region_100": 66.0,
+      "one_valley_pct_of_region_500": 74.0,
+      "several_valleys_pct_of_region_100": 84.0,
+      "several_valleys_pct_of_region_500": 90.0
+    },
+    {
+      "catchment": "1 to 5 sq mi",
+      "reaches": 459,
+      "one_valley_pct_of_region_100": 59.0,
+      "one_valley_pct_of_region_500": 66.0,
+      "several_valleys_pct_of_region_100": 80.0,
+      "several_valleys_pct_of_region_500": 85.0
+    },
+    {
+      "catchment": "5 to 20 sq mi",
+      "reaches": 211,
+      "one_valley_pct_of_region_100": 48.0,
+      "one_valley_pct_of_region_500": 52.0,
+      "several_valleys_pct_of_region_100": 74.0,
+      "several_valleys_pct_of_region_500": 80.0
+    },
+    {
+      "catchment": "20 to 100 sq mi",
+      "reaches": 111,
+      "one_valley_pct_of_region_100": 25.0,
+      "one_valley_pct_of_region_500": 28.0,
+      "several_valleys_pct_of_region_100": 64.0,
+      "several_valleys_pct_of_region_500": 68.0
+    },
+    {
+      "catchment": "over 100 sq mi",
+      "reaches": 14,
+      "one_valley_pct_of_region_100": 14.0,
+      "one_valley_pct_of_region_500": 15.0,
+      "several_valleys_pct_of_region_100": 44.0,
+      "several_valleys_pct_of_region_500": 47.0
+    }
+  ]
+}
