@@ -112,8 +112,8 @@ def lake_chart():
     bottom.set_ylim(0, None)
     bottom.grid(axis="y", alpha=0.25)
     fig.text(0.01, 0.005, "Shaded bands: NOAA's 90% confidence range for the storm rainfall. The lake is a managed "
-             "reservoir; the real rise depends on what the operator releases.\nUncalibrated estimates "
-             "(not yet checked against measured floods).", fontsize=8.5, color=GREY)
+             "reservoir; the real rise depends on what the operator releases.\nCalibrated to the "
+             "region's gauged rain floods (step 30).", fontsize=8.5, color=GREY)
     fig.subplots_adjust(left=0.09, right=0.92, top=0.95, bottom=0.11)
     save_figure(fig, FIGS / "08_lake_inflow_and_rise.png", dpi=170)
     plt.close(fig)

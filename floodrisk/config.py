@@ -186,3 +186,14 @@ HISTORY_BELOW_DAM = ("01432055", "01432110")
 HISTORY_AREA_RAIN_KM = 30
 # Fewer years than this at a gauge and no 100-year flood is estimated there.
 FREQ_MIN_YEARS = 15
+
+# ---------------------------------------------------------------- Calibration: rain floods and snow floods
+# Each yearly flood at a gauge is typed by the snow on the ground at the nearest NOAA stations
+# (GHCN-Daily snow depth) on the peak day and the days before it (step 29).
+SNOW_STATION_KM = 25          # snow stations this close to a gauge are used (up to 3, nearest first)
+SNOW_LOOKBACK_DAYS = 3        # snow on the ground on the peak day or up to 3 days before
+SNOW_MIN_IN = 1.0             # this much snow (median of the stations) makes it a snowmelt/rain-on-snow flood
+
+# The two calibrated settings (step 30 fits them; 1.0 = textbook TR-55, as used through Stage 8).
+RUNOFF_STORAGE_FACTOR = 1.25  # x the Curve Number's storage S: how much rain the ground soaks up
+RESPONSE_TIME_FACTOR = 6.5    # x the lag and time of concentration: how slowly a catchment responds

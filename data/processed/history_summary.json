@@ -133,128 +133,128 @@
       790.0
     ],
     "gauge_q500": 780.0,
-    "model_q10": 1955.0,
-    "model_q100": 4562.0,
-    "model_q500": 7418.0,
+    "model_q10": 630.0,
+    "model_q100": 1630.0,
+    "model_q500": 2810.0,
     "rain_floods_rerun": 2,
-    "median_model_over_measured_rain_floods": 5.95,
+    "median_model_over_measured_rain_floods": 2.17,
     "all_floods_rerun": 19,
-    "median_model_over_measured_all": 0.63
+    "median_model_over_measured_all": 0.18
   },
   "regional_comparison": [
     {
       "area_band_sq_mi": "0.1-1",
       "reaches": 1766,
       "within_gauged_range": false,
-      "median_ratio_10": 2.98,
-      "ratio_10_p25": 2.38,
-      "ratio_10_p75": 3.52,
-      "median_ratio_100": 4.17,
-      "ratio_100_p25": 3.44,
-      "ratio_100_p75": 4.76,
-      "median_ratio_500": 5.43,
-      "ratio_500_p25": 4.5,
-      "ratio_500_p75": 6.05
+      "median_ratio_10": 0.77,
+      "ratio_10_p25": 0.66,
+      "ratio_10_p75": 0.88,
+      "median_ratio_100": 1.24,
+      "ratio_100_p25": 1.09,
+      "ratio_100_p75": 1.4,
+      "median_ratio_500": 1.74,
+      "ratio_500_p25": 1.55,
+      "ratio_500_p75": 1.95
     },
     {
       "area_band_sq_mi": "1-4.84",
       "reaches": 448,
       "within_gauged_range": false,
-      "median_ratio_10": 2.06,
-      "ratio_10_p25": 1.54,
-      "ratio_10_p75": 2.52,
-      "median_ratio_100": 2.76,
-      "ratio_100_p25": 2.19,
-      "ratio_100_p75": 3.38,
-      "median_ratio_500": 3.43,
-      "ratio_500_p25": 2.77,
-      "ratio_500_p75": 4.15
+      "median_ratio_10": 0.86,
+      "ratio_10_p25": 0.73,
+      "ratio_10_p75": 0.98,
+      "median_ratio_100": 1.22,
+      "ratio_100_p25": 1.08,
+      "ratio_100_p75": 1.38,
+      "median_ratio_500": 1.57,
+      "ratio_500_p25": 1.41,
+      "ratio_500_p75": 1.75
     },
     {
       "area_band_sq_mi": "4.84-30",
       "reaches": 252,
       "within_gauged_range": true,
-      "median_ratio_10": 1.44,
-      "ratio_10_p25": 0.95,
-      "ratio_10_p75": 1.94,
-      "median_ratio_100": 1.91,
-      "ratio_100_p25": 1.18,
-      "ratio_100_p75": 2.57,
-      "median_ratio_500": 2.33,
-      "ratio_500_p25": 1.39,
-      "ratio_500_p75": 3.03
+      "median_ratio_10": 0.83,
+      "ratio_10_p25": 0.59,
+      "ratio_10_p75": 0.94,
+      "median_ratio_100": 1.12,
+      "ratio_100_p25": 0.77,
+      "ratio_100_p75": 1.25,
+      "median_ratio_500": 1.36,
+      "ratio_500_p25": 0.93,
+      "ratio_500_p75": 1.52
     },
     {
       "area_band_sq_mi": "30-300",
       "reaches": 95,
       "within_gauged_range": true,
-      "median_ratio_10": 1.27,
-      "ratio_10_p25": 1.15,
-      "ratio_10_p75": 1.46,
-      "median_ratio_100": 1.46,
-      "ratio_100_p25": 1.36,
-      "ratio_100_p75": 1.76,
-      "median_ratio_500": 1.62,
-      "ratio_500_p25": 1.55,
-      "ratio_500_p75": 1.98
+      "median_ratio_10": 0.85,
+      "ratio_10_p25": 0.78,
+      "ratio_10_p75": 0.87,
+      "median_ratio_100": 1.02,
+      "ratio_100_p25": 0.95,
+      "ratio_100_p75": 1.04,
+      "median_ratio_500": 1.14,
+      "ratio_500_p25": 1.09,
+      "ratio_500_p75": 1.18
     }
   ],
   "runoff_volume": {
     "gauge_floods": 8,
     "median_measured_share": 0.53,
-    "median_model_share": 0.69,
-    "median_model_over_measured": 1.34
+    "median_model_share": 0.64,
+    "median_model_over_measured": 1.24
   },
   "sensitivity_mill_brook": [
     {
       "setting": "as built",
-      "model_10yr_cfs": 2250,
+      "model_10yr_cfs": 742,
       "gauge_10yr_cfs": 380.0,
-      "ratio_10yr": 5.92,
-      "model_100yr_cfs": 5129,
+      "ratio_10yr": 1.95,
+      "model_100yr_cfs": 1843,
       "gauge_100yr_cfs": 600.0,
-      "ratio_100yr": 8.55,
-      "median_ratio_rain_floods": 5.95
+      "ratio_100yr": 3.07,
+      "median_ratio_rain_floods": 2.17
     },
     {
       "setting": "response 2x slower",
-      "model_10yr_cfs": 1764,
+      "model_10yr_cfs": 470,
       "gauge_10yr_cfs": 380.0,
-      "ratio_10yr": 4.64,
-      "model_100yr_cfs": 4027,
+      "ratio_10yr": 1.24,
+      "model_100yr_cfs": 1161,
       "gauge_100yr_cfs": 600.0,
-      "ratio_100yr": 6.71,
-      "median_ratio_rain_floods": 4.67
+      "ratio_100yr": 1.94,
+      "median_ratio_rain_floods": 1.4
     },
     {
       "setting": "response 4x slower",
-      "model_10yr_cfs": 1228,
+      "model_10yr_cfs": 293,
       "gauge_10yr_cfs": 380.0,
-      "ratio_10yr": 3.23,
-      "model_100yr_cfs": 2821,
+      "ratio_10yr": 0.77,
+      "model_100yr_cfs": 717,
       "gauge_100yr_cfs": 600.0,
-      "ratio_100yr": 4.7,
-      "median_ratio_rain_floods": 3.31
+      "ratio_100yr": 1.2,
+      "median_ratio_rain_floods": 0.88
     },
     {
       "setting": "half the runoff",
-      "model_10yr_cfs": 1107,
+      "model_10yr_cfs": 372,
       "gauge_10yr_cfs": 380.0,
-      "ratio_10yr": 2.91,
-      "model_100yr_cfs": 2456,
+      "ratio_10yr": 0.98,
+      "model_100yr_cfs": 920,
       "gauge_100yr_cfs": 600.0,
-      "ratio_100yr": 4.09,
-      "median_ratio_rain_floods": 2.9
+      "ratio_100yr": 1.53,
+      "median_ratio_rain_floods": 1.09
     },
     {
       "setting": "half the runoff, response 2x slower",
-      "model_10yr_cfs": 877,
+      "model_10yr_cfs": 235,
       "gauge_10yr_cfs": 380.0,
-      "ratio_10yr": 2.31,
-      "model_100yr_cfs": 1941,
+      "ratio_10yr": 0.62,
+      "model_100yr_cfs": 581,
       "gauge_100yr_cfs": 600.0,
-      "ratio_100yr": 3.23,
-      "median_ratio_rain_floods": 2.31
+      "ratio_100yr": 0.97,
+      "median_ratio_rain_floods": 0.7
     }
   ]
 }

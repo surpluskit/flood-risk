@@ -1,0 +1,156 @@
+"""Step 30 (calibration): tune how much rain runs off, and how fast it arrives, to match the gauges.
+
+Stage 8 found the model's floods too big: 1.5x on large streams, 3-4x on small ones. Two settings
+in the runoff maths are tuned (floodrisk/runoff.py):
+
+  RUNOFF_STORAGE_FACTOR   x S, the rain the ground can soak up (Curve Number equation).
+                          Above 1: less runoff. Mostly trims the smaller, more frequent floods.
+  RESPONSE_TIME_FACTOR    x the lag and time of concentration (NRCS lag equation).
+                          Above 1: water reaches the stream more slowly. Mostly trims small streams.
+
+WHAT THEY ARE TUNED AGAINST. Only floods the model can make: RAIN floods (step 29 typed every
+yearly flood at the gauges as rain or snowmelt/rain-on-snow). Three targets, each scored as the
+squared log of model / measured, then averaged:
+  1. The regional line for RAIN floods (step 29), 10- and 100-year, for model reaches of 4.8 to
+     300 sq mi (the gauged range), in two size bands: 4 scores.
+  2. How much of the rain ran off in the historic floods (step 27's 8 natural gauge floods): 1 score.
+Mill Brook (4.84 sq mi, the only gauge with a record whose whole catchment is in the model) is
+reported as a CHECK, not used as a target: its record sits at about 60% of the regional line
+(no big storm fell on it in its 21 years), and as a target that one gauge drags the fit to a
+19-times-slower response and more runoff than textbook, which the measured volumes contradict.
+The settings are kept inside the grid (storage x1 to x2.5, response x1 to x12).
+The model's design floods are the region-wide 24-hour storms of Stage 4, run exactly as there.
+
+Every combination on a grid is run and saved (calibration_grid.csv), because several combinations
+fit almost equally well. The best is then found between grid points (Nelder-Mead).
+
+Writes to data/processed/: calibration_grid.csv, calibration_summary.json, calibration_check.csv
+(the model against the targets before and after), calibration_reach_peaks.csv (every reach's
+design floods with the textbook and the calibrated settings).
+
+Needs data/raw/network.npz (step 10), and steps 27 and 29.
+Run:  python scripts/30_calibrate.py     (about 5 minutes)
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import optimize
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import runoff, storms
+from floodrisk.config import RESPONSE_TIME_FACTOR, ROUTE_STEP_MIN, RUNOFF_STORAGE_FACTOR, WEIR_COEF
+from floodrisk.network import Network
+
+RAW, OUT = Path("data/raw"), Path("data/processed")
+CFS = 35.3147
+MILL_BROOK = "01431680"
+BANDS = [(0.1, 1.0), (1.0, 4.84), (4.84, 30.0), (30.0, 300.0)]
+FIT_BANDS = BANDS[2:]                        # the gauged range
+STORAGE_GRID = [1.0, 1.25, 1.5, 1.75, 2.0, 2.5]
+RESPONSE_GRID = [1, 2, 3, 4, 5, 6, 8, 10, 12]
+
+net = Network(RAW / "network.npz", WEIR_COEF, ROUTE_STEP_MIN)
+base_tp = net.tp_s / float(net.response_factor)          # textbook response, whatever the network was built with
+mix = net.cn_mix.astype("float64")
+cn_axis = np.arange(101, dtype="float64"); cn_axis[0] = 1
+ATLAS = pd.read_csv(OUT / "atlas14_tafton.csv")
+share = float(runoff.areal_reduction(net.up_area_km2[int(net.main)] / 2.58999))
+factor = net.unit_rain_factor(uniform=share)
+design_rain = {T: storms.nested_storm(ATLAS, f"{T}yr", 24, ROUTE_STEP_MIN) for T in (10, 100, 500)}
+
+REG = pd.read_csv(OUT / "regional_flood_curve_by_type.csv").set_index(["kind", "years"])
+
+
+def line(kind, T, area):
+    return 10 ** (REG.loc[(kind, T), "a"] + REG.loc[(kind, T), "b"] * np.log10(area))
+
+
+unit_of = np.full(net.cell.max() + 1, -1)
+unit_of[net.cell] = np.arange(net.n)
+R = pd.read_csv(OUT / "reach_routed.csv")
+R = R[~R.area_is_minimum & ~R.below_main_lake & (R.area_sq_mi >= 0.1)]
+ru, ra = unit_of[R.cell.to_numpy()], R.area_sq_mi.to_numpy()
+mb_unit = int(pd.read_csv(RAW / "gauge_units.csv", dtype={"site_no": str}).set_index("site_no").loc[MILL_BROOK, "unit"])
+MB = pd.read_csv(OUT / "flood_type_frequency.csv", dtype={"site_no": str}).set_index("site_no").loc[MILL_BROOK]
+
+# The historic floods whose volume step 27 could measure (natural flow, rain gauges caught the storm)
+H = pd.read_csv(OUT / "historic_floods.csv", dtype={"site_no": str}).dropna(subset=["measured_runoff_in", "model_runoff_in"])
+H = H[~H.flow_changed_by_dam.astype(bool) & ~H.rain_gauges_missed_storm.astype(bool)]
+land = net.lake_area_m2 == 0
+
+
+def runoff_table(storage_factor):
+    per_cn = np.array([runoff.runoff_depth(np.maximum(p, 1e-9), cn_axis, storage_factor) for p in net.rain_axis])
+    return (mix @ per_cn.T).astype("float32")
+
+
+def volume_ratio(storage_factor):
+    """Median over the historic floods of model runoff / measured runoff."""
+    curve = np.average(runoff_table(storage_factor)[land], axis=0, weights=net.area_m2[land])
+    return float(np.median(np.interp(H.basin_rain_in, net.rain_axis, curve) / H.measured_runoff_in))
+
+
+def evaluate(storage_factor, response_factor, years=(10, 100), keep=None):
+    """Score one combination. `keep`, if given, collects every reach's peak flow."""
+    net.qtab = runoff_table(storage_factor)
+    net.tp_s = base_tp * response_factor
+    row = dict(storage_factor=round(storage_factor, 3), response_factor=round(response_factor, 3),
+               volume_ratio=round(volume_ratio(storage_factor), 3))
+    for T in years:
+        peak = net.run(design_rain[T], factor, 96)[0].max(axis=1) * CFS
+        ratio = peak[ru] / line("rain", T, ra)
+        if keep is not None:
+            keep[f"peak_cfs_{T}"] = peak[ru].round(0)
+        for lo, hi in BANDS:
+            row[f"ratio_{T}yr_{lo:g}-{hi:g}"] = round(float(np.median(ratio[(ra >= lo) & (ra < hi)])), 3)
+        row[f"mill_brook_{T}yr_cfs"] = round(float(peak[mb_unit]))
+        if f"rain_q{T}_cfs" in MB and pd.notna(MB[f"rain_q{T}_cfs"]):
+            row[f"mill_brook_{T}yr_ratio"] = round(float(peak[mb_unit] / MB[f"rain_q{T}_cfs"]), 3)
+    scores = [row[f"ratio_{T}yr_{lo:g}-{hi:g}"] for T in (10, 100) for lo, hi in FIT_BANDS]
+    scores += [row["volume_ratio"]]
+    row["score"] = round(float(np.mean(np.log10(scores) ** 2)), 5)
+    return row
+
+
+print("1/3  Every combination on the grid...")
+grid = [evaluate(s, r) for s in STORAGE_GRID for r in RESPONSE_GRID]
+GRID = pd.DataFrame(grid).sort_values("score")
+GRID.to_csv(OUT / "calibration_grid.csv", index=False)
+print(GRID.head(10).to_string(index=False))
+
+print("2/3  The best combination between grid points...")
+best = GRID.iloc[0]
+lo_, hi_ = np.log([min(STORAGE_GRID), min(RESPONSE_GRID)]), np.log([max(STORAGE_GRID), max(RESPONSE_GRID)])
+fit = optimize.minimize(lambda x: evaluate(*np.exp(np.clip(x, lo_, hi_)))["score"] + float(np.sum((x - np.clip(x, lo_, hi_)) ** 2)),
+                        np.log([best.storage_factor, best.response_factor]), method="Nelder-Mead",
+                        options=dict(xatol=0.01, fatol=1e-5, maxiter=60))
+s_best, r_best = np.exp(np.clip(fit.x, lo_, hi_))
+# Rounded to what the data can tell apart (the score is nearly flat near the best)
+s_use, r_use = round(s_best * 20) / 20, round(r_best * 4) / 4
+print(f"     best: storage x{s_best:.3f}, response x{r_best:.3f}  ->  using x{s_use:.2f}, x{r_use:.2f}")
+
+print("3/3  Before and after...")
+kb, ka = {}, {}
+before = evaluate(1.0, 1.0, years=(10, 100, 500), keep=kb)
+after = evaluate(s_use, r_use, years=(10, 100, 500), keep=ka)
+pd.DataFrame({"rank": R["rank"].to_numpy(), "area_sq_mi": ra, **{f"textbook_{k}": v for k, v in kb.items()},
+              **{f"calibrated_{k}": v for k, v in ka.items()}}).to_csv(OUT / "calibration_reach_peaks.csv", index=False)
+CHECK = pd.DataFrame([dict(setting="textbook (Stages 3-8)", **before), dict(setting="calibrated", **after)])
+CHECK.to_csv(OUT / "calibration_check.csv", index=False)
+print(CHECK.T.to_string())
+near = GRID[GRID.score <= 1.5 * GRID.score.min()]
+summary = dict(
+    targets="rain-flood regional line (10, 100 yr; 4.8-300 sq mi) and historic runoff volumes; Mill Brook as a check",
+    best_storage_factor=round(float(s_best), 3), best_response_factor=round(float(r_best), 3),
+    use_storage_factor=s_use, use_response_factor=r_use, score_before=before["score"], score_after=after["score"],
+    equally_good_on_grid=near[["storage_factor", "response_factor", "score"]].to_dict("records"),
+    config_matches=bool(abs(RUNOFF_STORAGE_FACTOR - s_use) < 1e-9 and abs(RESPONSE_TIME_FACTOR - r_use) < 1e-9),
+    before=before, after=after)
+json.dump(summary, open(OUT / "calibration_summary.json", "w"), indent=2)
+if not summary["config_matches"]:
+    print(f"NOTE: set RUNOFF_STORAGE_FACTOR = {s_use} and RESPONSE_TIME_FACTOR = {r_use} in floodrisk/config.py,"
+          " then rerun steps 08 onwards.")
+print("Done.")

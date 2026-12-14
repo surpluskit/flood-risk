@@ -10,64 +10,64 @@
   "storms": {
     "10yr": {
       "miles_by_class": {
-        "Low": 448.0,
-        "Widening likely": 81.1,
-        "Major: road fills at risk": 42.2,
-        "Severe: banks very likely torn out": 90.2
+        "Low": 538.8,
+        "Widening likely": 89.6,
+        "Major: road fills at risk": 23.2,
+        "Severe: banks very likely torn out": 10.0
       },
       "miles_by_class_gentle": {
-        "Low": 376.2,
-        "Widening likely": 21.0,
-        "Major: road fills at risk": 3.8,
-        "Severe: banks very likely torn out": 2.0
+        "Low": 385.0,
+        "Widening likely": 14.7,
+        "Major: road fills at risk": 2.3,
+        "Severe: banks very likely torn out": 1.1
       },
       "miles_by_class_steep": {
-        "Low": 71.8,
-        "Widening likely": 60.1,
-        "Major: road fills at risk": 38.4,
-        "Severe: banks very likely torn out": 88.2
+        "Low": 153.9,
+        "Widening likely": 74.9,
+        "Major: road fills at risk": 20.9,
+        "Severe: banks very likely torn out": 8.9
       },
-      "share_over_bank": 0.995,
-      "median_bank_force_ratio": 4.2,
-      "share_banks_overpowered": 0.776,
+      "share_over_bank": 0.672,
+      "median_bank_force_ratio": 2.3,
+      "share_banks_overpowered": 0.706,
       "by_catchment": {
         "under 1 sq mi": {
           "reaches": 2983,
-          "median_stream_power_wm2": 65.0,
-          "median_depth_ft": 1.8,
-          "median_channel_speed_fps": 6.3,
-          "median_stone_moved_in": 5.0,
-          "share_above_480": 0.205
+          "median_stream_power_wm2": 61.0,
+          "median_depth_ft": 0.9,
+          "median_channel_speed_fps": 4.0,
+          "median_stone_moved_in": 3.0,
+          "share_above_480": 0.031
         },
         "1 to 5 sq mi": {
           "reaches": 478,
-          "median_stream_power_wm2": 56.0,
-          "median_depth_ft": 3.6,
-          "median_channel_speed_fps": 7.1,
-          "median_stone_moved_in": 6.0,
-          "share_above_480": 0.197
+          "median_stream_power_wm2": 38.0,
+          "median_depth_ft": 2.4,
+          "median_channel_speed_fps": 5.5,
+          "median_stone_moved_in": 4.0,
+          "share_above_480": 0.13
         },
         "5 to 20 sq mi": {
           "reaches": 228,
-          "median_stream_power_wm2": 60.0,
-          "median_depth_ft": 5.8,
-          "median_channel_speed_fps": 7.0,
-          "median_stone_moved_in": 6.0,
-          "share_above_480": 0.096
+          "median_stream_power_wm2": 44.0,
+          "median_depth_ft": 4.3,
+          "median_channel_speed_fps": 5.7,
+          "median_stone_moved_in": 4.0,
+          "share_above_480": 0.066
         },
         "20 to 100 sq mi": {
           "reaches": 138,
-          "median_stream_power_wm2": 98.0,
-          "median_depth_ft": 10.1,
-          "median_channel_speed_fps": 9.1,
-          "median_stone_moved_in": 8.0,
-          "share_above_480": 0.065
+          "median_stream_power_wm2": 78.0,
+          "median_depth_ft": 7.8,
+          "median_channel_speed_fps": 7.8,
+          "median_stone_moved_in": 6.0,
+          "share_above_480": 0.051
         },
         "over 100 sq mi": {
           "reaches": 1,
-          "median_stream_power_wm2": 4.0,
-          "median_depth_ft": 13.4,
-          "median_channel_speed_fps": 3.7,
+          "median_stream_power_wm2": 3.0,
+          "median_depth_ft": 11.7,
+          "median_channel_speed_fps": 3.4,
           "median_stone_moved_in": 2.0,
           "share_above_480": 0.0
         }
@@ -75,64 +75,64 @@
     },
     "100yr": {
       "miles_by_class": {
-        "Low": 418.3,
-        "Widening likely": 84.7,
-        "Major: road fills at risk": 39.4,
-        "Severe: banks very likely torn out": 119.3
+        "Low": 458.5,
+        "Widening likely": 97.4,
+        "Major: road fills at risk": 43.6,
+        "Severe: banks very likely torn out": 62.1
       },
       "miles_by_class_gentle": {
-        "Low": 356.4,
-        "Widening likely": 31.7,
-        "Major: road fills at risk": 7.4,
-        "Severe: banks very likely torn out": 7.5
+        "Low": 373.5,
+        "Widening likely": 21.2,
+        "Major: road fills at risk": 5.8,
+        "Severe: banks very likely torn out": 2.6
       },
       "miles_by_class_steep": {
-        "Low": 61.8,
-        "Widening likely": 53.0,
-        "Major: road fills at risk": 31.9,
-        "Severe: banks very likely torn out": 111.8
+        "Low": 84.9,
+        "Widening likely": 76.2,
+        "Major: road fills at risk": 37.9,
+        "Severe: banks very likely torn out": 59.6
       },
-      "share_over_bank": 0.999,
-      "median_bank_force_ratio": 5.9,
-      "share_banks_overpowered": 0.807,
+      "share_over_bank": 0.987,
+      "median_bank_force_ratio": 3.5,
+      "share_banks_overpowered": 0.765,
       "by_catchment": {
         "under 1 sq mi": {
           "reaches": 2983,
-          "median_stream_power_wm2": 81.0,
-          "median_depth_ft": 2.5,
-          "median_channel_speed_fps": 7.6,
-          "median_stone_moved_in": 7.0,
-          "share_above_480": 0.235
+          "median_stream_power_wm2": 63.0,
+          "median_depth_ft": 1.4,
+          "median_channel_speed_fps": 5.3,
+          "median_stone_moved_in": 4.0,
+          "share_above_480": 0.143
         },
         "1 to 5 sq mi": {
           "reaches": 478,
-          "median_stream_power_wm2": 96.0,
-          "median_depth_ft": 5.2,
-          "median_channel_speed_fps": 8.9,
-          "median_stone_moved_in": 8.0,
-          "share_above_480": 0.234
+          "median_stream_power_wm2": 56.0,
+          "median_depth_ft": 3.6,
+          "median_channel_speed_fps": 7.3,
+          "median_stone_moved_in": 6.0,
+          "share_above_480": 0.203
         },
         "5 to 20 sq mi": {
           "reaches": 228,
-          "median_stream_power_wm2": 99.0,
-          "median_depth_ft": 8.6,
-          "median_channel_speed_fps": 9.1,
-          "median_stone_moved_in": 8.0,
-          "share_above_480": 0.18
+          "median_stream_power_wm2": 68.0,
+          "median_depth_ft": 6.5,
+          "median_channel_speed_fps": 7.7,
+          "median_stone_moved_in": 6.0,
+          "share_above_480": 0.118
         },
         "20 to 100 sq mi": {
           "reaches": 138,
-          "median_stream_power_wm2": 192.0,
-          "median_depth_ft": 14.9,
-          "median_channel_speed_fps": 11.9,
-          "median_stone_moved_in": 12.0,
-          "share_above_480": 0.21
+          "median_stream_power_wm2": 140.0,
+          "median_depth_ft": 12.1,
+          "median_channel_speed_fps": 10.4,
+          "median_stone_moved_in": 10.0,
+          "share_above_480": 0.13
         },
         "over 100 sq mi": {
           "reaches": 1,
-          "median_stream_power_wm2": 9.0,
-          "median_depth_ft": 19.5,
-          "median_channel_speed_fps": 4.8,
+          "median_stream_power_wm2": 7.0,
+          "median_depth_ft": 17.0,
+          "median_channel_speed_fps": 4.4,
           "median_stone_moved_in": 3.0,
           "share_above_480": 0.0
         }
@@ -140,64 +140,64 @@
     },
     "500yr": {
       "miles_by_class": {
-        "Low": 393.4,
-        "Widening likely": 91.2,
-        "Major: road fills at risk": 41.7,
-        "Severe: banks very likely torn out": 135.2
+        "Low": 433.8,
+        "Widening likely": 88.3,
+        "Major: road fills at risk": 42.3,
+        "Severe: banks very likely torn out": 97.1
       },
       "miles_by_class_gentle": {
-        "Low": 342.6,
-        "Widening likely": 35.7,
-        "Major: road fills at risk": 11.3,
-        "Severe: banks very likely torn out": 13.4
+        "Low": 361.4,
+        "Widening likely": 28.2,
+        "Major: road fills at risk": 6.0,
+        "Severe: banks very likely torn out": 7.4
       },
       "miles_by_class_steep": {
-        "Low": 50.8,
-        "Widening likely": 55.5,
-        "Major: road fills at risk": 30.4,
-        "Severe: banks very likely torn out": 121.8
+        "Low": 72.4,
+        "Widening likely": 60.1,
+        "Major: road fills at risk": 36.3,
+        "Severe: banks very likely torn out": 89.6
       },
-      "share_over_bank": 1.0,
-      "median_bank_force_ratio": 7.1,
-      "share_banks_overpowered": 0.827,
+      "share_over_bank": 0.999,
+      "median_bank_force_ratio": 4.6,
+      "share_banks_overpowered": 0.792,
       "by_catchment": {
         "under 1 sq mi": {
           "reaches": 2983,
-          "median_stream_power_wm2": 99.0,
-          "median_depth_ft": 3.0,
-          "median_channel_speed_fps": 8.4,
-          "median_stone_moved_in": 8.0,
-          "share_above_480": 0.247
+          "median_stream_power_wm2": 67.0,
+          "median_depth_ft": 1.8,
+          "median_channel_speed_fps": 6.2,
+          "median_stone_moved_in": 5.0,
+          "share_above_480": 0.201
         },
         "1 to 5 sq mi": {
           "reaches": 478,
-          "median_stream_power_wm2": 130.0,
-          "median_depth_ft": 6.4,
-          "median_channel_speed_fps": 10.2,
-          "median_stone_moved_in": 10.0,
-          "share_above_480": 0.28
+          "median_stream_power_wm2": 80.0,
+          "median_depth_ft": 4.6,
+          "median_channel_speed_fps": 8.4,
+          "median_stone_moved_in": 7.0,
+          "share_above_480": 0.215
         },
         "5 to 20 sq mi": {
           "reaches": 228,
-          "median_stream_power_wm2": 146.0,
-          "median_depth_ft": 10.8,
-          "median_channel_speed_fps": 10.7,
-          "median_stone_moved_in": 10.0,
-          "share_above_480": 0.259
+          "median_stream_power_wm2": 98.0,
+          "median_depth_ft": 8.5,
+          "median_channel_speed_fps": 9.1,
+          "median_stone_moved_in": 8.0,
+          "share_above_480": 0.171
         },
         "20 to 100 sq mi": {
           "reaches": 138,
-          "median_stream_power_wm2": 297.0,
-          "median_depth_ft": 18.8,
-          "median_channel_speed_fps": 14.0,
-          "median_stone_moved_in": 16.0,
-          "share_above_480": 0.348
+          "median_stream_power_wm2": 224.0,
+          "median_depth_ft": 15.8,
+          "median_channel_speed_fps": 12.4,
+          "median_stone_moved_in": 13.0,
+          "share_above_480": 0.217
         },
         "over 100 sq mi": {
           "reaches": 1,
-          "median_stream_power_wm2": 14.0,
-          "median_depth_ft": 24.9,
-          "median_channel_speed_fps": 5.7,
+          "median_stream_power_wm2": 11.0,
+          "median_depth_ft": 21.7,
+          "median_channel_speed_fps": 5.2,
           "median_stone_moved_in": 4.0,
           "share_above_480": 0.0
         }

@@ -1,0 +1,3 @@
+setting,storage_factor,response_factor,volume_ratio,ratio_10yr_0.1-1,ratio_10yr_1-4.84,ratio_10yr_4.84-30,ratio_10yr_30-300,mill_brook_10yr_cfs,mill_brook_10yr_ratio,ratio_100yr_0.1-1,ratio_100yr_1-4.84,ratio_100yr_4.84-30,ratio_100yr_30-300,mill_brook_100yr_cfs,mill_brook_100yr_ratio,ratio_500yr_0.1-1,ratio_500yr_1-4.84,ratio_500yr_4.84-30,ratio_500yr_30-300,mill_brook_500yr_cfs,mill_brook_500yr_ratio,score
+textbook (Stages 3-8),1.0,1.0,1.339,3.947,2.505,1.643,1.317,1955,5.923,5.421,3.256,2.045,1.421,4562,7.019,7.175,4.054,2.47,1.623,7418,8.063,0.03934
+calibrated,1.25,6.5,1.24,1.011,1.046,0.947,0.907,630,1.91,1.594,1.42,1.199,0.995,1630,2.508,2.282,1.839,1.43,1.106,2810,3.055,0.00346

@@ -30,8 +30,8 @@ B = pd.read_csv(DATA / "bridge_check.csv")
 S = json.load(open(DATA / "structures_summary.json"))
 CLASS_COLOURS = ["#4f8a3a", "#b9c7d3", "#e9b53b", "#d4601f", "#7a0f0f"]
 SHORT = ["Carries the flood", "Ponds against the fill", "Over road < 6 in", "Over road 6 in-1 ft", "Over road > 1 ft"]
-NOTE = ("Note: flows are uncalibrated (not yet checked against measured floods) and probably high for small "
-        "streams; read as a ranking, not a prediction. Depth bands are screening choices, not engineering standards.")
+NOTE = ("Note: flows are calibrated to the region's gauged rain floods (about 1.4x scatter either way; streams under 5 sq mi "
+        "are below the smallest gauge); read as a ranking, not a prediction. Depth bands are screening choices, not engineering standards.")
 
 
 def footnote(fig):

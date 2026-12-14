@@ -94,7 +94,7 @@ def peak_flow_chart():
     ax.set_title("Estimated peak flow of the named streams in a 100-year and a 500-year storm")
     ax.legend(loc="lower right", frameon=False)
     fig.text(0.01, 0.01, "Black whiskers: NOAA's 90% confidence range for the storm rainfall. "
-             "Uncalibrated first estimates (SCS Curve Number and TR-55 methods).", fontsize=8.5, color=GREY)
+             "SCS Curve Number and TR-55 methods, calibrated to the region's gauged rain floods (step 30).", fontsize=8.5, color=GREY)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     save_figure(fig, FIGS / "07_peak_flows.png", dpi=170)
     plt.close(fig)

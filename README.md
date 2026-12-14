@@ -36,7 +36,8 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist; how El Niño and La Niña years (regular and super) change it
 - [x] **Stage 6: Structures.** Flow vs. culvert capacity and where roads are overtopped; bridges ranked for a closer look (flood width and power at the opening, checked against PennDOT ratings). Bridge capacity itself is not computed
 - [x] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
-- [x] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges. Result: flows too high, 1.5x on large streams, 3-4x on small ones; earlier results are upper-end estimates
+- [x] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges. Result: textbook flows too high, 1.5x on large streams, 3-4x on small ones
+- [x] **Calibration.** Gauge floods typed as rain or snowmelt; rain-flood curves joined with snowmelt ones (rain makes nearly all of the 100-year flood); runoff and response speed tuned to the gauges' rain floods; Stages 3-8 rerun
 - [ ] **Stage 9: Planner's map and report.** An interactive map and a plain-English summary
 - [ ] **Stage 10: Any locale.** Run the same steps for another area from a single settings file, using national datasets only
 
@@ -123,6 +124,10 @@ Conservation Service methods (explained line by line in `floodrisk/runoff.py`):
    `S = 1000/CN - 10` is what the ground can soak up.
 3. **Time of concentration**: how long water takes to arrive from the far end
    of the catchment (NRCS lag equation).
+
+**Calibrated** (step 30, explained under "Calibration" below): the ground's storage `S`
+is taken 1.25 times the textbook value, and the time of concentration 6.5 times, so that
+the model's floods match the rain floods measured at the region's gauges.
 4. **Peak flow**: TR-55 graphical method, for a 24-hour storm with its most
    intense burst in the middle.
 
@@ -142,9 +147,9 @@ Ranges in brackets come from NOAA's 90% confidence range for the rainfall.
 
 | Storm | Rain in 24 hours | Runoff reaching the lake | Volume into the lake (acre-feet) | Lake rise if the dam released nothing |
 |---|---|---|---|---|
-| 10-year | 4.1 in (3.66-4.62) | 1.76 in | 21,195 (17,517-25,718) | 3.9 ft (3.2-4.7) |
-| 100-year | 6.9 in (5.99-7.69) | 3.9 in | 47,043 (38,302-54,808) | 8.6 ft (7.0-10.0) |
-| 500-year | 10.0 in (8.48-11.1) | 6.48 in | 78,167 (62,702-89,533) | 14.3 ft (11.5-16.4) |
+| 10-year | 4.1 in (3.66-4.62) | 1.5 in | 18,090 (14,726-22,265) | 3.3 ft (2.7-4.1) |
+| 100-year | 6.9 in (5.99-7.69) | 3.51 in | 42,368 (34,062-49,800) | 7.8 ft (6.2-9.1) |
+| 500-year | 10.0 in (8.48-11.1) | 6.0 in | 72,365 (57,395-83,425) | 13.3 ft (10.5-15.3) |
 
 The last column is a yardstick, not a forecast: the lake is a managed
 hydroelectric reservoir and the operator would release water. It also ignores
@@ -152,7 +157,8 @@ the hours the flood wave takes to arrive. Stage 4 (below) adds that timing.
 
 ### Read these numbers with care
 
-- **They are uncalibrated, and Stage 8 found them high:** about 1.5 times the gauges' 100-year floods on large streams and 3-4 times on small ones. Treat them as upper-end estimates.
+- **Calibrated to the gauges' rain floods** (see "Calibration"). Before calibration Stage 8 found them about 1.5 times the gauges' 100-year floods on large streams and 3-4 times on small ones.
+- **Stage 3's TR-55 peaks are now valid on fewer streams.** The slower calibrated response puts 22% of reaches past the method's 10-hour limit (`peak_method_ok`), where it overstates the peak. Use Stage 4's routed peaks (`reach_routed.csv`) for flows.
 - **A 100-year storm is not a 100-year flood.** Flood size also depends on how wet the ground already is.
 - **Soil assumption matters.** Many soils here are rated "C/D" (C if drained, D if not). The model takes D, the cautious choice, which raises runoff.
 - **Peaks are not given for basins that respond slower than 10 hours** (the main creek below the lake): the method is not valid there. Those need Stage 4's flood routing.
@@ -187,13 +193,14 @@ range for the rainfall. "Rise" assumes the dam releases nothing.
 
 | Storm | Rain over the catchment | Volume into the lake (acre-feet) | Peak flow from streams | Lake rise after four days | Fastest rise in one hour | Half / 90% of the water is in by |
 |---|---|---|---|---|---|---|
-| 10-year | 3.77 in | 20,663 (17,041-25,124) | 18,330 cfs | 3.9 ft (3.2-4.7) | 0.35 ft | hour 18 / hour 32 |
-| 100-year | 6.34 in | 46,235 (37,569-53,943) | 46,890 cfs | 8.7 ft (7.1-10.2) | 0.85 ft | hour 17 / hour 29 |
-| 500-year | 9.19 in | 77,156 (61,779-88,467) | 85,120 cfs | 14.6 ft (11.7-16.7) | 1.49 ft | hour 17 / hour 28 |
+| 10-year | 3.77 in | 17,613 (14,307-21,725) | 12,970 cfs | 3.3 ft (2.7-4.1) | 0.21 ft | hour 21 / hour 36 |
+| 100-year | 6.34 in | 41,597 (33,373-48,966) | 35,170 cfs | 7.8 ft (6.3-9.2) | 0.57 ft | hour 20 / hour 33 |
+| 500-year | 9.19 in | 71,373 (56,499-82,374) | 65,120 cfs | 13.5 ft (10.7-15.5) | 1.06 ft | hour 19 / hour 31 |
 
 The volumes match Stage 3 to within 2%, which is a check that the routing
-neither loses nor invents water. What is new is the timing: about half the
-water is in the lake within five hours of the heaviest rain.
+neither loses nor invents water (the small rest is still on its way at the
+end of the four days). What is new is the timing: about half the water is in
+the lake within eight hours of the heaviest rain.
 
 **What the dam would have to release.** The lake is a managed reservoir, so
 the real rise is the operator's decision. This table turns the question
@@ -202,8 +209,8 @@ the rise under a given limit.
 
 | Storm | Rise held to 1 ft | 2 ft | 3 ft | 5 ft |
 |---|---|---|---|---|
-| 100-year | 16,150 | 13,510 | 10,970 | 6,250 |
-| 500-year | 29,710 | 26,920 | 24,250 | 19,050 |
+| 100-year | 12,640 | 10,340 | 8,140 | 4,050 |
+| 500-year | 24,220 | 21,800 | 19,430 | 14,880 |
 
 (cubic feet per second. I have not checked these against what the dam and power plant can physically pass.)
 
@@ -211,13 +218,13 @@ the rise under a given limit.
 
 | Stream entering the lake | Catchment (sq mi) | Volume (acre-feet) | Share | Peak flow (cfs) | Hours from heaviest rain to peak | 500-year volume |
 |---|---|---|---|---|---|---|
-| Wallenpaupack Creek | 178.4 | 35,657 | 77% | 40,270 | 3.4 | 59,873 |
-| Unnamed streams | 11.9 | 2,521 | 6% | - | - | 4,190 |
-| Purdy Creek | 8.9 | 1,828 | 4% | 1,980 | 0.4 | 3,056 |
-| Mill Brook | 5.0 | 944 | 2% | 4,490 | 0.7 | 1,608 |
-| Kleinhans Creek | 4.0 | 794 | 2% | 3,480 | 0.5 | 1,340 |
-| Spinner Brook | 2.7 | 562 | 1% | 1,790 | 0.8 | 938 |
-| Rain on the lake and its shoreline | 10.8 | 2,998 | 6% | - | - | 4,588 |
+| Wallenpaupack Creek | 178.4 | 31,923 | 77% | 29,560 | 6.2 | 55,203 |
+| Unnamed streams | 11.9 | 2,267 | 5% | - | - | 3,880 |
+| Purdy Creek | 8.9 | 1,649 | 4% | 1,380 | 4.8 | 2,836 |
+| Mill Brook | 5.0 | 834 | 2% | 1,660 | 2.7 | 1,468 |
+| Kleinhans Creek | 4.0 | 707 | 2% | 1,330 | 2.2 | 1,231 |
+| Spinner Brook | 2.7 | 506 | 1% | 660 | 2.7 | 869 |
+| Rain on the lake and its shoreline | 10.8 | 2,881 | 7% | - | - | 4,448 |
 
 Wallenpaupack Creek (its West and East branches join above the lake) brings
 about three quarters of the water. Full list: `data/processed/lake_inflow_by_stream.csv`.
@@ -225,9 +232,12 @@ about three quarters of the water. Full list: `data/processed/lake_inflow_by_str
 ### When each stream peaks
 ![Flood timing map](docs/figures/09_flood_timing_map.png)
 
-Most small streams peak within an hour of the heaviest rain: little warning.
-The large creeks peak two to four hours later. Streams below a lake or pond
-peak latest and lowest, because the lake holds the water back.
+Streams under 1 sq mi typically peak about 2 hours after the heaviest rain,
+streams of 1 to 5 sq mi about 3 hours after, and the large creeks 5 to 6 hours
+after. Streams below a lake or pond peak latest and lowest, because the lake
+holds the water back. (Before calibration the model had small streams peaking
+within 20 minutes. Neither figure has been checked against measured timing:
+see "Calibration".)
 
 ### One valley, several valleys, or the whole region
 
@@ -238,9 +248,9 @@ The model now has three storm types (settings in `floodrisk/config.py`):
 
 | Storm type | Lasts | Distance at which the rain has halved | Rain at the centre (100-year / 500-year) | Most it can put in the lake, 100-year | 500-year |
 |---|---|---|---|---|---|
-| One-valley storm | 3 hours | 5 km (3 miles) | 3.44 in / 4.78 in | 2,056 acre-feet, 0.39 ft (4%) | 3,592 acre-feet, 0.68 ft (5%) |
-| Several-valley storm | 6 hours | 12 km (7.5 miles) | 4.3 in / 6.01 in | 12,282 acre-feet, 2.32 ft (27%) | 21,667 acre-feet, 4.09 ft (28%) |
-| Region-wide storm | 24 hours | everywhere | 6.34 in / 9.19 in | 46,235 acre-feet, 8.7 ft (100%) | 77,156 acre-feet, 14.6 ft (100%) |
+| One-valley storm | 3 hours | 5 km (3 miles) | 3.44 in / 4.78 in | 1,752 acre-feet, 0.33 ft (4%) | 3,089 acre-feet, 0.58 ft (4%) |
+| Several-valley storm | 6 hours | 12 km (7.5 miles) | 4.3 in / 6.01 in | 10,166 acre-feet, 1.92 ft (24%) | 18,694 acre-feet, 3.53 ft (26%) |
+| Region-wide storm | 24 hours | everywhere | 6.34 in / 9.19 in | 41,597 acre-feet, 7.8 ft (100%) | 71,373 acre-feet, 13.5 ft (100%) |
 
 For the two local storms, the model tried 289 positions (a storm centre every
 2.5 km) and the table shows the position that sends the most water to the lake.
@@ -255,23 +265,23 @@ value, 100-year storms):
 
 | Stream's catchment | Reaches | One-valley storm, worst position | Several-valley storm, worst position |
 |---|---|---|---|
-| under 1 sq mi | 3,069 | 66% | 84% |
-| 1 to 5 sq mi | 459 | 59% | 80% |
-| 5 to 20 sq mi | 211 | 48% | 74% |
-| 20 to 100 sq mi | 111 | 25% | 64% |
-| over 100 sq mi | 14 | 14% | 44% |
+| under 1 sq mi | 3,069 | 56% | 76% |
+| 1 to 5 sq mi | 459 | 51% | 74% |
+| 5 to 20 sq mi | 211 | 41% | 71% |
+| 20 to 100 sq mi | 111 | 21% | 58% |
+| over 100 sq mi | 14 | 11% | 40% |
 
 ![Worst placement map](docs/figures/11_worst_placement_map.png)
 
 What this says:
 
-- **Small streams do not need a regional disaster.** One well-placed cell delivers about two thirds of a small stream's region-wide peak. Many more cells than regional storms pass over an area, so the roads and culverts on small streams are exposed far more often than "100-year" suggests.
+- **Small streams do not need a regional disaster.** One well-placed cell delivers about half of a small stream's region-wide peak. Many more cells than regional storms pass over an area, so the roads and culverts on small streams are exposed far more often than "100-year" suggests.
 - **The lake needs a big storm.** A single cell can raise it by well under a foot. Lake level and the big creeks are a regional-storm problem.
 - **The region-wide storm is still the worst case everywhere in this model**, because its 24 hours include the same intense burst, falling on ground that is already soaked.
 
 ### Read these numbers with care
 
-- **Still uncalibrated, and high.** The routed 100-year peaks are within about 25% of Stage 3's. Stage 8 found them about 1.5 times the gauges on large streams and 3-4 times on small ones.
+- **Calibrated against the gauges' rain floods** (see "Calibration"). The calibration cut the 100-year peaks by about 30% on large creeks and 70% on streams under 1 sq mi, and delayed them. The volumes fell by about 10%.
 - **A storm placement is a "what if", not a forecast.** The model says what happens if a storm of that size sits there. It does not say how likely that position is, and it does not model storms that move.
 - **The storm sizes are my assumptions**, chosen as typical: a cell whose rain halves 5 km from its centre, a cluster that halves at 12 km. They are settings, and worth checking against local radar records.
 - **Ponds and small lakes are simplified.** Each starts full and spills over an outlet assumed to be as wide as the stream below it. Real dams and outlets differ, so individual pond results (`lakes_routed.csv`) are rough; a few small ponds show unrealistic rises.
@@ -319,9 +329,9 @@ works out (method in `floodrisk/erosion.py`):
 
 | Storm | Miles of stream in each class (gentle streams, slope 3% or less) | Steep streams (over 3%) | Banks overpowered (force over what the soil and roots resist) |
 |---|---|---|---|
-| 10-year | Low 376 · Widening 21 · Major 4 · Severe 2 | Low 72 · Widening 60 · Major 38 · Severe 88 | 78% of reaches |
-| 100-year | Low 356 · Widening 32 · Major 7 · Severe 8 | Low 62 · Widening 53 · Major 32 · Severe 112 | 81% |
-| 500-year | Low 343 · Widening 36 · Major 11 · Severe 13 | Low 51 · Widening 56 · Major 30 · Severe 122 | 83% |
+| 10-year | Low 385 · Widening 15 · Major 2 · Severe 1 | Low 154 · Widening 75 · Major 21 · Severe 9 | 71% of reaches |
+| 100-year | Low 374 · Widening 21 · Major 6 · Severe 3 | Low 85 · Widening 76 · Major 38 · Severe 60 | 77% |
+| 500-year | Low 361 · Widening 28 · Major 6 · Severe 7 | Low 72 · Widening 60 · Major 36 · Severe 90 | 79% |
 
 (662 miles of stream assessed. Reaches inside lakes and below the dam are left out.)
 
@@ -333,31 +343,37 @@ but its power per square metre is modest. Steep streams have a defence the
 thresholds do not count: their beds are paved with boulders. Yochum et al.
 found that channels over 3% slope resisted more than their thresholds
 suggest, so the steep-stream columns are an upper bound. Even so, in a
-100-year flood these streams can roll stones 2 to 4 feet across (below).
+100-year flood the steepest of these streams can roll stones 1½ to 4½ feet
+across (below).
+
+**What calibration changed here.** With the calibrated (smaller, slower) floods,
+the Major and Severe classes shrink most in the 10-year flood (from 132 to 33
+miles) and least in the 500-year (from 177 to 139). The steep streams still hold
+nearly all of it.
 
 Typical values at the 100-year peak, by catchment size:
 
 | Stream's catchment | Reaches | Water depth in channel | Speed in channel | Stream power | Largest stone moved | Reaches over 480 W/m² |
 |---|---|---|---|---|---|---|
-| under 1 sq mi | 2,983 | 2.5 ft | 7.6 ft/s | 81 W/m² | 7 in | 24% |
-| 1 to 5 sq mi | 478 | 5.2 ft | 8.9 ft/s | 96 W/m² | 8 in | 23% |
-| 5 to 20 sq mi | 228 | 8.6 ft | 9.1 ft/s | 99 W/m² | 8 in | 18% |
-| 20 to 100 sq mi | 138 | 14.9 ft | 11.9 ft/s | 192 W/m² | 12 in | 21% |
+| under 1 sq mi | 2,983 | 1.4 ft | 5.3 ft/s | 63 W/m² | 4 in | 14% |
+| 1 to 5 sq mi | 478 | 3.6 ft | 7.3 ft/s | 56 W/m² | 6 in | 20% |
+| 5 to 20 sq mi | 228 | 6.5 ft | 7.7 ft/s | 68 W/m² | 6 in | 12% |
+| 20 to 100 sq mi | 138 | 12.1 ft | 10.4 ft/s | 140 W/m² | 10 in | 13% |
 
 ### Top 10 reaches by stream power (catchment 1 sq mi or more, 100-year storm)
 
 | # | Stream | Catchment (sq mi) | Slope | Peak flow (cfs) | Depth (ft) | Speed (ft/s) | Stream power (W/m²) | Stone moved (in) | Bank soil | Location (lat, lon) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Unnamed tributary | 3.5 | 15.7% | 1,580 | 5.8 | 13.7 | 9,269 | 71 | Channery or gravelly loam | 41.4999, -75.3502 |
-| 2 | Unnamed tributary | 1.3 | 10.8% | 971 | 5.4 | 13.2 | 6,933 | 49 | Stony or bouldery till | 41.3532, -75.2693 |
-| 3 | Unnamed tributary | 1.7 | 9.0% | 1,033 | 5.2 | 13.0 | 4,057 | 42 | Channery or gravelly loam | 41.4879, -75.0922 |
-| 4 | Unnamed tributary | 2.2 | 7.0% | 1,823 | 6.7 | 14.7 | 3,706 | 45 | Very channery or gravelly loam | 41.3524, -75.3881 |
-| 5 | Unnamed tributary | 1.8 | 7.9% | 1,504 | 6.5 | 14.5 | 3,561 | 47 | Channery or gravelly loam | 41.3535, -75.2400 |
-| 6 | Unnamed tributary | 1.8 | 7.5% | 1,103 | 5.4 | 13.2 | 3,457 | 37 | Channery or gravelly loam | 41.4830, -75.0932 |
-| 7 | East Branch Wallenpaupack Creek | 14.5 | 9.4% | 1,607 | 4.3 | 11.7 | 3,383 | 35 | Stony or bouldery till | 41.3193, -75.2713 |
-| 8 | Unnamed tributary | 1.5 | 8.8% | 804 | 4.5 | 12.0 | 3,300 | 35 | Channery or gravelly loam | 41.2951, -75.1412 |
-| 9 | Blooming Grove Creek | 18.8 | 4.4% | 4,783 | 7.8 | 15.8 | 2,876 | 36 | Bedrock within 50 cm (20 in) | 41.4039, -75.1040 |
-| 10 | Unnamed tributary | 1.9 | 6.1% | 1,193 | 5.0 | 12.7 | 2,819 | 30 | Channery or gravelly loam | 41.4811, -75.0929 |
+| 1 | Unnamed tributary | 3.5 | 15.7% | 1,059 | 4.5 | 12.1 | 7,201 | 55 | Channery or gravelly loam | 41.4999, -75.3502 |
+| 2 | East Branch Wallenpaupack Creek | 14.5 | 9.4% | 1,266 | 3.7 | 10.8 | 3,010 | 30 | Stony or bouldery till | 41.3193, -75.2713 |
+| 3 | Unnamed tributary | 1.3 | 10.8% | 394 | 3.0 | 9.8 | 2,844 | 27 | Stony or bouldery till | 41.3532, -75.2693 |
+| 4 | Unnamed tributary | 1.8 | 7.9% | 592 | 3.6 | 10.8 | 2,822 | 26 | Channery or gravelly loam | 41.3535, -75.2400 |
+| 5 | Unnamed tributary | 1.1 | 12.0% | 332 | 2.8 | 9.4 | 2,663 | 27 | Stony or bouldery till | 41.3488, -75.2713 |
+| 6 | Unnamed tributary | 2.2 | 7.0% | 917 | 4.5 | 12.0 | 2,654 | 30 | Very channery or gravelly loam | 41.3524, -75.3881 |
+| 7 | Blooming Grove Creek | 18.8 | 4.4% | 3,354 | 6.3 | 14.3 | 2,326 | 29 | Bedrock within 50 cm (20 in) | 41.4039, -75.1040 |
+| 8 | Unnamed tributary | 1.7 | 9.0% | 411 | 2.9 | 9.6 | 2,243 | 23 | Channery or gravelly loam | 41.4879, -75.0922 |
+| 9 | Unnamed tributary | 1.5 | 7.0% | 599 | 3.8 | 11.0 | 1,996 | 25 | Channery or gravelly loam | 41.3055, -75.3273 |
+| 10 | Unnamed tributary | 1.8 | 7.5% | 421 | 2.9 | 9.6 | 1,881 | 20 | Channery or gravelly loam | 41.4830, -75.0932 |
 
 Several of these are the same steep reaches Stage 2's rough energy index
 picked out, which is a useful consistency check. Slopes over about 10% on a
@@ -369,20 +385,19 @@ a slope look steeper where a road fill crosses the stream.
 
 Most stream banks here (410 of 662 miles) are in **channery loam**: glacial
 till, silt with flat sandstone fragments. It resists about 0.38 lb/ft². In a 100-year flood, the typical force on these banks is
-18 times that on steep streams and 4 times on gentle ones. Only
+9 times that on steep streams and 2.5 times on gentle ones. Only
 about 8 miles run over bedrock within 20 inches of the surface. The weakest
 banks (muck, peat and wet silt) mostly line slow wetland streams, where the
-force is also low; their median force-to-resistance ratio is 0.4, so they
+force is also low; their median force-to-resistance ratio is 0.3, so they
 mostly hold.
 
 ### Read these numbers with care
 
-- **They inherit Stage 3-4's peak flows**, which are uncalibrated and look high
-  for the small streams. Almost every reach overtops its banks even in a
-  10-year flood, which suggests either that the peaks are high or that the
-  standard channel-size formula makes channels too small here. Stage 8 found
-  the peaks high: 1.5 times the gauges on large streams, 3-4 times on small ones.
-- **The ranking means more than the totals.** The force ratios say that 80% of
+- **They inherit Stage 4's peak flows**, now calibrated to the gauges' rain floods.
+  Even so, two thirds of reaches overtop their banks in a 10-year flood. A stream
+  normally fills its banks about every 1-2 years, so the standard channel-size
+  formula may make channels too small here.
+- **The ranking means more than the totals.** The force ratios say that 77% of
   banks are overpowered in a 100-year flood. That is plausible for long
   floods in till country, but the permissible-force values are for clean,
   uniform materials and long-lasting flows. Use the ratios to compare
@@ -510,30 +525,33 @@ In a year whose storms run heavier, today's 100-year storm comes round more ofte
 
 | Scenario | Design rain | Peak flows (median reach) | Major or Severe miles: 10-year | 100-year | 500-year | Banks overpowered (100-year) |
 |---|---|---|---|---|---|---|
-| All years (Stage 5 as published) | x1.00 | | 132 | 159 | 177 | 81% |
-| **Super La Niña** | **x1.31** | **+45%** | **147** (138-155) | **173** (162-184) | **207** (185-217) | 83% |
-| La Niña | x1.04 | +6% | 134 | 160 | 180 | 82% |
-| Neutral | x0.96 | -6% | 130 | 157 | 176 | 81% |
-| El Niño | x0.94 | -8% | 129 | 156 | 174 | 81% |
-| Super El Niño (whole year) | x1.00 | -1% | 132 | 159 | 177 | 81% |
-| Super El Niño winter-spring, wet or frozen ground | x0.86 | +24% (10-yr), +8% (100-yr) | 140 | 161 | 178 | 82% |
+| All years (Stage 5 as published) | x1.00 | | 33 | 106 | 139 | 76% |
+| **Super La Niña** | **x1.31** | **+49%** | **70** (44-90) | **133** (117-143) | **169** (145-180) | 79% |
+| La Niña | x1.04 | +7% | 39 | 110 | 142 | 78% |
+| Neutral | x0.96 | -6% | 30 | 100 | 137 | 76% |
+| El Niño | x0.94 | -9% | 28 | 97 | 135 | 76% |
+| Super El Niño (whole year) | x1.00 | -1% | 33 | 105 | 139 | 76% |
+| Super El Niño winter-spring, wet or frozen ground | x0.86 | +34% (10-yr), +14% (100-yr) | 54 | 116 | 142 | 78% |
 
 (Miles of the 662 assessed. Brackets: the range of the rain multiplier.)
 
-- **In a super La Niña year, a 100-year storm puts 15 more miles of stream
-  (81 reaches) into the Major or Severe classes**, mostly short tributaries
+- **In a super La Niña year, a 100-year storm puts 28 more miles of stream
+  (170 reaches) into the Major or Severe classes**, mostly short tributaries
   that were one class short in Stage 5 (map below). Under the 500-year storm it
-  is 30 more miles, and the gentle streams' Severe miles double (13 to 27).
-- **The totals move less than the flows** because most steep streams are
+  is 30 more miles, and the gentle streams' Severe miles nearly triple (7 to 21).
+  The 10-year storm's Major and Severe miles double (33 to 70).
+- **The totals move less than the flows** because many steep streams are
   already in the top class in Stage 5. The change is at the margin: gentle
-  streams and the reaches just below a threshold.
+  streams and the reaches just below a threshold. (Calibration made this margin
+  wider: with smaller floods, more reaches sit just under a threshold, so the
+  phases move more miles than they did before calibration.)
 - **The coming winter and spring (December 2026 to May 2027).** Winter storms
   are smaller than summer ones, but they fall on ground that is frozen,
   saturated or covered in melting snow, so far more of the rain runs off. This
   scenario takes the super El Niño winter-spring storm (86% of the year-round
   design rain) on wet ground (NRCS "antecedent condition III" Curve Numbers).
-  The result: **10-year peak flows 24% above the year-round 10-year flood**,
-  and 8 more miles in Major or Severe in a 10-year storm. For the more common floods (the size
+  The result: **10-year peak flows 34% above the year-round 10-year flood**,
+  and 21 more miles in Major or Severe in a 10-year storm. For the more common floods (the size
   that undermines culverts and road shoulders), this winter carries more risk
   than a normal year.
 - **After a super El Niño, a La Niña often follows.** Of the 5 super El Niños
@@ -610,11 +628,11 @@ and if not, how deep does it run over the road? The method is in
    Service warns that 6 inches of moving water can stall and push a car and
    1 foot can float many.
 
-> **Note on these results:** the flows behind them are uncalibrated. Checked
-> against measured floods (Stage 8), they are high: about 1.5 times the gauges on
-> large streams and 3-4 times on small ones. Read the depths and capacity shares as a ranking of
-> crossings, not as predictions. The same note is in `structures_summary.json`
-> and on the figures.
+> **Note on these results:** the flows behind them are calibrated to the region's
+> gauged rain floods (see "Calibration"): within the gauges' scatter for streams of
+> 5 to 300 sq mi, but extended below 5 sq mi, where most crossings are. Read the
+> depths and capacity shares as a ranking of crossings, not as predictions. The same
+> note is in `structures_summary.json` and on the figures.
 
 ![Crossing map](docs/figures/19_crossing_map.png)
 
@@ -624,16 +642,18 @@ and if not, how deep does it run over the road? The method is in
 
 | Pipe height | Culverts | Typical catchment | Typical pipe can carry, water at road level | 10-year peak | 100-year peak | Overtopped in a 10-year storm | Typical depth over the road, 100-year |
 |---|---|---|---|---|---|---|---|
-| under 24 in | 243 | 58 acres | 13 cfs | 74 cfs | 147 cfs | 100% | 0.8 ft |
-| 24 to 35 in | 90 | 79 acres | 27 cfs | 99 cfs | 196 cfs | 99% | 0.9 ft |
-| 36 to 47 in | 47 | 82 acres | 69 cfs | 99 cfs | 194 cfs | 68% | 0.8 ft |
-| 4 ft and over | 45 | 251 acres | 173 cfs | 216 cfs | 484 cfs | 53% | 1.0 ft |
+| under 24 in | 243 | 58 acres | 13 cfs | 18 cfs | 42 cfs | 66% | 0.3 ft |
+| 24 to 35 in | 90 | 79 acres | 27 cfs | 23 cfs | 55 cfs | 41% | 0.3 ft |
+| 36 to 47 in | 47 | 82 acres | 69 cfs | 29 cfs | 66 cfs | 17% | 0.1 ft |
+| 4 ft and over | 45 | 251 acres | 173 cfs | 62 cfs | 153 cfs | 16% | 0.0 ft |
 
-The typical pipe carries **12% of the 100-year peak** before the road goes
-under; the rest goes over the road. 388 of the 425 cannot carry even a 10-year
-peak. That would still be true of 338 of them if the model's flows were twice
-too high, which they may be (Stage 3): **the finding that most of these pipes
-are overtopped in a big storm does not hang on the exact flows.**
+The typical pipe carries **42% of the 100-year peak** before the road goes
+under; the rest goes over the road. 212 of the 425 cannot carry even a 10-year
+peak, and 125 could not carry it even if the flows were twice too high. **Most
+pipes under 2 feet are overtopped in a 10-year storm; most pipes of 3 feet and
+over are not.** (Before calibration the model had 388 of 425 overtopped in a
+10-year storm. The calibration moved this finding more than any other: pipe
+capacity is fixed, so the answer turns on the flows.)
 
 **What happens at the crossing.** "Well matched" leaves out 257 pipes that may
 not be the stream crossing at all (below): an 18-inch pipe credited with a
@@ -641,42 +661,44 @@ not be the stream crossing at all (below): an 18-inch pipe credited with a
 
 | Storm | Carries the flood | Ponds against the fill, road dry | Water over road, under 6 in | 6 in to 1 ft | Over 1 ft |
 |---|---|---|---|---|---|
-| 10-year, all 425 | 11 | 26 | 182 | 139 | 67 |
-| 10-year, 168 well matched | 5 | 16 | 100 | 40 | 7 |
-| 100-year, all | 2 | 5 | 77 | 176 | 165 |
-| 100-year, well matched | 0 | 4 | 44 | 81 | 39 |
-| 500-year, all | 2 | 1 | 36 | 149 | 237 |
-| 500-year, well matched | 0 | 0 | 20 | 81 | 67 |
-| **100-year in a super La Niña year** (rain x1.31) | 2 | 3 | 36 | 153 | 231 |
-| same, well matched | 0 | 2 | 19 | 82 | 65 |
+| 10-year, all 425 | 88 | 125 | 149 | 53 | 10 |
+| 10-year, 168 well matched | 57 | 66 | 41 | 2 | 2 |
+| 100-year, all | 29 | 37 | 232 | 74 | 53 |
+| 100-year, well matched | 14 | 29 | 100 | 21 | 4 |
+| 500-year, all | 8 | 27 | 185 | 122 | 83 |
+| 500-year, well matched | 3 | 17 | 97 | 37 | 14 |
+| **100-year in a super La Niña year** (rain x1.31) | 12 | 27 | 197 | 112 | 77 |
+| same, well matched | 5 | 18 | 102 | 32 | 11 |
 
-- **Water over the road is the normal outcome, not the exception.** In a
-  10-year storm the typical crossing has 6 inches of water over about 80 ft of
-  road; in a 100-year storm, 10 inches over about 115 ft, and nearly nine tenths
-  of the flood goes over the road rather than through the pipe.
-- **A super La Niña 100-year storm does to the roads what an ordinary 500-year
-  storm does**: about 230 crossings with more than a foot of water over the road,
-  against 165.
-- **Depth is not the whole story.** Most of these floods peak within an hour of
-  the heaviest rain (Stage 4) and pass quickly; a long, deep overtopping does far
-  more harm than a short one. The model gives the depth at the peak only.
+- **In a 100-year storm, water over the road is the normal outcome.** The
+  typical crossing has about 3½ inches of water over about 65 ft of road, and
+  a little over half of the flood goes over the road rather than through the pipe.
+  In a 10-year storm half the crossings stay dry on top, but 63 have 6 inches or more
+  over the road.
+- **A super La Niña 100-year storm does to the roads nearly what an ordinary
+  500-year storm does**: 77 crossings with more than a foot of water over the road,
+  against 83 in the 500-year storm and 53 in an ordinary 100-year storm.
+- **Depth is not the whole story.** Most of these floods peak 2 to 3 hours after
+  the heaviest rain (Stage 4) and pass within hours; a long, deep overtopping does
+  far more harm than a short one. The model gives the depth at the peak only.
 
 ### Top 10 culverts by depth of water over the road (well matched, 100-year storm)
 
 | # | Road | Pipe | Catchment (acres) | Pipe carries at road level (cfs) | 10-year peak (cfs) | 100-year peak (cfs) | Depth over road, 10-yr (ft) | 100-yr (ft) | Road under water, 100-yr (ft) | Road falls away on one side | Location (lat, lon) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | SR 3040 | 40 in | 2,139 | 86 | 587 | 1,408 | 2.0 | 3.2 | 164 | yes | 41.4377, -75.2809 |
-| 2 | SR 2002 | 60 in | 939 | 131 | 528 | 1,170 | 1.8 | 3.1 | 115 |  | 41.4335, -75.2651 |
-| 3 | SR 590 | 24 in | 1,242 | 59 | 627 | 1,533 | 2.0 | 2.9 | 279 |  | 41.4022, -75.3895 |
-| 4 | SR 3015 | 36 in | 516 | 36 | 515 | 1,032 | 1.5 | 2.2 | 197 |  | 41.4095, -75.2860 |
-| 5 | SR 507 | 60 in x 84 in | 298 | 308 | 352 | 737 | 0.4 | 1.8 | 66 | yes | 41.4124, -75.2133 |
-| 6 | SR 3004 | 64 in x 43 in | 680 | 173 | 759 | 1,534 | 1.2 | 1.7 | 623 | yes | 41.3755, -75.4120 |
-| 7 | SR 4006 | 48 in | 1,198 | 134 | 515 | 1,193 | 1.0 | 1.7 | 377 |  | 41.4807, -75.0931 |
-| 8 | SR 507 | 24 in | 207 | 26 | 229 | 470 | 1.1 | 1.6 | 115 | yes | 41.4175, -75.2054 |
-| 9 | SR 6 | 24 in | 134 | 20 | 172 | 352 | 1.0 | 1.6 | 66 | yes | 41.4820, -75.1828 |
-| 10 | SR 590 | 48 in | 710 | 174 | 392 | 865 | 1.0 | 1.6 | 213 |  | 41.4120, -75.3252 |
+| 1 | SR 3040 | 40 in | 2,139 | 86 | 379 | 924 | 1.4 | 2.6 | 115 | yes | 41.4377, -75.2809 |
+| 2 | SR 590 | 24 in | 1,242 | 59 | 306 | 731 | 1.4 | 2.2 | 197 |  | 41.4022, -75.3895 |
+| 3 | SR 2002 | 60 in | 939 | 131 | 239 | 563 | 0.8 | 1.9 | 66 |  | 41.4335, -75.2651 |
+| 4 | SR 3015 | 36 in | 516 | 36 | 143 | 338 | 0.7 | 1.2 | 115 |  | 41.4095, -75.2860 |
+| 5 | SR 3004 | 64 in x 43 in | 680 | 173 | 240 | 541 | 0.4 | 1.0 | 262 | yes | 41.3755, -75.4120 |
+| 6 | SR 590 | 48 in | 710 | 174 | 165 | 393 | 0.0 | 1.0 | 164 |  | 41.4120, -75.3252 |
+| 7 | SR 191 | 60 in x 48 in | 1,280 | 124 | 295 | 709 | 0.5 | 0.9 | 394 |  | 41.3108, -75.3192 |
+| 8 | SR 4006 | 48 in | 1,198 | 134 | 168 | 440 | 0.3 | 0.9 | 164 |  | 41.4807, -75.0931 |
+| 9 | SR 3008 | 36 in | 456 | 54 | 119 | 278 | 0.5 | 0.8 | 197 |  | 41.3985, -75.2913 |
+| 10 | SR 590 | 60 in x 40 in | 714 | 212 | 215 | 523 | 0.1 | 0.8 | 459 |  | 41.4476, -75.2126 |
 
-A 24-inch pipe under a 1,242-acre catchment (#3) is either a real problem or
+The same crossings lead the list as before calibration, in nearly the same order.
+A 24-inch pipe under a 1,242-acre catchment (#2) is either a real problem or
 a sign that the larger crossing on that stream is a bridge or a pipe missing
 from PennDOT's data. Either way, these are the places to look first.
 
@@ -701,32 +723,36 @@ check, and they agree with the model's ranking:
 
 | PennDOT's waterway adequacy rating | Bridges | 100-year flood width ÷ bridge length (median) |
 |---|---|---|
-| 9 or 8: remote chance of overtopping | 66 | 3.0 |
-| 7: slight chance | 32 | 5.2 |
-| 6 or below: approaches overtopped occasionally or more | 15 | 7.3 |
+| 9 or 8: remote chance of overtopping | 66 | 2.3 |
+| 7: slight chance | 32 | 3.7 |
+| 6 or below: approaches overtopped occasionally or more | 15 | 5.9 |
 
-117 of the 132 see a 100-year flood wider than the bridge, and 108 a flood at
-least twice as wide; 40 carry over 480 W/m² (the power at which floods in
-Colorado took out road fills). The model flags a bridge when both hold (26
+114 of the 132 see a 100-year flood wider than the bridge, and 95 a flood at
+least twice as wide; 29 carry over 480 W/m² (the power at which floods in
+Colorado took out road fills). The model flags a bridge when both hold (15
 bridges). PennDOT's ratings flag 16 (scour critical, waterway adequacy 5 or
-below, or a channel rating of 4 or below). **Four bridges are flagged by both:**
+below, or a channel rating of 4 or below). **Three bridges are flagged by both:**
 
 | Road | Crosses | Built | Length (ft) | Flood width ÷ length | Stream power (W/m²) | PennDOT: waterway / scour / channel | Location (lat, lon) |
 |---|---|---|---|---|---|---|---|
-| SR 3006 Ledgedale Rd | Branch of Wallenpaupack Creek | 1950 | 20 | 4.4 | 1,466 | 9 / 8 / 4 (channel protection undermined) | 41.3791, -75.3459 |
-| SR 507 | Mill Creek | 1959 | 31 | 3.6 | 852 | 8 / 4 (exposed foundation) / 4 | 41.2840, -75.3595 |
-| SR 3011 Uban Rd | West Branch Wallenpaupack Creek | 1958 | 74 | 2.7 | 639 | 9 / **3 (scour critical)** / 6 | 41.3641, -75.3740 |
-| SR 196 | Branch of Butternut Creek | 1954 | 15 | 3.6 | 620 | 7 / **3 (scour critical)** / 4 | 41.3245, -75.3911 |
+| SR 3006 Ledgedale Rd | Branch of Wallenpaupack Creek | 1950 | 20 | 3.3 | 988 | 9 / 8 / 4 (channel protection undermined) | 41.3791, -75.3459 |
+| SR 3011 Uban Rd | West Branch Wallenpaupack Creek | 1958 | 74 | 2.3 | 542 | 9 / **3 (scour critical)** / 6 | 41.3641, -75.3740 |
+| SR 507 | Mill Creek | 1959 | 31 | 2.3 | 486 | 8 / 4 (exposed foundation) / 4 | 41.2840, -75.3595 |
+
+A fourth, SR 196 over a branch of Butternut Creek (1954, PennDOT scour critical),
+was flagged by both before calibration; its 100-year stream power is now 429 W/m², under the
+480 mark, so it remains on PennDOT's list but not the model's.
 
 PennDOT rates 9 bridges here scour critical; the full list, with every rating
 decoded, is in `bridge_check.csv`.
 
 ### Read these numbers with care
 
-- **The flows are uncalibrated and probably high** for small streams (Stages 3
-  to 5), and this stage inherits them. The capacity side is firmer: it rests on
-  PennDOT's pipe sizes and standard formulas. Read "capacity as a share of the
-  peak" as a ranking, and see the "twice too high" check above.
+- **The flows are calibrated, but the pipes sit on small streams**, mostly under
+  1 sq mi, below the smallest gauge; there the calibration rests on the regional
+  line extended downwards (see "Calibration"). The capacity side is firmer: it
+  rests on PennDOT's pipe sizes and standard formulas. Read "capacity as a share
+  of the peak" as a ranking, and see the "twice too high" check above.
 - **Many pipes may be matched to the wrong stream** (Stage 2's known limit).
   257 of 425 are flagged: 188 where the road seems to run along the stream
   (within 30°) and 141 small pipes (under 24 in) credited with over 50 acres.
@@ -736,7 +762,7 @@ decoded, is in `bridge_check.csv`.
   The assumption is recorded in `floodrisk/config.py` (`PIPE_MATERIAL_ASSUMED`),
   in every row of `culvert_capacity.csv` (`pipe_material_assumed`) and in
   `structures_summary.json`. A smooth
-  concrete pipe would carry more under the 72% of crossings where friction
+  concrete pipe would carry more under the 70% of crossings where friction
   along the pipe is the limit at the 100-year peak.
 - **Blockage is not modelled.** Real culverts in a flood catch branches and
   stones; a half-blocked pipe makes every result here worse.
@@ -829,9 +855,9 @@ over a crossing (Stage 6's deepest band). It is a ranking, not a probability.
 **These distances and margins (50 ft, 3 ft, 1,000 m, 1 ft, 540 sq ft) are
 screening choices made for this project, not engineering standards.**
 
-> **Note on these results:** they inherit the uncalibrated flows of Stages 3 to
-> 6 (probably high for small streams) and add the error of 10 m terrain, which is
-> often a foot or more. Read them as a list of places to look at first. Any one
+> **Note on these results:** they inherit the calibrated flows of Stages 3 to 6
+> (extended below 5 sq mi, beyond the smallest gauge) and add the error of 10 m
+> terrain, which is often a foot or more. Read them as a list of places to look at first. Any one
 > building or road can be wrong in either direction.
 
 ### Buildings
@@ -840,39 +866,42 @@ screening choices made for this project, not engineering standards.**
 
 | Storm | Where | At the flood's edge | Flooded | High | Severe | Water reaches the building |
 |---|---|---|---|---|---|---|
-| 100-year | by streams | 152 | 382 | 236 | 7 | 583 |
-| 100-year | by Lake Wallenpaupack (no release, upper bound) | 9 | 18 | 1 | 0 | 19 |
-| 500-year | by streams | 210 | 407 | 387 | 29 | 780 |
-| 500-year | by Lake Wallenpaupack (no release, upper bound) | 32 | 83 | 13 | 1 | 96 |
+| 100-year | by streams | 136 | 325 | 104 | 1 | 390 |
+| 100-year | by Lake Wallenpaupack (no release, upper bound) | 9 | 10 | 1 | 0 | 10 |
+| 500-year | by streams | 179 | 393 | 177 | 8 | 536 |
+| 500-year | by Lake Wallenpaupack (no release, upper bound) | 20 | 66 | 6 | 1 | 71 |
 
 (High and Severe also count dry buildings at an overpowered bank, so the
 classes add up to more than the last column.)
 
-- **About 600 buildings by streams get water in a 100-year storm, and about 800
+- **About 390 buildings by streams get water in a 100-year storm, and about 540
   in a 500-year storm,** out of 22,136. Of those reached in a 100-year storm,
-  107 stand in water deep or fast enough to damage the structure (H5 and H6).
-  In a 500-year storm, 239 do.
-- **The flood's speed matters as much as its depth.** The flooded High buildings
-  typically stand in only about 2 ft of water (median, 100-year storm). Next to
-  steep streams that water typically runs at 4 to 7 ft/s. 154 of the 243 High or
-  Severe buildings in a 100-year storm are next to a stream steeper than 3%.
-- **Undercutting is a separate risk.** 402 buildings stand within 50 ft of a
-  bank the 100-year flood overpowers. For 139 of them, the stream carries over
-  480 W/m² there.
-- **78 buildings (100-year) and 159 (500-year) are flooded just below a road
+  14 stand in water deep or fast enough to damage the structure (H5). In a
+  500-year storm, 61 do (4 of them in H6).
+- **Undercutting is now the main risk, not deep water.** Of the 105 High or
+  Severe buildings in a 100-year storm, 75 are there because they stand within
+  50 ft of a bank the flood overpowers with 480 W/m² or more, 19 because they
+  are below a road crossing that may wash out, and 14 because of deep or fast
+  water (some for more than one reason). 74 of the 105 are next to a stream
+  steeper than 3%. In all, 357 buildings stand within 50 ft of a bank the
+  100-year flood overpowers.
+- **19 buildings (100-year) and 46 (500-year) are flooded just below a road
   crossing that may wash out.** If the fill gives way, they get a surge the
   model does not size.
-- **Severe is rare**: 7 buildings in a 100-year storm, mostly in deep water
-  along Wallenpaupack Creek and the other larger creeks. In a 500-year storm
-  there are 29, most of them in H6 water.
-- **92 of the 243 High or Severe buildings sit within 16 ft of the traced
+- **Severe is rare**: 1 building in a 100-year storm (by Middle Creek, in 3 ft
+  of water at an overpowered bank). In a 500-year storm there are 8, along
+  Middle Creek, Wallenpaupack Creek and the Lackawaxen.
+- **Calibration roughly halved these counts.** Before it, the model had about
+  600 buildings reached and 243 High or Severe in a 100-year storm. The
+  places at the top of the list are much the same (hot spots below).
+- **42 of the 105 High or Severe buildings sit within 16 ft of the traced
   stream line** (`check_location`). They may stand over a piped stream, or the
   10 m terrain may have put the stream line in the wrong place. Check these on
   the ground before acting on them.
 - **Lake Wallenpaupack.** 104 buildings stand within 15 ft of the lake's
   surface: 1 within 2 ft, 2 more within 5 ft, 29 more within 10 ft. Stage 4's
-  rise assumes the dam releases nothing (8.7 ft in a 100-year storm, 14.6 ft
-  in a 500-year storm). Releasing about 13,500 cfs would hold the 100-year rise
+  rise assumes the dam releases nothing (7.8 ft in a 100-year storm, 13.5 ft
+  in a 500-year storm). Releasing about 10,300 cfs would hold the 100-year rise
   to 2 ft (Stage 4). How the lake is run decides whether these buildings flood.
 
 **Hot spots** (groups of 3 or more High or Severe buildings within 1,000 ft of
@@ -880,16 +909,21 @@ each other, 100-year storm; all are in `hot_spots.csv`):
 
 | # | Buildings (high or severe) | Stream | Median depth at the buildings (ft) | Why | Location (lat, lon) |
 |---|---|---|---|---|---|
-| 1 | 13 | Wallenpaupack Creek | 5.3 | deep or fast water | 41.3055, -75.3199 |
-| 2 | 12 | (unnamed, Hawley) | 1.7 | deep or fast water, overpowered banks, below a road crossing | 41.4825, -75.1817 |
-| 3 | 9 | Wallenpaupack Creek | 2.3 | deep or fast water, below a road crossing | 41.3107, -75.3186 |
-| 4 | 9 | (unnamed) | 1.9 | deep or fast water, below a road crossing | 41.4043, -75.4128 |
-| 5 | 9 | Ariel Creek | 0.9 | below a road crossing | 41.4546, -75.3829 |
-| 6 | 8 | Purdy Creek | 3.7 | deep or fast water, below a road crossing | 41.4381, -75.2780 |
-| 7 | 7 | (unnamed) | 1.9 | deep or fast water, overpowered banks | 41.3805, -75.2414 |
-| 8 | 7 | Middle Creek | 1.5 | deep or fast water, overpowered banks, below a road crossing | 41.4833, -75.3960 |
-| 9 | 6 | Lackawaxen River | 0.8 | overpowered banks, below a road crossing | 41.4874, -75.1872 |
-| 10 | 6 | (unnamed) | 1.2 | deep or fast water, overpowered banks | 41.3672, -75.3278 |
+| 1 | 6 | (unnamed, Hawley) | 0.6 | overpowered banks | 41.4828, -75.1811 |
+| 2 | 6 | Purdy Creek | 2.7 | deep or fast water, below a road crossing | 41.4381, -75.2781 |
+| 3 | 6 | (unnamed) | 0.6 | below a road crossing | 41.4044, -75.4141 |
+| 4 | 5 | (unnamed) | 0.4 | overpowered banks | 41.3604, -75.2696 |
+| 5 | 4 | (unnamed) | 0.8 | overpowered banks | 41.3796, -75.2428 |
+| 6 | 4 | Middle Creek | 0.8 | overpowered banks, below a road crossing | 41.4831, -75.3962 |
+| 7 | 4 | (unnamed) | 0.7 | overpowered banks | 41.3611, -75.3075 |
+| 8 | 4 | Ariel Creek | 1.7 | below a road crossing | 41.4546, -75.3823 |
+| 9 | 3 | (unnamed) | 0.0 | overpowered banks | 41.4151, -75.2135 |
+| 10 | 3 | (unnamed) | 0.0 | overpowered banks | 41.3518, -75.3771 |
+
+All ten were hot spots before calibration too (within 500 ft), though with
+fewer buildings each: 15 hot spots now, 28 before. The two groups on
+Wallenpaupack Creek that led the list then (13 and 9 buildings in deep water)
+drop out: the calibrated creek no longer reaches them that deep.
 
 ![Exposure counts](docs/figures/23_exposure_counts.png)
 
@@ -912,10 +946,10 @@ state pipes"), not a finding about any one crossing.**
 
 | Catchment | 100-year: typical depth over the road at PennDOT pipes | 500-year |
 |---|---|---|
-| under 50 acres | 0.5 ft | 0.7 ft |
-| 50 to 200 acres | 0.9 ft | 1.2 ft |
-| 200 to 1,000 acres | 1.6 ft | 2.0 ft |
-| over 1,000 acres | 1.8 ft | 2.3 ft |
+| under 50 acres | 0.1 ft | 0.3 ft |
+| 50 to 200 acres | 0.4 ft | 0.6 ft |
+| 200 to 1,000 acres | 0.9 ft | 1.2 ft |
+| over 1,000 acres | 1.3 ft | 1.9 ft |
 
 **When is a road closed?** When the flood along it reaches hazard H2 (unsafe
 for small cars). At a crossing, water pours over the road at about two thirds
@@ -926,13 +960,17 @@ the 10 m terrain cannot see the deck (Stage 6).
 
 | | 100-year | 500-year |
 |---|---|---|
-| Miles of road under water (away from crossings) | 16.3 | 24.7 |
-| ...of which too deep or fast to drive (H2 and up) | 11.3 | 19.3 |
-| Miles within 50 ft of a bank the flood overpowers | 4.8 | 5.0 |
-| ...with over 480 W/m² (road fills lost in Colorado) | 1.4 | 1.8 |
-| PennDOT culvert crossings closed | 51 | 82 |
-| Crossings with no pipe data closed (estimated) | 156 | 483 |
-| PennDOT bridges where a powerful flood is squeezed (washout index 100+) | 24 | 34 |
+| Miles of road under water (away from crossings) | 9.5 | 16.4 |
+| ...of which too deep or fast to drive (H2 and up) | 6.0 | 12.2 |
+| Miles within 50 ft of a bank the flood overpowers | 4.0 | 4.5 |
+| ...with over 480 W/m² (road fills lost in Colorado) | 0.5 | 1.0 |
+| PennDOT culvert crossings closed | 12 | 24 |
+| Crossings with no pipe data closed (estimated) | 41 | 156 |
+| PennDOT bridges where a powerful flood is squeezed (washout index 100+) | 16 | 22 |
+
+With the calibrated flows a crossing with no pipe data closes only where its
+size band's typical depth reaches about 1 ft: in a 100-year storm, the crossings
+draining over 1,000 acres; in a 500-year storm, those over 200 acres.
 
 ### Who is cut off
 
@@ -942,10 +980,10 @@ stretch is taken out, and each building is linked to the nearest road within
 
 | | 100-year | 500-year |
 |---|---|---|
-| Buildings whose own road closes | 843 to 1,158 | 1,313 to 2,605 |
-| Buildings with no open road out of the study area | 1,287 to 6,760 | 7,598 to 17,515 |
-| Road stretches that on their own would cut someone off | 323 | 613 |
-| Buildings that one such closure would cut off | 1,770 | 3,587 |
+| Buildings whose own road closes | 400 to 473 | 786 to 1,110 |
+| Buildings with no open road out of the study area | 497 to 1,008 | 2,072 to 5,622 |
+| Road stretches that on their own would cut someone off | 138 | 309 |
+| Buildings that one such closure would cut off | 879 | 1,709 |
 
 The lower number uses only the firmer closures (flooded roads and PennDOT
 pipes); the higher one adds the estimated township and private crossings.
@@ -961,30 +999,33 @@ entrance to a lake community, crossing a stream on a private or township road:
 
 | # | Road | Buildings with no road out if only this stretch closes | Closes in | What closes it | Location (lat, lon) |
 |---|---|---|---|---|---|
-| 1 | Lakeland Drive | 219 | 500-yr only | stream crossing with no pipe data, 63 acres: estimated 1.2 ft over the road | 41.3920, -75.2920 |
-| 2 | View Drive | 154 | 100-yr and up | stream crossing with no pipe data, 1,242 acres (Wilson Creek): estimated 1.8 ft over the road | 41.2910, -75.2390 |
-| 3 | Lakeland Drive | 115 | 500-yr only | stream crossing with no pipe data, 188 acres: estimated 1.2 ft over the road | 41.3854, -75.2876 |
-| 4 | (residential road, unnamed) | 79 | 100-yr and up | stream crossing with no pipe data, 752 acres: estimated 1.6 ft over the road | 41.4230, -75.3579 |
-| 5 | (service road, unnamed) | 75 | 100-yr and up | stream crossing with no pipe data, 1,013 acres: estimated 1.8 ft over the road | 41.4270, -75.2599 |
-| 6 | Indian Drive | 70 | 500-yr only | stream crossing with no pipe data, 68 acres: estimated 1.2 ft over the road | 41.3927, -75.2907 |
-| 7 | South Fairway Drive | 59 | 500-yr only | stream crossing with no pipe data, 99 acres: estimated 1.2 ft over the road | 41.4539, -75.3251 |
-| 8 | (residential road, unnamed) | 58 | 100-yr and up | stream crossing with no pipe data, 1,585 acres: estimated 1.8 ft over the road | 41.4430, -75.3024 |
-| 9 | Tauschman Road | 57 | 500-yr only | stream crossing with no pipe data, 166 acres: estimated 1.2 ft over the road | 41.3288, -75.2006 |
-| 10 | Boulder Road | 52 | 500-yr only | stream crossing with no pipe data, 69 acres: estimated 1.2 ft over the road | 41.4493, -75.3386 |
+| 1 | View Drive | 154 | 100-yr and up | stream crossing with no pipe data, 1,242 acres (Wilson Creek): estimated 1.3 ft over the road | 41.2910, -75.2390 |
+| 2 | (residential road, unnamed) | 79 | 500-yr only | stream crossing with no pipe data, 752 acres: estimated 1.2 ft over the road | 41.4230, -75.3579 |
+| 3 | (service road, unnamed) | 75 | 100-yr and up | stream crossing with no pipe data, 1,013 acres: estimated 1.3 ft over the road | 41.4270, -75.2599 |
+| 4 | (residential road, unnamed) | 58 | 100-yr and up | stream crossing with no pipe data, 1,585 acres: estimated 1.3 ft over the road | 41.4430, -75.3024 |
+| 5 | Salem Park Lane | 51 | 500-yr only | stream crossing with no pipe data, 431 acres: estimated 1.2 ft over the road | 41.3796, -75.3062 |
+| 6 | Waynewood Road | 50 | 100-yr and up | stream crossing with no pipe data, 1,631 acres: estimated 1.3 ft over the road | 41.3965, -75.3579 |
+| 7 | Comanche Circle | 47 | 500-yr only | the road itself floods: 0.8 ft of moving water over 33 ft | 41.3929, -75.2884 |
+| 8 | Waynewood Road | 39 | 500-yr only | the road itself floods: 1.2 ft over 96 ft | 41.3942, -75.3595 |
+| 9 | West Shore Drive | 38 | 500-yr only | the road itself floods: 1.1 ft over 261 ft | 41.4426, -75.3780 |
+| 10 | (service road, unnamed) | 31 | 100-yr and up | stream crossing with no pipe data, 1,434 acres: estimated 1.3 ft over the road | 41.3863, -75.2760 |
 
-Every one of the top ten rests on an estimated crossing. **The cheapest useful
-next step is to find out what is under these ten roads.** A pipe much larger
-than typical clears the concern; a small pipe or a ford makes it real. Among
-the firmer closures, the largest is Comanche Circle (47 buildings; the road
-itself is under 2 ft of fast water in a 100-year storm, 41.3929, -75.2884),
-then Waynewood Road (39, 500-year) and West Shore Drive (38, 500-year).
+Seven of the top ten rest on an estimated crossing. **The cheapest useful
+next step is to find out what is under these roads.** A pipe much larger
+than typical clears the concern; a small pipe or a ford makes it real. The
+other three close only in a 500-year storm, where the road itself goes under
+about a foot of moving water. Before calibration the list was led by lake
+communities around Lakeland Drive (219 and 115 buildings); with the calibrated
+flows their small crossings (63 and 188 acres) no longer reach a foot over the
+road even in a 500-year storm.
 
 ![Road closures](docs/figures/24_road_closures.png)
 
 ### Read these numbers with care
 
-- **The flows are uncalibrated and high** (Stage 8: 3-4 times the gauges on small
-  streams), and this stage inherits them twice: in the water level and in the speed.
+- **The flows are calibrated, but extended below the smallest gauge** (5 sq mi),
+  where most buildings and crossings are, and this stage inherits them twice: in
+  the water level and in the speed.
 - **10 m terrain.** Heights above the stream are good to a foot or two at
   best, so the edge of the flood is uncertain by tens of feet on a gentle
   slope. Road fills are smoothed (Stage 6). Where a stream line runs right
@@ -1019,8 +1060,11 @@ the road and whether it is estimated, washout index, closed), `hot_spots.csv`,
 
 ## Stage 8 results
 
-Stages 3 to 7 all rest on flows that had never been checked against a real flood.
-Stage 8 checks them, four ways (method in `floodrisk/history.py`, steps 26-28):
+Stages 3 to 7 rested on flows that had never been checked against a real flood.
+Stage 8 checks them, four ways (method in `floodrisk/history.py`, steps 26-28).
+The check found the textbook model's floods too big, which led to the calibration
+described in the next section. The files and figures now hold the check of the
+**calibrated** model; the tables below give both, textbook first.
 
 1. **Mill Brook, flood by flood.** Mill Brook near Paupack (4.84 sq mi) is the only
    gauge with a flood record whose whole catchment is in the model. USGS measured its
@@ -1036,16 +1080,21 @@ Stage 8 checks them, four ways (method in `floodrisk/history.py`, steps 26-28):
 4. **How much water ran off** in those floods, from the gauges' daily flows, against
    the model's runoff for the same rain.
 
-### The answer: the model's floods are too big, most of all on small streams
+### The answer: the textbook model's floods were too big, most of all on small streams
 
 ![Flood frequency check](docs/figures/25_flood_frequency_check.png)
 
-| Catchment | Stream reaches | Model's 100-year flood vs. the gauges' line (median) | 10-year | 500-year |
+| Catchment | Stream reaches | Model's 100-year flood vs. the gauges' line (median): textbook → calibrated | 10-year | 500-year |
 |---|---|---|---|---|
-| 30-300 sq mi | 95 | **1.5x** | 1.3x | 1.6x |
-| 4.8-30 sq mi | 252 | **1.9x** | 1.4x | 2.3x |
-| 1-4.8 sq mi | 448 | **2.8x** | 2.1x | 3.4x |
-| 0.1-1 sq mi | 1,766 | **4.2x** | 3.0x | 5.4x |
+| 30-300 sq mi | 95 | **1.5x → 1.0x** | 1.3x → 0.85x | 1.6x → 1.1x |
+| 4.8-30 sq mi | 252 | **1.9x → 1.1x** | 1.4x → 0.83x | 2.3x → 1.4x |
+| 1-4.8 sq mi | 448 | **2.8x → 1.2x** | 2.1x → 0.86x | 3.4x → 1.6x |
+| 0.1-1 sq mi | 1,766 | **4.2x → 1.2x** | 3.0x → 0.77x | 5.4x → 1.7x |
+
+This line runs through **all** of each gauge's yearly floods, snowmelt floods
+included. The calibrated model makes rain floods only, so it comes out a little
+under the line for the 10-year flood, where snowmelt floods count (see
+"Calibration"); it was calibrated against the line for rain floods alone.
 
 The line through the gauges has a typical scatter of 1.4x either way. No gauge here
 drains under 4.8 sq mi, so the last two rows compare with the line extended
@@ -1053,12 +1102,14 @@ downwards: a fair guide, not a measurement.
 
 - **Large streams** (30 sq mi and up) come out about 1.5 times the gauges: high,
   but near the edge of the gauges' own scatter.
-- **Small streams are far too high.** At Mill Brook the model's 10-, 100- and 500-year
-  floods are **1,955, 4,562 and 7,418 cfs**. In 21 years the brook never passed
-  **553 cfs**; its own record puts the 100-year flood at **600 cfs** (90% range 410-790).
-  Mill Brook is low even for this area (the line says about 1,190 cfs, and its record
-  holds no big storm: the wettest, in July 1969, was about a 4-year rain), but the
-  model is still nearly **4 times** the line there.
+- **Small streams were far too high.** At Mill Brook the textbook model's 10-, 100-
+  and 500-year floods were **1,955, 4,562 and 7,418 cfs** (calibrated: 630, 1,630 and
+  2,810). In 21 years the brook never passed **553 cfs**; its own record puts the
+  100-year flood at **600 cfs** (90% range 410-790). Mill Brook is low even for this
+  area (the line says about 1,190 cfs, and its record holds no big storm: the
+  wettest, in July 1969, was about a 4-year rain). The textbook model was nearly
+  **4 times** the line there; the calibrated model is 1.4 times the line and 2.7
+  times the brook's own record.
 
 ### The three historic floods
 
@@ -1075,10 +1126,12 @@ Two lessons:
 - **A rare storm does not make an equally rare flood.** Diane's rain was about a
   300-year storm here; at the gauges it made 23- to 86-year floods. The model, like most
   design methods, assumes a 100-year storm makes a 100-year flood.
-- **Rerun with the rain that fell, the model is again too high.** In 1955 the part of
-  Middle Creek inside the model (42 of its 78 sq mi) gives 12,500 cfs, as much as the
-  gauge measured for the whole creek (12,000). Per square mile the model's streams of
-  40-80 sq mi ran at 400-700 cfs per sq mi; the gauges at 100-180. Flood-control dams
+- **Rerun with the rain that fell, the model is again too high**, even calibrated. In
+  1955 the part of Middle Creek inside the model (42 of its 78 sq mi) gives 11,000 cfs
+  (textbook: 12,500), nearly as much as the gauge measured for the whole creek (12,000).
+  Per square mile the model's streams of 40-80 sq mi ran at about 350-390 cfs per sq mi
+  (textbook: 400-700); the gauges at 100-180. The calibration matched how often floods
+  of each size come, not how a 300-year rain becomes a 23- to 86-year flood. Flood-control dams
   built around 1960 (Prompton, Dyberry and others) held back most 2004 and 2006 peaks
   north of the area, so those floods test the model less.
 
@@ -1087,33 +1140,26 @@ Two lessons:
 ![Runoff check](docs/figures/27_runoff_check.png)
 
 - **The volume is a little high.** Over the 8 natural gauge floods with daily flows,
-  **53%** of the rain ran off (median); the model's soils and land cover give **69%**
-  for the same rain, about **1.3 times** too much. Choosing the wetter soil class (D,
-  Stage 3) is the likely cause.
-- **The peaks on small streams are far too sharp.** That 1.3x cannot explain 3-6x. At
-  Mill Brook, halving the runoff AND making the catchment respond twice as slowly still
-  leaves the model 2.3 times the brook's own record (1.4-1.6 times the regional line)
-  (`millbrook_sensitivity.csv`). The design storm adds to it: it drops NOAA's most
-  intense 5 minutes on every square mile at once.
+  **53%** of the rain ran off (median); the textbook soils and land cover gave **69%**
+  for the same rain, about **1.3 times** too much (calibrated: **64%**, 1.24 times).
+  Choosing the wetter soil class (D, Stage 3) is the likely cause.
+- **The textbook peaks on small streams were far too sharp.** That 1.3x cannot explain
+  3-6x. The calibration's main change is a slower response (6.5 times the textbook
+  lag). `millbrook_sensitivity.csv` now shows what further changes around the
+  calibrated settings would do at Mill Brook. The design storm adds to it: it drops
+  NOAA's most intense 5 minutes on every square mile at once.
 - **Mill Brook flood by flood:** its two rain floods in the record (July 1969, 5.2 in;
-  June 1972, 3.6 in, Agnes) were overstated **7x and 5x**. Most of its other yearly
+  June 1972, 3.6 in, Agnes) were overstated **7x and 5x** by the textbook model, and
+  **2.6x and 1.8x** by the calibrated one. Most of its other yearly
   floods came in winter and spring with snowmelt, which the model does not include, so
   there the model is often far too low. In August 1973 the brook ran 553 cfs while the
   rain gauge 1 km away caught only half an inch: a thunderstorm can miss a rain gauge.
 
-### What this means for Stages 3 to 7
+### What this meant for Stages 3 to 7
 
-**Stage 8 changes no earlier result.** Read them in this light:
-
-- Flows, depths, stream power, overtopped roads and buildings at risk are **upper-end
-  estimates**, closest to right on the large streams and furthest off on small ones.
-- **The ranking holds better than the numbers.** The model overstates every small
-  stream in much the same way, so the steepest, most powerful places still come first.
-- The **lake rise** (Stage 4) rests on volume, which is only about 1.3 times too high.
-
-The next step is a decision: calibrate the model (tune its runoff and response time
-until it matches the gauges' line and the historic volumes, then rerun Stages 4-7), or
-go on to Stage 9 with today's numbers marked as upper-end estimates.
+The textbook model overstated every stream, small ones most. The model was therefore
+calibrated (next section) and Stages 3 to 7 rerun with it. The numbers in those
+sections are the calibrated ones.
 
 ### Read these numbers with care
 
@@ -1138,6 +1184,159 @@ ranges, largest flood), `regional_flood_curve.csv`, `model_vs_regional.csv`,
 in every historic flood: peak, return period, rain, runoff measured and modelled),
 `historic_rain.csv`, `history_summary.json`. Downloads: `history_gauges.csv`,
 `history_peaks.csv`, `history_daily_flow.csv`, `history_rain_stations.csv`, `history_rain.csv`.
+
+## Calibration: rain floods, snowmelt floods, and tuning the model
+
+Two questions came out of Stage 8. First, the gauges record **snowmelt floods**
+as well as rain floods, but the model makes rain floods only: should the two be
+analysed and shown separately, or is there an accepted way to put them together?
+Second, can the model's runoff and response speed be tuned until it matches the
+gauges? Steps 29 to 31; settings in `floodrisk/config.py`.
+
+### Rain floods and snowmelt floods: separate curves, joined into one
+
+**The accepted approach is both: analyse them separately, then join them.** US
+flood-frequency guidance (Bulletin 17C, England et al. 2019) assumes every yearly
+flood comes from the same kind of event, and calls a record that mixes kinds (rain,
+snowmelt, rain on snow) a **mixed population**. The established remedy is to sort the
+floods by cause, fit a curve to each kind, and join the curves by probability into
+one curve for all floods. Studies of mixed populations under 17C (for example
+Barth et al. 2019, J. Hydrologic Engineering) do this with a weighted mixture:
+
+```
+chance the year's biggest flood is below q  =  w x F_rain(q)  +  (1 - w) x F_snow(q)
+```
+
+where `w` is the share of years whose biggest flood was a rain flood. This does
+not add the two floods together. It says how often a flood of a given size comes,
+whatever its cause. Bulletin 17C itself leaves the detailed rules for typing floods
+to future work, so the typing below is this project's choice.
+
+**How each flood was typed** (`scripts/29_flood_types.py`). NOAA weather stations
+measure the snow on the ground each morning. For each of the 387 yearly floods at the
+17 gauges, the snow depth at the 3 nearest stations within 25 km, on the peak day and
+the 3 days before it, decides the type: 1 inch or more of snow (median of the
+stations) makes it a **snowmelt or rain-on-snow** flood; otherwise it is a **rain**
+flood. 367 floods were typed this way; 20 with no snow record nearby were typed by
+month (December to April = snow).
+
+![Flood types](docs/figures/28_flood_types.png)
+
+**What the gauges show:**
+
+- **37% of yearly floods are snowmelt or rain-on-snow floods** (144 of 387): every
+  January flood, 89% in February, 72% in March, 39% in April and 38% in December.
+  May to November floods are all rain.
+- **Snowmelt matters for the frequent floods, not the rare ones.** Rain floods alone
+  make a median **71%** of the 2-year flood, **93%** of the 10-year, **99%** of the
+  100-year and **100%** of the 500-year. At most gauges the biggest flood on record is
+  a rain flood (13 of 15).
+- **Two exceptions.** At North Branch Calkins Creek (7 sq mi, 20 years) snow floods
+  make nearly all of the 100-year chance, and at Mill Creek (5.8 sq mi, 63 years)
+  about half. Both are small catchments north and south of the modelled area.
+
+| Gauge | sq mi | Rain / snow years | 100-year flood, rain alone (cfs) | All floods, joined | One curve through all (Stage 8) | Rain's share of the 100-year chance |
+|---|---|---|---|---|---|---|
+| Mill Brook near Paupack | 4.84 | 7 / 13 | 650 | 660 | 600 | 95% |
+| Mill Creek at Mountainhome | 5.84 | 45 / 18 | 1,520 | 1,790 | 1,730 | 48% |
+| North Branch Calkins Creek near Damascus | 7.02 | 8 / 12 | 1,130 | 2,050 | 1,870 | 3% |
+| West Branch Lackawaxen River near Aldenville | 40.6 | 30 / 20 | 11,450 | 11,490 | 10,940 | 99% |
+| Tenmile River at Tusten | 45.6 | 26 / 10 | 8,820 | 8,820 | 8,010 | 100% |
+| Dyberry Creek above Reservoir near Honesdale | 45.8 | 18 / 12 | 7,970 | 7,980 | 7,420 | 100% |
+| West Branch Lackawaxen River at Prompton | 59.7 | 10 / 6 | 7,780 | 8,270 | 7,970 | 74% |
+| Dyberry Creek near Honesdale | 64.6 | 13 / 5 | 20,670 | 20,700 | 20,160 | 100% |
+| Middle Creek near Hawley | 78.4 | 26 / 17 | 13,750 | 13,750 | 12,550 | 100% |
+| Lackawanna River at Archbald | 108 | 16 / 4 | 10,780 | 10,570 | 10,570 | 100% |
+| Lackawaxen River at West Hawley | 206 | 14 / 4 | 36,370 | 40,060 | 40,060 | 100% |
+| Lackawaxen River at Hawley | 290 | 17 / 16 | 55,650 | 57,050 | 57,380 | 94% |
+
+**What this means for presenting the results:**
+
+- **For the 100- and 500-year floods, one map is enough.** Joining rain and snowmelt
+  floods changes the 100-year flood by about 1% at the median gauge, so the model's
+  rain-flood maps (Stages 4 to 7) are also the all-causes answer. A separate snowmelt
+  analysis would show smaller floods in the same places.
+- **For frequent floods (2 to 10 years) snowmelt adds real risk**, mostly from
+  December to April, on ground that is frozen or soaked. The model does not make
+  snowmelt floods, so for those Stage 9 should add a seasonal note, with the joined
+  curves at the gauges (`flood_type_frequency.csv`) and the El Niño winter
+  wet-ground scenario (Stage 5) as the best guides available.
+- **The model must be calibrated against rain floods only.** Tuned against all floods,
+  it would be pushed to make snowmelt floods out of rain.
+
+### Tuning the model to the gauges
+
+![Calibration](docs/figures/29_calibration.png)
+
+Two settings were tuned (`floodrisk/runoff.py`, `scripts/30_calibrate.py`):
+
+| Setting | What it does | Textbook | Calibrated |
+|---|---|---|---|
+| `RUNOFF_STORAGE_FACTOR` | x the rain the ground can soak up (`S` in the Curve Number equation) | 1 | **1.25** |
+| `RESPONSE_TIME_FACTOR` | x the time water takes to reach the stream (lag, Tc) | 1 | **6.5** |
+
+**Targets.** The model's 10- and 100-year floods against the line through the gauges'
+**rain-flood** curves, for reaches of 4.8 to 300 sq mi (the gauged range, two size
+bands), and the share of rain that ran off in the 8 historic gauge floods (Stage 8).
+Each target is scored as the squared log of model / measured, and the scores are
+averaged. All 54 combinations on a grid were run (`calibration_grid.csv`), then the
+best was found between grid points.
+
+**Result** (model / gauges' rain-flood line, median reach):
+
+| Catchment | 10-year: textbook → calibrated | 100-year | 500-year |
+|---|---|---|---|
+| 30-300 sq mi | 1.32 → **0.91** | 1.42 → **1.00** | 1.62 → 1.11 |
+| 4.8-30 sq mi | 1.64 → **0.95** | 2.05 → **1.20** | 2.47 → 1.43 |
+| 1-4.8 sq mi (line extended) | 2.51 → 1.05 | 3.26 → 1.42 | 4.05 → 1.84 |
+| 0.1-1 sq mi (line extended) | 3.95 → 1.01 | 5.42 → 1.60 | 7.18 → 2.28 |
+| Runoff share, historic floods | 1.34 → 1.24 | | |
+
+- **Within the gauged range the 10- and 100-year floods now match** to within the
+  gauges' own scatter (1.3-1.4x either way).
+- **Below 5 sq mi the 100-year flood is still 1.4-1.6 times the line**, and the
+  500-year flood 1.8-2.3 times. The model's floods still grow faster from the 10-year
+  to the 500-year than the gauges' do: a rare storm does not make an equally rare
+  flood, and no setting of these two knobs fixes that. For small streams, treat the
+  100- and 500-year results as still on the high side.
+- **Why so much slower?** Most rain here soaks into forested glacial till and reaches
+  the streams through the soil, which is far slower than the surface flow the NRCS lag
+  equation was built for. The factor also absorbs the design storm's habit of dropping
+  NOAA's most intense 5 minutes on every square mile at once. It is a fitted
+  correction, not a measured travel time.
+- **Mill Brook, as a check** (it was left out of the targets: its record sits at about
+  60% of the regional line, and as a target that one gauge pulls the fit to a 19 times
+  slower response with more runoff than textbook, which the measured volumes rule
+  out). Calibrated, its 100-year flood is 1,630 cfs: 2.5 times its own rain-flood
+  curve (650 cfs) and 1.5 times the regional rain-flood line. Before: 7.0 times.
+
+### Read these numbers with care
+
+- **Several settings fit almost equally well.** More storage with a faster response,
+  or less with a slower one, trade off against each other (the dark valley in the
+  right panel): textbook storage with a response 10-12 times slower fits nearly as
+  well, and so does storage x1.5 with a response 4 times slower. In the gauged range
+  they agree; on streams under 1 sq mi their 100-year floods differ by about 20%
+  either way.
+- **Timing has not been checked.** The calibration matched peak sizes and volumes,
+  not when the peaks arrive. Small streams now peak about 2 hours after the heaviest
+  rain (Stage 4), not 20 minutes. USGS 15-minute records (from about 2007) at the
+  larger gauges could test this.
+- **Typing floods by snow on the ground is simple.** A thin snow cover under a summer-
+  size rain counts as a snow flood, and the stations are often lower than the
+  catchments. Moving the threshold changes the share of snow floods but not the
+  finding that rain makes the rare ones.
+- **The joined curve treats each year's biggest flood as one kind.** A year whose
+  biggest flood was a snowmelt flood may also have had a large rain flood, which the
+  yearly record hides, so "rain alone" is slightly understated.
+- **No gauge drains under 4.8 sq mi**, the size of most reaches. Below that the
+  calibration rests on the regional line extended downwards.
+
+Results: `flood_types.csv` (every yearly flood with its type and the snow on the
+ground), `flood_type_frequency.csv` (rain, snow and joined curves at every gauge),
+`regional_flood_curve_by_type.csv`, `flood_types_summary.json`, `snow_stations.csv`,
+`calibration_grid.csv`, `calibration_check.csv`, `calibration_reach_peaks.csv`,
+`calibration_summary.json`.
 
 ## Where the data comes from
 
@@ -1195,6 +1394,8 @@ or so of daily flows as provisional; rerunning `scripts/17_fetch_enso.py` fetche
 | Flood peaks, daily flows and catchment areas at 17 gauges, 1909-2025 | USGS peak-flow file and Water Services | `data/processed/history_peaks.csv`, `history_daily_flow.csv`, `history_gauges.csv` |
 | Daily rain during the 1955, 2004 and 2006 floods, 28 gauges | NOAA GHCN-Daily | `data/processed/history_rain.csv`, `history_rain_stations.csv` |
 | Flood-frequency method | Interagency Advisory Committee on Water Data (1982), Bulletin 17B | `floodrisk/history.py` |
+| Snow on the ground at 91 weather stations, for typing floods as rain or snowmelt | NOAA GHCN-Daily (snow depth, SNWD) | `data/processed/snow_stations.csv`, `flood_types.csv`; `data/raw/ghcn_snow/` (re-downloaded) |
+| Joining rain and snowmelt flood curves (mixed populations) | England et al. (2019), Bulletin 17C, USGS Techniques and Methods 4-B5; Barth et al. (2019), J. Hydrologic Engineering 24(3) | `scripts/29_flood_types.py` |
 | Flood hazard to people, vehicles and buildings | Australian Institute for Disaster Resilience (2017), Guideline 7-3 "Flood Hazard" | `floodrisk/exposure.py` |
 
 ## How to run it
@@ -1228,6 +1429,10 @@ python scripts/24_stage7_figures.py
 python scripts/26_fetch_flood_history.py
 python scripts/27_check_history.py      # needs data/raw/network.npz (steps 2, 5, 7 and 10)
 python scripts/28_stage8_figures.py
+python scripts/29_flood_types.py        # rain or snowmelt: types every yearly flood at the gauges
+python scripts/30_calibrate.py          # fits the two settings; if they differ from config.py, set them there
+                                        # and rerun steps 08-28 (the committed results use the fitted values)
+python scripts/31_calibration_figures.py
 python scripts/25_add_figure_credits.py  # checks every figure carries its data credits
 ```
 
@@ -1235,7 +1440,7 @@ python scripts/25_add_figure_credits.py  # checks every figure carries its data 
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), flood depth, speed and hazard at buildings and roads (`exposure.py`), flood-frequency curves and historic-storm reruns (`history.py`), data credits printed under each figure (`credits.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), flood depth, speed and hazard at buildings and roads (`exposure.py`), flood-frequency curves and historic-storm reruns (`history.py`; rain and snowmelt floods in step 29), data credits printed under each figure (`credits.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce, each with its data credits |

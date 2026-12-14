@@ -65,6 +65,8 @@ FIGURE_SOURCES = {
     "25_flood_frequency_check.png": ["nwis"] + _RUNOFF,
     "26_historic_floods.png": ["nwis", "ghcn"] + _RUNOFF,
     "27_runoff_check.png": ["nwis", "ghcn"] + _RUNOFF,
+    "28_flood_types.png": ["nwis", "ghcn"],
+    "29_calibration.png": ["nwis", "ghcn"] + _RUNOFF,
 }
 
 _KEY = "Data-Credit"   # PNG text field marking a figure that already carries its credit strip

@@ -39,8 +39,9 @@ from floodrisk.structures import (CHANNEL_RATING, SCOUR_CRITICAL, WATERWAY_ADEQU
 
 RAW, OUT = Path("data/raw"), Path("data/processed")
 NOTES = [
-    "Flows are uncalibrated: not yet checked against measured floods (Stage 8), and probably high for "
-    "small streams. Read depths and capacity shares as a ranking of crossings, not as predictions.",
+    "Flows are calibrated to the region's gauged rain floods (step 30): within the gauges' scatter (about 1.4x "
+    "either way) for 5-300 sq mi, extrapolated below 5 sq mi, where most crossings are. Read depths and capacity "
+    "shares as a ranking of crossings, not as predictions.",
     "Screening tool only: not an engineering study; not for safety or construction decisions on its own.",
 ]
 YEARS = (10, 100, 500)

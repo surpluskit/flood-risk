@@ -32,7 +32,7 @@ S = json.load(open(DATA / "exposure_summary.json"))
 CLASSES = ["At the flood's edge", "Flooded", "High: structural damage possible", "Severe: could be destroyed or undermined"]
 SHORT = ["At the flood's edge (within 1 ft)", "Flooded", "High: structural damage possible", "Severe: could be destroyed or undermined"]
 COLOURS = ["#b9c7d3", "#3f8fc4", "#d4601f", "#7a0f0f"]
-NOTE = ("Note: flows are uncalibrated (not yet checked against measured floods) and probably high for small streams; "
+NOTE = ("Note: flows are calibrated to the region's gauged rain floods, extrapolated below 5 sq mi; "
         "10 m terrain. Read as places to look at first, not as a prediction for any one building or road.")
 
 

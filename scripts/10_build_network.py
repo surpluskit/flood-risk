@@ -22,7 +22,7 @@ from scipy import ndimage
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import runoff
 from floodrisk.config import (BANKFULL_DEPTH, BANKFULL_WIDTH, CELL_M, CHANNEL_ROUGHNESS, FT_PER_M, LAKE_MIN_HA,
-                              MAIN_LAKE, UTM, VALLEY_ROUGHNESS)
+                              MAIN_LAKE, RESPONSE_TIME_FACTOR, RUNOFF_STORAGE_FACTOR, UTM, VALLEY_ROUGHNESS)
 from floodrisk.curve_numbers import CURVE_NUMBERS
 from floodrisk.hydro import accumulate, route, trace_branches
 from floodrisk.network import height_above_stream, label_units, local_longest_path, trace_links
@@ -237,7 +237,10 @@ np.savez_compressed(
     lake_area_m2=lake_area, weir_width_m=width, hold=hold,
     main=main, lake_no=lake_no, lake_entry=lake_entry, to_main=to_main, name=name.astype(str), x=np.asarray(px), y=np.asarray(py),
     sample_unit=su[keep], sample_x=np.asarray(sx)[keep], sample_y=np.asarray(sy)[keep],
-    curve_number=cn_avg, tc_hr=tc_hr, pond_pct=pond_pct)
+    curve_number=cn_avg, tc_hr=tc_hr, pond_pct=pond_pct,
+    # kept so step 30 can try other calibration settings without rebuilding the network
+    cn_mix=mix.astype("float32"), rain_axis=rain_axis,
+    storage_factor=RUNOFF_STORAGE_FACTOR, response_factor=RESPONSE_TIME_FACTOR)
 with rasterio.open(RAW / "unit_id.tif", "w", driver="GTiff", height=nrow, width=ncol, count=1, crs=UTM,
                    transform=tf, dtype="int32", nodata=-1, compress="deflate", tiled=True) as dst:
     dst.write(unit.reshape(z.shape).astype("int32"), 1)

@@ -19,8 +19,15 @@ Three questions, three formulas:
    qu = "unit peak" read from Tc (a 24-hour storm with its most intense burst
         in the middle: the SCS Type II storm), A = area (sq mi), Q = runoff (in),
    Fp = reduction for ponds and swamps that hold water back.
+
+CALIBRATION (step 30). Two settings in config.py, fitted to the region's gauges:
+   RUNOFF_STORAGE_FACTOR   multiplies S in the runoff equation (above 1 = the ground soaks up more)
+   RESPONSE_TIME_FACTOR    multiplies the lag and Tc (above 1 = the catchment responds more slowly)
+Both 1.0 = the textbook TR-55 values.
 """
 import numpy as np
+
+from floodrisk.config import RESPONSE_TIME_FACTOR, RUNOFF_STORAGE_FACTOR
 
 # TR-55 Appendix F, Type II storm: log10(qu) = C0 + C1*log10(Tc) + C2*log10(Tc)^2
 # rows: Ia/P, C0, C1, C2        (qu in cfs per square mile per inch of runoff)
@@ -49,16 +56,18 @@ def storage(cn):
     return 1000.0 / cn - 10.0
 
 
-def runoff_depth(rain_in, cn):
+def runoff_depth(rain_in, cn, storage_factor=None):
     """Inches of runoff from `rain_in` inches of rain on ground with Curve Number cn."""
-    s = storage(cn)
+    s = storage(cn) * (RUNOFF_STORAGE_FACTOR if storage_factor is None else storage_factor)
     excess = np.maximum(rain_in - 0.2 * s, 0.0)
     return excess ** 2 / (rain_in + 0.8 * s)
 
 
-def time_of_concentration(flow_length_ft, cn, land_slope_pct):
+def time_of_concentration(flow_length_ft, cn, land_slope_pct, response_factor=None):
+    """Tc in hours. The NRCS lag equation uses the textbook S of the Curve Number; calibration
+    then stretches the result by RESPONSE_TIME_FACTOR."""
     lag = flow_length_ft ** 0.8 * (storage(cn) + 1) ** 0.7 / (1900 * np.sqrt(np.maximum(land_slope_pct, 0.5)))
-    return lag / 0.6
+    return lag / 0.6 * (RESPONSE_TIME_FACTOR if response_factor is None else response_factor)
 
 
 def areal_reduction(area_sq_mi):
@@ -81,5 +90,5 @@ def peak_flow(rain_in, area_sq_mi, cn, tc_hr, pond_pct, runoff_in=None):
     """Peak flow in cfs. `runoff_in` lets the caller supply a better runoff depth."""
     if runoff_in is None:
         runoff_in = runoff_depth(rain_in, cn)
-    qu = unit_peak(tc_hr, 0.2 * storage(cn) / rain_in)
+    qu = unit_peak(tc_hr, 0.2 * storage(cn) * RUNOFF_STORAGE_FACTOR / rain_in)
     return qu * area_sq_mi * runoff_in * pond_factor(pond_pct)

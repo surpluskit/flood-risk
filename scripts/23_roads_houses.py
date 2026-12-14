@@ -52,8 +52,9 @@ from floodrisk.hydro import accumulate, route
 RAW, OUT = Path("data/raw"), Path("data/processed")
 YEARS = STAGE7_STORMS
 NOTES = [
-    "Flows are uncalibrated: not yet checked against measured floods (Stage 8), and probably high for "
-    "small streams. Read classes and the washout index as a ranking of places to look at, not as predictions.",
+    "Flows are calibrated to the region's gauged rain floods (step 30): within the gauges' scatter (about 1.4x "
+    "either way) for 5-300 sq mi, extrapolated below 5 sq mi. Read classes and the washout index as a ranking of "
+    "places to look at, not as predictions.",
     "Water levels are carried across the valley on 10 m terrain, which smooths road fills and small banks "
     "and has errors of a foot or more: any one building or road can be wrong.",
     f"{MAIN_LAKE} is assumed to hold the whole flood with no release from the dam (Stage 4), "
