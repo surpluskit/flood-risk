@@ -1,4 +1,12 @@
 {
+  "notes": [
+    "Flows are uncalibrated: not yet checked against measured floods (Stage 8), and probably high for small streams. Read depths and capacity shares as a ranking of crossings, not as predictions.",
+    "Screening tool only: not an engineering study; not for safety or construction decisions on its own."
+  ],
+  "assumptions": {
+    "pipe_material": "corrugated metal with headwall (assumed: PennDOT material code not decoded)",
+    "crossing_classes": "Depth bands for comparing crossings; screening choices made for this project, not engineering standards, and not a prediction of damage."
+  },
   "culverts": 425,
   "culverts_size_unknown": 1,
   "bridges_over_water": 149,
@@ -6,61 +14,61 @@
   "culvert_classes": {
     "10": {
       "Carries the flood": 11,
-      "Ponds against the road fill": 26,
-      "Road overtopped, under 6 in": 182,
-      "Overtopped 6 in to 1 ft: fill likely gullied": 139,
-      "Overtopped over 1 ft: road likely cut": 67
+      "Water ponds against the road fill": 26,
+      "Water over the road, under 6 in": 182,
+      "Water over the road, 6 in to 1 ft": 139,
+      "Water over the road, over 1 ft": 67
     },
     "100": {
       "Carries the flood": 2,
-      "Ponds against the road fill": 5,
-      "Road overtopped, under 6 in": 77,
-      "Overtopped 6 in to 1 ft: fill likely gullied": 176,
-      "Overtopped over 1 ft: road likely cut": 165
+      "Water ponds against the road fill": 5,
+      "Water over the road, under 6 in": 77,
+      "Water over the road, 6 in to 1 ft": 176,
+      "Water over the road, over 1 ft": 165
     },
     "500": {
       "Carries the flood": 2,
-      "Ponds against the road fill": 1,
-      "Road overtopped, under 6 in": 36,
-      "Overtopped 6 in to 1 ft: fill likely gullied": 149,
-      "Overtopped over 1 ft: road likely cut": 237
+      "Water ponds against the road fill": 1,
+      "Water over the road, under 6 in": 36,
+      "Water over the road, 6 in to 1 ft": 149,
+      "Water over the road, over 1 ft": 237
     },
     "100_super_la_nina": {
       "Carries the flood": 2,
-      "Ponds against the road fill": 3,
-      "Road overtopped, under 6 in": 36,
-      "Overtopped 6 in to 1 ft: fill likely gullied": 153,
-      "Overtopped over 1 ft: road likely cut": 231
+      "Water ponds against the road fill": 3,
+      "Water over the road, under 6 in": 36,
+      "Water over the road, 6 in to 1 ft": 153,
+      "Water over the road, over 1 ft": 231
     }
   },
   "culvert_classes_well_matched": {
     "10": {
       "Carries the flood": 5,
-      "Ponds against the road fill": 16,
-      "Road overtopped, under 6 in": 100,
-      "Overtopped 6 in to 1 ft: fill likely gullied": 40,
-      "Overtopped over 1 ft: road likely cut": 7
+      "Water ponds against the road fill": 16,
+      "Water over the road, under 6 in": 100,
+      "Water over the road, 6 in to 1 ft": 40,
+      "Water over the road, over 1 ft": 7
     },
     "100": {
       "Carries the flood": 0,
-      "Ponds against the road fill": 4,
-      "Road overtopped, under 6 in": 44,
-      "Overtopped 6 in to 1 ft: fill likely gullied": 81,
-      "Overtopped over 1 ft: road likely cut": 39
+      "Water ponds against the road fill": 4,
+      "Water over the road, under 6 in": 44,
+      "Water over the road, 6 in to 1 ft": 81,
+      "Water over the road, over 1 ft": 39
     },
     "500": {
       "Carries the flood": 0,
-      "Ponds against the road fill": 0,
-      "Road overtopped, under 6 in": 20,
-      "Overtopped 6 in to 1 ft: fill likely gullied": 81,
-      "Overtopped over 1 ft: road likely cut": 67
+      "Water ponds against the road fill": 0,
+      "Water over the road, under 6 in": 20,
+      "Water over the road, 6 in to 1 ft": 81,
+      "Water over the road, over 1 ft": 67
     },
     "100_super_la_nina": {
       "Carries the flood": 0,
-      "Ponds against the road fill": 2,
-      "Road overtopped, under 6 in": 19,
-      "Overtopped 6 in to 1 ft: fill likely gullied": 82,
-      "Overtopped over 1 ft: road likely cut": 65
+      "Water ponds against the road fill": 2,
+      "Water over the road, under 6 in": 19,
+      "Water over the road, 6 in to 1 ft": 82,
+      "Water over the road, over 1 ft": 65
     }
   },
   "bridge_classes": {

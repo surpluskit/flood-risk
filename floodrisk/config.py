@@ -110,6 +110,9 @@ ENSO_RAIN_MIN_YEARS = 40
 # Culverts (FHWA HDS-5, 2012). PennDOT's pipe records give size, length and depth below the road,
 # but their material codes are not published with the data, so every pipe is treated alike:
 # corrugated metal (the commonest pipe on rural Pennsylvania roads), entrance with a headwall.
+# ASSUMPTION, recorded in culvert_capacity.csv (pipe_material_assumed) and structures_summary.json.
+# A concrete pipe would carry more wherever friction along the pipe limits the flow.
+PIPE_MATERIAL_ASSUMED = "corrugated metal with headwall (assumed: PennDOT material code not decoded)"
 PIPE_ROUGHNESS = 0.024        # Manning's n, corrugated metal (concrete would be 0.012)
 PIPE_ENTRANCE_LOSS = 0.5      # ke, corrugated metal pipe in a headwall (HDS-5 entrance loss table)
 PIPE_DEFAULT_LENGTH_FT = 40   # where PennDOT's length is missing or under 20 ft
@@ -117,17 +120,18 @@ ROAD_WEIR_COEF = 2.9          # Cw, flow over a paved road embankment (HDS-5, cf
 ROAD_PROFILE_M = 150          # road height is read from the terrain this far each side of the crossing
 ROAD_PROFILE_STEP_M = 5
 ROAD_NEIGHBOUR_M = 300        # the road's direction comes from other pipes on the same route this close
-# What overtopping does (depth of water over the road, ft). Pavement protects the crest; damage starts
-# where the flow plunges down the downstream face of the fill, and grows with depth and duration
-# (Clopper and Chen 1988, FHWA-RD-88-181). Cars: 6 inches of moving water can stall and push a car,
-# 1 foot floats many, 2 feet carry off most, SUVs and pickups included (US National Weather Service).
-# The depth classes are my screening assumptions, not design criteria.
+# Depth of water over the road at the flood peak, in bands for comparing crossings.
+# THESE BANDS ARE SCREENING CHOICES MADE FOR THIS PROJECT, NOT ENGINEERING STANDARDS OR DESIGN
+# CRITERIA, and they do not predict damage at any one crossing. Background only: pavement protects
+# the top of a fill, and damage tends to start where the water pours down its downstream face,
+# growing with depth and duration (Clopper and Chen 1988, FHWA-RD-88-181). The US National Weather
+# Service warns that 6 inches of moving water can stall and push a car and 1 foot can float many.
 CROSSING_CLASSES = [
     "Carries the flood",                              # water stays below the top of the pipe
-    "Ponds against the road fill",                    # pipe under pressure, road still dry
-    "Road overtopped, under 6 in",                    # shoulders and fill face scoured; road closed
-    "Overtopped 6 in to 1 ft: fill likely gullied",
-    "Overtopped over 1 ft: road likely cut",
+    "Water ponds against the road fill",              # pipe under pressure, road still dry
+    "Water over the road, under 6 in",
+    "Water over the road, 6 in to 1 ft",
+    "Water over the road, over 1 ft",
 ]
 OVERTOP_DEPTHS_FT = (0.5, 1.0)  # the boundaries between the last three classes
 # Bridges: the model flags a bridge where the 100-year flood is at least this many times wider

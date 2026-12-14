@@ -16,7 +16,7 @@ that a local planning group can run for any populated area in the US.
 
 1. **How much water**: the volume a 100-year or 500-year storm delivers to each stream, and the running total as streams join and flow into larger water bodies.
 2. **How fast and how forceful**: peak flow, depth, speed, and erosive force in every channel.
-3. **What gives way**: culverts and bridges that are overwhelmed, road embankments likely to be overtopped and cut, channels likely to scour.
+3. **What gives way**: culverts that are overwhelmed, roads that may be overtopped, bridges that warrant a closer look, channels likely to scour.
 4. **What is in the way**: the roads and buildings that sit where those failures would happen.
 
 ## The idea in one picture
@@ -34,7 +34,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 3: Runoff and peak flow.** How much of a 100/500-year storm runs off (soil and land cover), and the peak flow in every reach
 - [x] **Stage 4: Volumes downstream.** The flood followed hour by hour through the stream network and into the lakes; when each stream peaks; rise in lake level; and what changes when a storm sits over one valley instead of the whole region
 - [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist; how El Niño and La Niña years (regular and super) change it
-- [x] **Stage 6: Structures.** Flow vs. culvert and bridge capacity; where roads are overtopped and embankments cut
+- [x] **Stage 6: Structures.** Flow vs. culvert capacity and where roads are overtopped; bridges ranked for a closer look (flood width and power at the opening, checked against PennDOT ratings). Bridge capacity itself is not computed
 - [ ] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
 - [ ] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges
 - [ ] **Stage 9: Planner's map and report.** An interactive map and a plain-English summary
@@ -600,12 +600,21 @@ and if not, how deep does it run over the road? The method is in
 3. **Pipe and road together.** Once the water is higher than the road, the road
    acts as a weir and the flood splits between pipe and road. The model finds
    the water level at which the two together pass the Stage 4 flood peak.
-4. **What the water over the road does.** Pavement protects the top of a fill;
-   the damage starts where the water pours down its downstream face, and grows
-   with depth and with how long it lasts (Clopper and Chen 1988, FHWA). The
-   National Weather Service warns that 6 inches of moving water can stall and
-   push a car, 1 foot floats many, and 2 feet carry off most, SUVs included.
-   The classes below are my screening thresholds, not design criteria.
+4. **How deep the water is over the road**, grouped into bands (under 6 in,
+   6 in to 1 ft, over 1 ft) so crossings can be compared. **These bands are
+   screening choices made for this project. They are not engineering standards
+   or design criteria, and they do not predict damage at any one crossing.**
+   For background only: pavement protects the top of a fill, and damage tends
+   to start where water pours down its downstream face, growing with depth and
+   with how long it lasts (Clopper and Chen 1988, FHWA); the National Weather
+   Service warns that 6 inches of moving water can stall and push a car and
+   1 foot can float many.
+
+> **Note on these results:** the flows behind them are uncalibrated. They have
+> not yet been checked against measured floods (Stage 8) and are probably high
+> for small streams. Read the depths and capacity shares as a ranking of
+> crossings, not as predictions. The same note is in `structures_summary.json`
+> and on the figures.
 
 ![Crossing map](docs/figures/19_crossing_map.png)
 
@@ -630,7 +639,7 @@ are overtopped in a big storm does not hang on the exact flows.**
 not be the stream crossing at all (below): an 18-inch pipe credited with a
 100-acre catchment, or a road that runs along the stream rather than across it.
 
-| Storm | Carries the flood | Ponds against the fill, road dry | Overtopped under 6 in | 6 in to 1 ft: fill likely gullied | Over 1 ft: road likely cut |
+| Storm | Carries the flood | Ponds against the fill, road dry | Water over road, under 6 in | 6 in to 1 ft | Over 1 ft |
 |---|---|---|---|---|---|
 | 10-year, all 425 | 11 | 26 | 182 | 139 | 67 |
 | 10-year, 168 well matched | 5 | 16 | 100 | 40 | 7 |
@@ -722,8 +731,11 @@ decoded, is in `bridge_check.csv`.
   257 of 425 are flagged: 188 where the road seems to run along the stream
   (within 30°) and 141 small pipes (under 24 in) credited with over 50 acres.
   The well-matched rows above leave them out.
-- **Every pipe is treated as corrugated metal with a headwall.** PennDOT's
-  material and inlet codes are not decoded in the published data. A smooth
+- **Every pipe is treated as corrugated metal with a headwall (an assumption).**
+  PennDOT's material and inlet codes are not decoded in the published data.
+  The assumption is recorded in `floodrisk/config.py` (`PIPE_MATERIAL_ASSUMED`),
+  in every row of `culvert_capacity.csv` (`pipe_material_assumed`) and in
+  `structures_summary.json`. A smooth
   concrete pipe would carry more under the 72% of crossings where friction
   along the pipe is the limit at the 100-year peak.
 - **Blockage is not modelled.** Real culverts in a flood catch branches and

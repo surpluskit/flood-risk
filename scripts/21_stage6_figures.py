@@ -28,7 +28,13 @@ C = pd.read_csv(DATA / "culvert_capacity.csv")
 B = pd.read_csv(DATA / "bridge_check.csv")
 S = json.load(open(DATA / "structures_summary.json"))
 CLASS_COLOURS = ["#4f8a3a", "#b9c7d3", "#e9b53b", "#d4601f", "#7a0f0f"]
-SHORT = ["Carries the flood", "Ponds against the fill", "Overtopped < 6 in", "6 in to 1 ft", "Over 1 ft"]
+SHORT = ["Carries the flood", "Ponds against the fill", "Over road < 6 in", "Over road 6 in-1 ft", "Over road > 1 ft"]
+NOTE = ("Note: flows are uncalibrated (not yet checked against measured floods) and probably high for small "
+        "streams; read as a ranking, not a prediction. Depth bands are screening choices, not engineering standards.")
+
+
+def footnote(fig):
+    fig.text(0.01, 0.005, NOTE, fontsize=8, color=GREY, ha="left", va="bottom", style="italic")
 CONCERN = {"Low": "#b9c7d3", "Medium: one": "#e9b53b", "High: both": "#7a0f0f"}
 
 
@@ -76,13 +82,15 @@ def crossing_map():
     handles += [Line2D([], [], ls="", marker="s", ms=7, color=c, mec=INK, label=f"Bridge, concern {n.split(':')[0].lower()}")
                 for n, c in CONCERN.items()]
     fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=9,
-               title="Culverts: depth of water over the road at the flood peak (state roads only). "
+               title="Culverts: depth of water over the road at the flood peak, in screening bands (state roads only).\n"
                      "Bridges: high = flagged both by the model (flood 2x wider than the bridge, over 480 W/m²) "
                      "and by PennDOT's inspection ratings.",
                title_fontsize=9.5, bbox_to_anchor=(0.5, -0.01))
     fig.suptitle("Where floods top the roads: culverts and bridges on state roads", x=0.01, ha="left",
                  weight="bold", fontsize=13)
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.9, bottom=0.16, wspace=0.04)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.9, bottom=0.18, wspace=0.04)
+    fig.legends[0].set_bbox_to_anchor((0.5, 0.02))
+    footnote(fig)
     fig.savefig(FIGS / "19_crossing_map.png", dpi=170)
     plt.close(fig)
     print("  wrote 19_crossing_map.png")
@@ -133,7 +141,8 @@ def capacity_chart():
     right.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in CLASS_COLOURS][::-1],
                  labels=SHORT[::-1], frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     right.set_ylim(0, 100)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    footnote(fig)
     fig.savefig(FIGS / "20_culvert_capacity.png", dpi=170)
     plt.close(fig)
     print("  wrote 20_culvert_capacity.png")
@@ -169,7 +178,8 @@ def bridge_chart():
     right.set_ylabel("Stream power at the bridge, 100-year peak (W/m²)")
     right.set_title("Bridges where a powerful flood is squeezed")
     right.legend(frameon=False, fontsize=8.5, loc="upper left")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    footnote(fig)
     fig.savefig(FIGS / "21_bridge_check.png", dpi=170)
     plt.close(fig)
     print("  wrote 21_bridge_check.png")

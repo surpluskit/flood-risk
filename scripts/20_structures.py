@@ -31,13 +31,18 @@ from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (BRIDGE_SQUEEZE, CROSSING_CLASSES, STREAM_POWER_CLASSES, FT_PER_M,
+from floodrisk.config import (BRIDGE_SQUEEZE, CROSSING_CLASSES, PIPE_MATERIAL_ASSUMED, STREAM_POWER_CLASSES, FT_PER_M,
                               OVERTOP_DEPTHS_FT, PIPE_DEFAULT_LENGTH_FT, PIPE_ENTRANCE_LOSS, PIPE_ROUGHNESS,
                               ROAD_NEIGHBOUR_M, ROAD_PROFILE_M, ROAD_PROFILE_STEP_M, ROAD_WEIR_COEF, UTM)
 from floodrisk.structures import (CHANNEL_RATING, SCOUR_CRITICAL, WATERWAY_ADEQUACY, culvert_flow, culvert_headwater, outward_barrier,
                                   return_period_of, solve_crossing)
 
 RAW, OUT = Path("data/raw"), Path("data/processed")
+NOTES = [
+    "Flows are uncalibrated: not yet checked against measured floods (Stage 8), and probably high for "
+    "small streams. Read depths and capacity shares as a ranking of crossings, not as predictions.",
+    "Screening tool only: not an engineering study; not for safety or construction decisions on its own.",
+]
 YEARS = (10, 100, 500)
 SCENARIOS = [(y, "") for y in YEARS] + [(100, "_super_la_nina")]
 OFFSETS = np.arange(-ROAD_PROFILE_M, ROAD_PROFILE_M + 1, ROAD_PROFILE_STEP_M, dtype=float)
@@ -222,6 +227,7 @@ q_r100 = np.maximum(reach["peak_cfs_100"].to_numpy(dtype=float), 1.0)
 cap = culvert_flow(fill, *args, lambda qq: np.where(matched, tw100 * (np.maximum(qq, 0) / q_r100) ** 0.4, 0),
                    PIPE_ROUGHNESS, PIPE_ENTRANCE_LOSS)
 C["capacity_cfs"] = cap.round(1)
+C["pipe_material_assumed"] = PIPE_MATERIAL_ASSUMED
 C["capacity_share_of_100yr"] = (cap / C.routed_peak_cfs_100).round(3)
 rp = return_period_of(cap, C.routed_peak_cfs_10.to_numpy(float), C.routed_peak_cfs_100.to_numpy(float),
                       C.routed_peak_cfs_500.to_numpy(float))
@@ -230,7 +236,7 @@ C["capacity_return_period_yr"] = np.where(cap >= C.routed_peak_cfs_500, np.inf, 
 C["check_match"] = (C.height_in < 24) & (C.area_acres > 50) | (C.road_stream_angle < 30)
 
 keep = ["pipe_id", "route", "lon", "lat", "area_acres", "height_in", "width_in", "length_ft", "slope_pct",
-        "fill_height_ft", "fill_height_from", "terrain_fill_height_ft", "road_dir_from", "road_stream_angle",
+        "pipe_material_assumed", "fill_height_ft", "fill_height_from", "terrain_fill_height_ft", "road_dir_from", "road_stream_angle",
         "road_slopes_away",
         "check_match", "reach_rank", "capacity_cfs", "capacity_share_of_100yr", "capacity_return_period_yr",
         "drains_to_main_lake", "below_main_lake"]
@@ -287,7 +293,11 @@ out.to_csv(OUT / "bridge_check.csv", index=False)
 
 # ================================================================== summary and checks
 ch = C.drop_duplicates("pipe_id")
-summary = {"culverts": int(len(ch)), "culverts_size_unknown": n_unknown_size, "bridges_over_water": int(len(out)),
+summary = {"notes": NOTES, "assumptions": {
+               "pipe_material": PIPE_MATERIAL_ASSUMED,
+               "crossing_classes": "Depth bands for comparing crossings; screening choices made for this "
+                                   "project, not engineering standards, and not a prediction of damage."},
+           "culverts": int(len(ch)), "culverts_size_unknown": n_unknown_size, "bridges_over_water": int(len(out)),
            "bridges_assessed": int((out.reach_rank >= 0).sum()),
            "culvert_classes": {}, "culvert_classes_well_matched": {}}
 well = ~ch.check_match
@@ -326,4 +336,5 @@ summary["squeeze_by_penndot_adequacy"] = {k: dict(bridges=int(len(v)), median_sq
                                           for k, v in g.groupby("r")}
 json.dump(summary, open(OUT / "structures_summary.json", "w"), indent=2, default=str)
 print(json.dumps(summary, indent=2, default=str))
+print("\nNOTE: " + "\nNOTE: ".join(NOTES))
 print("Done.")
