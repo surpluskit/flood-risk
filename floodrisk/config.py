@@ -137,3 +137,25 @@ OVERTOP_DEPTHS_FT = (0.5, 1.0)  # the boundaries between the last three classes
 # Bridges: the model flags a bridge where the 100-year flood is at least this many times wider
 # than the bridge and carries the power that took out road fills in Colorado (480 W/m2, Stage 5).
 BRIDGE_SQUEEZE = 2.0
+
+# ---------------------------------------------------------------- Stage 7 settings: roads and houses
+# Buildings and roads: Overture Maps (national open data on Amazon S3). Pin the release for repeatability.
+OVERTURE_RELEASE = "2026-11-18.0"
+STAGE7_STORMS = (100, 500)    # lakes were routed for these two (Stage 4)
+STREAM_MIN_KM2 = 0.10         # a channel "starts" once 0.10 km2 (25 acres) drains to it (as in Stage 2)
+MIN_BUILDING_M2 = 50          # outlines smaller than this (540 sq ft: sheds, small garages) are not counted
+# These distances and margins are SCREENING CHOICES MADE FOR THIS PROJECT, not engineering standards.
+EDGE_MARGIN_M = 0.3           # "at the flood's edge": ground within 1 ft above the water (terrain is not exact)
+BANK_ZONE_M = 15              # "at the bank": within this distance of the bank top (half the channel width
+                              # + this, from the stream line), on ground no more than BANK_ZONE_RISE_M above the flood
+BANK_ZONE_RISE_M = 1.0
+BUILDING_FAIL_WM2 = 700       # stream power at which eroded banks are very likely (Yochum et al. 2017)
+ROAD_FILL_FAIL_WM2 = 480      # stream power at which road fills were lost (Yochum et al. 2017)
+BREACH_REACH_M = 1000         # how far below a crossing with over 1 ft of water over the road to flag buildings
+ROAD_SAMPLE_M = 10            # roads are checked every 10 m
+CROSSING_SNAP_M = 40          # a road/stream crossing is matched to a PennDOT culvert or bridge this close
+CROSSING_ZONE_M = 50          # road within this distance of a crossing is judged by the crossing, not the terrain
+BUILDING_ROAD_M = 200         # a building is served by the nearest drivable road within this distance
+NOT_DRIVABLE = ("footway", "path", "steps", "cycleway", "pedestrian", "bridleway")
+MAJOR_ROADS = ("motorway", "trunk", "primary")   # unknown crossings on these are not estimated from state-road pipes
+ON_STREAM_LINE_M = 10         # road points this close to a stream line running the same way are not judged

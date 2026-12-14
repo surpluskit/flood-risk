@@ -13,6 +13,7 @@ git-ignored and is re-downloaded by the scripts, so it is **not** redistributed.
 |---|---|
 | **Yes**: public domain (US federal government work) | NOAA GHCN-Daily, NOAA Atlas 14, NOAA CPC ONI, USGS 3DEP, USGS NHD, USGS NWIS (gauges, daily flows, peaks), USDA NRCS SSURGO, USACE and FHWA reference values |
 | **Yes, with attribution** | ESA WorldCover 2021 (CC BY 4.0), PennDOT open data (credit PennDOT; no formal license published) |
+| **Yes, under ODbL (share-alike)** | OpenStreetMap-based buildings and roads via Overture Maps (Stage 7 files) |
 | **Yes, but non-commercial only** | HadISST1 Niño 3.4 series (`enso_nino34_long.csv`), UK Crown copyright, Non-Commercial Government Licence |
 
 **Decision (2026-12-14): the project is non-commercial.** On that basis every source may be kept
@@ -35,7 +36,8 @@ in the repo, HadISST included. Credits, a license and the USGS labelling are now
 | 10 | Oceanic Niño Index, 1950 to today | **NOAA CPC** (`cpc.ncep.noaa.gov`) | `enso_oni.csv` | US government work, public domain. | **Yes** |
 | 11 | Niño 3.4 SST anomaly, 1870 to today | **HadISST1.1** (UK Met Office Hadley Centre), index computed and served by **NOAA PSL** (`psl.noaa.gov/.../nino34.long.anom.data`) | `enso_nino34_long.csv`; also feeds `enso_years.csv`, `enso_*` results and figures 15 to 18 | The index is NOAA-computed, but it is derived from HadISST1, which is **UK Crown copyright under the Non-Commercial Government Licence**. The Met Office offers it free "for the purposes of private study and scientific research". Required: cite Rayner et al. (2003), give the Crown copyright credit line, and acknowledge `www.metoffice.gov.uk/hadobs`. NOAA PSL separately asks to be acknowledged. | **Yes for non-commercial use, with attribution. Not for commercial use** |
 | 12 | Engineering constants (permissible shear, HDS-5 culvert coefficients) | USACE Fischenich (2001), FHWA HDS-5 (2012) | Values in `floodrisk/erosion.py`, `floodrisk/structures.py` | US government publications, public domain. | **Yes** |
-| 13 | Published coefficients (Bieger et al. 2015; Yochum et al. 2017; Lane 1955; Grant 1997) | Journal articles | A few numbers in `floodrisk/config.py` | Numeric facts and thresholds quoted with citation. This is ordinary scholarly use, not copying of a dataset. Do not paste figures or tables from the papers. | **Yes** (as cited numbers) |
+| 13 | Published coefficients (Bieger et al. 2015; Yochum et al. 2017; Lane 1955; Grant 1997; AIDR 2017 Guideline 7-3 flood hazard thresholds) | Journal articles | A few numbers in `floodrisk/config.py` | Numeric facts and thresholds quoted with citation. This is ordinary scholarly use, not copying of a dataset. Do not paste figures or tables from the papers. | **Yes** (as cited numbers) |
+| 14 | Building outlines; all roads and junctions (Stage 7) | **Overture Maps Foundation** release in `floodrisk/config.py`, on AWS (`overturemaps-us-west-2`) | Raw not stored (`data/raw/overture_*.parquet`). **Derived** files are: `building_risk.csv`, `road_risk.csv`, `road_crossings.csv`, `hot_spots.csv`, `exposure_summary.json`; figures 22 to 24 | Roads and most buildings come from **OpenStreetMap, ODbL 1.0**; other building outlines (Microsoft, Google) come under permissive terms (CDLA-Permissive 2.0 / ODbL as Overture redistributes them). ODbL requires the credit "© OpenStreetMap contributors" and is **share-alike**: a database built from it that is shared publicly must itself be offered under ODbL. Figures are "produced works" and need only the credit. | **Yes, under ODbL**: the derived files are licensed ODbL in LICENSE, not CC BY-NC |
 
 Everything listed was fetched anonymously from public endpoints. No source required an account
 or a click-through agreement.
@@ -46,7 +48,7 @@ or a click-through agreement.
    README ("Where the data comes from"). Every figure in `docs/figures/` now has a strip at the
    bottom crediting the sources it draws on. The strip is added by `floodrisk/credits.py`
    (`save_figure`), which every figure script uses, so regenerated figures keep their credits.
-   `scripts/22_add_figure_credits.py` adds a strip to any figure that lacks one and skips figures
+   `scripts/25_add_figure_credits.py` adds a strip to any figure that lacks one and skips figures
    that already have one. The figure contents themselves are unchanged.
 2. **HadISST kept**, because the project is non-commercial. If that ever changes (for example,
    the tool is sold, or a consultancy runs it for paying clients), switch to the public-domain
@@ -59,7 +61,13 @@ or a click-through agreement.
    files must stay non-commercial either way.
 4. **USGS provisional data labelled.** The README gives the download dates (gauges 2026-12-13;
    flows and peaks 2026-12-14, data to 2026-12-13) and notes that recent values are provisional.
-5. **Ongoing rule: PennDOT data stays to the public layers.** If later stages use bridge
+5. **Stage 7 (added when Stage 7 was merged).** Buildings and roads from Overture Maps are
+   credited on figures 22 to 24 and in the README. Because OpenStreetMap's ODbL is share-alike,
+   the five Stage 7 data files are licensed under ODbL in LICENSE rather than CC BY-NC.
+   Overture's per-source terms were taken from the Stage 7 script and Overture's general
+   documentation, not re-read live; check https://docs.overturemaps.org/attribution/ before any
+   commercial use.
+6. **Ongoing rule: PennDOT data stays to the public layers.** If later stages use bridge
    inspection reports or BMS3 extracts, keep those files out of the public repo.
 
 ## Where the terms come from

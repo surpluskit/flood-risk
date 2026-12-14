@@ -11,8 +11,15 @@ It does NOT cover the data and figures:
     is UK Crown copyright under the Non-Commercial Government Licence: NON-COMMERCIAL USE ONLY.
     See docs/DATA_SOURCES.md for every source.
 
-  * This project's own results and figures (data/processed/ files calculated by the scripts,
-    and docs/figures/) are licensed under Creative Commons Attribution-NonCommercial 4.0
+  * The Stage 7 building and road files (data/processed/building_risk.csv, road_risk.csv,
+    road_crossings.csv, hot_spots.csv and exposure_summary.json) are built from OpenStreetMap
+    data via Overture Maps. They are made available under the Open Database License (ODbL) 1.0,
+    https://opendatacommons.org/licenses/odbl/1-0/ , NOT under CC BY-NC. Credit:
+    © OpenStreetMap contributors, Overture Maps Foundation. Figures made from them (22 to 24)
+    fall under the CC BY-NC terms below and keep their credit strips.
+
+  * This project's own results and figures (data/processed/ files calculated by the scripts, except the
+    ODbL files above, and docs/figures/) are licensed under Creative Commons Attribution-NonCommercial 4.0
     International (CC BY-NC 4.0), https://creativecommons.org/licenses/by-nc/4.0/ , subject to
     the third-party terms above. Keep the data credits printed under each figure.
 

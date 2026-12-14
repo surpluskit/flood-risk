@@ -1,10 +1,10 @@
-"""Step 22: make sure every figure carries its data credits.
+"""Step 25: make sure every figure carries its data credits.
 
 The figure scripts add the credit strip themselves (floodrisk/credits.py). This step adds it to
 any figure in docs/figures/ that lacks one, for example figures made before credits existed.
 A figure that already has its strip is left alone, so this is safe to run at any time.
 
-Run:  python scripts/22_add_figure_credits.py
+Run:  python scripts/25_add_figure_credits.py
 """
 import sys
 from pathlib import Path

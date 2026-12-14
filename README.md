@@ -35,7 +35,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 4: Volumes downstream.** The flood followed hour by hour through the stream network and into the lakes; when each stream peaks; rise in lake level; and what changes when a storm sits over one valley instead of the whole region
 - [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist; how El Niño and La Niña years (regular and super) change it
 - [x] **Stage 6: Structures.** Flow vs. culvert capacity and where roads are overtopped; bridges ranked for a closer look (flood width and power at the opening, checked against PennDOT ratings). Bridge capacity itself is not computed
-- [ ] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
+- [x] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
 - [ ] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges
 - [ ] **Stage 9: Planner's map and report.** An interactive map and a plain-English summary
 - [ ] **Stage 10: Any locale.** Run the same steps for another area from a single settings file, using national datasets only
@@ -763,10 +763,264 @@ over the road, length of road under water, and class), `bridge_check.csv`
 (every bridge over water: flood width, power, squeeze, PennDOT ratings decoded,
 flags), `structures_summary.json`.
 
+## Stage 7 results
+
+Stage 6 asked what happens where a road crosses a stream. Stage 7 asks **who
+and what is in the flood's way**: which buildings the water reaches, how deep
+and fast it runs there, which stretches of road go under or get undercut, and
+who is cut off when the roads close. The method is in `floodrisk/exposure.py`.
+
+**What is checked.** Every building outline of 540 sq ft or more (22,136; small
+sheds left out) and every drivable road (1,144 miles, including township,
+private and forest roads), from [Overture Maps](https://overturemaps.org), a
+free national map built from OpenStreetMap, Microsoft and Google data. PennDOT's
+data, used in Stage 6, covers state roads only. Storms: the 100- and 500-year
+region-wide storms (Stage 4 flows, Stage 5 water levels).
+
+1. **Where the water reaches.** Every patch of ground drains to some point on a
+   stream or into a lake. Its *height above that point* is read from the
+   terrain. Stage 4 measured each valley's shape the same way, so the ground is
+   under water when the reach's flood level (Stage 5) is higher. This is the
+   "height above nearest drainage" method the US National Water Model uses to
+   map floods across the country. A building counts as reached when the water
+   reaches its lowest corner.
+2. **How fast.** Manning's formula with the local depth and the reach's slope,
+   capped at critical speed (as in Stage 5). A lake rises without a current.
+3. **What that means.** Depth and speed go through the combined flood hazard
+   curves of the Australian Institute for Disaster Resilience (2017, Guideline
+   7-3). They are drawn from laboratory tests of people, cars and buildings in
+   moving water, and are one of the few published scales that says when a
+   building may *fail*, not just get wet:
+
+   | Class | Depth up to | Speed up to | Depth x speed up to | Means |
+   |---|---|---|---|---|
+   | H1 | 1 ft | 6.6 ft/s | 3.2 sq ft/s | generally safe |
+   | H2 | 1.6 ft | 6.6 ft/s | 6.5 sq ft/s | unsafe for small cars |
+   | H3 | 3.9 ft | 6.6 ft/s | 6.5 sq ft/s | unsafe for all vehicles |
+   | H4 | 6.6 ft | 6.6 ft/s | 10.8 sq ft/s | unsafe for vehicles and people |
+   | H5 | 13 ft | 13 ft/s | 43 sq ft/s | buildings can be structurally damaged |
+   | H6 | beyond | | | any building can fail |
+
+4. **Undermining.** A building or road close to a stream whose banks the flood
+   overpowers (Stage 5) can be undercut even where the water around it is
+   shallow. "Close" means within 50 ft of the top of the bank, on ground no
+   more than about 3 ft above the flood. The stream power there is compared with what
+   the 2013 Colorado floods did: road fills lost above 480 W/m², banks very
+   likely torn out above 700.
+5. **Below a crossing that may wash out.** A road fill with over a foot of water
+   pouring over it (Stage 6) can give way and release the water it holds back.
+   Buildings the flood reaches within 1,000 m (3,300 ft) downstream are flagged.
+
+**Washout classes for buildings:**
+
+| Class | When |
+|---|---|
+| Severe: could be destroyed or undermined | hazard H6, or within 50 ft of an overpowered bank carrying over 700 W/m² on a stream of 3% slope or less |
+| High: structural damage possible | hazard H5; or an overpowered bank with over 480 W/m² (steep streams stop here: Stage 5's thresholds were set on gentler channels); or flooded below a crossing that may wash out |
+| Flooded | the water reaches the building (H1 to H4) |
+| At the flood's edge | ground within 1 ft above the flood (the terrain is not that exact) |
+
+The **washout index** ranks buildings and roads on one scale: 100 is the
+point where failure becomes likely. That is the H6 boundary or the bank power
+threshold for buildings. For roads it is 480 W/m² at a bank, or 1 ft of water
+over a crossing (Stage 6's deepest band). It is a ranking, not a probability.
+`building_risk.csv` gives the reason behind every High or Severe building.
+
+**These distances and margins (50 ft, 3 ft, 1,000 m, 1 ft, 540 sq ft) are
+screening choices made for this project, not engineering standards.**
+
+> **Note on these results:** they inherit the uncalibrated flows of Stages 3 to
+> 6 (probably high for small streams) and add the error of 10 m terrain, which is
+> often a foot or more. Read them as a list of places to look at first. Any one
+> building or road can be wrong in either direction.
+
+### Buildings
+
+![Building risk map](docs/figures/22_building_risk_map.png)
+
+| Storm | Where | At the flood's edge | Flooded | High | Severe | Water reaches the building |
+|---|---|---|---|---|---|---|
+| 100-year | by streams | 152 | 382 | 236 | 7 | 583 |
+| 100-year | by Lake Wallenpaupack (no release, upper bound) | 9 | 18 | 1 | 0 | 19 |
+| 500-year | by streams | 210 | 407 | 387 | 29 | 780 |
+| 500-year | by Lake Wallenpaupack (no release, upper bound) | 32 | 83 | 13 | 1 | 96 |
+
+(High and Severe also count dry buildings at an overpowered bank, so the
+classes add up to more than the last column.)
+
+- **About 600 buildings by streams get water in a 100-year storm, and about 800
+  in a 500-year storm,** out of 22,136. Of those reached in a 100-year storm,
+  107 stand in water deep or fast enough to damage the structure (H5 and H6).
+  In a 500-year storm, 239 do.
+- **The flood's speed matters as much as its depth.** The flooded High buildings
+  typically stand in only about 2 ft of water (median, 100-year storm). Next to
+  steep streams that water typically runs at 4 to 7 ft/s. 154 of the 243 High or
+  Severe buildings in a 100-year storm are next to a stream steeper than 3%.
+- **Undercutting is a separate risk.** 402 buildings stand within 50 ft of a
+  bank the 100-year flood overpowers. For 139 of them, the stream carries over
+  480 W/m² there.
+- **78 buildings (100-year) and 159 (500-year) are flooded just below a road
+  crossing that may wash out.** If the fill gives way, they get a surge the
+  model does not size.
+- **Severe is rare**: 7 buildings in a 100-year storm, mostly in deep water
+  along Wallenpaupack Creek and the other larger creeks. In a 500-year storm
+  there are 29, most of them in H6 water.
+- **92 of the 243 High or Severe buildings sit within 16 ft of the traced
+  stream line** (`check_location`). They may stand over a piped stream, or the
+  10 m terrain may have put the stream line in the wrong place. Check these on
+  the ground before acting on them.
+- **Lake Wallenpaupack.** 104 buildings stand within 15 ft of the lake's
+  surface: 1 within 2 ft, 2 more within 5 ft, 29 more within 10 ft. Stage 4's
+  rise assumes the dam releases nothing (8.7 ft in a 100-year storm, 14.6 ft
+  in a 500-year storm). Releasing about 13,500 cfs would hold the 100-year rise
+  to 2 ft (Stage 4). How the lake is run decides whether these buildings flood.
+
+**Hot spots** (groups of 3 or more High or Severe buildings within 1,000 ft of
+each other, 100-year storm; all are in `hot_spots.csv`):
+
+| # | Buildings (high or severe) | Stream | Median depth at the buildings (ft) | Why | Location (lat, lon) |
+|---|---|---|---|---|---|
+| 1 | 13 | Wallenpaupack Creek | 5.3 | deep or fast water | 41.3055, -75.3199 |
+| 2 | 12 | (unnamed, Hawley) | 1.7 | deep or fast water, overpowered banks, below a road crossing | 41.4825, -75.1817 |
+| 3 | 9 | Wallenpaupack Creek | 2.3 | deep or fast water, below a road crossing | 41.3107, -75.3186 |
+| 4 | 9 | (unnamed) | 1.9 | deep or fast water, below a road crossing | 41.4043, -75.4128 |
+| 5 | 9 | Ariel Creek | 0.9 | below a road crossing | 41.4546, -75.3829 |
+| 6 | 8 | Purdy Creek | 3.7 | deep or fast water, below a road crossing | 41.4381, -75.2780 |
+| 7 | 7 | (unnamed) | 1.9 | deep or fast water, overpowered banks | 41.3805, -75.2414 |
+| 8 | 7 | Middle Creek | 1.5 | deep or fast water, overpowered banks, below a road crossing | 41.4833, -75.3960 |
+| 9 | 6 | Lackawaxen River | 0.8 | overpowered banks, below a road crossing | 41.4874, -75.1872 |
+| 10 | 6 | (unnamed) | 1.2 | deep or fast water, overpowered banks | 41.3672, -75.3278 |
+
+![Exposure counts](docs/figures/23_exposure_counts.png)
+
+### Roads
+
+Roads are checked every 10 m (33 ft), and every place a road
+crosses a stream line is found: **1,044 crossings**. Another 92 places where a
+road meets the stream line at under 30° are dropped, because the road most
+likely runs beside the stream. PennDOT has data for 320 of the 1,044 crossings
+(199 culverts, 121 bridges). The other 724 are township, private and forest
+road crossings (705 pipes or fords, 19 small bridges) that no public dataset
+describes.
+
+**Crossings with no pipe data.** These get the depth over the road typical of
+PennDOT's pipes with the same catchment size (Stage 6, median by size band).
+Interstates and main highways are not estimated this way. **This is an
+estimate, shown in grey in the figures and flagged in the files. All crossings
+in a size band move together, so it is a scenario ("if township pipes are like
+state pipes"), not a finding about any one crossing.**
+
+| Catchment | 100-year: typical depth over the road at PennDOT pipes | 500-year |
+|---|---|---|
+| under 50 acres | 0.5 ft | 0.7 ft |
+| 50 to 200 acres | 0.9 ft | 1.2 ft |
+| 200 to 1,000 acres | 1.6 ft | 2.0 ft |
+| over 1,000 acres | 1.8 ft | 2.3 ft |
+
+**When is a road closed?** When the flood along it reaches hazard H2 (unsafe
+for small cars). At a crossing, water pours over the road at about two thirds
+of its depth upstream and runs at critical speed, which reaches H2 at about 1 ft
+over the road. The National Weather Service warns that 6 inches of moving water
+can stall a car, so this is a lenient test. Bridges are never counted as closed:
+the 10 m terrain cannot see the deck (Stage 6).
+
+| | 100-year | 500-year |
+|---|---|---|
+| Miles of road under water (away from crossings) | 16.3 | 24.7 |
+| ...of which too deep or fast to drive (H2 and up) | 11.3 | 19.3 |
+| Miles within 50 ft of a bank the flood overpowers | 4.8 | 5.0 |
+| ...with over 480 W/m² (road fills lost in Colorado) | 1.4 | 1.8 |
+| PennDOT culvert crossings closed | 51 | 82 |
+| Crossings with no pipe data closed (estimated) | 156 | 483 |
+| PennDOT bridges where a powerful flood is squeezed (washout index 100+) | 24 | 34 |
+
+### Who is cut off
+
+The roads are treated as a network, joined at their junctions. Every closed
+stretch is taken out, and each building is linked to the nearest road within
+650 ft.
+
+| | 100-year | 500-year |
+|---|---|---|
+| Buildings whose own road closes | 843 to 1,158 | 1,313 to 2,605 |
+| Buildings with no open road out of the study area | 1,287 to 6,760 | 7,598 to 17,515 |
+| Road stretches that on their own would cut someone off | 323 | 613 |
+| Buildings that one such closure would cut off | 1,770 | 3,587 |
+
+The lower number uses only the firmer closures (flooded roads and PennDOT
+pipes); the higher one adds the estimated township and private crossings.
+**The middle row is very sensitive to those estimates.** In a region-wide
+500-year storm, the road network breaks into pieces with no way out of the
+area, but which pieces depends on crossings no one has measured. Read it as:
+in a storm this size, outside help may not reach large parts of the area by
+road for some hours.
+
+**Single points of failure** are the most useful roads result. These are
+stretches that on their own leave people with no road out. Most are the one
+entrance to a lake community, crossing a stream on a private or township road:
+
+| # | Road | Buildings with no road out if only this stretch closes | Closes in | What closes it | Location (lat, lon) |
+|---|---|---|---|---|---|
+| 1 | Lakeland Drive | 219 | 500-yr only | stream crossing with no pipe data, 63 acres: estimated 1.2 ft over the road | 41.3920, -75.2920 |
+| 2 | View Drive | 154 | 100-yr and up | stream crossing with no pipe data, 1,242 acres (Wilson Creek): estimated 1.8 ft over the road | 41.2910, -75.2390 |
+| 3 | Lakeland Drive | 115 | 500-yr only | stream crossing with no pipe data, 188 acres: estimated 1.2 ft over the road | 41.3854, -75.2876 |
+| 4 | (residential road, unnamed) | 79 | 100-yr and up | stream crossing with no pipe data, 752 acres: estimated 1.6 ft over the road | 41.4230, -75.3579 |
+| 5 | (service road, unnamed) | 75 | 100-yr and up | stream crossing with no pipe data, 1,013 acres: estimated 1.8 ft over the road | 41.4270, -75.2599 |
+| 6 | Indian Drive | 70 | 500-yr only | stream crossing with no pipe data, 68 acres: estimated 1.2 ft over the road | 41.3927, -75.2907 |
+| 7 | South Fairway Drive | 59 | 500-yr only | stream crossing with no pipe data, 99 acres: estimated 1.2 ft over the road | 41.4539, -75.3251 |
+| 8 | (residential road, unnamed) | 58 | 100-yr and up | stream crossing with no pipe data, 1,585 acres: estimated 1.8 ft over the road | 41.4430, -75.3024 |
+| 9 | Tauschman Road | 57 | 500-yr only | stream crossing with no pipe data, 166 acres: estimated 1.2 ft over the road | 41.3288, -75.2006 |
+| 10 | Boulder Road | 52 | 500-yr only | stream crossing with no pipe data, 69 acres: estimated 1.2 ft over the road | 41.4493, -75.3386 |
+
+Every one of the top ten rests on an estimated crossing. **The cheapest useful
+next step is to find out what is under these ten roads.** A pipe much larger
+than typical clears the concern; a small pipe or a ford makes it real. Among
+the firmer closures, the largest is Comanche Circle (47 buildings; the road
+itself is under 2 ft of fast water in a 100-year storm, 41.3929, -75.2884),
+then Waynewood Road (39, 500-year) and West Shore Drive (38, 500-year).
+
+![Road closures](docs/figures/24_road_closures.png)
+
+### Read these numbers with care
+
+- **The flows are uncalibrated and probably high** for small streams, and this
+  stage inherits them twice: in the water level and in the speed.
+- **10 m terrain.** Heights above the stream are good to a foot or two at
+  best, so the edge of the flood is uncertain by tens of feet on a gentle
+  slope. Road fills are smoothed (Stage 6). Where a stream line runs right
+  along a road, often the roadside ditch, the terrain cannot tell road from
+  channel. Those 10.7 miles of road are not judged.
+- **Heights are measured on the real ground.** Routing water across the
+  terrain fills in the dip behind every road fill, as though the road were a
+  dam. Measured on that surface, long stretches of embankment (I-84 among
+  them) would sit at stream level. Stage 7 measures from the unfilled ground
+  instead. Water ponding behind a fill is Stage 6's subject.
+- **Speeds are an estimate for the valley floor** (Manning with the reach's
+  slope). Water speeds up between buildings and slows behind them; that is not
+  modelled.
+- **Overture's building outlines** come from aerial-photo tracing and
+  OpenStreetMap. A few buildings are missing or merged, and what a building is
+  used for is rarely known. Some of the 22,136 are barns or garages.
+- **"Cut off" assumes every closed road stays closed** and every open one is
+  usable. It ignores debris, washed-out approaches to bridges, and the fact that
+  most of these floods pass in hours (Stage 4).
+- **Township and private crossings are guesses by size band** (above). Finding
+  out what is there is the cheapest way to firm up the road results.
+
+Results: `building_risk.csv` (every building reached, near the flood, or cut
+off: depth, speed, hazard class, bank power, washout class and index, the
+reason, and whether its road closes or it is cut off), `road_risk.csv` (every
+road stretch between junctions that floods, sits at an overpowered bank or
+closes: miles flooded, depth, hazard, bank power, washout index, closed, and
+how many buildings it alone would cut off), `road_crossings.csv` (every
+road/stream crossing: structure, catchment, peak flow, stream power, depth over
+the road and whether it is estimated, washout index, closed), `hot_spots.csv`,
+`exposure_summary.json`.
+
 ## Where the data comes from
 
 All sources are public and need no account.
-Most are US government works in the public domain. Three carry conditions, which this
+Most are US government works in the public domain. Four carry conditions, which this
 non-commercial project meets; see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for every
 source's terms.
 
@@ -779,6 +1033,9 @@ source's terms.
   J. Geophys. Res. 108(D14), 4407. Index computed by NOAA Physical Sciences Laboratory, Boulder,
   Colorado (https://psl.noaa.gov). For non-commercial use only.
 - Culverts and bridges: Pennsylvania Department of Transportation (PennDOT) open data.
+- Buildings and roads (Stage 7): © OpenStreetMap contributors, Overture Maps Foundation.
+  OpenStreetMap data is licensed under the Open Database License (ODbL); some building outlines
+  come from Microsoft and Google via Overture. Overture release in `floodrisk/config.py`.
 
 Each figure in `docs/figures/` carries a strip along the bottom crediting the sources it draws on
 (`floodrisk/credits.py`).
@@ -812,6 +1069,8 @@ or so of daily flows as provisional; rerunning `scripts/17_fetch_enso.py` fetche
 | How much a culvert carries | US Federal Highway Administration, HDS-5 (2012) | `floodrisk/structures.py` |
 | Pipe size, length, depth below the road | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
 | Bridge inspection ratings (waterway adequacy, scour, channel) | PennDOT open data (National Bridge Inventory items 61, 71, 113) | `data/processed/bridges_*.geojson` |
+| Building outlines and all roads, with junctions | Overture Maps Foundation, release 2026-11-18.0 (OpenStreetMap, Microsoft and Google buildings; ODbL / CDLA-Permissive) | `data/raw/overture_*.parquet` (re-downloaded) |
+| Flood hazard to people, vehicles and buildings | Australian Institute for Disaster Resilience (2017), Guideline 7-3 "Flood Hazard" | `floodrisk/exposure.py` |
 
 ## How to run it
 
@@ -838,14 +1097,17 @@ python scripts/18_enso_analysis.py
 python scripts/19_enso_figures.py
 python scripts/20_structures.py
 python scripts/21_stage6_figures.py
-python scripts/22_add_figure_credits.py  # checks every figure carries its data credits
+python scripts/22_fetch_buildings_roads.py
+python scripts/23_roads_houses.py      # needs data/raw/dem_utm.tif (steps 2 and 5)
+python scripts/24_stage7_figures.py
+python scripts/25_add_figure_credits.py  # checks every figure carries its data credits
 ```
 
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), data credits printed under each figure (`credits.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), flood depth, speed and hazard at buildings and roads (`exposure.py`), data credits printed under each figure (`credits.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce, each with its data credits |
@@ -863,9 +1125,11 @@ python scripts/22_add_figure_credits.py  # checks every figure carries its data 
 - Culvert height (pipe diameter) and length are recorded for nearly all 2,524 pipes, but PennDOT's erosion rating is filled in for only 423 of them.
 - The two long-record rain gauges stopped in 2000 and 2017, so recent years rely on NOAA's design-storm statistics rather than local readings.
 - Daily rain totals hide short, intense bursts, which are what drive flash floods. Short-duration intensity comes from NOAA Atlas 14.
+- No public dataset describes township and private road culverts. Stage 7 estimates them from state-road pipes of the same catchment size.
 
 ## License
 
 Code (`floodrisk/`, `scripts/`): MIT. This project's own results and figures: CC BY-NC 4.0.
 Third-party data keeps its providers' terms; one source (the HadISST Niño 3.4 series) is
-**non-commercial only**. Details in [LICENSE](LICENSE) and [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+**non-commercial only**. The Stage 7 building and road files are built from OpenStreetMap data
+and are under the **ODbL** instead. Details in [LICENSE](LICENSE) and [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).

@@ -1,7 +1,8 @@
 """Data credits printed under every figure.
 
 Some sources require a credit wherever their data is shown: ESA WorldCover (CC BY 4.0),
-HadISST1 (UK Crown copyright, Non-Commercial Government Licence) and PennDOT. The others are
+HadISST1 (UK Crown copyright, Non-Commercial Government Licence), PennDOT and
+OpenStreetMap via Overture Maps (ODbL). The others are
 US government works in the public domain and are credited as good practice.
 Full terms: docs/DATA_SOURCES.md.
 
@@ -28,6 +29,8 @@ SOURCES = {
                 "Non-Commercial Government Licence (metoffice.gov.uk/hadobs); index computed by "
                 "NOAA PSL. Non-commercial use only."),
     "penndot": "Culverts and bridges: PennDOT open data.",
+    "overture": ("Buildings and roads: © OpenStreetMap contributors (ODbL), Overture Maps "
+                 "Foundation; some building outlines from Microsoft and Google."),
 }
 
 # Everything from Stage 3 on rests on runoff worked out from soils and land cover.
@@ -56,6 +59,9 @@ FIGURE_SOURCES = {
     "19_crossing_map.png": ["penndot"] + _RUNOFF,
     "20_culvert_capacity.png": ["penndot"] + _RUNOFF,
     "21_bridge_check.png": ["penndot"] + _RUNOFF,
+    "22_building_risk_map.png": ["overture", "penndot"] + _RUNOFF,
+    "23_exposure_counts.png": ["overture", "penndot"] + _RUNOFF,
+    "24_road_closures.png": ["overture", "penndot"] + _RUNOFF,
 }
 
 _KEY = "Data-Credit"   # PNG text field marking a figure that already carries its credit strip

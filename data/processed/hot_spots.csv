@@ -1,0 +1,29 @@
+buildings,lon,lat,severe,median_depth_ft,max_index,stream,reasons
+13,-75.3199,41.3055,0,5.3,99.0,Wallenpaupack Creek,deep or fast water
+12,-75.1817,41.4825,0,1.7,555.0,(unnamed),"deep or fast water, overpowered banks, below a road crossing"
+9,-75.3186,41.3107,0,2.3,45.0,Wallenpaupack Creek,"deep or fast water, below a road crossing"
+9,-75.4128,41.4043,0,1.9,40.0,(unnamed),"deep or fast water, below a road crossing"
+9,-75.3829,41.4546,0,0.9,25.0,Ariel Creek,below a road crossing
+8,-75.278,41.4381,0,3.7,53.0,Purdy Creek,"deep or fast water, below a road crossing"
+7,-75.2414,41.3805,0,1.9,288.0,(unnamed),"deep or fast water, overpowered banks"
+7,-75.396,41.4833,0,1.5,124.0,Middle Creek,"deep or fast water, overpowered banks, below a road crossing"
+6,-75.1872,41.4874,0,0.8,130.0,Lackawaxen River,"overpowered banks, below a road crossing"
+6,-75.3278,41.3672,0,1.25,109.0,(unnamed),"deep or fast water, overpowered banks"
+5,-75.2696,41.3604,0,1.8,424.0,(unnamed),"deep or fast water, overpowered banks"
+5,-75.2414,41.4287,0,0.0,196.0,Swan Creek,overpowered banks
+5,-75.358,41.423,0,0.0,86.0,(unnamed),"deep or fast water, overpowered banks"
+5,-75.3072,41.361,0,2.4,82.0,(unnamed),"deep or fast water, overpowered banks"
+5,-75.3365,41.4576,0,1.6,74.0,(unnamed),overpowered banks
+4,-75.3033,41.3149,0,1.75,185.0,(unnamed),"deep or fast water, overpowered banks"
+4,-75.3762,41.3518,0,1.2,136.0,(unnamed),"deep or fast water, overpowered banks"
+4,-75.3306,41.456,0,2.1,96.0,(unnamed),"deep or fast water, overpowered banks"
+4,-75.1499,41.3739,0,1.1,26.0,Blooming Grove Creek,below a road crossing
+3,-75.2265,41.413,0,2.6,429.0,(unnamed),"deep or fast water, overpowered banks"
+3,-75.2903,41.3929,0,0.0,329.0,(unnamed),"deep or fast water, overpowered banks"
+3,-75.39,41.4379,0,1.4,281.0,(unnamed),"overpowered banks, below a road crossing"
+3,-75.1801,41.4653,0,2.7,204.0,(unnamed),"deep or fast water, overpowered banks, below a road crossing"
+3,-75.3275,41.2986,1,7.3,137.0,Wallenpaupack Creek,deep or fast water
+3,-75.3132,41.3212,2,16.5,128.0,Wallenpaupack Creek,deep or fast water
+3,-75.2135,41.4151,0,0.5,89.0,(unnamed),"overpowered banks, below a road crossing"
+3,-75.3918,41.3258,0,4.1,89.0,(unnamed),"deep or fast water, overpowered banks"
+3,-75.326,41.4125,0,2.8,57.0,(unnamed),"deep or fast water, below a road crossing"
