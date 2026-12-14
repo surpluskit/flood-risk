@@ -151,6 +151,7 @@ for cells in branches:
             xy=pxy, length_m=round(length), drop_m=round(drop, 2),
             slope=max(drop, 0) / length if length else 0,
             area_km2=float(area_km2[pr[-1], pc[-1]]),
+            cell=int(pr[-1] * ncol + pc[-1]),              # grid cell at the downstream end
             in_lake=bool(lake_mask[pr, pc].mean() > 0.5),
             area_is_minimum=bool(touches_edge[pr[-1], pc[-1]]),
             name=name_list[k] if d <= 75 else "",
@@ -210,7 +211,7 @@ for f, r, c in zip(cul, cr, cc):
         opening = (np.pi * (dia / 24) ** 2) if wid == dia else dia * wid / 144
     a = float(area_km2[sr, sc])
     rows_out.append(dict(
-        pipe_id=p.get("PIPE_ID"), route=p.get("ST_RT_NO"), lon=round(f["geometry"]["coordinates"][0], 6),
+        cell=int(idx), pipe_id=p.get("PIPE_ID"), route=p.get("ST_RT_NO"), lon=round(f["geometry"]["coordinates"][0], 6),
         lat=round(f["geometry"]["coordinates"][1], 6), height_in=dia, width_in=wid,
         length_ft=p.get("LENGTH_FEET"), opening_sqft=round(opening, 2) if opening else None,
         area_km2=round(a, 4), area_acres=round(a * 247.105, 1),

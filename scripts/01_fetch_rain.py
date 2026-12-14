@@ -53,16 +53,20 @@ url = "https://hdsc.nws.noaa.gov/cgi-bin/new/cgi_readH5.py"
 text = requests.get(url, params={"lat": lat, "lon": lon, "type": "pf", "data": "depth",
                                  "units": "english", "series": "pds"}, timeout=120).text
 # The server replies with text like:  quantiles = [['0.300', ...], ...];
-table = ast.literal_eval(re.search(r"quantiles = (\[\[.*?\]\]);", text, re.S).group(1))
+# plus "upper" and "lower": NOAA's 90% confidence range around each estimate.
 durations = ["5-min", "10-min", "15-min", "30-min", "60-min", "2-hr", "3-hr", "6-hr",
              "12-hr", "24-hr", "2-day", "3-day", "4-day", "7-day", "10-day", "20-day",
              "30-day", "45-day", "60-day"]
 hours = [5/60, 10/60, 15/60, 0.5, 1, 2, 3, 6, 12, 24, 48, 72, 96, 168, 240, 480, 720, 1080, 1440]
 return_periods = [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000]   # years
-atlas = pd.DataFrame(table, columns=[f"{y}yr" for y in return_periods]).astype(float)
-atlas.insert(0, "hours", hours)
-atlas.insert(0, "duration", durations)
-atlas.to_csv(OUT / "atlas14_tafton.csv", index=False)
+for key, filename in (("quantiles", "atlas14_tafton.csv"), ("upper", "atlas14_tafton_upper.csv"),
+                      ("lower", "atlas14_tafton_lower.csv")):
+    table = ast.literal_eval(re.search(key + r" = (\[\[.*?\]\]);", text, re.S).group(1))
+    atlas = pd.DataFrame(table, columns=[f"{y}yr" for y in return_periods]).astype(float)
+    atlas.insert(0, "hours", hours)
+    atlas.insert(0, "duration", durations)
+    atlas.to_csv(OUT / filename, index=False)
+atlas = pd.read_csv(OUT / "atlas14_tafton.csv")
 row = atlas[atlas.duration == "24-hr"].iloc[0]
 print(f"  24-hour storm depths (inches): 2-yr {row['2yr']}, 10-yr {row['10yr']}, "
       f"100-yr {row['100yr']}, 500-yr {row['500yr']}")

@@ -31,7 +31,7 @@ that a local planning group can run for any populated area in the US.
 
 - [x] **Stage 1: Data.** Rain history, design storms, terrain, streams, culverts, bridges, gauges
 - [x] **Stage 2: Catchments.** Which land drains to each stream and culvert; first energy ranking
-- [ ] **Stage 3: Runoff and peak flow.** How much of a 100/500-year storm runs off (soil and land cover), and the peak flow in every reach
+- [x] **Stage 3: Runoff and peak flow.** How much of a 100/500-year storm runs off (soil and land cover), and the peak flow in every reach
 - [ ] **Stage 4: Volumes downstream.** Flood volumes added up along the network and into lakes; timing of the flood wave; rise in lake level
 - [ ] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist
 - [ ] **Stage 6: Structures.** Flow vs. culvert and bridge capacity; where roads are overtopped and embankments cut
@@ -112,6 +112,55 @@ Each of the 2,524 PennDOT pipes now has a catchment area and local slope
 (`data/processed/culvert_catchments.csv`). 424 of them sit on a real
 channel (25+ acres draining to them); the rest are roadside cross-drains.
 
+## Stage 3 results
+
+Stage 3 turns storm rainfall into water in the channels, using the US Soil
+Conservation Service methods (explained line by line in `floodrisk/runoff.py`):
+
+1. **Curve Number**: every 10 m cell gets a 0-100 runoff score from its soil
+   group and land cover (`floodrisk/curve_numbers.py`).
+2. **Runoff depth**: `Q = (P - 0.2S)^2 / (P + 0.8S)`, where `P` is rainfall and
+   `S = 1000/CN - 10` is what the ground can soak up.
+3. **Time of concentration**: how long water takes to arrive from the far end
+   of the catchment (NRCS lag equation).
+4. **Peak flow**: TR-55 graphical method, for a 24-hour storm with its most
+   intense burst in the middle.
+
+The catchment is 86% forest, but 95% of its soils are slow-draining (groups C
+and D), so a large storm runs off far more than the forest cover suggests.
+
+### How much of the rain runs off
+![Runoff share map](docs/figures/06_runoff_share_map.png)
+
+### Peak flow of the named streams
+![Peak flows](docs/figures/07_peak_flows.png)
+
+### Volume flowing into Lake Wallenpaupack
+
+The lake's catchment is 226.3 square miles; its surface is about 5,457 acres.
+Ranges in brackets come from NOAA's 90% confidence range for the rainfall.
+
+| Storm | Rain in 24 hours | Runoff reaching the lake | Volume into the lake (acre-feet) | Lake rise if the dam released nothing |
+|---|---|---|---|---|
+| 10-year | 4.1 in (3.66-4.62) | 1.76 in | 21,195 (17,517-25,718) | 3.9 ft (3.2-4.7) |
+| 100-year | 6.9 in (5.99-7.69) | 3.9 in | 47,043 (38,302-54,808) | 8.6 ft (7.0-10.0) |
+| 500-year | 10.0 in (8.48-11.1) | 6.48 in | 78,167 (62,702-89,533) | 14.3 ft (11.5-16.4) |
+
+The last column is a yardstick, not a forecast: the lake is a managed
+hydroelectric reservoir and the operator would release water. It also ignores
+the hours the flood wave takes to arrive. Stage 4 adds that timing.
+
+### Read these numbers with care
+
+- **They are uncalibrated.** Nothing has been tuned against measured floods yet (Stage 8). Peak flows for the small streams look high to me for a "100-year flood"; treat them as an upper-side estimate until checked.
+- **A 100-year storm is not a 100-year flood.** Flood size also depends on how wet the ground already is.
+- **Soil assumption matters.** Many soils here are rated "C/D" (C if drained, D if not). The model takes D, the cautious choice, which raises runoff.
+- **Peaks are not given for basins that respond slower than 10 hours** (the main creek below the lake): the method is not valid there. Those need Stage 4's flood routing.
+- **Whiskers show rainfall uncertainty only**, not uncertainty in soils, land cover, or the method.
+
+Results: `data/processed/reach_flows.csv` (every reach), `culvert_flows.csv` (every culvert),
+`named_stream_peaks.csv`, `lake_inflow_summary.json`.
+
 ## Where the data comes from
 
 All sources are public and need no account.
@@ -125,6 +174,8 @@ All sources are public and need no account.
 | Culverts and pipes | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
 | Bridges | PennDOT open data | `data/processed/bridges_*.geojson` |
 | Stream gauges | USGS Water Services | `data/processed/stream_gauges.csv` |
+| Soil types | USDA soil survey (SSURGO) | `data/processed/soil_mapunits.csv`, `data/raw/soil_group.tif` |
+| Land cover (10 m) | ESA WorldCover 2021 (global) | `data/raw/land_cover.tif` |
 | Stream reaches and ranking | Calculated in Stage 2 | `data/processed/stream_reaches.geojson`, `reach_ranking.csv` |
 | Culvert catchments | Calculated in Stage 2 | `data/processed/culvert_catchments.csv` |
 
@@ -138,13 +189,16 @@ python scripts/03_fetch_features.py
 python scripts/04_make_figures.py
 python scripts/05_catchments.py
 python scripts/06_stage2_figures.py
+python scripts/07_fetch_soil_landcover.py
+python scripts/08_runoff_peakflow.py
+python scripts/09_stage3_figures.py
 ```
 
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce |

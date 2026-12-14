@@ -107,3 +107,23 @@ def trace_branches(down, is_stream, ncol):
         if len(path) > 1:
             branches.append(np.array(path))
     return branches
+
+
+@njit(cache=True)
+def longest_path(down, step, order):
+    """For every cell, the length (m) of the longest flow path arriving from upstream."""
+    length = np.zeros(down.size)
+    for i in order:
+        j = down[i]
+        if j != i and length[i] + step[i] > length[j]:
+            length[j] = length[i] + step[i]
+    return length
+
+
+def route(dem, cell):
+    """Do all the terrain routing in one go. Returns a small bundle of grids:
+    filled elevations, downstream pointers, step lengths, processing order."""
+    z = fill_dips(dem.astype("float64"), 1e-5)
+    down, step = flow_pointers(z, float(cell))
+    order = np.argsort(-z, axis=None, kind="stable")
+    return z, down, step, order
