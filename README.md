@@ -36,7 +36,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist; how El Niño and La Niña years (regular and super) change it
 - [x] **Stage 6: Structures.** Flow vs. culvert capacity and where roads are overtopped; bridges ranked for a closer look (flood width and power at the opening, checked against PennDOT ratings). Bridge capacity itself is not computed
 - [x] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
-- [ ] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges
+- [x] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges. Result: flows too high, 1.5x on large streams, 3-4x on small ones; earlier results are upper-end estimates
 - [ ] **Stage 9: Planner's map and report.** An interactive map and a plain-English summary
 - [ ] **Stage 10: Any locale.** Run the same steps for another area from a single settings file, using national datasets only
 
@@ -152,7 +152,7 @@ the hours the flood wave takes to arrive. Stage 4 (below) adds that timing.
 
 ### Read these numbers with care
 
-- **They are uncalibrated.** Nothing has been tuned against measured floods yet (Stage 8). Peak flows for the small streams look high to me for a "100-year flood"; treat them as an upper-side estimate until checked.
+- **They are uncalibrated, and Stage 8 found them high:** about 1.5 times the gauges' 100-year floods on large streams and 3-4 times on small ones. Treat them as upper-end estimates.
 - **A 100-year storm is not a 100-year flood.** Flood size also depends on how wet the ground already is.
 - **Soil assumption matters.** Many soils here are rated "C/D" (C if drained, D if not). The model takes D, the cautious choice, which raises runoff.
 - **Peaks are not given for basins that respond slower than 10 hours** (the main creek below the lake): the method is not valid there. Those need Stage 4's flood routing.
@@ -271,7 +271,7 @@ What this says:
 
 ### Read these numbers with care
 
-- **Still uncalibrated.** Nothing has been tuned against measured floods (Stage 8). Peak flows remain on the high side: the routed 100-year peaks are within about 25% of Stage 3's, and Stage 3's already looked high.
+- **Still uncalibrated, and high.** The routed 100-year peaks are within about 25% of Stage 3's. Stage 8 found them about 1.5 times the gauges on large streams and 3-4 times on small ones.
 - **A storm placement is a "what if", not a forecast.** The model says what happens if a storm of that size sits there. It does not say how likely that position is, and it does not model storms that move.
 - **The storm sizes are my assumptions**, chosen as typical: a cell whose rain halves 5 km from its centre, a cluster that halves at 12 km. They are settings, and worth checking against local radar records.
 - **Ponds and small lakes are simplified.** Each starts full and spills over an outlet assumed to be as wide as the stream below it. Real dams and outlets differ, so individual pond results (`lakes_routed.csv`) are rough; a few small ponds show unrealistic rises.
@@ -380,8 +380,8 @@ mostly hold.
 - **They inherit Stage 3-4's peak flows**, which are uncalibrated and look high
   for the small streams. Almost every reach overtops its banks even in a
   10-year flood, which suggests either that the peaks are high or that the
-  standard channel-size formula makes channels too small here. Stage 8 will
-  check the flows against measured floods.
+  standard channel-size formula makes channels too small here. Stage 8 found
+  the peaks high: 1.5 times the gauges on large streams, 3-4 times on small ones.
 - **The ranking means more than the totals.** The force ratios say that 80% of
   banks are overpowered in a 100-year flood. That is plausible for long
   floods in till country, but the permissible-force values are for clean,
@@ -610,9 +610,9 @@ and if not, how deep does it run over the road? The method is in
    Service warns that 6 inches of moving water can stall and push a car and
    1 foot can float many.
 
-> **Note on these results:** the flows behind them are uncalibrated. They have
-> not yet been checked against measured floods (Stage 8) and are probably high
-> for small streams. Read the depths and capacity shares as a ranking of
+> **Note on these results:** the flows behind them are uncalibrated. Checked
+> against measured floods (Stage 8), they are high: about 1.5 times the gauges on
+> large streams and 3-4 times on small ones. Read the depths and capacity shares as a ranking of
 > crossings, not as predictions. The same note is in `structures_summary.json`
 > and on the figures.
 
@@ -983,8 +983,8 @@ then Waynewood Road (39, 500-year) and West Shore Drive (38, 500-year).
 
 ### Read these numbers with care
 
-- **The flows are uncalibrated and probably high** for small streams, and this
-  stage inherits them twice: in the water level and in the speed.
+- **The flows are uncalibrated and high** (Stage 8: 3-4 times the gauges on small
+  streams), and this stage inherits them twice: in the water level and in the speed.
 - **10 m terrain.** Heights above the stream are good to a foot or two at
   best, so the edge of the flood is uncertain by tens of feet on a gentle
   slope. Road fills are smoothed (Stage 6). Where a stream line runs right
@@ -1016,6 +1016,128 @@ how many buildings it alone would cut off), `road_crossings.csv` (every
 road/stream crossing: structure, catchment, peak flow, stream power, depth over
 the road and whether it is estimated, washout index, closed), `hot_spots.csv`,
 `exposure_summary.json`.
+
+## Stage 8 results
+
+Stages 3 to 7 all rest on flows that had never been checked against a real flood.
+Stage 8 checks them, four ways (method in `floodrisk/history.py`, steps 26-28):
+
+1. **Mill Brook, flood by flood.** Mill Brook near Paupack (4.84 sq mi) is the only
+   gauge with a flood record whose whole catchment is in the model. USGS measured its
+   biggest flood each year from 1960 to 1980, and a NOAA rain gauge stood 1 km away.
+2. **Flood frequency at every gauge nearby.** 17 USGS gauges in and around the area
+   have flood records. 12 have 15 or more years of **natural** flow (years when a
+   flood-control dam held the water back are left out, using USGS's own codes). For
+   each, the 10-, 100- and 500-year floods come from its own record, by the method US
+   agencies use (log-Pearson type III, Bulletin 17B). A line through them gives the
+   typical flood for any catchment size from 4.8 to 290 sq mi.
+3. **The three historic floods** (1955, 2004, 2006): how rare the rain was, how rare
+   the flood was at each gauge, and the model rerun with the rain that actually fell.
+4. **How much water ran off** in those floods, from the gauges' daily flows, against
+   the model's runoff for the same rain.
+
+### The answer: the model's floods are too big, most of all on small streams
+
+![Flood frequency check](docs/figures/25_flood_frequency_check.png)
+
+| Catchment | Stream reaches | Model's 100-year flood vs. the gauges' line (median) | 10-year | 500-year |
+|---|---|---|---|---|
+| 30-300 sq mi | 95 | **1.5x** | 1.3x | 1.6x |
+| 4.8-30 sq mi | 252 | **1.9x** | 1.4x | 2.3x |
+| 1-4.8 sq mi | 448 | **2.8x** | 2.1x | 3.4x |
+| 0.1-1 sq mi | 1,766 | **4.2x** | 3.0x | 5.4x |
+
+The line through the gauges has a typical scatter of 1.4x either way. No gauge here
+drains under 4.8 sq mi, so the last two rows compare with the line extended
+downwards: a fair guide, not a measurement.
+
+- **Large streams** (30 sq mi and up) come out about 1.5 times the gauges: high,
+  but near the edge of the gauges' own scatter.
+- **Small streams are far too high.** At Mill Brook the model's 10-, 100- and 500-year
+  floods are **1,955, 4,562 and 7,418 cfs**. In 21 years the brook never passed
+  **553 cfs**; its own record puts the 100-year flood at **600 cfs** (90% range 410-790).
+  Mill Brook is low even for this area (the line says about 1,190 cfs, and its record
+  holds no big storm: the wettest, in July 1969, was about a 4-year rain), but the
+  model is still nearly **4 times** the line there.
+
+### The three historic floods
+
+![Historic floods](docs/figures/26_historic_floods.png)
+
+| Flood | Rain on the modelled area (rain gauges within 30 km) | How rare the rain was (NOAA Atlas 14) | How rare the flood was at the natural gauges |
+|---|---|---|---|
+| **1955**, Hurricane Diane, a week after Connie | 9.8 in in 2 days (7 gauges) | about a 300-year storm | 23 to 86 years (Middle Creek 86, Lackawaxen at Hawley 77, Tenmile 64) |
+| **2004**, Ivan, nine days after Frances | 6.6 in in 3 days (2 gauges) | about 40-year (the wettest day about 100-year) | Dyberry Creek above its reservoir 82 years; most others 3-8 |
+| **2006**, five days of rain on a stalled front | 7.0 in in 6 days (3 gauges) | about 20-year (wettest day 4-year) | West Branch Lackawaxen near Aldenville 85 years; Mill Creek 11 |
+
+Two lessons:
+
+- **A rare storm does not make an equally rare flood.** Diane's rain was about a
+  300-year storm here; at the gauges it made 23- to 86-year floods. The model, like most
+  design methods, assumes a 100-year storm makes a 100-year flood.
+- **Rerun with the rain that fell, the model is again too high.** In 1955 the part of
+  Middle Creek inside the model (42 of its 78 sq mi) gives 12,500 cfs, as much as the
+  gauge measured for the whole creek (12,000). Per square mile the model's streams of
+  40-80 sq mi ran at 400-700 cfs per sq mi; the gauges at 100-180. Flood-control dams
+  built around 1960 (Prompton, Dyberry and others) held back most 2004 and 2006 peaks
+  north of the area, so those floods test the model less.
+
+### Where the extra water comes from
+
+![Runoff check](docs/figures/27_runoff_check.png)
+
+- **The volume is a little high.** Over the 8 natural gauge floods with daily flows,
+  **53%** of the rain ran off (median); the model's soils and land cover give **69%**
+  for the same rain, about **1.3 times** too much. Choosing the wetter soil class (D,
+  Stage 3) is the likely cause.
+- **The peaks on small streams are far too sharp.** That 1.3x cannot explain 3-6x. At
+  Mill Brook, halving the runoff AND making the catchment respond twice as slowly still
+  leaves the model 2.3 times the brook's own record (1.4-1.6 times the regional line)
+  (`millbrook_sensitivity.csv`). The design storm adds to it: it drops NOAA's most
+  intense 5 minutes on every square mile at once.
+- **Mill Brook flood by flood:** its two rain floods in the record (July 1969, 5.2 in;
+  June 1972, 3.6 in, Agnes) were overstated **7x and 5x**. Most of its other yearly
+  floods came in winter and spring with snowmelt, which the model does not include, so
+  there the model is often far too low. In August 1973 the brook ran 553 cfs while the
+  rain gauge 1 km away caught only half an inch: a thunderstorm can miss a rain gauge.
+
+### What this means for Stages 3 to 7
+
+**Stage 8 changes no earlier result.** Read them in this light:
+
+- Flows, depths, stream power, overtopped roads and buildings at risk are **upper-end
+  estimates**, closest to right on the large streams and furthest off on small ones.
+- **The ranking holds better than the numbers.** The model overstates every small
+  stream in much the same way, so the steepest, most powerful places still come first.
+- The **lake rise** (Stage 4) rests on volume, which is only about 1.3 times too high.
+
+The next step is a decision: calibrate the model (tune its runoff and response time
+until it matches the gauges' line and the historic volumes, then rerun Stages 4-7), or
+go on to Stage 9 with today's numbers marked as upper-end estimates.
+
+### Read these numbers with care
+
+- **Few, short records.** 12 gauges qualify. Mill Brook has 20 natural years, and its
+  100-year flood is uncertain by a third either way. The 500-year floods are stretched
+  far beyond every record here.
+- **No gauge drains under 4.8 sq mi**, the size of most stream reaches in the model.
+- **Gauges mostly lie north of the modelled area**, on similar glaciated plateau, but
+  their rain differed. Where more ran off than the nearby rain gauges caught (the 2006
+  floods), the rain was clearly missed, and those floods are left out of the volume check.
+- **The skew** of the flood curves is blended with a regional skew of +0.38 worked out
+  from the 6 long records here, not USGS's own regional value for Pennsylvania.
+- **Daily rain only.** Historic rain is spread through each day with the design storm's
+  shape. Real bursts differ, and that matters most on small streams.
+- **The model starts every storm on ground of average wetness.** Diane fell a week
+  after Connie, so the real ground was wetter than modelled: that makes the model's
+  high 1955 result more telling, not less.
+
+Results: `flood_frequency.csv` (every gauge: years used, 2- to 500-year floods with 90%
+ranges, largest flood), `regional_flood_curve.csv`, `model_vs_regional.csv`,
+`millbrook_floods.csv`, `millbrook_sensitivity.csv`, `historic_floods.csv` (every gauge
+in every historic flood: peak, return period, rain, runoff measured and modelled),
+`historic_rain.csv`, `history_summary.json`. Downloads: `history_gauges.csv`,
+`history_peaks.csv`, `history_daily_flow.csv`, `history_rain_stations.csv`, `history_rain.csv`.
 
 ## Where the data comes from
 
@@ -1070,6 +1192,9 @@ or so of daily flows as provisional; rerunning `scripts/17_fetch_enso.py` fetche
 | Pipe size, length, depth below the road | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
 | Bridge inspection ratings (waterway adequacy, scour, channel) | PennDOT open data (National Bridge Inventory items 61, 71, 113) | `data/processed/bridges_*.geojson` |
 | Building outlines and all roads, with junctions | Overture Maps Foundation, release 2026-11-18.0 (OpenStreetMap, Microsoft and Google buildings; ODbL / CDLA-Permissive) | `data/raw/overture_*.parquet` (re-downloaded) |
+| Flood peaks, daily flows and catchment areas at 17 gauges, 1909-2025 | USGS peak-flow file and Water Services | `data/processed/history_peaks.csv`, `history_daily_flow.csv`, `history_gauges.csv` |
+| Daily rain during the 1955, 2004 and 2006 floods, 28 gauges | NOAA GHCN-Daily | `data/processed/history_rain.csv`, `history_rain_stations.csv` |
+| Flood-frequency method | Interagency Advisory Committee on Water Data (1982), Bulletin 17B | `floodrisk/history.py` |
 | Flood hazard to people, vehicles and buildings | Australian Institute for Disaster Resilience (2017), Guideline 7-3 "Flood Hazard" | `floodrisk/exposure.py` |
 
 ## How to run it
@@ -1100,6 +1225,9 @@ python scripts/21_stage6_figures.py
 python scripts/22_fetch_buildings_roads.py
 python scripts/23_roads_houses.py      # needs data/raw/dem_utm.tif (steps 2 and 5)
 python scripts/24_stage7_figures.py
+python scripts/26_fetch_flood_history.py
+python scripts/27_check_history.py      # needs data/raw/network.npz (steps 2, 5, 7 and 10)
+python scripts/28_stage8_figures.py
 python scripts/25_add_figure_credits.py  # checks every figure carries its data credits
 ```
 
@@ -1107,7 +1235,7 @@ python scripts/25_add_figure_credits.py  # checks every figure carries its data 
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), flood depth, speed and hazard at buildings and roads (`exposure.py`), data credits printed under each figure (`credits.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), flood depth, speed and hazard at buildings and roads (`exposure.py`), flood-frequency curves and historic-storm reruns (`history.py`), data credits printed under each figure (`credits.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce, each with its data credits |

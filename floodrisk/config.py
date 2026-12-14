@@ -159,3 +159,30 @@ BUILDING_ROAD_M = 200         # a building is served by the nearest drivable roa
 NOT_DRIVABLE = ("footway", "path", "steps", "cycleway", "pedestrian", "bridleway")
 MAJOR_ROADS = ("motorway", "trunk", "primary")   # unknown crossings on these are not estimated from state-road pipes
 ON_STREAM_LINE_M = 10         # road points this close to a stream line running the same way are not judged
+
+# ---------------------------------------------------------------- Stage 8 settings: check against history
+# Every USGS gauge with a flood-peak record in this box is used (the Lackawaxen basin upstream of
+# Hawley, and the hills around it), so the model is checked against more than the few gauges inside it.
+HISTORY_BBOX = (-75.60, 41.10, -75.00, 41.70)
+HISTORY_RAIN_RADIUS_KM = 50
+# The three historic floods: (first day, last day of the window looked at, what happened).
+# Each window starts a few days before the storms so the ground's wetness is known, and runs on
+# a week or more after them so the flood's whole volume passes the gauges.
+HISTORY_EVENTS = {
+    "1955": ("1955-08-08", "1955-08-31", "Hurricanes Connie (Aug 12-13) and Diane (Aug 18-19)"),
+    "2004": ("2004-09-05", "2004-09-30", "Remnants of Frances (Sep 8-9) and Ivan (Sep 17-18)"),
+    "2006": ("2006-06-18", "2006-07-10", "Stalled front, June 23-28"),
+}
+# The storm that made each flood: (event, first and last day of its rain as the gauges report it;
+# most read their gauge at 7-8 am, so a day's figure is mostly the previous day's rain).
+HISTORY_STORMS = {
+    "1955": ("1955-08-18", "1955-08-19", "Diane, a week after Connie had soaked the ground"),
+    "2004": ("2004-09-17", "2004-09-19", "Ivan, nine days after Frances"),
+    "2006": ("2006-06-24", "2006-06-29", "Five days of rain on a stalled front"),
+}
+# Gauges below the Lake Wallenpaupack dam and power plant: their floods are set by the operator.
+HISTORY_BELOW_DAM = ("01432055", "01432110")
+# Rain gauges this close to Tafton give the storm's rain over the modelled area.
+HISTORY_AREA_RAIN_KM = 30
+# Fewer years than this at a gauge and no 100-year flood is estimated there.
+FREQ_MIN_YEARS = 15

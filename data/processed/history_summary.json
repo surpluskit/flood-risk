@@ -1,0 +1,260 @@
+{
+  "rain_1955": {
+    "storm": "Diane, a week after Connie had soaked the ground",
+    "days": "1955-08-18 to 1955-08-19",
+    "gauges_used": [
+      "USC00363394",
+      "USC00363761",
+      "USC00364008",
+      "USC00364043",
+      "USC00364733",
+      "USC00366762",
+      "USC00366786"
+    ],
+    "area_rain_in": 9.85,
+    "wettest_day_in": 7.96,
+    "return_period_storm_total_yr": 303.0,
+    "return_period_wettest_day_yr": 315.0,
+    "gauges_natural_peak": [
+      {
+        "name": "TENMILE RIVER AT TUSTEN NY",
+        "usgs_sq_mi": 45.6,
+        "measured_peak_cfs": 6850.0,
+        "return_period_yr": 64.0
+      },
+      {
+        "name": "West Branch Lackawaxen River at Prompton, PA",
+        "usgs_sq_mi": 59.7,
+        "measured_peak_cfs": 5860.0,
+        "return_period_yr": 23.0
+      },
+      {
+        "name": "Dyberry Creek near Honesdale, PA",
+        "usgs_sq_mi": 64.6,
+        "measured_peak_cfs": 11400.0,
+        "return_period_yr": 23.0
+      },
+      {
+        "name": "Lackawaxen River near Honesdale, PA",
+        "usgs_sq_mi": 164.0,
+        "measured_peak_cfs": 18600.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "Middle Creek near Hawley, PA",
+        "usgs_sq_mi": 78.4,
+        "measured_peak_cfs": 12000.0,
+        "return_period_yr": 86.0
+      },
+      {
+        "name": "Lackawaxen River at Hawley, PA",
+        "usgs_sq_mi": 290.0,
+        "measured_peak_cfs": 51900.0,
+        "return_period_yr": 77.0
+      },
+      {
+        "name": "Lackawanna River at Archbald, PA",
+        "usgs_sq_mi": 108.0,
+        "measured_peak_cfs": 5050.0,
+        "return_period_yr": 6.0
+      }
+    ]
+  },
+  "rain_2004": {
+    "storm": "Ivan, nine days after Frances",
+    "days": "2004-09-17 to 2004-09-19",
+    "gauges_used": [
+      "US1PAWN0008",
+      "USC00363758"
+    ],
+    "area_rain_in": 6.63,
+    "wettest_day_in": 6.21,
+    "return_period_storm_total_yr": 41.0,
+    "return_period_wettest_day_yr": 107.0,
+    "gauges_natural_peak": [
+      {
+        "name": "West Branch Lackawaxen River near Aldenville, PA",
+        "usgs_sq_mi": 40.6,
+        "measured_peak_cfs": 2980.0,
+        "return_period_yr": 3.0
+      },
+      {
+        "name": "Dyberry Creek above Reservoir near Honesdale, PA",
+        "usgs_sq_mi": 45.8,
+        "measured_peak_cfs": 7060.0,
+        "return_period_yr": 82.0
+      },
+      {
+        "name": "Mill Creek at Mountainhome, PA",
+        "usgs_sq_mi": 5.84,
+        "measured_peak_cfs": 789.0,
+        "return_period_yr": 8.0
+      }
+    ]
+  },
+  "rain_2006": {
+    "storm": "Five days of rain on a stalled front",
+    "days": "2006-06-24 to 2006-06-29",
+    "gauges_used": [
+      "US1PAPK0007",
+      "US1PAWN0008",
+      "USC00363758"
+    ],
+    "area_rain_in": 7.0,
+    "wettest_day_in": 2.87,
+    "return_period_storm_total_yr": 20.0,
+    "return_period_wettest_day_yr": 4.0,
+    "gauges_natural_peak": [
+      {
+        "name": "West Branch Lackawaxen River near Aldenville, PA",
+        "usgs_sq_mi": 40.6,
+        "measured_peak_cfs": 10400.0,
+        "return_period_yr": 85.0
+      },
+      {
+        "name": "Mill Creek at Mountainhome, PA",
+        "usgs_sq_mi": 5.84,
+        "measured_peak_cfs": 884.0,
+        "return_period_yr": 11.0
+      }
+    ]
+  },
+  "regional_skew": 0.38,
+  "gauges_with_frequency_curve": 12,
+  "mill_brook": {
+    "catchment_sq_mi": 4.84,
+    "years": 20,
+    "largest_measured_cfs": 553.0,
+    "largest_date": "1973-08-16",
+    "gauge_q10": 380.0,
+    "gauge_q100": 600.0,
+    "gauge_q100_range": [
+      410.0,
+      790.0
+    ],
+    "gauge_q500": 780.0,
+    "model_q10": 1955.0,
+    "model_q100": 4562.0,
+    "model_q500": 7418.0,
+    "rain_floods_rerun": 2,
+    "median_model_over_measured_rain_floods": 5.95,
+    "all_floods_rerun": 19,
+    "median_model_over_measured_all": 0.63
+  },
+  "regional_comparison": [
+    {
+      "area_band_sq_mi": "0.1-1",
+      "reaches": 1766,
+      "within_gauged_range": false,
+      "median_ratio_10": 2.98,
+      "ratio_10_p25": 2.38,
+      "ratio_10_p75": 3.52,
+      "median_ratio_100": 4.17,
+      "ratio_100_p25": 3.44,
+      "ratio_100_p75": 4.76,
+      "median_ratio_500": 5.43,
+      "ratio_500_p25": 4.5,
+      "ratio_500_p75": 6.05
+    },
+    {
+      "area_band_sq_mi": "1-4.84",
+      "reaches": 448,
+      "within_gauged_range": false,
+      "median_ratio_10": 2.06,
+      "ratio_10_p25": 1.54,
+      "ratio_10_p75": 2.52,
+      "median_ratio_100": 2.76,
+      "ratio_100_p25": 2.19,
+      "ratio_100_p75": 3.38,
+      "median_ratio_500": 3.43,
+      "ratio_500_p25": 2.77,
+      "ratio_500_p75": 4.15
+    },
+    {
+      "area_band_sq_mi": "4.84-30",
+      "reaches": 252,
+      "within_gauged_range": true,
+      "median_ratio_10": 1.44,
+      "ratio_10_p25": 0.95,
+      "ratio_10_p75": 1.94,
+      "median_ratio_100": 1.91,
+      "ratio_100_p25": 1.18,
+      "ratio_100_p75": 2.57,
+      "median_ratio_500": 2.33,
+      "ratio_500_p25": 1.39,
+      "ratio_500_p75": 3.03
+    },
+    {
+      "area_band_sq_mi": "30-300",
+      "reaches": 95,
+      "within_gauged_range": true,
+      "median_ratio_10": 1.27,
+      "ratio_10_p25": 1.15,
+      "ratio_10_p75": 1.46,
+      "median_ratio_100": 1.46,
+      "ratio_100_p25": 1.36,
+      "ratio_100_p75": 1.76,
+      "median_ratio_500": 1.62,
+      "ratio_500_p25": 1.55,
+      "ratio_500_p75": 1.98
+    }
+  ],
+  "runoff_volume": {
+    "gauge_floods": 8,
+    "median_measured_share": 0.53,
+    "median_model_share": 0.69,
+    "median_model_over_measured": 1.34
+  },
+  "sensitivity_mill_brook": [
+    {
+      "setting": "as built",
+      "model_10yr_cfs": 2250,
+      "gauge_10yr_cfs": 380.0,
+      "ratio_10yr": 5.92,
+      "model_100yr_cfs": 5129,
+      "gauge_100yr_cfs": 600.0,
+      "ratio_100yr": 8.55,
+      "median_ratio_rain_floods": 5.95
+    },
+    {
+      "setting": "response 2x slower",
+      "model_10yr_cfs": 1764,
+      "gauge_10yr_cfs": 380.0,
+      "ratio_10yr": 4.64,
+      "model_100yr_cfs": 4027,
+      "gauge_100yr_cfs": 600.0,
+      "ratio_100yr": 6.71,
+      "median_ratio_rain_floods": 4.67
+    },
+    {
+      "setting": "response 4x slower",
+      "model_10yr_cfs": 1228,
+      "gauge_10yr_cfs": 380.0,
+      "ratio_10yr": 3.23,
+      "model_100yr_cfs": 2821,
+      "gauge_100yr_cfs": 600.0,
+      "ratio_100yr": 4.7,
+      "median_ratio_rain_floods": 3.31
+    },
+    {
+      "setting": "half the runoff",
+      "model_10yr_cfs": 1107,
+      "gauge_10yr_cfs": 380.0,
+      "ratio_10yr": 2.91,
+      "model_100yr_cfs": 2456,
+      "gauge_100yr_cfs": 600.0,
+      "ratio_100yr": 4.09,
+      "median_ratio_rain_floods": 2.9
+    },
+    {
+      "setting": "half the runoff, response 2x slower",
+      "model_10yr_cfs": 877,
+      "gauge_10yr_cfs": 380.0,
+      "ratio_10yr": 2.31,
+      "model_100yr_cfs": 1941,
+      "gauge_100yr_cfs": 600.0,
+      "ratio_100yr": 3.23,
+      "median_ratio_rain_floods": 2.31
+    }
+  ]
+}

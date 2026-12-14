@@ -62,6 +62,9 @@ FIGURE_SOURCES = {
     "22_building_risk_map.png": ["overture", "penndot"] + _RUNOFF,
     "23_exposure_counts.png": ["overture", "penndot"] + _RUNOFF,
     "24_road_closures.png": ["overture", "penndot"] + _RUNOFF,
+    "25_flood_frequency_check.png": ["nwis"] + _RUNOFF,
+    "26_historic_floods.png": ["nwis", "ghcn"] + _RUNOFF,
+    "27_runoff_check.png": ["nwis", "ghcn"] + _RUNOFF,
 }
 
 _KEY = "Data-Credit"   # PNG text field marking a figure that already carries its credit strip
