@@ -1,30 +1,44 @@
-# Flood Risk: Lake Wallenpaupack
+# Washout Risk: Lake Wallenpaupack pilot
 
-A personal research project that models **flash-flood and erosion risk** on the
-small streams, brooks, and road crossings around Lake Wallenpaupack (Tafton, PA;
-Pike and Wayne counties).
+A model of what **100-year and 500-year storms** would do to a region: where
+the water goes, how much of it piles up downstream, and which **roads and
+houses are at risk of being washed away**.
 
-> **Screening tool only.** This shows *where* risk looks highest and *why*.
-> It is not an engineering study and must not be used on its own for safety or
-> construction decisions.
+This repository is the pilot. It tests the method on the area around Lake
+Wallenpaupack (Tafton, PA; Pike and Wayne counties). The end goal is a tool
+that a local planning group can run for any populated area in the US.
+
+> **Screening tool only.** It shows *where* risk looks highest and *why*, to
+> help planners decide where to look closer. It is not an engineering study
+> and must not be used on its own for safety or construction decisions.
+
+## What the finished pilot should tell a planning group
+
+1. **How much water**: the volume a 100-year or 500-year storm delivers to each stream, and the running total as streams join and flow into larger water bodies.
+2. **How fast and how forceful**: peak flow, depth, speed, and erosive force in every channel.
+3. **What gives way**: culverts and bridges that are overwhelmed, road embankments likely to be overtopped and cut, channels likely to scour.
+4. **What is in the way**: the roads and buildings that sit where those failures would happen.
 
 ## The idea in one picture
 
 ```
- RAIN  ->  TERRAIN  ->  RUNOFF  ->  CHANNEL FLOW  ->  EROSION  ->  STRUCTURES
- how much   where it     how much    how deep and      can the      does the flow
- and how    collects     runs off    how fast          bed resist   exceed what the
- fast                    the soil                      it?          culvert can carry?
+ RAIN -> TERRAIN -> RUNOFF -> VOLUMES -> EROSIVE -> STRUCTURES -> ROADS AND
+ 100-yr   where it   how much   adding up   FORCE      culverts      HOUSES
+ 500-yr   collects   runs off   downstream  vs soil    overwhelmed   at risk
 ```
 
 ## Progress
 
 - [x] **Stage 1: Data.** Rain history, design storms, terrain, streams, culverts, bridges, gauges
 - [x] **Stage 2: Catchments.** Which land drains to each stream and culvert; first energy ranking
-- [ ] **Stage 3: Runoff and flow.** Rain-to-runoff (SCS Curve Number) and channel flow (Manning's equation)
-- [ ] **Stage 4: Erosion.** Water force on the stream bed vs. what each soil type can resist
-- [ ] **Stage 5: Structures.** Peak flow vs. culvert and bridge capacity
-- [ ] **Stage 6: Risk map.** An interactive map on the web
+- [ ] **Stage 3: Runoff and peak flow.** How much of a 100/500-year storm runs off (soil and land cover), and the peak flow in every reach
+- [ ] **Stage 4: Volumes downstream.** Flood volumes added up along the network and into lakes; timing of the flood wave; rise in lake level
+- [ ] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist
+- [ ] **Stage 6: Structures.** Flow vs. culvert and bridge capacity; where roads are overtopped and embankments cut
+- [ ] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
+- [ ] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges
+- [ ] **Stage 9: Planner's map and report.** An interactive map and a plain-English summary
+- [ ] **Stage 10: Any locale.** Run the same steps for another area from a single settings file, using national datasets only
 
 ## Stage 1 results
 
