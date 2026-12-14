@@ -105,3 +105,31 @@ ENSO_FLOW_GAUGES = {
 # 3 super El Niños, so gauges across the region are pooled (each against its own typical year).
 ENSO_RAIN_RADIUS_KM = 60
 ENSO_RAIN_MIN_YEARS = 40
+
+# ---------------------------------------------------------------- Stage 6 settings: road crossings
+# Culverts (FHWA HDS-5, 2012). PennDOT's pipe records give size, length and depth below the road,
+# but their material codes are not published with the data, so every pipe is treated alike:
+# corrugated metal (the commonest pipe on rural Pennsylvania roads), entrance with a headwall.
+PIPE_ROUGHNESS = 0.024        # Manning's n, corrugated metal (concrete would be 0.012)
+PIPE_ENTRANCE_LOSS = 0.5      # ke, corrugated metal pipe in a headwall (HDS-5 entrance loss table)
+PIPE_DEFAULT_LENGTH_FT = 40   # where PennDOT's length is missing or under 20 ft
+ROAD_WEIR_COEF = 2.9          # Cw, flow over a paved road embankment (HDS-5, cfs per ft^1.5 per ft)
+ROAD_PROFILE_M = 150          # road height is read from the terrain this far each side of the crossing
+ROAD_PROFILE_STEP_M = 5
+ROAD_NEIGHBOUR_M = 300        # the road's direction comes from other pipes on the same route this close
+# What overtopping does (depth of water over the road, ft). Pavement protects the crest; damage starts
+# where the flow plunges down the downstream face of the fill, and grows with depth and duration
+# (Clopper and Chen 1988, FHWA-RD-88-181). Cars: 6 inches of moving water can stall and push a car,
+# 1 foot floats many, 2 feet carry off most, SUVs and pickups included (US National Weather Service).
+# The depth classes are my screening assumptions, not design criteria.
+CROSSING_CLASSES = [
+    "Carries the flood",                              # water stays below the top of the pipe
+    "Ponds against the road fill",                    # pipe under pressure, road still dry
+    "Road overtopped, under 6 in",                    # shoulders and fill face scoured; road closed
+    "Overtopped 6 in to 1 ft: fill likely gullied",
+    "Overtopped over 1 ft: road likely cut",
+]
+OVERTOP_DEPTHS_FT = (0.5, 1.0)  # the boundaries between the last three classes
+# Bridges: the model flags a bridge where the 100-year flood is at least this many times wider
+# than the bridge and carries the power that took out road fills in Colorado (480 W/m2, Stage 5).
+BRIDGE_SQUEEZE = 2.0

@@ -1,0 +1,107 @@
+{
+  "culverts": 425,
+  "culverts_size_unknown": 1,
+  "bridges_over_water": 149,
+  "bridges_assessed": 132,
+  "culvert_classes": {
+    "10": {
+      "Carries the flood": 11,
+      "Ponds against the road fill": 26,
+      "Road overtopped, under 6 in": 182,
+      "Overtopped 6 in to 1 ft: fill likely gullied": 139,
+      "Overtopped over 1 ft: road likely cut": 67
+    },
+    "100": {
+      "Carries the flood": 2,
+      "Ponds against the road fill": 5,
+      "Road overtopped, under 6 in": 77,
+      "Overtopped 6 in to 1 ft: fill likely gullied": 176,
+      "Overtopped over 1 ft: road likely cut": 165
+    },
+    "500": {
+      "Carries the flood": 2,
+      "Ponds against the road fill": 1,
+      "Road overtopped, under 6 in": 36,
+      "Overtopped 6 in to 1 ft: fill likely gullied": 149,
+      "Overtopped over 1 ft: road likely cut": 237
+    },
+    "100_super_la_nina": {
+      "Carries the flood": 2,
+      "Ponds against the road fill": 3,
+      "Road overtopped, under 6 in": 36,
+      "Overtopped 6 in to 1 ft: fill likely gullied": 153,
+      "Overtopped over 1 ft: road likely cut": 231
+    }
+  },
+  "culvert_classes_well_matched": {
+    "10": {
+      "Carries the flood": 5,
+      "Ponds against the road fill": 16,
+      "Road overtopped, under 6 in": 100,
+      "Overtopped 6 in to 1 ft: fill likely gullied": 40,
+      "Overtopped over 1 ft: road likely cut": 7
+    },
+    "100": {
+      "Carries the flood": 0,
+      "Ponds against the road fill": 4,
+      "Road overtopped, under 6 in": 44,
+      "Overtopped 6 in to 1 ft: fill likely gullied": 81,
+      "Overtopped over 1 ft: road likely cut": 39
+    },
+    "500": {
+      "Carries the flood": 0,
+      "Ponds against the road fill": 0,
+      "Road overtopped, under 6 in": 20,
+      "Overtopped 6 in to 1 ft: fill likely gullied": 81,
+      "Overtopped over 1 ft: road likely cut": 67
+    },
+    "100_super_la_nina": {
+      "Carries the flood": 0,
+      "Ponds against the road fill": 2,
+      "Road overtopped, under 6 in": 19,
+      "Overtopped 6 in to 1 ft: fill likely gullied": 82,
+      "Overtopped over 1 ft: road likely cut": 65
+    }
+  },
+  "bridge_classes": {
+    "Low": 111,
+    "Medium: one": 34,
+    "High: both": 4
+  },
+  "bridges_wider_flood_100yr": 117,
+  "bridges_squeeze_2x_100yr": 108,
+  "bridges_power_over_480_100yr": 40,
+  "bridges_penndot_flags": 16,
+  "bridges_model_flags": 26,
+  "culvert_checks": {
+    "pipes_flagged_check_match": 257,
+    "road_direction_from_route": 411,
+    "fill_height_from_penndot": 413,
+    "road_slopes_away": 246,
+    "capacity_under_10yr_peak": 388,
+    "capacity_under_half_10yr_peak": 338,
+    "capacity_under_half_10yr_peak_well_matched": 116,
+    "capacity_under_half_100yr_peak": 391,
+    "median_fill_height_penndot_ft": 5.0,
+    "median_fill_height_terrain_ft": 2.4,
+    "median_capacity_share_of_100yr": 0.12,
+    "median_capacity_share_of_100yr_well_matched": 0.163
+  },
+  "squeeze_by_penndot_adequacy": {
+    "6 or below": {
+      "bridges": 15,
+      "median_squeeze_100": 7.3,
+      "median_power_100": 109.0
+    },
+    "7 slight": {
+      "bridges": 32,
+      "median_squeeze_100": 5.25,
+      "median_power_100": 149.5
+    },
+    "9-8 remote": {
+      "bridges": 66,
+      "median_squeeze_100": 2.95,
+      "median_power_100": 359.0
+    }
+  }
+}

@@ -34,7 +34,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 3: Runoff and peak flow.** How much of a 100/500-year storm runs off (soil and land cover), and the peak flow in every reach
 - [x] **Stage 4: Volumes downstream.** The flood followed hour by hour through the stream network and into the lakes; when each stream peaks; rise in lake level; and what changes when a storm sits over one valley instead of the whole region
 - [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist; how El Niño and La Niña years (regular and super) change it
-- [ ] **Stage 6: Structures.** Flow vs. culvert and bridge capacity; where roads are overtopped and embankments cut
+- [x] **Stage 6: Structures.** Flow vs. culvert and bridge capacity; where roads are overtopped and embankments cut
 - [ ] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
 - [ ] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges
 - [ ] **Stage 9: Planner's map and report.** An interactive map and a plain-English summary
@@ -579,6 +579,178 @@ in each scenario and storm), `enso_summary.json`. Index and gauge downloads:
 `enso_oni.csv`, `enso_nino34_long.csv`, `enso_rain_stations.csv`,
 `usgs_annual_peaks.csv`, `usgs_daily_flow_*.csv`.
 
+## Stage 6 results
+
+Stage 5 asked what a flood does to the channel. Stage 6 asks what it does
+where a **road crosses the stream**: can the culvert or bridge pass the water,
+and if not, how deep does it run over the road? The method is in
+`floodrisk/structures.py`.
+
+**Culverts** (the 425 PennDOT pipes on a real channel; one more has no size on record):
+
+1. **What the pipe can carry.** The US Federal Highway Administration's culvert
+   formulas (HDS-5, 2012): water backs up behind the pipe until it is deep
+   enough to push the flow through, limited either by the pipe's mouth or by
+   friction along the pipe, whichever is worse. Pipe size and length come from
+   PennDOT's records.
+2. **How high the road is.** PennDOT records how far each pipe sits below the
+   road (median 5 ft). The road's height on either side of the pipe is read
+   from the terrain, along the line of the road, which is found from the other
+   PennDOT pipes on the same route.
+3. **Pipe and road together.** Once the water is higher than the road, the road
+   acts as a weir and the flood splits between pipe and road. The model finds
+   the water level at which the two together pass the Stage 4 flood peak.
+4. **What the water over the road does.** Pavement protects the top of a fill;
+   the damage starts where the water pours down its downstream face, and grows
+   with depth and with how long it lasts (Clopper and Chen 1988, FHWA). The
+   National Weather Service warns that 6 inches of moving water can stall and
+   push a car, 1 foot floats many, and 2 feet carry off most, SUVs included.
+   The classes below are my screening thresholds, not design criteria.
+
+![Crossing map](docs/figures/19_crossing_map.png)
+
+### Most state-road culverts here are far smaller than the floods
+
+![Culvert capacity](docs/figures/20_culvert_capacity.png)
+
+| Pipe height | Culverts | Typical catchment | Typical pipe can carry, water at road level | 10-year peak | 100-year peak | Overtopped in a 10-year storm | Typical depth over the road, 100-year |
+|---|---|---|---|---|---|---|---|
+| under 24 in | 243 | 58 acres | 13 cfs | 74 cfs | 147 cfs | 100% | 0.8 ft |
+| 24 to 35 in | 90 | 79 acres | 27 cfs | 99 cfs | 196 cfs | 99% | 0.9 ft |
+| 36 to 47 in | 47 | 82 acres | 69 cfs | 99 cfs | 194 cfs | 68% | 0.8 ft |
+| 4 ft and over | 45 | 251 acres | 173 cfs | 216 cfs | 484 cfs | 53% | 1.0 ft |
+
+The typical pipe carries **12% of the 100-year peak** before the road goes
+under; the rest goes over the road. 388 of the 425 cannot carry even a 10-year
+peak. That would still be true of 338 of them if the model's flows were twice
+too high, which they may be (Stage 3): **the finding that most of these pipes
+are overtopped in a big storm does not hang on the exact flows.**
+
+**What happens at the crossing.** "Well matched" leaves out 257 pipes that may
+not be the stream crossing at all (below): an 18-inch pipe credited with a
+100-acre catchment, or a road that runs along the stream rather than across it.
+
+| Storm | Carries the flood | Ponds against the fill, road dry | Overtopped under 6 in | 6 in to 1 ft: fill likely gullied | Over 1 ft: road likely cut |
+|---|---|---|---|---|---|
+| 10-year, all 425 | 11 | 26 | 182 | 139 | 67 |
+| 10-year, 168 well matched | 5 | 16 | 100 | 40 | 7 |
+| 100-year, all | 2 | 5 | 77 | 176 | 165 |
+| 100-year, well matched | 0 | 4 | 44 | 81 | 39 |
+| 500-year, all | 2 | 1 | 36 | 149 | 237 |
+| 500-year, well matched | 0 | 0 | 20 | 81 | 67 |
+| **100-year in a super La Niña year** (rain x1.31) | 2 | 3 | 36 | 153 | 231 |
+| same, well matched | 0 | 2 | 19 | 82 | 65 |
+
+- **Water over the road is the normal outcome, not the exception.** In a
+  10-year storm the typical crossing has 6 inches of water over about 80 ft of
+  road; in a 100-year storm, 10 inches over about 115 ft, and nearly nine tenths
+  of the flood goes over the road rather than through the pipe.
+- **A super La Niña 100-year storm does to the roads what an ordinary 500-year
+  storm does**: about 230 crossings with more than a foot of water over the road,
+  against 165.
+- **Depth is not the whole story.** Most of these floods peak within an hour of
+  the heaviest rain (Stage 4) and pass quickly; a long, deep overtopping does far
+  more harm than a short one. The model gives the depth at the peak only.
+
+### Top 10 culverts by depth of water over the road (well matched, 100-year storm)
+
+| # | Road | Pipe | Catchment (acres) | Pipe carries at road level (cfs) | 10-year peak (cfs) | 100-year peak (cfs) | Depth over road, 10-yr (ft) | 100-yr (ft) | Road under water, 100-yr (ft) | Road falls away on one side | Location (lat, lon) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | SR 3040 | 40 in | 2,139 | 86 | 587 | 1,408 | 2.0 | 3.2 | 164 | yes | 41.4377, -75.2809 |
+| 2 | SR 2002 | 60 in | 939 | 131 | 528 | 1,170 | 1.8 | 3.1 | 115 |  | 41.4335, -75.2651 |
+| 3 | SR 590 | 24 in | 1,242 | 59 | 627 | 1,533 | 2.0 | 2.9 | 279 |  | 41.4022, -75.3895 |
+| 4 | SR 3015 | 36 in | 516 | 36 | 515 | 1,032 | 1.5 | 2.2 | 197 |  | 41.4095, -75.2860 |
+| 5 | SR 507 | 60 in x 84 in | 298 | 308 | 352 | 737 | 0.4 | 1.8 | 66 | yes | 41.4124, -75.2133 |
+| 6 | SR 3004 | 64 in x 43 in | 680 | 173 | 759 | 1,534 | 1.2 | 1.7 | 623 | yes | 41.3755, -75.4120 |
+| 7 | SR 4006 | 48 in | 1,198 | 134 | 515 | 1,193 | 1.0 | 1.7 | 377 |  | 41.4807, -75.0931 |
+| 8 | SR 507 | 24 in | 207 | 26 | 229 | 470 | 1.1 | 1.6 | 115 | yes | 41.4175, -75.2054 |
+| 9 | SR 6 | 24 in | 134 | 20 | 172 | 352 | 1.0 | 1.6 | 66 | yes | 41.4820, -75.1828 |
+| 10 | SR 590 | 48 in | 710 | 174 | 392 | 865 | 1.0 | 1.6 | 213 |  | 41.4120, -75.3252 |
+
+A 24-inch pipe under a 1,242-acre catchment (#3) is either a real problem or
+a sign that the larger crossing on that stream is a bridge or a pipe missing
+from PennDOT's data. Either way, these are the places to look first.
+
+### Bridges
+
+The 10 m terrain cannot measure the gap under a small bridge (the terrain model
+has the decks removed, and it smooths the approach fills into the valley), so
+the model does not try to say whether the water reaches the deck. Instead, for
+the 132 bridges over a stream it can assess, it asks two things it can answer:
+
+- **How much wider is the flood than the bridge?** Where the 100-year flood is
+  much wider, the water must squeeze through the opening, backing up and
+  speeding up and digging under the foundations, or go round over the approach road.
+- **How much power does the flood carry there?** (Stage 5.)
+
+PennDOT inspects every bridge and rates, among other things, how often it or
+its approaches flood ("waterway adequacy"), whether its foundations are at risk
+from scour, and the state of the channel. Those ratings are an independent
+check, and they agree with the model's ranking:
+
+![Bridge check](docs/figures/21_bridge_check.png)
+
+| PennDOT's waterway adequacy rating | Bridges | 100-year flood width ÷ bridge length (median) |
+|---|---|---|
+| 9 or 8: remote chance of overtopping | 66 | 3.0 |
+| 7: slight chance | 32 | 5.2 |
+| 6 or below: approaches overtopped occasionally or more | 15 | 7.3 |
+
+117 of the 132 see a 100-year flood wider than the bridge, and 108 a flood at
+least twice as wide; 40 carry over 480 W/m² (the power at which floods in
+Colorado took out road fills). The model flags a bridge when both hold (26
+bridges). PennDOT's ratings flag 16 (scour critical, waterway adequacy 5 or
+below, or a channel rating of 4 or below). **Four bridges are flagged by both:**
+
+| Road | Crosses | Built | Length (ft) | Flood width ÷ length | Stream power (W/m²) | PennDOT: waterway / scour / channel | Location (lat, lon) |
+|---|---|---|---|---|---|---|---|
+| SR 3006 Ledgedale Rd | Branch of Wallenpaupack Creek | 1950 | 20 | 4.4 | 1,466 | 9 / 8 / 4 (channel protection undermined) | 41.3791, -75.3459 |
+| SR 507 | Mill Creek | 1959 | 31 | 3.6 | 852 | 8 / 4 (exposed foundation) / 4 | 41.2840, -75.3595 |
+| SR 3011 Uban Rd | West Branch Wallenpaupack Creek | 1958 | 74 | 2.7 | 639 | 9 / **3 (scour critical)** / 6 | 41.3641, -75.3740 |
+| SR 196 | Branch of Butternut Creek | 1954 | 15 | 3.6 | 620 | 7 / **3 (scour critical)** / 4 | 41.3245, -75.3911 |
+
+PennDOT rates 9 bridges here scour critical; the full list, with every rating
+decoded, is in `bridge_check.csv`.
+
+### Read these numbers with care
+
+- **The flows are uncalibrated and probably high** for small streams (Stages 3
+  to 5), and this stage inherits them. The capacity side is firmer: it rests on
+  PennDOT's pipe sizes and standard formulas. Read "capacity as a share of the
+  peak" as a ranking, and see the "twice too high" check above.
+- **Many pipes may be matched to the wrong stream** (Stage 2's known limit).
+  257 of 425 are flagged: 188 where the road seems to run along the stream
+  (within 30°) and 141 small pipes (under 24 in) credited with over 50 acres.
+  The well-matched rows above leave them out.
+- **Every pipe is treated as corrugated metal with a headwall.** PennDOT's
+  material and inlet codes are not decoded in the published data. A smooth
+  concrete pipe would carry more under the 72% of crossings where friction
+  along the pipe is the limit at the 100-year peak.
+- **Blockage is not modelled.** Real culverts in a flood catch branches and
+  stones; a half-blocked pipe makes every result here worse.
+- **Water held back behind a road is not routed.** A high fill can store water
+  and lower the peak downstream; where a pipe is very small this matters.
+  The model passes the full Stage 4 peak through every crossing.
+- **Road heights come from 10 m terrain**, which smooths road fills: it shows
+  a median fill of 2.4 ft where PennDOT records 5 ft. The pipe's depth below
+  the road comes from PennDOT (413 pipes) or is assumed (pipe height + 2 ft).
+  At 246 crossings the road keeps falling on one side, so water that tops it
+  runs off down the road (a common way roads wash out). The model then counts
+  only the stretch within half the flood's width, as if level; the depth there
+  is a rough estimate.
+- **Only state roads.** PennDOT's pipe data covers state roads; township and
+  private road culverts, often smaller, are missing.
+- **Bridges are judged on width and power, not deck height.** A bridge on a
+  high fill can pass a wide flood with room to spare. The "squeeze" ranks
+  bridges, as the check against PennDOT shows; it does not say a bridge floods.
+
+Results: `culvert_capacity.csv` (every culvert: capacity, how often it is
+exceeded, and for each storm and the super La Niña 100-year storm the water
+level, which control governs, flow through the pipe and over the road, depth
+over the road, length of road under water, and class), `bridge_check.csv`
+(every bridge over water: flood width, power, squeeze, PennDOT ratings decoded,
+flags), `structures_summary.json`.
+
 ## Where the data comes from
 
 All sources are public and need no account.
@@ -603,6 +775,9 @@ All sources are public and need no account.
 | Niño 3.4 sea temperature, 1870-today | HadISST, via NOAA Physical Sciences Laboratory | `data/processed/enso_nino34_long.csv` |
 | Daily rain, 31 regional gauges | NOAA GHCN-Daily | `data/raw/enso_rain/` (re-downloaded), `data/processed/enso_rain_stations.csv` |
 | Yearly flood peaks and daily flows | USGS peak-flow file and Water Services | `data/processed/usgs_annual_peaks.csv`, `usgs_daily_flow_*.csv` |
+| How much a culvert carries | US Federal Highway Administration, HDS-5 (2012) | `floodrisk/structures.py` |
+| Pipe size, length, depth below the road | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
+| Bridge inspection ratings (waterway adequacy, scour, channel) | PennDOT open data (National Bridge Inventory items 61, 71, 113) | `data/processed/bridges_*.geojson` |
 
 ## How to run it
 
@@ -627,13 +802,15 @@ python scripts/16_stage5_figures.py
 python scripts/17_fetch_enso.py
 python scripts/18_enso_analysis.py
 python scripts/19_enso_figures.py
+python scripts/20_structures.py
+python scripts/21_stage6_figures.py
 ```
 
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce |
@@ -642,7 +819,7 @@ python scripts/19_enso_figures.py
 
 - The energy index is a ranking stand-in, not a physical quantity. It does not yet know about soil, bedrock, channel width, or vegetation.
 - The 10 m terrain cannot see a culvert under a road embankment, so the model sometimes treats an embankment as a small dam. Slopes right at road crossings can be off.
-- A culvert is matched to the largest channel within 20 m (capped at 10 km2). Where a road runs beside a stream, a small cross-drain can be wrongly credited with the stream's catchment. Treat the top of the culvert list as "check these", not as findings.
+- A culvert is matched to the largest channel within 20 m (capped at 10 km2). Where a road runs beside a stream, a small cross-drain can be wrongly credited with the stream's catchment. Treat the top of the culvert list as "check these", not as findings. Stage 6 flags the likely cases (`check_match` in `culvert_capacity.csv`).
 - Very small catchments are less reliable: the one small gauged basin (0.34 sq mi) came out 59% too large.
 - Streams entering from the north (Lackawaxen River, Middle Creek) start outside our terrain, so their catchments are marked `area_is_minimum`.
 
