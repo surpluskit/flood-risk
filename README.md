@@ -82,15 +82,15 @@ USGS publishes the catchment area of each stream gauge. Comparing ours:
 
 | USGS gauge | USGS area (sq mi) | Model area (sq mi) | Difference |
 |---|---|---|---|
-| Lackawaxen River At West Hawley, | 206 | 3.38 | catchment extends beyond our terrain |
-| Middle Creek Near Hawley, | 78.4 | 41.99 | catchment extends beyond our terrain |
-| Lackawaxen River At Hawley, | 290 | 49.7 | catchment extends beyond our terrain |
-| Ariel Creek Near Ledgedale, | 15.6 | 15.58 | -0.1% |
-| Mill Brook Nearupack, | 4.84 | 4.84 | +0.0% |
-| Unnamed Trib To Purdy Creek Near Lakeville, | 0.34 | 0.54 | +58.8% |
-| Purdy Creek At Lakeville, | 8.18 | 8.57 | +4.8% |
-| Wallenpaupack Creek At Wilsonville | 228 | 226.77 | -0.5% |
-| Lackawaxen River Near Baoba, | 542 | 296.56 | catchment extends beyond our terrain |
+| Lackawaxen River at West Hawley | 206 | 3.38 | catchment extends beyond our terrain |
+| Middle Creek near Hawley | 78.4 | 41.99 | catchment extends beyond our terrain |
+| Lackawaxen River at Hawley | 290 | 49.7 | catchment extends beyond our terrain |
+| Ariel Creek near Ledgedale | 15.6 | 15.58 | -0.1% |
+| Mill Brook near Paupack | 4.84 | 4.84 | +0.0% |
+| Unnamed tributary to Purdy Creek near Lakeville | 0.34 | 0.54 | +58.8% |
+| Purdy Creek at Lakeville | 8.18 | 8.57 | +4.8% |
+| Wallenpaupack Creek at Wilsonville (the dam) | 228 | 226.77 | -0.5% |
+| Lackawaxen River near Baoba | 542 | 296.56 | catchment extends beyond our terrain |
 
 ### Culverts
 
