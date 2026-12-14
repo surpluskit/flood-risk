@@ -3,7 +3,7 @@
 Reviewed 2026-12-14. This is a plain-language reading of each provider's published terms. It is
 not legal advice.
 
-**Why it matters here:** this repository is **public** and has **no license file**, so anything
+**Why it matters here:** this repository is **public**, so anything
 in `data/processed/` and `docs/figures/` is being redistributed to anyone. `data/raw/` is
 git-ignored and is re-downloaded by the scripts, so it is **not** redistributed.
 
@@ -16,8 +16,8 @@ git-ignored and is re-downloaded by the scripts, so it is **not** redistributed.
 | **Yes, but non-commercial only** | HadISST1 Niño 3.4 series (`enso_nino34_long.csv`), UK Crown copyright, Non-Commercial Government Licence |
 
 **Decision (2026-12-14): the project is non-commercial.** On that basis every source may be kept
-in the repo, HadISST included. The credit lines that ESA WorldCover, PennDOT and HadISST require
-are now in the README's "Where the data comes from" section.
+in the repo, HadISST included. Credits, a license and the USGS labelling are now in place (see
+"Actions taken").
 
 ## Catalog
 
@@ -29,7 +29,7 @@ are now in the README's "Where the data comes from" section.
 | 4 | Streams and water bodies | **USGS NHD** MapServer (`hydro.nationalmap.gov`) | `streams.geojson`, `waterbodies.geojson` | Public domain. | **Yes** |
 | 5 | Stream gauge sites, daily flows, annual peaks | **USGS NWIS** Water Services and peak-flow file | `stream_gauges.csv`, `usgs_daily_flow_*.csv`, `usgs_annual_peaks.csv` | Public domain. Recent values may be **provisional** and can be revised. USGS asks that provisional data be labelled as such. | **Yes**: note the download date and that recent values may be provisional |
 | 6 | Soil groups, layers, rock fragments, depth to bedrock | **USDA NRCS SSURGO** via Soil Data Access (`sdmdataaccess.sc.egov.usda.gov`) | `soil_mapunits.csv`, `soil_strength.csv` (rasters not stored) | US government work, public domain. | **Yes** |
-| 7 | Land cover, 10 m, 2021 | **ESA WorldCover** v200, ESA/VITO, on AWS (`esa-worldcover.s3...`) | Raw raster not stored. **Derived** data are: `lakes.csv`, runoff, erosion and land-cover-based figures | **CC BY 4.0**. Free for any use, including commercial, **with attribution**. Required credit: "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium". Cite the dataset as ESA WorldCover 10 m 2021 v200, doi:10.5281/zenodo.7254221. Note that changes were made. | **Yes, with attribution** (currently **missing**) |
+| 7 | Land cover, 10 m, 2021 | **ESA WorldCover** v200, ESA/VITO, on AWS (`esa-worldcover.s3...`) | Raw raster not stored. **Derived** data are: `lakes.csv`, runoff, erosion and land-cover-based figures | **CC BY 4.0**. Free for any use, including commercial, **with attribution**. Required credit: "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium". Cite the dataset as ESA WorldCover 10 m 2021 v200, doi:10.5281/zenodo.7254221. Note that changes were made. | **Yes, with attribution** (credited in README and figures) |
 | 8 | Culverts and pipes, state roads (RMS pipe layer) | **PennDOT** open data ArcGIS services (`gis.penndot.pa.gov/.../opendata`) | `culverts.geojson`, `culvert_*.csv` | Published openly for public use. No formal license was found on the service. The state's catalog entry for the PennDOT portal lists "Public Domain", and PennDOT's data-feed terms ask that PennDOT be credited as the source. | **Yes, with credit to PennDOT** |
 | 9 | State and local bridges (with NBI ratings 61, 71, 113 and traffic counts) | **PennDOT** open data (as above) | `bridges_state.geojson`, `bridges_local.geojson`, `bridge_check.csv` | As row 8. These are the **publicly published** layers. PennDOT's full bridge inspection system (BMS3) is **restricted** and some inspection detail is confidential to the bridge owner. Nothing from BMS3 is used here. | **Yes, with credit**. Do not add data from BMS3 or inspection reports |
 | 10 | Oceanic Niño Index, 1950 to today | **NOAA CPC** (`cpc.ncep.noaa.gov`) | `enso_oni.csv` | US government work, public domain. | **Yes** |
@@ -40,29 +40,27 @@ are now in the README's "Where the data comes from" section.
 Everything listed was fetched anonymously from public endpoints. No source required an account
 or a click-through agreement.
 
-## Recommended actions
+## Actions taken (2026-12-14)
 
-1. **Attributions: done in the README.** Still to do: add a short credit to the captions of the
-   affected figures (land-cover-based maps and the El Niño figures 15 to 18). Exact text:
-   - ESA: "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
-     processed by ESA WorldCover consortium. Licensed CC BY 4.0; reclassified to Curve Numbers
-     and erosion classes for this project."
-   - HadISST: "HadISST1 data © British Crown Copyright, Met Office, provided under a
-     Non-Commercial Government Licence (www.metoffice.gov.uk/hadobs). Rayner, N.A. et al. (2003),
-     J. Geophys. Res. 108(D14), 4407. Niño 3.4 index computed by NOAA PSL, Boulder, Colorado."
-   - PennDOT: "Culvert and bridge data: Pennsylvania Department of Transportation open data."
-2. **HadISST: kept, because the project is non-commercial.** Revisit this only if that changes
-   (for example, if the tool is sold, or a consultancy runs it for paying clients). In that case
-   switch to the public-domain **NOAA ERSST v5** Niño 3.4 series (1854 to today, also served by
-   PSL and CPC), which removes the only non-commercial dependency.
-3. **Add a LICENSE that matches the data.** Without one, others have no right to reuse the
-   code. Whatever license you choose for the code, state that it does not cover `data/` and
-   `docs/figures/`, which keep their providers' terms (this file). In particular, the HadISST-based
-   files stay non-commercial even if the code is released under a permissive license.
-4. **Label USGS provisional data.** In the README, give the date the flows and peaks were
-   downloaded and note that recent values may be provisional.
-5. **Keep PennDOT data to the public layers.** If later stages use bridge inspection reports or
-   BMS3 extracts, keep those files out of the public repo.
+1. **Attributions.** The required credits for ESA WorldCover, HadISST and PennDOT are in the
+   README ("Where the data comes from"). Every figure in `docs/figures/` now has a strip at the
+   bottom crediting the sources it draws on. The strip is added by `floodrisk/credits.py`
+   (`save_figure`), which every figure script uses, so regenerated figures keep their credits.
+   `scripts/22_add_figure_credits.py` adds a strip to any figure that lacks one and skips figures
+   that already have one. The figure contents themselves are unchanged.
+2. **HadISST kept**, because the project is non-commercial. If that ever changes (for example,
+   the tool is sold, or a consultancy runs it for paying clients), switch to the public-domain
+   **NOAA ERSST v5** Niño 3.4 series (1854 to today, served by PSL and CPC). That removes the
+   only non-commercial dependency.
+3. **LICENSE added.** The code is MIT. The project's own results and figures are
+   CC BY-NC 4.0, which matches the non-commercial HadISST terms and passes on ESA's
+   attribution requirement. Third-party data keeps its providers' terms. To make the whole repo
+   non-commercial, or to release the outputs more freely, change the LICENSE; the HadISST-based
+   files must stay non-commercial either way.
+4. **USGS provisional data labelled.** The README gives the download dates (gauges 2026-12-13;
+   flows and peaks 2026-12-14, data to 2026-12-13) and notes that recent values are provisional.
+5. **Ongoing rule: PennDOT data stays to the public layers.** If later stages use bridge
+   inspection reports or BMS3 extracts, keep those files out of the public repo.
 
 ## Where the terms come from
 

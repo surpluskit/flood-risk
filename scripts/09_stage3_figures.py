@@ -17,6 +17,7 @@ from rasterio.transform import from_bounds
 from rasterio.warp import Resampling, reproject
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.credits import save_figure
 from floodrisk.config import BBOX, TAFTON
 
 RAW, DATA, FIGS = Path("data/raw"), Path("data/processed"), Path("docs/figures")
@@ -60,7 +61,7 @@ def runoff_map():
     bar.set_ticks([30, 50, 70, 90, 100]); bar.set_ticklabels(["30% or less", "50%", "70%", "90%", "100%"])
     fig.text(0.125, 0.035, "Lighter = sandy, well-drained soil under forest. Darker = slow-draining soil, "
              "wetland, pavement and roofs. Open water counts as 100%.", fontsize=8.5, color=GREY)
-    fig.savefig(FIGS / "06_runoff_share_map.png", dpi=170, bbox_inches="tight")
+    save_figure(fig, FIGS / "06_runoff_share_map.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("  wrote 06_runoff_share_map.png")
 
@@ -95,7 +96,7 @@ def peak_flow_chart():
     fig.text(0.01, 0.01, "Black whiskers: NOAA's 90% confidence range for the storm rainfall. "
              "Uncalibrated first estimates (SCS Curve Number and TR-55 methods).", fontsize=8.5, color=GREY)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(FIGS / "07_peak_flows.png", dpi=170)
+    save_figure(fig, FIGS / "07_peak_flows.png", dpi=170)
     plt.close(fig)
     print("  wrote 07_peak_flows.png")
 

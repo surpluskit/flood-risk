@@ -17,6 +17,7 @@ from matplotlib.colors import LightSource
 from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.credits import save_figure
 from floodrisk.config import BBOX, STREAM_POWER_CLASSES, TAFTON
 
 RAW, DATA, FIGS = Path("data/raw"), Path("data/processed"), Path("docs/figures")
@@ -80,7 +81,7 @@ def erosion_map():
     fig.suptitle("Where a flood has the power to tear out banks, widen channels and cut road fills",
                  x=0.01, ha="left", weight="bold", fontsize=13)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.9, bottom=0.15, wspace=0.04)
-    fig.savefig(FIGS / "12_erosion_class_map.png", dpi=170)
+    save_figure(fig, FIGS / "12_erosion_class_map.png", dpi=170)
     plt.close(fig)
     print("  wrote 12_erosion_class_map.png")
 
@@ -124,7 +125,7 @@ def power_chart():
                  labels=[n.split(":")[0] for n in NAMES], frameon=False, fontsize=8.5, loc="upper left", ncol=4)
     right.set_ylim(0, 470)
     fig.tight_layout()
-    fig.savefig(FIGS / "13_stream_power.png", dpi=170)
+    save_figure(fig, FIGS / "13_stream_power.png", dpi=170)
     plt.close(fig)
     print("  wrote 13_stream_power.png")
 
@@ -148,7 +149,7 @@ def bank_map():
                title="Bank soil, and the force at which it starts to wash away (bare soil; "
                      "Fischenich 2001). Grass and tree roots raise it; see the README.",
                title_fontsize=9, bbox_to_anchor=(0.5, 0.0))
-    fig.savefig(FIGS / "14_bank_material_map.png", dpi=170, bbox_inches="tight")
+    save_figure(fig, FIGS / "14_bank_material_map.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("  wrote 14_bank_material_map.png")
 

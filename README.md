@@ -780,6 +780,15 @@ source's terms.
   Colorado (https://psl.noaa.gov). For non-commercial use only.
 - Culverts and bridges: Pennsylvania Department of Transportation (PennDOT) open data.
 
+Each figure in `docs/figures/` carries a strip along the bottom crediting the sources it draws on
+(`floodrisk/credits.py`).
+
+**USGS stream data dates.** Gauge locations (`stream_gauges.csv`) were downloaded on 2026-12-13.
+Daily flows and yearly peaks (`usgs_daily_flow_*.csv`, `usgs_annual_peaks.csv`) were downloaded
+on 2026-12-14 and run to 2026-12-13. USGS publishes recent values as **provisional** until they
+are reviewed, typically for several months to a year, and may revise them. Treat the last year
+or so of daily flows as provisional; rerunning `scripts/17_fetch_enso.py` fetches the latest values.
+
 | Data | Source | File |
 |---|---|---|
 | Daily rain history | NOAA GHCN-Daily rain gauges | `data/processed/daily_rain_*.csv` |
@@ -829,16 +838,18 @@ python scripts/18_enso_analysis.py
 python scripts/19_enso_figures.py
 python scripts/20_structures.py
 python scripts/21_stage6_figures.py
+python scripts/22_add_figure_credits.py  # checks every figure carries its data credits
 ```
 
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), data credits printed under each figure (`credits.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
-| `docs/figures/` | Maps and charts the scripts produce |
+| `docs/figures/` | Maps and charts the scripts produce, each with its data credits |
+| `docs/DATA_SOURCES.md` | Every data source, its terms, and whether it may be copied here |
 
 ## Known limits
 
@@ -852,3 +863,9 @@ python scripts/21_stage6_figures.py
 - Culvert height (pipe diameter) and length are recorded for nearly all 2,524 pipes, but PennDOT's erosion rating is filled in for only 423 of them.
 - The two long-record rain gauges stopped in 2000 and 2017, so recent years rely on NOAA's design-storm statistics rather than local readings.
 - Daily rain totals hide short, intense bursts, which are what drive flash floods. Short-duration intensity comes from NOAA Atlas 14.
+
+## License
+
+Code (`floodrisk/`, `scripts/`): MIT. This project's own results and figures: CC BY-NC 4.0.
+Third-party data keeps its providers' terms; one source (the HadISST Niño 3.4 series) is
+**non-commercial only**. Details in [LICENSE](LICENSE) and [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).

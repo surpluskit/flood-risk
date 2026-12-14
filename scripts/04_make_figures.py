@@ -16,6 +16,7 @@ import rasterio
 from matplotlib.colors import LightSource
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.credits import save_figure
 from floodrisk.config import BBOX, FT_PER_M, RAIN_STATIONS, TAFTON
 
 DATA = Path("data/processed")
@@ -112,7 +113,7 @@ def terrain_map():
         ax.legend(loc="lower right", framealpha=0.92, fontsize=9)
     sm = plt.cm.ScalarMappable(cmap=plt.cm.gist_earth, norm=plt.Normalize(600, 2200))
     fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.015, label="Elevation (feet above sea level)")
-    fig.savefig(FIGS / "01_study_area.png", dpi=170, bbox_inches="tight")
+    save_figure(fig, FIGS / "01_study_area.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("  wrote 01_study_area.png")
 
@@ -160,7 +161,7 @@ def rain_history():
              "reading can split one storm across two days, so true 24-hour totals run about 13% higher.",
              fontsize=8, color=GREY)
     fig.tight_layout(rect=(0, 0.02, 0.93, 0.97))
-    fig.savefig(FIGS / "02_rain_history.png", dpi=170)
+    save_figure(fig, FIGS / "02_rain_history.png", dpi=170)
     plt.close(fig)
     print("  wrote 02_rain_history.png")
 
@@ -191,7 +192,7 @@ def design_storms():
     fig.suptitle("Design storms at Tafton, PA (NOAA Atlas 14)", x=0.06, ha="left",
                  weight="bold", fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(FIGS / "03_design_storms.png", dpi=170)
+    save_figure(fig, FIGS / "03_design_storms.png", dpi=170)
     plt.close(fig)
     print("  wrote 03_design_storms.png")
 

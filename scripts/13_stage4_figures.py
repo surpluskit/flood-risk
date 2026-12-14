@@ -19,6 +19,7 @@ from matplotlib.patches import Circle
 from rasterio.warp import transform
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.credits import save_figure
 from floodrisk.config import BBOX, MAIN_LAKE, STORM_TYPES, TAFTON, UTM
 
 RAW, DATA, FIGS = Path("data/raw"), Path("data/processed"), Path("docs/figures")
@@ -114,7 +115,7 @@ def lake_chart():
              "reservoir; the real rise depends on what the operator releases.\nUncalibrated estimates "
              "(not yet checked against measured floods).", fontsize=8.5, color=GREY)
     fig.subplots_adjust(left=0.09, right=0.92, top=0.95, bottom=0.11)
-    fig.savefig(FIGS / "08_lake_inflow_and_rise.png", dpi=170)
+    save_figure(fig, FIGS / "08_lake_inflow_and_rise.png", dpi=170)
     plt.close(fig)
     print("  wrote 08_lake_inflow_and_rise.png")
 
@@ -138,7 +139,7 @@ def timing_map():
     fig.legend(handles=handles, title="Time from the heaviest burst of rain to the peak flow "
                "(red = flash-flood streams, blue = slower, larger streams)", loc="lower center", ncol=5,
                frameon=False, fontsize=9, title_fontsize=9, bbox_to_anchor=(0.5, 0.02))
-    fig.savefig(FIGS / "09_flood_timing_map.png", dpi=170, bbox_inches="tight")
+    save_figure(fig, FIGS / "09_flood_timing_map.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("  wrote 09_flood_timing_map.png")
 
@@ -199,7 +200,7 @@ def storm_types():
     fig.suptitle("The same 100-year rainfall as three kinds of storm (local storms shown where they "
                  "send the most water to the lake)", x=0.012, ha="left", weight="bold", fontsize=13)
     fig.subplots_adjust(left=0.012, right=0.988, top=0.9, bottom=0.2, wspace=0.03)
-    fig.savefig(FIGS / "10_storm_types.png", dpi=170)
+    save_figure(fig, FIGS / "10_storm_types.png", dpi=170)
     plt.close(fig)
     print("  wrote 10_storm_types.png")
 
@@ -221,7 +222,7 @@ def worst_placement_map():
     fig.legend(handles=handles, title="Peak flow from the worst-placed 100-year one-valley storm, as a share of the "
                "peak from the 100-year region-wide storm", loc="lower center", ncol=4, frameon=False,
                fontsize=9, title_fontsize=9, bbox_to_anchor=(0.5, 0.02))
-    fig.savefig(FIGS / "11_worst_placement_map.png", dpi=170, bbox_inches="tight")
+    save_figure(fig, FIGS / "11_worst_placement_map.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("  wrote 11_worst_placement_map.png")
 

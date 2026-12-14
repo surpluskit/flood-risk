@@ -17,6 +17,7 @@ from matplotlib.colors import LightSource
 from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.credits import save_figure
 from floodrisk.config import BBOX, TAFTON
 
 DATA, FIGS = Path("data/processed"), Path("docs/figures")
@@ -106,7 +107,7 @@ def energy_map():
     fig.legend(handles=handles, title="Energy index = slope × √catchment area (darker and thicker = more)",
                loc="lower center", ncol=5, frameon=False, fontsize=9, title_fontsize=9,
                bbox_to_anchor=(0.5, 0.02))
-    fig.savefig(FIGS / "04_stream_energy_map.png", dpi=170, bbox_inches="tight")
+    save_figure(fig, FIGS / "04_stream_energy_map.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("  wrote 04_stream_energy_map.png")
 
@@ -147,7 +148,7 @@ def slope_area_chart():
     ax.set_title("Steep channels with big catchments carry the most erosive energy")
     ax.legend(loc="lower left", fontsize=9, framealpha=0.95)
     fig.tight_layout()
-    fig.savefig(FIGS / "05_slope_vs_catchment.png", dpi=170)
+    save_figure(fig, FIGS / "05_slope_vs_catchment.png", dpi=170)
     plt.close(fig)
     print("  wrote 05_slope_vs_catchment.png")
 

@@ -16,6 +16,7 @@ from matplotlib.colors import LightSource
 from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.credits import save_figure
 from floodrisk.config import BBOX, BRIDGE_SQUEEZE, CROSSING_CLASSES, TAFTON
 
 RAW, DATA, FIGS = Path("data/raw"), Path("data/processed"), Path("docs/figures")
@@ -91,7 +92,7 @@ def crossing_map():
     fig.subplots_adjust(left=0.01, right=0.99, top=0.9, bottom=0.18, wspace=0.04)
     fig.legends[0].set_bbox_to_anchor((0.5, 0.02))
     footnote(fig)
-    fig.savefig(FIGS / "19_crossing_map.png", dpi=170)
+    save_figure(fig, FIGS / "19_crossing_map.png", dpi=170)
     plt.close(fig)
     print("  wrote 19_crossing_map.png")
 
@@ -143,7 +144,7 @@ def capacity_chart():
     right.set_ylim(0, 100)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     footnote(fig)
-    fig.savefig(FIGS / "20_culvert_capacity.png", dpi=170)
+    save_figure(fig, FIGS / "20_culvert_capacity.png", dpi=170)
     plt.close(fig)
     print("  wrote 20_culvert_capacity.png")
 
@@ -180,7 +181,7 @@ def bridge_chart():
     right.legend(frameon=False, fontsize=8.5, loc="upper left")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     footnote(fig)
-    fig.savefig(FIGS / "21_bridge_check.png", dpi=170)
+    save_figure(fig, FIGS / "21_bridge_check.png", dpi=170)
     plt.close(fig)
     print("  wrote 21_bridge_check.png")
 

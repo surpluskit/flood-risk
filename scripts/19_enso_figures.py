@@ -21,6 +21,7 @@ from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.credits import save_figure
 from floodrisk import enso
 from floodrisk.config import BBOX, STREAM_POWER_CLASSES, TAFTON
 
@@ -76,7 +77,7 @@ ax2.set_xlabel("Bars: each year's flood peak. Colour strip along the bottom: pha
 handles = [Line2D([], [], color=PHASE_COLOURS[p], lw=6, label=p) for p in enso.PHASE_NAMES]
 ax2.legend(handles=handles, loc="upper right", ncol=1, frameon=False, fontsize=8.5)
 fig.tight_layout()
-fig.savefig(FIGS / "15_enso_timeline.png", dpi=150)
+save_figure(fig, FIGS / "15_enso_timeline.png", dpi=150)
 plt.close(fig)
 
 # ------------------------------------------------------------------ 16: multipliers by phase
@@ -106,7 +107,7 @@ fig.suptitle("How much heavier or lighter the year's worst storm is, by phase", 
 fig.text(0.01, 0.01, "Dot: average. Bar: 10-90% range from resampling the years. n: number of years. "
          "* clearly different from chance (p < 0.05).", fontsize=8, color=GREY)
 fig.tight_layout(rect=(0, 0.04, 1, 0.96))
-fig.savefig(FIGS / "16_enso_storm_multipliers.png", dpi=150)
+save_figure(fig, FIGS / "16_enso_storm_multipliers.png", dpi=150)
 plt.close(fig)
 
 # ------------------------------------------------------------------ 17: odds and erosion
@@ -148,7 +149,7 @@ ax2.set_title("Streams able to tear out banks and road fills", fontsize=10.5)
 ax2.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=GREY, alpha=a) for a in (1.0, 0.45)],
            labels=["100-year storm", "500-year storm"], frameon=False, loc="center right", fontsize=8.5)
 fig.tight_layout()
-fig.savefig(FIGS / "17_enso_odds_and_erosion.png", dpi=150)
+save_figure(fig, FIGS / "17_enso_odds_and_erosion.png", dpi=150)
 plt.close(fig)
 
 # ------------------------------------------------------------------ 18: map of reaches that move up
@@ -187,6 +188,6 @@ for s in ax.spines.values():
 ax.legend(handles=handles, loc="lower left", frameon=True, fontsize=8.5, framealpha=0.9)
 ax.set_title("Super La Niña, 100-year storm: where erosion gets a class worse than in Stage 5")
 fig.tight_layout()
-fig.savefig(FIGS / "18_enso_super_la_nina_map.png", dpi=150)
+save_figure(fig, FIGS / "18_enso_super_la_nina_map.png", dpi=150)
 plt.close(fig)
 print("Saved figures 15-18.")
