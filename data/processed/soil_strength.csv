@@ -1,0 +1,324 @@
+mukey,symbol,soil_name,component,bedrock_cm,material,material_label,permissible_force_pa
+296269,As,Alluvial land,Fluvents,,4,Channery or gravelly loam,18.2
+296275,BbB,"Bath channery silt loam, 0 to 8 percent slopes, extremely stony",Bath,,4,Channery or gravelly loam,18.2
+296280,BrA,"Braceville gravelly loam, 0 to 3 percent slopes",Braceville,,4,Channery or gravelly loam,18.2
+296281,BrB,"Braceville gravelly loam, 3 to 8 percent slopes",Braceville,,4,Channery or gravelly loam,18.2
+296284,BxC,"Buchanan channery loam, 8 to 25 percent slopes, rubbly",Buchanan,181.0,4,Channery or gravelly loam,18.2
+296285,ChA,"Chenango gravelly loam, 0 to 3 percent slopes",Chenango,,3,Very channery or gravelly loam,20.6
+296286,ChB,"Chenango gravelly loam, 3 to 8 percent slopes",Chenango,,3,Very channery or gravelly loam,20.6
+296287,ChC,"Chenango gravelly loam, 8 to 15 percent slopes",Chenango,,3,Very channery or gravelly loam,20.6
+296288,CmA,"Chippewa and Norwich silt loams, 0 to 5 percent slopes",Chippewa,,4,Channery or gravelly loam,18.2
+296289,CnB,"Chippewa and Norwich soils, 0 to 8 percent slopes, extremely stony",Chippewa,,4,Channery or gravelly loam,18.2
+296295,Cy,Cut and fill land,Udorthents,,9,"Unknown (open water, no survey)",2.9
+296296,DxB,"Dekalb channery loam, 0 to 8 percent slopes, rubbly",Dekalb,61.0,2,Stony or bouldery till,52.7
+296297,DxC,"Dekalb very channery loam, 8 to 25 percent slopes, extremely stony",Dekalb,86.0,2,Stony or bouldery till,52.7
+296298,DxE,"Dekalb very stony loam, 25 to 100 percent slopes, very stony",Dekalb,86.0,2,Stony or bouldery till,52.7
+296299,ExB,"Empeyville extremely stony sandy loam, 0 to 8 percent slopes",Empeyville,,3,Very channery or gravelly loam,20.6
+296304,Hy,Holly silt loam,Holly,,6,"Silt loam or loam, few stones",2.9
+296311,LBE,"Lackawanna and Bath soils, steep, rubbly",Lackawanna,,4,Channery or gravelly loam,18.2
+296312,LaB,"Lackawanna channery loam, 2 to 8 percent slopes",Lackawanna,,4,Channery or gravelly loam,18.2
+296313,LaC,"Lackawanna channery loam, 8 to 15 percent slopes",Lackawanna,,4,Channery or gravelly loam,18.2
+296314,LaD,"Lackawanna channery loam, 15 to 25 percent slopes",Lackawanna,,4,Channery or gravelly loam,18.2
+296315,LbB,"Lackawanna channery loam, 0 to 8 percent slopes, extremely stony",Lackawanna,,4,Channery or gravelly loam,18.2
+296316,LbC,"Lackawanna channery loam, 8 to 25 percent slopes, rubbly",Lackawanna,,4,Channery or gravelly loam,18.2
+296323,LsB,"Lordstown channery silt loam, 3 to 8 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296324,LsC,"Lordstown channery silt loam, 8 to 15 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296325,LsD,"Lordstown channery silt loam, 15 to 25 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296326,LxB,"Lordstown channery silt loam, 0 to 8 percent slopes, rubbly",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296327,LxC,"Lordstown channery silt loam, 8 to 25 percent slopes, rubbly",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296328,LyE,"Lordstown and Oquaga channery loams, 25 to 70 percent slopes, extremely stony",Lordstown,76.0,2,Stony or bouldery till,52.7
+296329,MaB,"Mardin channery silt loam, 3 to 8 percent slopes",Mardin,,4,Channery or gravelly loam,18.2
+296331,MbB,"Mardin very stony silt loam, 0 to 8 percent slopes",Mardin,,3,Very channery or gravelly loam,20.6
+296332,MbC,"Mardin very stony silt loam, 8 to 25 percent slopes",Mardin,,3,Very channery or gravelly loam,20.6
+296338,MgB,"Morris channery silt loam, 2 to 10 percent slopes",Morris,,4,Channery or gravelly loam,18.2
+296339,MoB,"Morris channery silt loam, 0 to 8 percent slopes, extremely stony",Morris,,4,Channery or gravelly loam,18.2
+296340,MoC,"Morris channery silt loam, 8 to 25 percent slopes, extremely stony",Morris,,4,Channery or gravelly loam,18.2
+296341,Mp,"Mucky peat, deep",Freetown,,8,"Muck, peat or wet silt",2.2
+296342,Ms,"Mucky peat, shallow",Paupack,,8,"Muck, peat or wet silt",2.2
+296343,OkB,"Oquaga-Lackawanna channery loams, 3 to 8 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+296344,OkC,"Oquaga-Lackawanna channery loams, 8 to 15 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+296345,OkD,"Oquaga-Lackawanna channery loams, 15 to 25 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+296346,OxB,"Oquaga-Lackawanna complex, 0 to 8 percent slopes, extremely stony",Oquaga,76.0,2,Stony or bouldery till,52.7
+296347,OxC,"Oquaga-Lackawanna complex, 8 to 25 percent slopes, extremely stony",Oquaga,76.0,2,Stony or bouldery till,52.7
+296348,Ph,Philo silt loam,Philo,186.0,7,Sandy soil,1.7
+296349,Po,Pope silt loam,Pope,,6,"Silt loam or loam, few stones",2.9
+296350,Pp,"Pope silt loam, high bottom",Pope,,6,"Silt loam or loam, few stones",2.9
+296351,ReA,"Rexford gravelly silt loam, 0 to 3 percent slopes",Rexford,,4,Channery or gravelly loam,18.2
+296352,ReB,"Rexford gravelly silt loam, 3 to 8 percent slopes",Rexford,,4,Channery or gravelly loam,18.2
+296355,Sh,Sheffield silt loam,Sheffield,186.0,6,"Silt loam or loam, few stones",2.9
+296358,SwB,"Swartswood channery sandy loam, 3 to 8 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+296359,SwC,"Swartswood channery sandy loam, 8 to 15 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+296360,SxB,"Swartswood extremely stony sandy loam, 0 to 8 percent slopes",Swartswood,,2,Stony or bouldery till,52.7
+296361,SxC,"Swartswood extremely stony sandy loam, 8 to 25 percent slopes",Swartswood,,2,Stony or bouldery till,52.7
+296362,VaC,"Very stony land and Rock outcrops, sloping",Dystrochrepts,102.0,2,Stony or bouldery till,52.7
+296363,VaE,"Very stony land and Rock outcrops, steep",Dystrochrepts,102.0,2,Stony or bouldery till,52.7
+296364,VoA,"Volusia gravelly silt loam, 0 to 3 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+296365,VoB,"Volusia gravelly silt loam, 3 to 8 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+296366,VxB,"Volusia channery silt loam, 0 to 8 percent slopes, rubbly",Volusia,,4,Channery or gravelly loam,18.2
+296369,Wb,Wayland silty clay loam,Wayland,,6,"Silt loam or loam, few stones",2.9
+296376,WmB,"Wellsboro channery loam, 3 to 8 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+296377,WmC,"Wellsboro channery loam, 8 to 15 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+296378,WpB,"Wellsboro channery loam, 0 to 8 percent slopes, extremely stony",Wellsboro,,4,Channery or gravelly loam,18.2
+296379,WpC,"Wellsboro channery loam, 8 to 25 percent slopes, extremely stony",Wellsboro,,4,Channery or gravelly loam,18.2
+296380,WrB,"Worth extremely stony sandy loam, 0 to 8 percent slopes",Worth,,3,Very channery or gravelly loam,20.6
+296381,WrC,"Worth extremely stony sandy loam, 8 to 25 percent slopes",Worth,186.0,3,Very channery or gravelly loam,20.6
+296382,WsB,"Wurtsboro channery loam, 2 to 12 percent slopes",Wurtsboro,186.0,4,Channery or gravelly loam,18.2
+296383,WxB,"Wurtsboro extremely stony loam, 0 to 8 percent slopes",Wurtsboro,,4,Channery or gravelly loam,18.2
+296384,WxC,"Wurtsboro extremely stony loam, 8 to 25 percent slopes",Wurtsboro,,4,Channery or gravelly loam,18.2
+296385,WyA,"Wyoming gravelly sandy loam, 0 to 3 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296386,WyB,"Wyoming gravelly sandy loam, 3 to 8 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296387,WyC,"Wyoming gravelly sandy loam, 8 to 15 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296388,WyD,"Wyoming gravelly sandy loam, 15 to 25 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296389,WyE,"Wyoming gravelly sandy loam, 25 to 70 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296390,W,Water,Water,,9,"Unknown (open water, no survey)",2.9
+296391,7B,"Shohola-Edgemere complex, 0 to 8 percent slopes, very rubbly",Shohola,,4,Channery or gravelly loam,18.2
+296392,7C,"Shohola-Edgemere complex, 8 to 15 percent slopes, very rubbly",Shohola,,4,Channery or gravelly loam,18.2
+296393,9B,"Craigsville-Wyoming complex, 0 to 8 percent slopes, extremely stony",Craigsville,,2,Stony or bouldery till,52.7
+296394,11A,"Edgemere extremely stony loam, 0 to 3 percent slopes, very rubbly",Edgemere,,4,Channery or gravelly loam,18.2
+296395,18,Paupack mucky peat,Paupack,,8,"Muck, peat or wet silt",2.2
+296396,20,Freetown mucky peat,Freetown,,8,"Muck, peat or wet silt",2.2
+296397,111B,"Edgemere-Shohola complex, 3 to 15 percent slopes, very rubbly",Edgemere,,4,Channery or gravelly loam,18.2
+296398,239C,"Oquaga very stony loam, 8 to 15 percent slopes, extremely bouldery",Oquaga,76.0,2,Stony or bouldery till,52.7
+296399,240F,"Oquaga-Arnot-Rock outcrop complex, 20 to 60 percent slopes",Oquaga,0.0,1,Bedrock within 50 cm (20 in),191.5
+296588,ArB,"Arnot channery loam, 3 to 8 percent slopes, very rocky",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+296589,ArC,"Arnot channery loam, 8 to 15 percent slopes, very rocky",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+296590,ArD,"Arnot channery loam, 15 to 25 percent slopes, very rocky",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+296591,Ba,Barbour loam,Barbour,,4,Channery or gravelly loam,18.2
+296592,Bh,Basher silt loam,Basher,,7,Sandy soil,1.7
+296593,FF,"Fluvents and Fluvaquents, cobbly",Fluvents,,4,Channery or gravelly loam,18.2
+296594,Ho,Holly silt loam,Holly,,7,Sandy soil,1.7
+296595,La,"Linden fine sandy loam, rarely flooded",Linden,,4,Channery or gravelly loam,18.2
+296596,LdB,"Lordstown channery loam, 3 to 8 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296597,LdC,"Lordstown channery loam, 8 to 15 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296598,LdD,"Lordstown channery loam, 15 to 25 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296599,LxB,"Lordstown channery loam, 3 to 8 percent slopes, rubbly",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296600,LxC,"Lordstown channery loam, 8 to 25 percent slopes, rubbly",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+296601,ME,Medihemists and Medifibrists,Medihemists,,8,"Muck, peat or wet silt",2.2
+296602,MaB,"Mardin channery loam, 3 to 8 percent slopes",Mardin,,3,Very channery or gravelly loam,20.6
+296603,MaC,"Mardin channery loam, 8 to 15 percent slopes",Mardin,,3,Very channery or gravelly loam,20.6
+296604,MaD,"Mardin channery loam, 15 to 25 percent slopes",Mardin,,3,Very channery or gravelly loam,20.6
+296605,MdB,"Mardin extremely stony loam, 3 to 8 percent slopes",Mardin,,3,Very channery or gravelly loam,20.6
+296606,MdD,"Mardin extremely stony loam, 8 to 25 percent slopes",Mardin,,3,Very channery or gravelly loam,20.6
+296607,MoA,"Morris channery loam, 0 to 3 percent slopes",Morris,,4,Channery or gravelly loam,18.2
+296608,MoB,"Morris channery loam, 3 to 8 percent slopes",Morris,,4,Channery or gravelly loam,18.2
+296609,MoC,"Morris channery loam, 8 to 15 percent slopes",Morris,,4,Channery or gravelly loam,18.2
+296610,MxB,"Morris channery loam, 0 to 8 percent slopes, rubbly",Morris,,4,Channery or gravelly loam,18.2
+296611,MxC,"Morris channery loam, 8 to 15 percent slopes, rubbly",Morris,,4,Channery or gravelly loam,18.2
+296612,NcA,"Norwich and Chippewa channery silt loams, 0 to 3 percent slopes",Norwich,,4,Channery or gravelly loam,18.2
+296613,NxA,"Norwich and Chippewa channery silt loams, 0 to 3 percent slopes, rubbly",Norwich,,4,Channery or gravelly loam,18.2
+296614,OaB,"Oquaga channery loam, 3 to 8 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+296615,OaC,"Oquaga channery loam, 8 to 15 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+296616,OaD,"Oquaga channery loam, 15 to 25 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+296617,OxB,"Oquaga channery loam, 3 to 8 percent slopes, rubbly",Oquaga,76.0,2,Stony or bouldery till,52.7
+296618,OxD,"Oquaga channery loam, 8 to 25 percent slopes, rubbly",Oquaga,76.0,2,Stony or bouldery till,52.7
+296619,OyF,"Oquaga and Lordstown channery loams, 25 to 70 percent slopes, rubbly",Oquaga,76.0,2,Stony or bouldery till,52.7
+296620,Pt,"Pits, borrow",Pits,,9,"Unknown (open water, no survey)",2.9
+296621,Qu,Quarries,Quarries,,9,"Unknown (open water, no survey)",2.9
+296622,Re,Rexford loam,Rexford,,4,Channery or gravelly loam,18.2
+296623,RoD,"Rock outcrop-Arnot complex, 3 to 25 percent slopes",Rock outcrop,43.0,1,Bedrock within 50 cm (20 in),191.5
+296624,SwB,"Swartswood channery sandy loam, 3 to 8 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+296625,SwC,"Swartswood channery sandy loam, 8 to 15 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+296626,SwD,"Swartswood channery sandy loam, 15 to 25 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+296627,SxB,"Swartswood extremely stony sandy loam, 3 to 8 percent slopes",Swartswood,,2,Stony or bouldery till,52.7
+296628,SxD,"Swartswood extremely stony sandy loam, 8 to 25 percent slopes",Swartswood,,2,Stony or bouldery till,52.7
+296629,VoA,"Volusia channery silt loam, 0 to 3 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+296630,VoB,"Volusia channery silt loam, 3 to 8 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+296631,VoC,"Volusia channery silt loam, 8 to 15 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+296632,VxB,"Volusia channery silt loam, 0 to 8 percent slopes, rubbly",Volusia,,4,Channery or gravelly loam,18.2
+296633,VxC,"Volusia channery silt loam, 8 to 15 percent slopes, rubbly",Volusia,,4,Channery or gravelly loam,18.2
+296634,WeB,"Wellsboro channery loam, 3 to 8 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+296635,WeC,"Wellsboro channery loam, 8 to 15 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+296636,WeD,"Wellsboro channery loam, 15 to 25 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+296637,WoB,"Wellsboro channery loam, 3 to 8 percent slopes, rubbly",Wellsboro,,4,Channery or gravelly loam,18.2
+296638,WoD,"Wellsboro channery loam, 8 to 25 percent slopes, rubbly",Wellsboro,,4,Channery or gravelly loam,18.2
+296639,WxF,"Wellsboro and Mardin extremely stony loams, 25 to 50 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+296640,WyB,"Wyoming gravelly sandy loam, 3 to 8 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296641,WyC,"Wyoming gravelly sandy loam, 8 to 15 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296642,WyD,"Wyoming gravelly sandy loam, 15 to 25 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296643,WyE,"Wyoming gravelly sandy loam, 25 to 45 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+296644,W,Water,Water,,9,"Unknown (open water, no survey)",2.9
+297183,108B,"Wyoming and Chenango soils, 0 to 8 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+297184,108C,"Wyoming and Chenango soils, 8 to 15 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+297185,111B,"Edgemere-Shohola complex, 3 to 15 percent slopes, very rubbly",Edgemere,,4,Channery or gravelly loam,18.2
+297186,11A,"Edgemere extremely stony loam, 0 to 3 percent slopes, very rubbly",Edgemere,,4,Channery or gravelly loam,18.2
+297187,12,"Gleneyre-Kimbles complex, 0 to 2 percent slopes",Gleneyre,,6,"Silt loam or loam, few stones",2.9
+297190,14,Braceville fine sandy loam,Braceville,,7,Sandy soil,1.7
+297191,143,Wyalusing fine sandy loam,Wyalusing,,4,Channery or gravelly loam,18.2
+297193,18,Paupack mucky peat,Paupack,,8,"Muck, peat or wet silt",2.2
+297194,19B,"Morris very channery loam, 0 to 8 percent slopes, very stony",Morris,,3,Very channery or gravelly loam,20.6
+297195,19C,"Morris very channery loam, 8 to 15 percent slopes, very stony",Morris,,3,Very channery or gravelly loam,20.6
+297196,20,Freetown mucky peat,Freetown,,8,"Muck, peat or wet silt",2.2
+297199,239B,"Oquaga very stony loam, 0 to 8 percent slopes, extremely bouldery",Oquaga,76.0,2,Stony or bouldery till,52.7
+297200,239C,"Oquaga very stony loam, 8 to 15 percent slopes, extremely bouldery",Oquaga,76.0,2,Stony or bouldery till,52.7
+297201,239D,"Oquaga very stony loam, 15 to 30 percent slopes, extremely bouldery",Oquaga,76.0,2,Stony or bouldery till,52.7
+297202,240F,"Oquaga-Arnot-Rock outcrop complex, 20 to 60 percent slopes",Oquaga,0.0,1,Bedrock within 50 cm (20 in),191.5
+297204,24B,"Delaware fine sandy loam, 3 to 8 percent slopes",Delaware,217.0,7,Sandy soil,1.7
+297205,24C,"Delaware fine sandy loam, 8 to 20 percent slopes",Delaware,217.0,7,Sandy soil,1.7
+297206,258F,"Skytop-Wasnot-Rock outcrop complex, 15 to 60 percent slopes, very rubbly",Skytop,46.0,1,Bedrock within 50 cm (20 in),191.5
+297207,25B,"Wurtsboro channery fine sandy loam, 0 to 8 percent slopes, stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+297208,25C,"Wurtsboro channery fine sandy loam, 8 to 15 percent slopes, stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+297209,26,Philo loam,Philo,,7,Sandy soil,1.7
+297210,27,Barbour fine sandy loam,Barbour,,4,Channery or gravelly loam,18.2
+297211,28B,"Wellsboro stony loam, 0 to 8 percent slopes, extremely stony",Wellsboro,,4,Channery or gravelly loam,18.2
+297212,28C,"Wellsboro stony loam, 8 to 15 percent slopes, extremely stony",Wellsboro,,4,Channery or gravelly loam,18.2
+297213,28D,"Wellsboro stony loam, 15 to 25 percent slopes, very rocky",Wellsboro,,4,Channery or gravelly loam,18.2
+297214,29B,"Wellsboro channery loam, 0 to 8 percent slopes, stony",Wellsboro,,4,Channery or gravelly loam,18.2
+297215,29C,"Wellsboro channery loam, 8 to 15 percent slopes, stony",Wellsboro,,4,Channery or gravelly loam,18.2
+297216,30B,"Wurtsboro stony fine sandy loam, 0 to 8 percent slopes, extremely stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+297217,30C,"Wurtsboro stony fine sandy loam, 8 to 15 percent slopes, extremely stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+297218,30D,"Wurtsboro stony fine sandy loam, 15 to 25 percent slopes, extremely stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+297219,320B,"Lackawanna channery loam, 3 to 8 percent slopes, stony",Lackawanna,,4,Channery or gravelly loam,18.2
+297220,320C,"Lackawanna channery loam, 8 to 15 percent slopes, rocky",Lackawanna,,4,Channery or gravelly loam,18.2
+297221,321B,"Lackawanna channery loam, 3 to 8 percent slopes, extremely stony",Lackawanna,,4,Channery or gravelly loam,18.2
+297222,321C,"Lackawanna channery loam, 8 to 15 percent slopes, extremely stony",Lackawanna,,4,Channery or gravelly loam,18.2
+297223,321D,"Lackawanna channery loam, 15 to 30 percent slopes, extremely stony",Lackawanna,,4,Channery or gravelly loam,18.2
+297224,38B,"Swartswood stony fine sandy loam, 0 to 8 percent slopes, extremely stony",Swartswood,,4,Channery or gravelly loam,18.2
+297225,38C,"Swartswood stony fine sandy loam, 8 to 15 percent slopes, extremely stony",Swartswood,,4,Channery or gravelly loam,18.2
+297226,38D,"Swartswood stony fine sandy loam, 15 to 30 percent slopes, extremely stony",Swartswood,,4,Channery or gravelly loam,18.2
+297227,402C,"Arnot very channery loam, 3 to 15 percent slopes, very rocky",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+297228,402E,"Arnot very channery loam, 15 to 35 percent slopes, very rocky",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+297229,442B,"Wyoming very cobbly sandy loam, 3 to 8 percent slopes",Wyoming,,2,Stony or bouldery till,52.7
+297230,442C,"Wyoming very cobbly sandy loam, 8 to 15 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+297231,442D,"Wyoming very cobbly sandy loam, 15 to 30 percent slopes",Wyoming,,2,Stony or bouldery till,52.7
+297232,50C,"Wasnot very flaggy sandy loam, 3 to 15 percent slopes, very rocky",Wasnot,46.0,1,Bedrock within 50 cm (20 in),191.5
+297233,50E,"Wasnot very flaggy sandy loam, 15 to 35 percent slopes, very rocky",Wasnot,46.0,1,Bedrock within 50 cm (20 in),191.5
+297234,58C,"Skytop very flaggy sandy loam, 8 to 15 percent slopes, extremely stony",Skytop,76.0,3,Very channery or gravelly loam,20.6
+297235,58E,"Skytop very flaggy sandy loam, 15 to 35 percent slopes, extremely stony",Skytop,76.0,3,Very channery or gravelly loam,20.6
+297242,7B,"Shohola-Edgemere complex, 0 to 8 percent slopes, very rubbly",Shohola,,4,Channery or gravelly loam,18.2
+297243,7C,"Shohola-Edgemere complex, 8 to 15 percent slopes, very rubbly",Shohola,,4,Channery or gravelly loam,18.2
+297244,897B,"Lordstown-Swartswood complex, 0 to 8 percent slopes, extremely stony",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+297245,897C,"Lordstown-Swartswood complex, 8 to 15 percent slopes, extremely stony",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+297246,897D,"Lordstown-Swartswood complex, 15 to 30 percent slopes, extremely stony",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+297247,89B,"Chenango gravelly fine sandy loam, 0 to 8 percent slopes",Chenango,,3,Very channery or gravelly loam,20.6
+297248,89C,"Chenango gravelly fine sandy loam, 8 to 15 percent slopes",Chenango,,3,Very channery or gravelly loam,20.6
+297250,97B,"Lordstown very channery loam, 3 to 8 percent slopes, very stony",Lordstown,76.0,4,Channery or gravelly loam,18.2
+297251,97C,"Lordstown very channery loam, 8 to 15 percent slopes, very stony",Lordstown,76.0,4,Channery or gravelly loam,18.2
+297253,9B,"Craigsville-Wyoming complex, 0 to 8 percent slopes, extremely stony",Craigsville,,2,Stony or bouldery till,52.7
+297254,BP,"Pits, Shale, and Gravel",Pits,2.0,1,Bedrock within 50 cm (20 in),191.5
+297255,DAMS,Dams and impoundment structures,Dams,,9,"Unknown (open water, no survey)",2.9
+297256,QA,"Quarry, rock",Quarries,,9,"Unknown (open water, no survey)",2.9
+297257,W,Water,WATER,,9,"Unknown (open water, no survey)",2.9
+299274,ArC,"Arnot very channery silt loam, 3 to 15 percent slopes, very rocky",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+299275,AsB,"Arnot-Rock outcrop complex, 0 to 8 percent slopes",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+299276,AsD,"Arnot-Rock outcrop complex, 8 to 25 percent slopes",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+299277,ASE,"Arnot-Rock outcrop complex, steep",Arnot,43.0,1,Bedrock within 50 cm (20 in),191.5
+299278,At,"Atherton loam, ponded",Atherton,,4,Channery or gravelly loam,18.2
+299279,BaB,"Bath channery silt loam, 3 to 8 percent slopes",Bath,,4,Channery or gravelly loam,18.2
+299280,BaC,"Bath channery silt loam, 8 to 15 percent slopes",Bath,,4,Channery or gravelly loam,18.2
+299281,BaD,"Bath channery silt loam, 15 to 25 percent slopes",Bath,,4,Channery or gravelly loam,18.2
+299282,BbB,"Bath channery silt loam, 3 to 8 percent slopes, rubbly",Bath,,4,Channery or gravelly loam,18.2
+299283,BbD,"Bath channery silt loam, 8 to 25 percent slopes, rubbly",Bath,,4,Channery or gravelly loam,18.2
+299285,Da,"Dumps, mine",Dumps,,9,"Unknown (open water, no survey)",2.9
+299287,DYD,"Dystrochrepts and Rock outcrop, moderately steep",Dystrochrepts,102.0,2,Stony or bouldery till,52.7
+299288,DYE,"Dystrochrepts and Rock outcrop, steep",Dystrochrepts,76.0,2,Stony or bouldery till,52.7
+299289,FA,Fluvents and Fluvaquents,Fluvents,,4,Channery or gravelly loam,18.2
+299290,Hm,Holly silt loam,Holly,,6,"Silt loam or loam, few stones",2.9
+299291,HO,"Holly silt loam, ponded",Holly,,6,"Silt loam or loam, few stones",2.9
+299292,LaB,"Lackawanna channery loam, 3 to 8 percent slopes",Lackawanna,,4,Channery or gravelly loam,18.2
+299293,LaC,"Lackawanna channery loam, 8 to 15 percent slopes",Lackawanna,,4,Channery or gravelly loam,18.2
+299294,LaD,"Lackawanna channery loam, 15 to 25 percent slopes",Lackawanna,,4,Channery or gravelly loam,18.2
+299295,LbB,"Lackawanna channery loam, 3 to 8 percent slopes, rubbly",Lackawanna,,4,Channery or gravelly loam,18.2
+299296,LbD,"Lackawanna channery loam, 8 to 25 percent slopes, rubbly",Lackawanna,,4,Channery or gravelly loam,18.2
+299297,LCE,"Lackawanna and Bath soils, steep, rubbly",Lackawanna,,4,Channery or gravelly loam,18.2
+299298,LeB,"Lordstown channery silt loam, 3 to 8 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+299299,LeC,"Lordstown channery silt loam, 8 to 15 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+299300,LeD,"Lordstown channery silt loam, 15 to 25 percent slopes",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+299301,LfB,"Lordstown flaggy silt loam, 3 to 8 percent slopes",Lordstown,76.0,2,Stony or bouldery till,52.7
+299302,LfC,"Lordstown flaggy silt loam, 8 to 15 percent slopes",Lordstown,76.0,2,Stony or bouldery till,52.7
+299303,LxB,"Lordstown channery silt loam, 3 to 8 percent slopes, rubbly",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+299304,LxD,"Lordstown channery silt loam, 8 to 25 percent slopes, rubbly",Lordstown,76.0,3,Very channery or gravelly loam,20.6
+299305,McB,"Mardin channery silt loam, 3 to 8 percent slopes",Mardin,,4,Channery or gravelly loam,18.2
+299306,McC,"Mardin channery silt loam, 8 to 15 percent slopes",Mardin,,4,Channery or gravelly loam,18.2
+299307,McD,"Mardin channery silt loam, 15 to 25 percent slopes",Mardin,,4,Channery or gravelly loam,18.2
+299308,MfB,"Mardin flaggy silt loam, 3 to 8 percent slopes",Mardin,,4,Channery or gravelly loam,18.2
+299309,MfC,"Mardin flaggy silt loam, 8 to 15 percent slopes",Mardin,,4,Channery or gravelly loam,18.2
+299310,MhB,"Mardin channery silt loam, 3 to 8 percent slopes, rubbly",Mardin,,4,Channery or gravelly loam,18.2
+299311,MhD,"Mardin channery silt loam, 8 to 25 percent slopes, rubbly",Mardin,,4,Channery or gravelly loam,18.2
+299312,MK,Medisaprists and Medihemists,Medisaprists,,9,"Unknown (open water, no survey)",2.9
+299313,MrA,"Morris channery loam, 0 to 3 percent slopes",Morris,,4,Channery or gravelly loam,18.2
+299314,MrB,"Morris channery loam, 3 to 8 percent slopes",Morris,,4,Channery or gravelly loam,18.2
+299315,MrC,"Morris channery loam, 8 to 15 percent slopes",Morris,,4,Channery or gravelly loam,18.2
+299316,MsB,"Morris flaggy loam, 3 to 8 percent slopes",Morris,,6,"Silt loam or loam, few stones",2.9
+299317,MsC,"Morris flaggy loam, 8 to 15 percent slopes",Morris,,6,"Silt loam or loam, few stones",2.9
+299318,MxB,"Morris channery loam, 0 to 8 percent slopes, rubbly",Morris,,4,Channery or gravelly loam,18.2
+299319,MxD,"Morris channery loam, 8 to 25 percent slopes, rubbly",Morris,,4,Channery or gravelly loam,18.2
+299320,NcA,"Norwich and Chippewa channery silt loams, 0 to 3 percent slopes",Norwich,,4,Channery or gravelly loam,18.2
+299321,NcB,"Norwich and Chippewa channery silt loams, 3 to 8 percent slopes",Norwich,,4,Channery or gravelly loam,18.2
+299322,NxB,"Norwich and Chippewa channery silt loams, 0 to 8 percent slopes, rubbly",Norwich,,4,Channery or gravelly loam,18.2
+299323,OcB,"Oquaga channery loam, 3 to 8 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+299324,OcC,"Oquaga channery loam, 8 to 15 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+299325,OcD,"Oquaga channery loam, 15 to 25 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+299326,OfB,"Oquaga flaggy loam, 3 to 8 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+299327,OfC,"Oquaga flaggy loam, 8 to 15 percent slopes",Oquaga,76.0,2,Stony or bouldery till,52.7
+299328,OxB,"Oquaga channery loam, 3 to 8 percent slopes, rubbly",Oquaga,76.0,2,Stony or bouldery till,52.7
+299329,OxD,"Oquaga channery loam, 8 to 25 percent slopes, rubbly",Oquaga,76.0,2,Stony or bouldery till,52.7
+299330,OYE,"Oquaga and Lordstown channery loams, 25 to 70 percent slopes, rubbly",Oquaga,76.0,2,Stony or bouldery till,52.7
+299331,Ph,Philo silt loam,Philo,,6,"Silt loam or loam, few stones",2.9
+299332,PK,"Pits, gravel",Pits,,9,"Unknown (open water, no survey)",2.9
+299333,Po,Pope soils,Pope,,7,Sandy soil,1.7
+299336,ReA,"Rexford loam, 0 to 5 percent slopes",Rexford,,4,Channery or gravelly loam,18.2
+299337,SwB,"Swartswood channery loam, 3 to 8 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+299338,SwC,"Swartswood channery loam, 8 to 15 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+299339,SwD,"Swartswood channery loam, 15 to 25 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+299340,SxB,"Swartswood extremely stony loam, 3 to 8 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+299341,SxD,"Swartswood extremely stony loam, 8 to 25 percent slopes",Swartswood,,3,Very channery or gravelly loam,20.6
+299342,UA,"Udorthents, strip mine",Udorthents,102.0,3,Very channery or gravelly loam,20.6
+299344,Ur,Urban land,Urban land,,9,"Unknown (open water, no survey)",2.9
+299345,Us,"Urban land, occasionally flooded",Urban land,,9,"Unknown (open water, no survey)",2.9
+299346,VcA,"Volusia channery silt loam, 0 to 3 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+299347,VcB,"Volusia channery silt loam, 3 to 8 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+299348,VcC,"Volusia channery silt loam, 8 to 18 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+299349,VfB,"Volusia flaggy silt loam, 3 to 8 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+299350,VfC,"Volusia flaggy silt loam, 8 to 15 percent slopes",Volusia,,4,Channery or gravelly loam,18.2
+299351,VxB,"Volusia channery silt loam, 0 to 8 percent slopes, rubbly",Volusia,,4,Channery or gravelly loam,18.2
+299352,VxD,"Volusia channery silt loam, 8 to 25 percent slopes, rubbly",Volusia,,4,Channery or gravelly loam,18.2
+299353,W,Water,Water,,9,"Unknown (open water, no survey)",2.9
+299354,WcB,"Wellsboro channery loam, 3 to 8 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+299355,WcC,"Wellsboro channery loam, 8 to 15 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+299356,WcD,"Wellsboro channery loam, 15 to 25 percent slopes",Wellsboro,,4,Channery or gravelly loam,18.2
+299357,WfB,"Wellsboro flaggy loam, 3 to 8 percent slopes",Wellsboro,,2,Stony or bouldery till,52.7
+299358,WfC,"Wellsboro flaggy loam, 8 to 15 percent slopes",Wellsboro,,2,Stony or bouldery till,52.7
+299359,WgB,"Wellsboro channery loam, 3 to 8 percent slopes, rubbly",Wellsboro,,4,Channery or gravelly loam,18.2
+299360,WgD,"Wellsboro channery loam, 8 to 25 percent slopes, rubbly",Wellsboro,,4,Channery or gravelly loam,18.2
+299361,WkB,"Wurtsboro channery loam, 3 to 8 percent slopes",Wurtsboro,,4,Channery or gravelly loam,18.2
+299362,WkC,"Wurtsboro channery loam, 8 to 15 percent slopes",Wurtsboro,,4,Channery or gravelly loam,18.2
+299363,WxB,"Wurtsboro extremely stony loam, 3 to 8 percent slopes",Wurtsboro,,4,Channery or gravelly loam,18.2
+299364,WxD,"Wurtsboro extremely stony loam, 8 to 25 percent slopes",Wurtsboro,,4,Channery or gravelly loam,18.2
+299366,WyA,"Wyoming gravelly sandy loam, 0 to 3 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+299367,WyB,"Wyoming gravelly sandy loam, 3 to 8 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+299368,WyC,"Wyoming gravelly sandy loam, 8 to 15 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+299369,WyD,"Wyoming gravelly sandy loam, 15 to 25 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+299370,WyE,"Wyoming gravelly sandy loam, 25 to 45 percent slopes",Wyoming,,3,Very channery or gravelly loam,20.6
+309433,143,Wyalusing fine sandy loam,Wyalusing,,4,Channery or gravelly loam,18.2
+309440,111B,"Edgemere-Shohola complex, 3 to 15 percent slopes, very rubbly",Edgemere,,4,Channery or gravelly loam,18.2
+309442,11A,"Edgemere extremely stony loam, 0 to 3 percent slopes, very rubbly",Edgemere,,4,Channery or gravelly loam,18.2
+319861,20,Freetown mucky peat,Freetown,,8,"Muck, peat or wet silt",2.2
+319862,239D,"Oquaga very stony loam, 15 to 30 percent slopes, extremely bouldery",Oquaga,76.0,2,Stony or bouldery till,52.7
+319863,240F,"Oquaga-Arnot-Rock outcrop complex, 20 to 60 percent slopes",Oquaga,0.0,1,Bedrock within 50 cm (20 in),191.5
+319864,26,Philo loam,Philo,,7,Sandy soil,1.7
+319866,30B,"Wurtsboro stony fine sandy loam, 0 to 8 percent slopes, extremely stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+319867,30C,"Wurtsboro stony fine sandy loam, 8 to 15 percent slopes, extremely stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+319868,320C,"Lackawanna channery loam, 8 to 15 percent slopes, rocky",Lackawanna,,4,Channery or gravelly loam,18.2
+319869,321B,"Lackawanna channery loam, 3 to 8 percent slopes, extremely stony",Lackawanna,,4,Channery or gravelly loam,18.2
+319870,321C,"Lackawanna channery loam, 8 to 15 percent slopes, extremely stony",Lackawanna,,4,Channery or gravelly loam,18.2
+319872,7B,"Shohola-Edgemere complex, 0 to 8 percent slopes, very rubbly",Shohola,,4,Channery or gravelly loam,18.2
+319873,7C,"Shohola-Edgemere complex, 8 to 15 percent slopes, very rubbly",Shohola,,4,Channery or gravelly loam,18.2
+319874,9B,"Craigsville-Wyoming complex, 0 to 8 percent slopes, extremely stony",Craigsville,,2,Stony or bouldery till,52.7
+319875,LaB,"Lackawanna channery loam, 3 to 8 percent slopes",Lackawanna,,4,Channery or gravelly loam,18.2
+319876,LaD,"Lackawanna channery loam, 15 to 25 percent slopes",Lackawanna,,4,Channery or gravelly loam,18.2
+319878,LbD,"Lackawanna channery loam, 8 to 25 percent slopes, rubbly",Lackawanna,,4,Channery or gravelly loam,18.2
+319880,WkB,"Wurtsboro channery loam, 3 to 8 percent slopes",Wurtsboro,,4,Channery or gravelly loam,18.2
+319881,WkC,"Wurtsboro channery loam, 8 to 15 percent slopes",Wurtsboro,,4,Channery or gravelly loam,18.2
+319903,30B,"Wurtsboro stony fine sandy loam, 0 to 8 percent slopes, extremely stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+319904,30C,"Wurtsboro stony fine sandy loam, 8 to 15 percent slopes, extremely stony",Wurtsboro,,4,Channery or gravelly loam,18.2
+319905,321D,"Lackawanna channery loam, 15 to 30 percent slopes, extremely stony",Lackawanna,,4,Channery or gravelly loam,18.2
+319906,239D,"Oquaga very stony loam, 15 to 30 percent slopes, extremely bouldery",Oquaga,76.0,2,Stony or bouldery till,52.7
+319958,11A,"Edgemere extremely stony loam, 0 to 3 percent slopes, very rubbly",Edgemere,,4,Channery or gravelly loam,18.2
+319959,111B,"Edgemere-Shohola complex, 3 to 15 percent slopes, very rubbly",Edgemere,,4,Channery or gravelly loam,18.2
+319960,7B,"Shohola-Edgemere complex, 0 to 8 percent slopes, very rubbly",Shohola,,4,Channery or gravelly loam,18.2
+319961,7C,"Shohola-Edgemere complex, 8 to 15 percent slopes, very rubbly",Shohola,,4,Channery or gravelly loam,18.2
+319962,FF,"Fluvents and Fluvaquents, cobbly",Fluvents,,4,Channery or gravelly loam,18.2
+319963,RoD,"Rock outcrop-Arnot complex, 3 to 25 percent slopes",Rock outcrop,43.0,1,Bedrock within 50 cm (20 in),191.5
+319964,GP,"Pit, Shale, and Gravel",Pits,2.0,1,Bedrock within 50 cm (20 in),191.5
+319965,BP,Borrow pit,Pits,,9,"Unknown (open water, no survey)",2.9
+319966,QA,Quarry,Quarries,,9,"Unknown (open water, no survey)",2.9

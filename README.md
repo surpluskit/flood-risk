@@ -33,7 +33,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 2: Catchments.** Which land drains to each stream and culvert; first energy ranking
 - [x] **Stage 3: Runoff and peak flow.** How much of a 100/500-year storm runs off (soil and land cover), and the peak flow in every reach
 - [x] **Stage 4: Volumes downstream.** The flood followed hour by hour through the stream network and into the lakes; when each stream peaks; rise in lake level; and what changes when a storm sits over one valley instead of the whole region
-- [ ] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist
+- [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist
 - [ ] **Stage 6: Structures.** Flow vs. culvert and bridge capacity; where roads are overtopped and embankments cut
 - [ ] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
 - [ ] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges
@@ -283,6 +283,127 @@ Results: `reach_routed.csv` and `culvert_routed.csv` (peak, time of peak and vol
 culvert), `lake_hourly.csv`, `lake_routing_summary.json`, `lake_inflow_by_stream.csv`, `lakes_routed.csv`,
 `gauge_routed.csv` (for the Stage 8 check), `storm_placements.csv`, `storm_type_summary.json`.
 
+## Stage 5 results
+
+Stage 4 gave the peak flow in every reach. Stage 5 asks what that water
+**does to the ground**. For each of the 4,007 reaches, at the flood peak, it
+works out (method in `floodrisk/erosion.py`):
+
+1. **Depth and width.** The flow is split between the channel and the valley
+   floor, using the valley shapes Stage 4 measured from the terrain.
+2. **Speed.** Manning's formula, with the channel speed capped at "critical"
+   speed: steep natural streams build boulder steps and pools that hold them
+   near that limit.
+3. **Force on the bed, banks and valley floor** (`water weight x depth x slope`).
+4. **Stream power** (`water weight x flow x slope / flood width`, in watts per
+   square metre). This is the one number that flood studies have tied to what
+   actually happened to channels and roads. The thresholds come from 531
+   reaches surveyed after the 2013 Colorado Front Range flood
+   ([Yochum et al. 2017](https://fs.usda.gov/biology/nsaec/assets/yochumetal2017streampowerframeworkgeomorphicchange.pdf)):
+   over **230 W/m²** substantial channel widening becomes credible; over **480**,
+   the stream may jump its course and **road embankments are lost**; over **700**,
+   eroded banks are very likely.
+5. **Largest stone moved**: the force on the bed against a stone's weight in water.
+6. **What the ground can take.** The banks and floodplain are classed from the
+   USDA soil survey (texture, stones, depth to bedrock) and given the force at
+   which each material starts to wash away (US Army Corps of Engineers,
+   Fischenich 2001). Plant cover from the land-cover map can raise it (roots
+   and sod protect weak soil). The ratio of force to resistance shows where
+   the banks are overpowered and by how much.
+
+### Where the flood has the power to do damage
+![Erosion class map](docs/figures/12_erosion_class_map.png)
+
+### Steepness, not size, sets the power
+![Stream power chart](docs/figures/13_stream_power.png)
+
+| Storm | Miles of stream in each class (gentle streams, slope 3% or less) | Steep streams (over 3%) | Banks overpowered (force over what the soil and roots resist) |
+|---|---|---|---|
+| 10-year | Low 376 · Widening 21 · Major 4 · Severe 2 | Low 72 · Widening 60 · Major 38 · Severe 88 | 78% of reaches |
+| 100-year | Low 356 · Widening 32 · Major 7 · Severe 8 | Low 62 · Widening 53 · Major 32 · Severe 112 | 81% |
+| 500-year | Low 343 · Widening 36 · Major 11 · Severe 13 | Low 51 · Widening 56 · Major 30 · Severe 122 | 83% |
+
+(662 miles of stream assessed. Reaches inside lakes and below the dam are left out.)
+
+The pattern is clear even if the exact numbers are not: **the damage potential
+sits on the short, steep streams coming off the ridges**, many of them
+crossed by roads, not on the large creeks. The large creeks carry far more
+water, but over gentle slopes and wide valley floors, so the water is deep
+but its power per square metre is modest. Steep streams have a defence the
+thresholds do not count: their beds are paved with boulders. Yochum et al.
+found that channels over 3% slope resisted more than their thresholds
+suggest, so the steep-stream columns are an upper bound. Even so, in a
+100-year flood these streams can roll stones 2 to 4 feet across (below).
+
+Typical values at the 100-year peak, by catchment size:
+
+| Stream's catchment | Reaches | Water depth in channel | Speed in channel | Stream power | Largest stone moved | Reaches over 480 W/m² |
+|---|---|---|---|---|---|---|
+| under 1 sq mi | 2,983 | 2.5 ft | 7.6 ft/s | 81 W/m² | 7 in | 24% |
+| 1 to 5 sq mi | 478 | 5.2 ft | 8.9 ft/s | 96 W/m² | 8 in | 23% |
+| 5 to 20 sq mi | 228 | 8.6 ft | 9.1 ft/s | 99 W/m² | 8 in | 18% |
+| 20 to 100 sq mi | 138 | 14.9 ft | 11.9 ft/s | 192 W/m² | 12 in | 21% |
+
+### Top 10 reaches by stream power (catchment 1 sq mi or more, 100-year storm)
+
+| # | Stream | Catchment (sq mi) | Slope | Peak flow (cfs) | Depth (ft) | Speed (ft/s) | Stream power (W/m²) | Stone moved (in) | Bank soil | Location (lat, lon) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Unnamed tributary | 3.5 | 15.7% | 1,580 | 5.8 | 13.7 | 9,269 | 71 | Channery or gravelly loam | 41.4999, -75.3502 |
+| 2 | Unnamed tributary | 1.3 | 10.8% | 971 | 5.4 | 13.2 | 6,933 | 49 | Stony or bouldery till | 41.3532, -75.2693 |
+| 3 | Unnamed tributary | 1.7 | 9.0% | 1,033 | 5.2 | 13.0 | 4,057 | 42 | Channery or gravelly loam | 41.4879, -75.0922 |
+| 4 | Unnamed tributary | 2.2 | 7.0% | 1,823 | 6.7 | 14.7 | 3,706 | 45 | Very channery or gravelly loam | 41.3524, -75.3881 |
+| 5 | Unnamed tributary | 1.8 | 7.9% | 1,504 | 6.5 | 14.5 | 3,561 | 47 | Channery or gravelly loam | 41.3535, -75.2400 |
+| 6 | Unnamed tributary | 1.8 | 7.5% | 1,103 | 5.4 | 13.2 | 3,457 | 37 | Channery or gravelly loam | 41.4830, -75.0932 |
+| 7 | East Branch Wallenpaupack Creek | 14.5 | 9.4% | 1,607 | 4.3 | 11.7 | 3,383 | 35 | Stony or bouldery till | 41.3193, -75.2713 |
+| 8 | Unnamed tributary | 1.5 | 8.8% | 804 | 4.5 | 12.0 | 3,300 | 35 | Channery or gravelly loam | 41.2951, -75.1412 |
+| 9 | Blooming Grove Creek | 18.8 | 4.4% | 4,783 | 7.8 | 15.8 | 2,876 | 36 | Bedrock within 50 cm (20 in) | 41.4039, -75.1040 |
+| 10 | Unnamed tributary | 1.9 | 6.1% | 1,193 | 5.0 | 12.7 | 2,819 | 30 | Channery or gravelly loam | 41.4811, -75.0929 |
+
+Several of these are the same steep reaches Stage 2's rough energy index
+picked out, which is a useful consistency check. Slopes over about 10% on a
+reach this size are worth checking on the ground: the 10 m terrain can make
+a slope look steeper where a road fill crosses the stream.
+
+### What the banks are made of
+![Bank material map](docs/figures/14_bank_material_map.png)
+
+Most stream banks here (410 of 662 miles) are in **channery loam**: glacial
+till, silt with flat sandstone fragments. It resists about 0.38 lb/ft². In a 100-year flood, the typical force on these banks is
+18 times that on steep streams and 4 times on gentle ones. Only
+about 8 miles run over bedrock within 20 inches of the surface. The weakest
+banks (muck, peat and wet silt) mostly line slow wetland streams, where the
+force is also low; their median force-to-resistance ratio is 0.4, so they
+mostly hold.
+
+### Read these numbers with care
+
+- **They inherit Stage 3-4's peak flows**, which are uncalibrated and look high
+  for the small streams. Almost every reach overtops its banks even in a
+  10-year flood, which suggests either that the peaks are high or that the
+  standard channel-size formula makes channels too small here. Stage 8 will
+  check the flows against measured floods.
+- **The ranking means more than the totals.** The force ratios say that 80% of
+  banks are overpowered in a 100-year flood. That is plausible for long
+  floods in till country, but the permissible-force values are for clean,
+  uniform materials and long-lasting flows. Use the ratios to compare
+  reaches, not as a prediction that every bank fails.
+- **Stream power thresholds were set on a different landscape** (the Colorado
+  Front Range, channels under 3% slope). They are the best published link
+  between power and damage, but they are not local.
+- **Bedrock resistance (4 lb/ft²) is my assumption.** The Corps table has no
+  value for sound rock.
+- **The soil survey maps the top 5 feet of ground**, not the gravel and
+  boulders in a stream bed. Bank classes use the soil within 50 ft of the
+  stream line.
+- **Large creeks are mostly not assessed.** Wallenpaupack Creek's lower reaches
+  run through open water and wetland in the land-cover map. Below the dam,
+  the Lackawaxen River needs the dam release and the river's flow from north
+  of the map (Stage 8 and Stage 10).
+
+Results: `data/processed/reach_erosion.csv` (every reach: depth, width, speed, force, stream power,
+stone size, bank and floodplain material, force ratios, erosion class; 10-, 100- and 500-year),
+`erosion_summary.json`, `soil_strength.csv` (material class of every soil).
+
 ## Where the data comes from
 
 All sources are public and need no account.
@@ -301,6 +422,8 @@ All sources are public and need no account.
 | Stream reaches and ranking | Calculated in Stage 2 | `data/processed/stream_reaches.geojson`, `reach_ranking.csv` |
 | Culvert catchments | Calculated in Stage 2 | `data/processed/culvert_catchments.csv` |
 | Lakes and ponds (10 acres and up) | Found in the land-cover map in Stage 4 | `data/processed/lakes.csv` |
+| Soil layers, stones, depth to bedrock | USDA soil survey (SSURGO) | `data/processed/soil_strength.csv`, `data/raw/soil_material.tif` |
+| How much force each material withstands | US Army Corps of Engineers, Fischenich (2001), ERDC TN-EMRRP-SR-29 | `floodrisk/erosion.py` |
 
 ## How to run it
 
@@ -319,13 +442,16 @@ python scripts/10_build_network.py
 python scripts/11_flood_routing.py
 python scripts/12_storm_placement.py     # 5-15 minutes
 python scripts/13_stage4_figures.py
+python scripts/14_fetch_soil_strength.py
+python scripts/15_erosive_force.py
+python scripts/16_stage5_figures.py
 ```
 
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce |

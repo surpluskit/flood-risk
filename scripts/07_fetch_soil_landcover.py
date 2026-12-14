@@ -91,6 +91,12 @@ soil = rasterize(shapes, out_shape=grid["shape"], transform=grid["transform"],
 profile.update(dtype="uint8", nodata=0, compress="deflate")
 with rasterio.open(RAW / "soil_group.tif", "w", **profile) as dst:
     dst.write(soil, 1)
+# Also keep WHICH soil each cell is (its map unit key), for Stage 5's soil-strength lookup
+mukey_grid = rasterize([(transform_geom("EPSG:4326", grid["crs"], mapping(wkt.loads(shape))), int(mukey))
+                        for mukey, shape in polygons.values()],
+                       out_shape=grid["shape"], transform=grid["transform"], fill=0, dtype="int32")
+with rasterio.open(RAW / "soil_mukey.tif", "w", **{**profile, "dtype": "int32", "nodata": 0}) as dst:
+    dst.write(mukey_grid, 1)
 share = {g: round(float((soil == c).mean()) * 100, 1) for g, c in zip("ABCD", (1, 2, 3, 4))}
 print(f"  {len(polygons):,} polygons, {len(mukeys)} soil types. Share of area by group: {share}")
 

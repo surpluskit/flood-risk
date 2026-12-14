@@ -56,3 +56,19 @@ STORM_TYPES = {
     "region":          dict(label="Region-wide storm (e.g. a tropical remnant)", hours=24, half_radius_km=None),
 }
 PLACEMENT_SPACING_KM = 2.5    # the "worst placement" search tries a storm centre every 2.5 km
+
+# ---------------------------------------------------------------- Stage 5 settings
+# Erosive force. Water weighs 9,810 N per m3; stone (quartz sandstone) is 2.65 times as dense.
+WATER_DENSITY, STONE_DENSITY, GRAVITY = 1000.0, 2650.0, 9.81
+MAX_FROUDE = 1.0      # natural channels rarely carry flow faster than "critical" (Froude 1; Grant 1997)
+BANK_SHEAR_SHARE = 0.75   # force on a bank as a share of the force on the bed (Lane 1955, trapezoidal channel)
+BANK_STRIP_M = 15         # the banks: ground within 15 m of the stream line
+FLOODPLAIN_MAX_M = 150    # the floodplain looked at: out to half the flood width, at most 150 m
+
+# Stream power classes (watts per m2 of flooded width), from what large floods actually did
+# to 531 reaches in the 2013 Colorado Front Range flood (Yochum et al. 2017, Geomorphology 292):
+#   above 230: substantial channel widening becomes credible
+#   above 480: avulsions (the stream jumps course), braiding, loss of road embankments
+#   above 700: eroded banks very likely
+STREAM_POWER_CLASSES = [(0, "Low"), (230, "Widening likely"), (480, "Major: road fills at risk"),
+                        (700, "Severe: banks very likely torn out")]
