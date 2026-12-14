@@ -79,9 +79,10 @@ STREAM_POWER_CLASSES = [(0, "Low"), (230, "Widening likely"), (480, "Major: road
 # a 3-month average), at its peak between August and February: the months when it steers the
 # Atlantic hurricane season and the winter storm track over Pennsylvania.
 # (label, lowest peak anomaly in C, highest). NOAA's own thresholds are 0.5 (an event) and
-# 1.5 (strong). "Super" El Niño is the usual name for events at 2.0 or more (1972-73, 1982-83,
-# 1997-98, 2015-16, 2023-24 in the official record). No La Niña has reached -2.0, so a
-# "super" La Niña here means NOAA's strong class, -1.5 or below (1973-74, 1988-89, 2010-11...).
+# 1.5 (strong). "Super" El Niño is the usual name for events at 2.0 or more (1982-83, 1997-98
+# and 2015-16 in the official record; 2023-24 peaked just short, at 1.99). Only one La Niña has
+# reached -2.0 (1973-74, at -2.04), so a "super" La Niña here means NOAA's strong class,
+# -1.5 or below (1973-74, 1988-89, 2007-08, 2010-11...).
 ENSO_PHASES = [
     ("Super La Niña", -99.0, -1.5),
     ("La Niña", -1.5, -0.5),

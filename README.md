@@ -428,15 +428,16 @@ strongest in the reconstructed record back to 1870 (1877-78).
 
    | Phase | Peak anomaly | Years since 1870 | The strongest |
    |---|---|---|---|
-   | Super La Niña | -1.5 °C or below | 10 | 1955-56, 1973-74, 1988-89, 1998-2000, 2010-11 |
+   | Super La Niña | -1.5 °C or below | 10 | 1973-74, 1889-90, 1988-89, 2007-08, 1916-17 |
    | La Niña | -1.5 to -0.5 | 35 | |
    | Neutral | between | 63 | |
    | El Niño | 0.5 to 2.0 | 43 | |
    | Super El Niño | 2.0 or more | 5 | 1877-78, 1888-89, 1982-83, 1997-98, 2015-16 |
 
    NOAA calls 1.5 and up "strong". "Super El Niño" is the common name for 2.0
-   and up. No La Niña has ever reached -2.0, so "super La Niña" here means
-   NOAA's strong class (-1.5 or below).
+   and up. Only one La Niña has reached -2.0 (1973-74, at -2.04), so "super
+   La Niña" here means NOAA's strong class (-1.5 or below). The other super
+   La Niña years are 1955-56, 1975-76, 1998-99, 1999-2000 and 2010-11.
 2. **The worst storm of every year at 31 rain gauges.** One gauge sees too few
    super events (the long Hawley record has 3 super El Niños), so every NOAA
    gauge within 60 km of Tafton with 40+ years of records is used: 1,844
@@ -464,10 +465,11 @@ strongest in the reconstructed record back to 1870 (1877-78).
 | La Niña | +4% | +4% | 0% | -8% | 1 in 7 |
 | Neutral | -4% | -3% | -2% | -9% | 1 in 14 |
 | El Niño | -6% | -7% | +1% | +13% | 1 in 19 |
-| Super El Niño | 0% | -15% | **+25%** | -23% | 1 in 22 |
+| Super El Niño | 0% | -15% | +25% | -23% | 1 in 22 |
 
-(Against the average of all years. Bold: clearly more than chance. The
-Super El Niño row rests on only 3 years.)
+(Against the average of all years. Bold: clearly more than chance (p below
+0.05). The Super El Niño row rests on only 3 years; its +25% in December-May
+just misses that test, at p = 0.052.)
 
 - **Super La Niña years are the dangerous ones.** It is the only result that is
   clearly more than chance (p = 0.003), and it holds when any single year is
