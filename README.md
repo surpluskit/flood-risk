@@ -766,8 +766,19 @@ flags), `structures_summary.json`.
 ## Where the data comes from
 
 All sources are public and need no account.
-Most are public domain; ESA WorldCover (CC BY 4.0), PennDOT and the HadISST Niño 3.4 series
-(non-commercial licence) carry conditions. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+Most are US government works in the public domain. Three carry conditions, which this
+non-commercial project meets; see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for every
+source's terms.
+
+**Required credits:**
+- Land cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+  processed by ESA WorldCover consortium. Licensed CC BY 4.0
+  (doi:10.5281/zenodo.7254221); reclassified here into Curve Numbers and erosion classes.
+- Niño 3.4 back to 1870: HadISST1 data © British Crown Copyright, Met Office, provided under a
+  Non-Commercial Government Licence (www.metoffice.gov.uk/hadobs). Rayner, N.A. et al. (2003),
+  J. Geophys. Res. 108(D14), 4407. Index computed by NOAA Physical Sciences Laboratory, Boulder,
+  Colorado (https://psl.noaa.gov). For non-commercial use only.
+- Culverts and bridges: Pennsylvania Department of Transportation (PennDOT) open data.
 
 | Data | Source | File |
 |---|---|---|

@@ -15,10 +15,9 @@ git-ignored and is re-downloaded by the scripts, so it is **not** redistributed.
 | **Yes, with attribution** | ESA WorldCover 2021 (CC BY 4.0), PennDOT open data (credit PennDOT; no formal license published) |
 | **Yes, but non-commercial only** | HadISST1 Niño 3.4 series (`enso_nino34_long.csv`), UK Crown copyright, Non-Commercial Government Licence |
 
-Nothing in the repo needs to be removed for a non-commercial project. Two things need fixing:
-attribution lines for ESA WorldCover, PennDOT and HadISST, and a decision on HadISST if the
-project could ever be used commercially or released under an open license that allows commercial
-use (see "Recommended actions").
+**Decision (2026-12-14): the project is non-commercial.** On that basis every source may be kept
+in the repo, HadISST included. The credit lines that ESA WorldCover, PennDOT and HadISST require
+are now in the README's "Where the data comes from" section.
 
 ## Catalog
 
@@ -43,8 +42,8 @@ or a click-through agreement.
 
 ## Recommended actions
 
-1. **Add the missing attributions** to the README's "Where the data comes from" section and to the
-   captions of affected figures. Exact text:
+1. **Attributions: done in the README.** Still to do: add a short credit to the captions of the
+   affected figures (land-cover-based maps and the El Niño figures 15 to 18). Exact text:
    - ESA: "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
      processed by ESA WorldCover consortium. Licensed CC BY 4.0; reclassified to Curve Numbers
      and erosion classes for this project."
@@ -52,14 +51,14 @@ or a click-through agreement.
      Non-Commercial Government Licence (www.metoffice.gov.uk/hadobs). Rayner, N.A. et al. (2003),
      J. Geophys. Res. 108(D14), 4407. Niño 3.4 index computed by NOAA PSL, Boulder, Colorado."
    - PennDOT: "Culvert and bridge data: Pennsylvania Department of Transportation open data."
-2. **Decide on HadISST.** If the tool may ever be used commercially (for example, sold to or run
-   by a consultancy), or the repo is given an open license such as MIT or CC BY, take
-   `enso_nino34_long.csv` out of git and let `17_fetch_enso.py` download it, or switch to the
-   public-domain **NOAA ERSST v5** Niño 3.4 series (1854 to today, also served by PSL and CPC).
-   ERSST v5 removes the only non-commercial dependency.
+2. **HadISST: kept, because the project is non-commercial.** Revisit this only if that changes
+   (for example, if the tool is sold, or a consultancy runs it for paying clients). In that case
+   switch to the public-domain **NOAA ERSST v5** Niño 3.4 series (1854 to today, also served by
+   PSL and CPC), which removes the only non-commercial dependency.
 3. **Add a LICENSE that matches the data.** Without one, others have no right to reuse the
-   code. If you choose an open license, state that it covers the code and that the data under
-   `data/` keep their providers' terms (this file).
+   code. Whatever license you choose for the code, state that it does not cover `data/` and
+   `docs/figures/`, which keep their providers' terms (this file). In particular, the HadISST-based
+   files stay non-commercial even if the code is released under a permissive license.
 4. **Label USGS provisional data.** In the README, give the date the flows and peaks were
    downloaded and note that recent values may be provisional.
 5. **Keep PennDOT data to the public layers.** If later stages use bridge inspection reports or
