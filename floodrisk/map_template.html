@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washout risk: Lake Wallenpaupack planner's map</title>
+<!-- Built by scripts/32_planner_map.py. Edit floodrisk/map_template.html, not this file. -->
+<style>
+/*LEAFLET_CSS*/
+</style>
+<style>
+:root { --ink:#1b1b1b; --muted:#5f6368; --line:#dadce0; --bg:#fafafa; --accent:#1f5f8b; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); }
+#app { display:flex; height:100%; }
+#side { width:380px; flex:none; overflow-y:auto; background:var(--bg); border-right:1px solid var(--line); padding:14px 16px 24px; }
+#map { flex:1; }
+h1 { font-size:18px; margin:0 0 4px; }
+h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:18px 0 6px; }
+p { margin:6px 0; }
+.small { font-size:12px; color:var(--muted); }
+.warn { background:#fff4e5; border:1px solid #f0c27b; border-radius:6px; padding:8px 10px; font-size:12.5px; margin:10px 0; }
+.storm { display:flex; gap:6px; margin:6px 0 2px; }
+.storm button { flex:1; padding:7px 0; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:6px; font-weight:600; cursor:pointer; font-size:14px; }
+.storm button.on { background:var(--accent); color:#fff; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+.stat b { display:block; font-size:18px; }
+.stat span { font-size:11.5px; color:var(--muted); }
+.layer { border-top:1px solid var(--line); padding:8px 0 6px; }
+.layer label { font-weight:600; cursor:pointer; display:flex; gap:6px; align-items:center; }
+.legend { margin:4px 0 0 22px; font-size:12px; color:#333; }
+.legend div { display:flex; align-items:center; gap:6px; margin:2px 0; }
+.sw { width:12px; height:12px; border-radius:50%; flex:none; border:1px solid rgba(0,0,0,.35); }
+.ln { width:18px; height:4px; border-radius:2px; flex:none; }
+#places { list-style:none; padding:0; margin:0; }
+#places li { background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin:5px 0; cursor:pointer; }
+#places li:hover { border-color:var(--accent); }
+#places .k { font-size:11px; text-transform:uppercase; color:var(--muted); letter-spacing:.03em; }
+.leaflet-popup-content { font-size:13px; line-height:1.4; min-width:230px; }
+.leaflet-popup-content h3 { font-size:14px; margin:0 0 4px; }
+.leaflet-popup-content table { border-collapse:collapse; width:100%; }
+.leaflet-popup-content td { padding:1px 4px 1px 0; vertical-align:top; }
+.leaflet-popup-content td:first-child { color:var(--muted); white-space:nowrap; }
+.leaflet-popup-content .note { font-size:12px; color:#8a4b00; margin-top:5px; }
+.leaflet-control-layers-toggle { background-image:none !important; width:auto !important; height:auto !important;
+  padding:6px 10px; font-weight:600; color:var(--ink); text-decoration:none; }
+.leaflet-control-layers-toggle::after { content:"Background map"; }
+.credits { font-size:11px; color:var(--muted); }
+.credits p { margin:4px 0; }
+@media (max-width: 760px) {
+  #app { flex-direction:column; }
+  #side { width:auto; height:45%; border-right:none; border-bottom:1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side">
+  <h1>Washout risk: Lake Wallenpaupack</h1>
+  <p class="small">Planner's map. Where a 100-year or 500-year storm would do the most damage to
+    streams, roads and houses, and why. Click anything on the map for its numbers.
+    The written summary is in <b>docs/REPORT.md</b>.</p>
+  <div class="warn"><b>Screening tool only.</b> It shows where to look first, not what will happen
+    to any one building or road. Flows are calibrated to the region's stream gauges but stretched
+    below 5 sq mi, and the terrain is a 10 m grid. Not for safety, insurance or construction
+    decisions on its own.</div>
+
+  <h2>Storm</h2>
+  <div class="storm">
+    <button data-s="100" class="on">100-year</button>
+    <button data-s="500">500-year</button>
+  </div>
+  <p class="small" id="stormnote"></p>
+  <div class="stats" id="stats"></div>
+
+  <h2>Layers</h2>
+  <div class="layer">
+    <label><input type="checkbox" data-layer="streams" checked> Streams: power to tear banks</label>
+    <div class="legend" id="lg-streams"></div>
+  </div>
+  <div class="layer">
+    <label><input type="checkbox" data-layer="buildings" checked> Buildings the flood reaches</label>
+    <div class="legend" id="lg-buildings"></div>
+  </div>
+  <div class="layer">
+    <label><input type="checkbox" data-layer="crossings" checked> Road crossings (culverts and pipes)</label>
+    <div class="legend" id="lg-crossings"></div>
+  </div>
+  <div class="layer">
+    <label><input type="checkbox" data-layer="stretches" checked> Roads that close</label>
+    <div class="legend" id="lg-stretches"></div>
+  </div>
+  <div class="layer">
+    <label><input type="checkbox" data-layer="bridges" checked> Bridges</label>
+    <div class="legend" id="lg-bridges"></div>
+  </div>
+  <div class="layer">
+    <label><input type="checkbox" data-layer="lake"> Lakeside buildings (Lake Wallenpaupack)</label>
+    <div class="legend" id="lg-lake"></div>
+  </div>
+
+  <h2>Places to look at first</h2>
+  <p class="small">Hot spots: 3 or more High or Severe buildings within 1,000 ft (100-year storm).
+    Single points of failure: one road stretch whose closing leaves people with no road out.</p>
+  <ul id="places"></ul>
+
+  <h2>About the data</h2>
+  <div class="credits" id="credits"></div>
+</aside>
+<div id="map"></div>
+</div>
+
+<script>
+/* Leaflet 1.9.4 (https://leafletjs.com), included unchanged under its licence:
+/*LEAFLET_LICENSE*/
+*/
+/*LEAFLET_JS*/
+</script>
+<script>
+"use strict";
+const D = /*DATA*/null;
+
+// ------------------------------------------------------------------ helpers
+const rows = t => t.rows.map(r => Object.fromEntries(t.cols.map((c, i) => [c, r[i]])));
+const B = rows(D.buildings), X = rows(D.crossings), R = rows(D.stretches), BR = rows(D.bridges);
+const fmt = (v, d = 0) => v === null || v === undefined ? "–" :
+  Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = s => s === null || s === undefined ? "" : String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tbl = pairs => "<table>" + pairs.filter(p => p[1] !== null && p[1] !== undefined && p[1] !== "–")
+  .map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("") + "</table>";
+const legend = (id, items, line) => document.getElementById(id).innerHTML = items.map(([c, t, extra]) =>
+  `<div><span class="${line ? "ln" : "sw"}" style="background:${c};${extra || ""}"></span>${t}</div>`).join("");
+
+let S = "100";   // the storm shown
+
+// ------------------------------------------------------------------ map
+const map = L.map("map", {preferCanvas: true, zoomSnap: 0.5});
+map.fitBounds([[D.bbox[1], D.bbox[0]], [D.bbox[3], D.bbox[2]]]);
+const usgs = "<a href='https://www.usgs.gov/programs/national-geospatial-program/national-map'>USGS The National Map</a>";
+const base = {
+  "Topographic (USGS)": L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
+    {maxZoom: 16, attribution: usgs}),
+  "Aerial photo (USGS)": L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}",
+    {maxZoom: 16, attribution: usgs}),
+  "Street map (OpenStreetMap)": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom: 19, attribution: "© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"}),
+};
+base["Topographic (USGS)"].addTo(map);
+L.control.layers(base, null, {position: "topright"}).addTo(map);
+L.control.scale({imperial: true, metric: false}).addTo(map);
+map.attributionControl.addAttribution("Flood model: this project (CC BY-NC 4.0); buildings and roads © OpenStreetMap contributors, Overture Maps");
+
+// Lakes and ponds of 10 acres and up, always shown, under everything else
+const lakePane = map.createPane("lakes"); lakePane.style.zIndex = 350;
+for (const ring of D.lakes) L.polygon(ring, {pane: "lakes", color: "#6a9fc8", weight: 0.8, fillColor: "#a9cbe6",
+  fillOpacity: 0.55, interactive: false}).addTo(map);
+
+const groups = {};
+["streams", "buildings", "crossings", "stretches", "bridges", "lake"].forEach(k => groups[k] = L.layerGroup());
+
+// ------------------------------------------------------------------ streams
+const STREAM = {"Low": "#7fb3d9", "Widening likely": "#e8b63a", "Major": "#d4601f", "Severe": "#7a0f0f",
+                "Not assessed (lake or below dam)": "#9aa0a6"};
+const STREAM_TEXT = {"Low": "Low", "Widening likely": "Widening likely", "Major": "Major: road fills at risk",
+                     "Severe": "Severe: banks very likely torn out", "Not assessed (lake or below dam)": "Not assessed (lake or below the dam)"};
+legend("lg-streams", Object.keys(STREAM).map(k => [STREAM[k], STREAM_TEXT[k]]), true);
+
+function drawStreams() {
+  groups.streams.clearLayers();
+  for (const r of D.streams) {
+    const c = r["cls" + S] || "Not assessed (lake or below dam)";
+    const w = Math.max(1, Math.min(6, 1 + Math.log10(1 + (r.sqmi || 0)) * 2.2));
+    L.polyline(r.geom, {color: STREAM[c] || "#9aa0a6", weight: w, opacity: 0.9})
+      .bindPopup(() => `<h3>${esc(r.name || "Unnamed stream")}</h3>` + tbl([
+        ["Drains", fmt(r.sqmi, r.sqmi < 10 ? 2 : 0) + " sq mi"],
+        ["Channel slope", fmt(r.slope, 1) + "%"],
+        [S + "-yr peak flow", fmt(r["cfs" + S]) + " cfs"],
+        ["Hours to peak", r["hrs" + S] === null ? null : fmt(r["hrs" + S], 1) + " h after the storm's heaviest rain"],
+        ["Depth / speed", fmt(r["depth" + S], 1) + " ft / " + fmt(r["speed" + S], 1) + " ft/s"],
+        ["Stream power", fmt(r["power" + S]) + " W/m²"],
+        ["Bank material", esc(r.bank)],
+        ["Class", "<b>" + esc(STREAM_TEXT[c] || c) + "</b>"],
+        ["Super La Niña year, 100-yr", esc(STREAM_TEXT[r.lanina100] || r.lanina100)],
+      ]) + `<div class="note">Road fills were lost above 480 W/m² and banks torn out above 700 W/m² in the
+            2013 Colorado floods. Stage 5 of the README explains the classes.</div>`)
+      .addTo(groups.streams);
+  }
+}
+
+// ------------------------------------------------------------------ buildings
+const BCOL = {"At the flood's edge": "#b9c7d3", "Flooded": "#3f8fc4", "High": "#d4601f", "Severe": "#7a0f0f"};
+const BTEXT = {"At the flood's edge": "At the flood's edge (ground within 1 ft)", "Flooded": "Flooded",
+               "High": "High: structural damage possible", "Severe": "Severe: could be destroyed or undermined"};
+legend("lg-buildings", Object.keys(BCOL).map(k => [BCOL[k], BTEXT[k]]));
+const yesno = (firm, all) => firm === "True" ? "yes" : all === "True" ? "only if township/private crossings are as small as estimated" : "no";
+
+function buildingPopup(b, lakeNote) {
+  const [rf, ra] = (b["roadclosed" + S] || "False/False").split("/"), [cf, ca] = (b["cutoff" + S] || "False/False").split("/");
+  return `<h3>${esc(BTEXT[b["cls" + S]] || "Not reached in this storm")}</h3>` + tbl([
+    ["Near", b.lake ? "Lake Wallenpaupack" : esc(b.stream || "an unnamed stream")],
+    [b.lake ? "Ground above the lake" : "Ground above the stream", fmt(b.height, 1) + " ft"],
+    ["Water depth / speed", b["cls" + S] ? fmt(b["depth" + S], 1) + " ft / " + fmt(b["speed" + S], 1) + " ft/s" : null],
+    ["Hazard", esc(b["hazard" + S])],
+    ["Washout index", b["index" + S] === null ? null : fmt(b["index" + S]) + " (100 = failure likely)"],
+    ["Why", esc(b["why" + S])],
+    ["Its road closes", yesno(rf, ra)],
+    ["No road out of the area", yesno(cf, ca)],
+    ["Footprint", fmt(b.area_sqft) + " sq ft"],
+  ]) + (b.check_location ? `<div class="note">Within 16 ft of the traced stream line: it may stand over a piped
+          stream, or the 10 m terrain may have misplaced the stream. Check on the ground.</div>` : "") + (lakeNote || "");
+}
+
+function drawBuildings() {
+  groups.buildings.clearLayers();
+  for (const b of B) {
+    const c = b["cls" + S];
+    if (!c || b.lake) continue;
+    const big = c === "High" || c === "Severe";
+    L.circleMarker([b.lat, b.lon], {radius: big ? 6 : 4.5, color: "#222", weight: big ? 1.2 : 0.6,
+      fillColor: BCOL[c], fillOpacity: 0.95}).bindPopup(() => buildingPopup(b)).addTo(groups.buildings);
+  }
+}
+
+// ------------------------------------------------------------------ lakeside buildings
+function drawLake() {
+  groups.lake.clearLayers();
+  const rise = D.summary[S].lake_rise_ft;
+  legend("lg-lake", [
+    ["#7a0f0f", `ground below the lake's ${S}-year level if the dam releases nothing (+${fmt(rise, 1)} ft)`],
+    ["#e8b63a", `ground within 2 ft above that level`],
+    ["#c9d6e3", `higher, up to ${D.lake_band_ft} ft above the normal lake surface`],
+  ]);
+  for (const b of B) {
+    if (!b.lake || b.height === null || b.height > D.lake_band_ft) continue;
+    const col = b.height <= rise ? "#7a0f0f" : b.height <= rise + 2 ? "#e8b63a" : "#c9d6e3";
+    const note = `<div class="note">Stage 4's lake rise (+${fmt(rise, 1)} ft in the ${S}-year storm) assumes the dam releases
+      nothing: an upper bound. How the lake is run decides whether this building floods. Releasing about 10,300 cfs
+      would hold the 100-year rise to 2 ft.</div>`;
+    L.circleMarker([b.lat, b.lon], {radius: 4.5, color: "#222", weight: 0.6, fillColor: col, fillOpacity: 0.95})
+      .bindPopup(() => buildingPopup(b, note)).addTo(groups.lake);
+  }
+}
+
+// ------------------------------------------------------------------ crossings
+legend("lg-crossings", [
+  ["#c62828", "closes: over about 1 ft of water on the road (PennDOT pipe, measured size)"],
+  ["#f2a7a7", "closes if the pipe is like state pipes its size (no data: estimated)", "border:2px dashed #c62828"],
+  ["#ffffff", "stays open"],
+]);
+function drawCrossings() {
+  groups.crossings.clearLayers();
+  for (const x of X) {
+    if (x.structure.includes("ridge")) continue;          // bridges have their own layer
+    const closed = x["closed" + S], est = x["est" + S];
+    const style = closed ? (est ? {fillColor: "#f2a7a7", color: "#c62828", dashArray: "2 2", radius: 5.5, weight: 1.6}
+                                : {fillColor: "#c62828", color: "#3b0000", radius: 6, weight: 1.2})
+                         : {fillColor: "#ffffff", color: "#666", radius: 3.2, weight: 0.8};
+    L.circleMarker([x.lat, x.lon], Object.assign({fillOpacity: 0.95}, style)).bindPopup(() =>
+      `<h3>${esc(x.road)} crosses ${esc(x.stream || "a stream")}</h3>` + tbl([
+        ["Structure", esc(x.structure) + (x.penndot_id ? ` (PennDOT pipe ${x.penndot_id})` : "")],
+        ["Pipe size", x.height_in ? fmt(x.height_in) + " × " + fmt(x.width_in) + " in" : null],
+        ["Pipe carries", x.capacity_cfs ? fmt(x.capacity_cfs) + " cfs with water at road level" : null],
+        ["Road goes under in", x.capacity_return_period_yr ? `about a ${x.capacity_return_period_yr}-year flood` : null],
+        ["Drains", fmt(x.catchment_acres) + " acres"],
+        [S + "-yr peak flow", fmt(x["cfs" + S]) + " cfs"],
+        ["Water over the road", fmt(x["over" + S], 1) + " ft" + (est ? " <i>(estimated from state pipes of this size)</i>" : "")],
+        ["Washout index", fmt(x["index" + S]) + " (100 = 1 ft over the road)"],
+        ["Road closed", closed ? "<b>yes</b>" : "no"],
+      ]) + (x.check_match ? `<div class="note">This pipe may be matched to the wrong channel (a road beside a stream):
+            check before acting on it.</div>` : "") +
+      (est ? `<div class="note">No public data on what is under this road. Finding out is the cheapest way to firm this up.</div>` : ""))
+      .addTo(groups.crossings);
+  }
+}
+
+// ------------------------------------------------------------------ road stretches
+legend("lg-stretches", [
+  ["#ef8a17", "road stretch that closes (flooded, or at a closed crossing)"],
+  ["#5e2a84", "single point of failure: closing it alone cuts people off (larger = more buildings)"],
+]);
+function drawStretches() {
+  groups.stretches.clearLayers();
+  const list = R.filter(r => r["closed" + S]).sort((a, b) => (a.cutoff || 0) - (b.cutoff || 0));
+  for (const r of list) {
+    const spof = r.cutoff > 0;
+    L.circleMarker([r.lat, r.lon], {
+      radius: spof ? 5 + Math.sqrt(r.cutoff) * 0.9 : 4, color: spof ? "#2b0f40" : "#7a3d00", weight: 1,
+      fillColor: spof ? "#5e2a84" : "#ef8a17", fillOpacity: spof ? 0.8 : 0.9,
+    }).bindPopup(() => `<h3>${esc(r.name)}</h3>` + tbl([
+      ["Closes in", esc((r.closes_in || "").replace("-yr", "-year storm"))],
+      ["Buildings with no road out if only this closes", r.cutoff ? "<b>" + fmt(r.cutoff) + "</b>" : null],
+      ["Road under water", r["flooded" + S] ? fmt(r["flooded" + S]) + " ft of road, up to " + fmt(r["depth" + S], 1) + " ft deep" : null],
+      ["Water over a crossing", r["over" + S] ? fmt(r["over" + S], 1) + " ft" : null],
+      ["Next to an overpowered bank", r["undercut" + S] ? fmt(r["undercut" + S]) + " ft of road, " + fmt(r["power" + S]) + " W/m²" : null],
+      ["Firm or estimated", r["closed_firm_" + S] ? "firm (flooding or a PennDOT pipe)" : "rests on an estimated township/private crossing"],
+    ])).addTo(groups.stretches);
+  }
+}
+
+// ------------------------------------------------------------------ bridges
+const BRC = {"High": "#7a0f0f", "Medium": "#e8b63a", "Low": "#ffffff"};
+legend("lg-bridges", [
+  ["#7a0f0f", "High: PennDOT's ratings and the model both raise concern"],
+  ["#e8b63a", "Medium: one of the two does"],
+  ["#ffffff", "Low"],
+].map(([c, t]) => [c, t, "border-radius:2px"]));
+function drawBridges() {
+  groups.bridges.clearLayers();
+  for (const b of BR) {
+    const c = b.concern || "Low";
+    const icon = L.divIcon({className: "", iconSize: [12, 12],
+      html: `<div style="width:12px;height:12px;background:${BRC[c]};border:1.5px solid #222;transform:rotate(45deg)"></div>`});
+    L.marker([b.lat, b.lon], {icon}).bindPopup(() => `<h3>${esc(b.road)}</h3>` + tbl([
+      ["Crosses", esc(b.crosses)],
+      ["Owner / built / length", esc(b.owner) + " / " + (b.year_built || "–") + " / " + fmt(b.length_ft) + " ft"],
+      ["Concern", "<b>" + esc(c) + "</b>"],
+      [S + "-yr peak flow", fmt(b["cfs" + S]) + " cfs"],
+      ["Flood width", fmt(b["width" + S]) + " ft"],
+      ["Squeeze (flood width ÷ bridge length)", b["squeeze" + S] ? fmt(b["squeeze" + S], 1) : null],
+      ["Stream power", fmt(b["power" + S]) + " W/m²"],
+      ["PennDOT: waterway", esc(b.waterway_adequacy_means)],
+      ["PennDOT: scour", esc(b.scour_critical_means)],
+      ["PennDOT: channel", esc(b.channel_rating_means)],
+    ]) + `<div class="note">Bridge capacity itself is not computed; this ranks bridges for a closer look (Stage 6).</div>`)
+      .addTo(groups.bridges);
+  }
+}
+
+// ------------------------------------------------------------------ side panel
+function drawStats() {
+  const s = D.summary[S];
+  document.getElementById("stormnote").textContent = `A storm with a ${S === "100" ? "1%" : "0.2%"} chance in any year: ` +
+    `about ${fmt(s.rain_24h_in, 1)} in of rain in 24 hours over the whole region (NOAA Atlas 14).`;
+  const cut = fmt(s.own_road_closes[0]) + "–" + fmt(s.own_road_closes[1]);
+  document.getElementById("stats").innerHTML = [
+    [fmt(s.reached), "buildings by streams the water reaches"],
+    [fmt(s.high + s.severe), "of all buildings at High or Severe washout risk"],
+    [cut, "buildings whose own road closes"],
+    ["+" + fmt(s.lake_rise_ft, 1) + " ft", "Lake Wallenpaupack rise if the dam releases nothing"],
+  ].map(([v, t]) => `<div class="stat"><b>${v}</b><span>${t}</span></div>`).join("");
+}
+
+function redraw() {
+  drawStats(); drawStreams(); drawBuildings(); drawLake(); drawCrossings(); drawStretches(); drawBridges();
+}
+
+document.querySelectorAll(".storm button").forEach(btn => btn.onclick = () => {
+  S = btn.dataset.s;
+  document.querySelectorAll(".storm button").forEach(b => b.classList.toggle("on", b === btn));
+  map.closePopup();
+  redraw();
+});
+document.querySelectorAll("input[data-layer]").forEach(cb => {
+  const g = groups[cb.dataset.layer];
+  if (cb.checked) g.addTo(map);
+  cb.onchange = () => cb.checked ? g.addTo(map) : map.removeLayer(g);
+});
+
+const placesEl = document.getElementById("places");
+for (const p of D.places) {
+  const li = document.createElement("li");
+  li.innerHTML = `<div class="k">${esc(p.kind)}</div><b>${esc(p.title)}</b><div class="small">${esc(p.detail)}</div>`;
+  li.onclick = () => {
+    map.setView([p.lat, p.lon], 16);
+    L.popup().setLatLng([p.lat, p.lon]).setContent(`<h3>${esc(p.title)}</h3>${esc(p.detail)}`).openOn(map);
+  };
+  placesEl.appendChild(li);
+}
+
+document.getElementById("credits").innerHTML =
+  "<p>Results: this project's flood model, Stages 1–8 and its calibration (CC BY-NC 4.0). " +
+  "Buildings and roads data are under the ODbL.</p>" +
+  D.credits.map(c => `<p>${esc(c)}</p>`).join("") +
+  "<p>Map library: Leaflet 1.9.4 (BSD 2-Clause). Background maps: USGS The National Map, or © OpenStreetMap contributors.</p>";
+
+redraw();
+</script>
+</body>
+</html>
