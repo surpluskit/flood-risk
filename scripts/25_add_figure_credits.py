@@ -10,9 +10,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.config import FIGURES
 from floodrisk.credits import FIGURE_SOURCES, stamp_png
 
-FIGS = Path("docs/figures")
+FIGS = FIGURES
 
 for png in sorted(FIGS.glob("*.png")):
     if png.name not in FIGURE_SOURCES:

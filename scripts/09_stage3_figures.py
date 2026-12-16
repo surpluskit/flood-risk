@@ -18,15 +18,21 @@ from rasterio.warp import Resampling, reproject
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, TAFTON
+from floodrisk.config import ATLAS14, BBOX, FIGURES, MAIN_LAKE, PROCESSED, RAW, REF_NAME, REF_POINT
 
-RAW, DATA, FIGS = Path("data/raw"), Path("data/processed"), Path("docs/figures")
+RAW, DATA, FIGS = RAW, PROCESSED, FIGURES
 INK, GREY = "#111111", "#777777"
 LIGHT, DARK = "#7fb3d9", "#0b4a8f"            # 100-year (lighter) and 500-year (darker)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False,
                      "axes.titleweight": "bold", "axes.titlelocation": "left"})
-rain100 = float(pd.read_csv(DATA / "atlas14_tafton.csv").set_index("duration").loc["24-hr", "100yr"])
+rain100 = float(pd.read_csv(DATA / f"{ATLAS14}.csv").set_index("duration").loc["24-hr", "100yr"])
+LAKE_WORDS = set(MAIN_LAKE.lower().split()) - {"lake", "reservoir", "pond", "the", "of"}
+
+
+def same_name_as_lake(stream):
+    """A stream named like the main lake flows in and out of it: the chart shows the part above."""
+    return bool(LAKE_WORDS & (set(stream.lower().split()) - {"creek", "river", "brook", "run", "stream"}))
 
 
 # ---------------------------------------------------------------- Figure 6: runoff map
@@ -45,13 +51,13 @@ def runoff_map():
     im = ax.imshow(share, extent=(w, e, s, n), cmap=ramp, vmin=30, vmax=100,
                    aspect=1 / np.cos(np.radians((s + n) / 2)))
     for f in json.load(open(DATA / "waterbodies.geojson"))["features"]:
-        if f["properties"].get("GNIS_NAME") == "Lake Wallenpaupack":
+        if f["properties"].get("GNIS_NAME") == MAIN_LAKE:
             g = f["geometry"]
             for poly in (g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]):
                 xy = np.array(poly[0])
                 ax.plot(xy[:, 0], xy[:, 1], color="white", lw=1.2)
-    ax.scatter(*TAFTON, s=150, marker="*", color="white", edgecolor=INK, lw=1, zorder=5)
-    ax.annotate("Tafton", TAFTON, xytext=(8, 6), textcoords="offset points", weight="bold",
+    ax.scatter(*REF_POINT, s=150, marker="*", color="white", edgecolor=INK, lw=1, zorder=5)
+    ax.annotate(REF_NAME, REF_POINT, xytext=(8, 6), textcoords="offset points", weight="bold",
                 bbox=dict(fc="white", ec="none", alpha=0.85, pad=2))
     ax.set_xlim(w, e); ax.set_ylim(s, n)
     ax.set_title(f"How much of a 100-year storm ({rain100} inches in 24 hours) runs off the ground")
@@ -85,7 +91,7 @@ def peak_flow_chart():
         for yi, hi, b in zip(y + offset, m[f"peak_cfs_{year}_high"], best):
             ax.text(hi + 350, yi, f"{b:,.0f}", va="center", fontsize=8.5, color=INK)
     ax.set_yticks(y)
-    ax.set_yticklabels([f"{n}{' above the lake' if n == 'Wallenpaupack Creek' else ''}  ({a:.1f} sq mi)"
+    ax.set_yticklabels([f"{n}{' above the lake' if same_name_as_lake(n) else ''}  ({a:.1f} sq mi)"
                         for n, a in zip(m.name, m.area_sq_mi)])
     ax.set_xlabel("Peak flow, cubic feet per second (cfs)")
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))

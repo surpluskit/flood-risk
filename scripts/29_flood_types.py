@@ -44,10 +44,10 @@ from scipy import optimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import history
-from floodrisk.config import (FREQ_MIN_YEARS, HISTORY_BELOW_DAM, SNOW_LOOKBACK_DAYS, SNOW_MIN_IN,
-                              SNOW_STATION_KM, MM_PER_INCH)
+from floodrisk.config import (FREQ_MIN_YEARS, HISTORY_BELOW_DAM, MM_PER_INCH, PROCESSED, RAW, SNOW_LOOKBACK_DAYS,
+                              SNOW_MIN_IN, SNOW_STATION_KM)
 
-OUT, SNOW_DIR = Path("data/processed"), Path("data/raw/ghcn_snow")
+OUT, SNOW_DIR = PROCESSED, RAW / "ghcn_snow"
 SNOW_DIR.mkdir(parents=True, exist_ok=True)
 GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 YEARS = [2, 10, 100, 500]

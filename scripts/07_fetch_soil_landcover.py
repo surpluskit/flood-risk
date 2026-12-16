@@ -24,9 +24,10 @@ from shapely import wkt
 from shapely.geometry import mapping
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.config import PROCESSED, RAW
 from floodrisk.curve_numbers import UNKNOWN_SOIL, soil_code
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 SDA = "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
 TILE = 0.1          # ask for soils in 0.1 degree squares
 
@@ -102,15 +103,18 @@ print(f"  {len(polygons):,} polygons, {len(mukeys)} soil types. Share of area by
 
 # ------------------------------------------------------------------ land cover
 print("Downloading land cover (ESA WorldCover 10 m)...")
-# Tiles are 3x3 degrees, named by their south-west corner
-lat0, lon0 = int(np.floor(south / 3) * 3), int(np.floor(west / 3) * 3)
-tile = f"{'N' if lat0 >= 0 else 'S'}{abs(lat0):02d}{'E' if lon0 >= 0 else 'W'}{abs(lon0):03d}"
-url = ("https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/"
-       f"ESA_WorldCover_10m_2021_v200_{tile}_Map.tif")
+# Tiles are 3x3 degrees, named by their south-west corner. Each tile the area touches is painted
+# onto the grid in turn (0 = no data, so one tile never blanks another's cells).
 cover = np.zeros(grid["shape"], dtype="uint8")
-with rasterio.open(url) as src:
-    reproject(rasterio.band(src, 1), cover, dst_transform=grid["transform"], dst_crs=grid["crs"],
-              resampling=Resampling.nearest)
+for lat0 in range(int(np.floor(south / 3) * 3), int(np.ceil(north / 3) * 3), 3):
+    for lon0 in range(int(np.floor(west / 3) * 3), int(np.ceil(east / 3) * 3), 3):
+        tile = f"{'N' if lat0 >= 0 else 'S'}{abs(lat0):02d}{'E' if lon0 >= 0 else 'W'}{abs(lon0):03d}"
+        url = ("https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/"
+               f"ESA_WorldCover_10m_2021_v200_{tile}_Map.tif")
+        with rasterio.open(url) as src:
+            reproject(rasterio.band(src, 1), cover, dst_transform=grid["transform"], dst_crs=grid["crs"],
+                      resampling=Resampling.nearest, src_nodata=0, dst_nodata=0, init_dest_nodata=False)
+        print(f"  tile {tile}")
 with rasterio.open(RAW / "land_cover.tif", "w", **profile) as dst:
     dst.write(cover, 1)
 codes, counts = np.unique(cover, return_counts=True)

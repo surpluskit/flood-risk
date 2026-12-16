@@ -23,9 +23,9 @@ import pyarrow.fs as pfs
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import BBOX, OVERTURE_RELEASE
+from floodrisk.config import BBOX, OVERTURE_RELEASE, RAW
 
-RAW = Path("data/raw")
+RAW = RAW
 RAW.mkdir(parents=True, exist_ok=True)
 BUCKET = f"overturemaps-us-west-2/release/{OVERTURE_RELEASE}"
 

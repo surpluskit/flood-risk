@@ -22,12 +22,13 @@ from scipy import ndimage
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import runoff
 from floodrisk.config import (BANKFULL_DEPTH, BANKFULL_WIDTH, CELL_M, CHANNEL_ROUGHNESS, FT_PER_M, LAKE_MIN_HA,
-                              MAIN_LAKE, RESPONSE_TIME_FACTOR, RUNOFF_STORAGE_FACTOR, UTM, VALLEY_ROUGHNESS)
+                              MAIN_LAKE, PROCESSED, RAW, RESPONSE_TIME_FACTOR, RUNOFF_STORAGE_FACTOR, UTM,
+                              VALLEY_ROUGHNESS)
 from floodrisk.curve_numbers import CURVE_NUMBERS
 from floodrisk.hydro import accumulate, route, trace_branches
 from floodrisk.network import height_above_stream, label_units, local_longest_path, trace_links
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 STREAM_MIN_KM2, REACH_CELLS = 0.10, 30        # the same channel definition as Stage 2
 CELL_KM2 = (CELL_M / 1000) ** 2
 RAIN_TABLE_STEP, RAIN_TABLE_MAX = 0.05, 16.0  # inches

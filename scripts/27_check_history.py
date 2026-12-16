@@ -2,22 +2,23 @@
 
 Four checks, from the most direct to the broadest:
 
-  A. MILL BROOK, FLOOD BY FLOOD.  Mill Brook near Paupack (4.84 sq mi) is the one gauge whose
-     whole catchment is in the model and that has a flood record (21 years, 1960-1980). A rain
-     gauge (Paupack 1 WSW) stood 1 km away. Each year's flood is rerun through the model with the
-     rain that gauge measured, and the model's peak is set against the measured one.
+  A. THE CHECK GAUGE, FLOOD BY FLOOD.  One gauge whose whole catchment is in the model, with a
+     flood record and a rain gauge beside it (CHECK_GAUGE; for the pilot, Mill Brook near Paupack,
+     4.84 sq mi, 21 years 1960-1980, with Paupack 1 WSW 1 km away). Each year's flood is rerun
+     through the model with the rain that gauge measured, and the model's peak is set against the
+     measured one. Skipped if the area has no such gauge.
   B. FLOOD FREQUENCY.  The 10-, 100- and 500-year floods at every gauge with 15+ years of
      natural record (Bulletin 17B log-Pearson III; floods changed by dams are left out), then a
      regional line through them (flood size against catchment size). The model's design floods
      are set against that line for every stream reach.
-  C. THE THREE HISTORIC FLOODS (1955, 2004, 2006).  How rare the rain was (NOAA Atlas 14), how
+  C. THE HISTORIC FLOODS (HISTORY_EVENTS; for the pilot 1955, 2004, 2006).  How rare the rain was (NOAA Atlas 14), how
      rare the flood was at each gauge, and the model rerun with the rain that fell.
   D. HOW MUCH RAN OFF.  The volume of each historic flood at the gauges with daily flows, as
      inches of water over the catchment, against the model's Curve Number runoff for the same rain.
      This separates "too much water" from "the water arrives too fast".
 
 Writes to data/processed/: flood_frequency.csv, regional_flood_curve.csv, model_vs_regional.csv,
-millbrook_floods.csv, millbrook_sensitivity.csv, historic_floods.csv, historic_rain.csv,
+{check}_floods.csv, {check}_sensitivity.csv, historic_floods.csv, historic_rain.csv,
 history_summary.json. And to data/raw/ (not on GitHub): stage8_event_peaks.npz for the figures.
 
 Needs data/raw/network.npz (scripts 02, 05, 07 and 10).
@@ -33,14 +34,15 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import history, runoff, storms
-from floodrisk.config import (FREQ_MIN_YEARS, HISTORY_AREA_RAIN_KM, HISTORY_BELOW_DAM, HISTORY_EVENTS,
-                              HISTORY_STORMS, ROUTE_STEP_MIN, TAFTON, WEIR_COEF)
+from floodrisk.config import (ATLAS14, CHECK_KEY, CHECK_NAME, CHECK_RAIN, CHECK_SITE, CHECK_SLUG, FREQ_MIN_YEARS,
+                              HISTORY_AREA_RAIN_KM, HISTORY_BELOW_DAM, HISTORY_EVENTS, HISTORY_STORMS,
+                              KM_FROM_REF, PROCESSED, RAW, REF_POINT, ROUTE_STEP_MIN, WEIR_COEF)
 from floodrisk.network import Network
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 CFS = 35.3147
 YEARS = [2, 10, 100, 500]
-MILL_BROOK, PAUPACK_RAIN = "01431680", "USC00366762"
+MILL_BROOK, PAUPACK_RAIN = CHECK_SITE, CHECK_RAIN       # the check gauge and its rain gauge
 # A gauge read once a day misses part of the heaviest 24 hours; NOAA Atlas 14 corrects daily
 # figures to "any 24 hours" with these factors (Weiss 1964), by number of observation days.
 WEISS = {1: 1.13, 2: 1.04, 3: 1.03, 4: 1.02, 5: 1.02, 6: 1.01, 7: 1.01}
@@ -51,7 +53,7 @@ P = pd.read_csv(OUT / "history_peaks.csv", dtype={"site_no": str, "codes": str})
 RS = pd.read_csv(OUT / "history_rain_stations.csv")
 RAIN = pd.read_csv(OUT / "history_rain.csv", dtype={"event": str}, parse_dates=["date"])
 DV = pd.read_csv(OUT / "history_daily_flow.csv", dtype={"site_no": str, "event": str}, parse_dates=["date"])
-ATLAS = pd.read_csv(OUT / "atlas14_tafton.csv")
+ATLAS = pd.read_csv(OUT / f"{ATLAS14}.csv")
 ROUTED = pd.read_csv(OUT / "gauge_routed.csv", dtype={"site_no": str}).set_index("site_no")
 REACH = pd.read_csv(OUT / "reach_routed.csv")
 GU = pd.read_csv(RAW / "gauge_units.csv", dtype={"site_no": str}).set_index("site_no")
@@ -67,7 +69,7 @@ def km(lat1, lon1, lat2, lon2):
 
 
 def atlas_return_period(depth_in, duration):
-    """Return period (years) of a rain depth at Tafton, read between NOAA's columns."""
+    """Return period (years) of a rain depth at the reference point, read between NOAA's columns."""
     row = ATLAS.set_index("duration").loc[duration]
     T = np.array([1, 2, 5, 10, 25, 50, 100, 200, 500, 1000], float)
     d = row[[f"{int(t)}yr" for t in T]].to_numpy(float)
@@ -142,7 +144,7 @@ def regional(T, area):
 
 # The model's design floods against the regional line, reach by reach
 R = REACH[~REACH.area_is_minimum & ~REACH.below_main_lake & (REACH.area_sq_mi >= 0.1)].copy()
-bands = [(0.1, 1), (1, 4.84), (4.84, 30), (30, 300)]
+bands, fit_bands = history.size_bands(FF.usgs_sq_mi)
 mrows = []
 for lo_, hi_ in bands:
     sel = R[(R.area_sq_mi >= lo_) & (R.area_sq_mi < hi_)]
@@ -157,74 +159,78 @@ MR = pd.DataFrame(mrows)
 MR.to_csv(OUT / "model_vs_regional.csv", index=False)
 print(MR.to_string(index=False))
 
-# ================================================================== A. Mill Brook, flood by flood
-print("A. Mill Brook, flood by flood...")
-mb_unit = int(GU.loc[MILL_BROOK, "unit"])
-sub, idx = history.subnetwork(net, mb_unit)
-mb_area = float(net.up_area_km2[mb_unit] / 2.58999)
-arf = float(runoff.areal_reduction(mb_area))
-ones = np.ones(sub.n)
+# ================================================================== A. the check gauge, flood by flood
+HAVE_CHECK = bool(CHECK_SITE) and CHECK_SITE in GU.index and CHECK_SITE in set(FF.site_no)
+if not HAVE_CHECK:
+    print("A. No check gauge (a gauge whose whole catchment is in the model, with a rain gauge beside it): skipped")
+else:
+    print(f"A. {CHECK_NAME}, flood by flood...")
+    mb_unit = int(GU.loc[MILL_BROOK, "unit"])
+    sub, idx = history.subnetwork(net, mb_unit)
+    mb_area = float(net.up_area_km2[mb_unit] / 2.58999)
+    arf = float(runoff.areal_reduction(mb_area))
+    ones = np.ones(sub.n)
 
 
-def mill_brook_peak(rain_steps, run_hours, network=sub):
-    flow = network.run(rain_steps, ones, run_hours)[0]
-    return float(flow[-1].max() * CFS)
+    def mill_brook_peak(rain_steps, run_hours, network=sub):
+        flow = network.run(rain_steps, ones, run_hours)[0]
+        return float(flow[-1].max() * CFS)
 
 
-# 1. The rebuilt network and the cut-out piece must give Stage 4's design floods
-check = {}
-for T in (10, 100, 500):
-    rain = storms.nested_storm(ATLAS, f"{T}yr", 24, ROUTE_STEP_MIN)
-    full_share = float(runoff.areal_reduction(net.up_area_km2[int(net.main)] / 2.58999))
-    q = float(sub.run(rain, np.full(sub.n, full_share), 96)[0][-1].max() * CFS)
-    check[T] = (round(q), ROUTED.loc[MILL_BROOK, f"routed_peak_cfs_{T}"])
-print(f"   design floods, this run vs Stage 4: {check}")
-assert all(abs(a - b) <= 0.01 * b + 2 for a, b in check.values()), "rebuilt network does not match Stage 4"
+    # 1. The rebuilt network and the cut-out piece must give Stage 4's design floods
+    check = {}
+    for T in (10, 100, 500):
+        rain = storms.nested_storm(ATLAS, f"{T}yr", 24, ROUTE_STEP_MIN)
+        full_share = float(runoff.areal_reduction(net.up_area_km2[int(net.main)] / 2.58999))
+        q = float(sub.run(rain, np.full(sub.n, full_share), 96)[0][-1].max() * CFS)
+        check[T] = (round(q), ROUTED.loc[MILL_BROOK, f"routed_peak_cfs_{T}"])
+    print(f"   design floods, this run vs Stage 4: {check}")
+    assert all(abs(a - b) <= 0.01 * b + 2 for a, b in check.values()), "rebuilt network does not match Stage 4"
 
-pr = pd.read_csv(OUT / "daily_rain_USC00366762.csv", parse_dates=["date"]).set_index("date").rain_in
-mb = P[(P.site_no == MILL_BROOK) & P.peak_cfs.notna()].copy()
-rows = []
-for _, r in mb.iterrows():
-    days = pd.date_range(r.date - pd.Timedelta(days=2), r.date + pd.Timedelta(days=1))
-    rain = pr.reindex(days)
-    if rain.isna().any():
-        continue
-    model = mill_brook_peak(history.daily_to_steps(rain.to_numpy() * arf, day_shape), 4 * 24 + 48)
-    biggest = int(rain.to_numpy().argmax())
-    nd = 2 if biggest + 1 < len(rain) and rain.iloc[biggest + 1] > 0.1 else 1
-    two = rain.iloc[biggest:biggest + nd].sum()
-    rows.append(dict(date=r.date.date(), measured_cfs=r.peak_cfs, rain_4day_in=round(rain.sum(), 2),
-                     rain_wettest_day_in=float(rain.max()),
-                     rain_return_period_yr=round(atlas_return_period(two * WEISS[nd], ATLAS_DURATION[nd]), 1),
-                     season="winter/spring: snowmelt possible" if r.date.month in (12, 1, 2, 3, 4) else "summer/autumn",
-                     model_cfs=round(model), model_over_measured=round(model / r.peak_cfs, 2)))
-MB = pd.DataFrame(rows)
-MB.to_csv(OUT / "millbrook_floods.csv", index=False)
-print(MB.to_string(index=False))
-rain_floods = MB[(MB.season == "summer/autumn") & (MB.rain_4day_in >= 1.0)]
+    pr = pd.read_csv(OUT / f"daily_rain_{PAUPACK_RAIN}.csv", parse_dates=["date"]).set_index("date").rain_in
+    mb = P[(P.site_no == MILL_BROOK) & P.peak_cfs.notna()].copy()
+    rows = []
+    for _, r in mb.iterrows():
+        days = pd.date_range(r.date - pd.Timedelta(days=2), r.date + pd.Timedelta(days=1))
+        rain = pr.reindex(days)
+        if rain.isna().any():
+            continue
+        model = mill_brook_peak(history.daily_to_steps(rain.to_numpy() * arf, day_shape), 4 * 24 + 48)
+        biggest = int(rain.to_numpy().argmax())
+        nd = 2 if biggest + 1 < len(rain) and rain.iloc[biggest + 1] > 0.1 else 1
+        two = rain.iloc[biggest:biggest + nd].sum()
+        rows.append(dict(date=r.date.date(), measured_cfs=r.peak_cfs, rain_4day_in=round(rain.sum(), 2),
+                         rain_wettest_day_in=float(rain.max()),
+                         rain_return_period_yr=round(atlas_return_period(two * WEISS[nd], ATLAS_DURATION[nd]), 1),
+                         season="winter/spring: snowmelt possible" if r.date.month in (12, 1, 2, 3, 4) else "summer/autumn",
+                         model_cfs=round(model), model_over_measured=round(model / r.peak_cfs, 2)))
+    MB = pd.DataFrame(rows)
+    MB.to_csv(OUT / f"{CHECK_SLUG}_floods.csv", index=False)
+    print(MB.to_string(index=False))
+    rain_floods = MB[(MB.season == "summer/autumn") & (MB.rain_4day_in >= 1.0)]
 
-# 2. Which model setting would close the gap? (Mill Brook only; a guide, not a calibration)
-mbf = FF.set_index("site_no").loc[MILL_BROOK]
-sens = []
-for label, lag_x, vol_x in [("as built", 1, 1), ("response 2x slower", 2, 1), ("response 4x slower", 4, 1),
-                            ("half the runoff", 1, 0.5), ("half the runoff, response 2x slower", 2, 0.5)]:
-    s2 = history.subnetwork(net, mb_unit)[0]
-    s2.tp_s = sub.tp_s * lag_x
-    s2.qtab = sub.qtab * vol_x
-    row = dict(setting=label)
-    for T in (10, 100):
-        rain = storms.nested_storm(ATLAS, f"{T}yr", 24, ROUTE_STEP_MIN) * arf
-        row[f"model_{T}yr_cfs"] = round(mill_brook_peak(rain, 96, s2))
-        row[f"gauge_{T}yr_cfs"] = float(mbf[f"q{T}_cfs"])
-        row[f"ratio_{T}yr"] = round(row[f"model_{T}yr_cfs"] / row[f"gauge_{T}yr_cfs"], 2)
-    ev = [mill_brook_peak(history.daily_to_steps(
-        pr.reindex(pd.date_range(pd.Timestamp(d) - pd.Timedelta(days=2), pd.Timestamp(d) + pd.Timedelta(days=1)))
-        .to_numpy() * arf, day_shape), 4 * 24 + 48, s2) for d in rain_floods.date]
-    row["median_ratio_rain_floods"] = round(float(np.median(np.array(ev) / rain_floods.measured_cfs.to_numpy())), 2)
-    sens.append(row)
-SENS = pd.DataFrame(sens)
-SENS.to_csv(OUT / "millbrook_sensitivity.csv", index=False)
-print(SENS.to_string(index=False))
+    # 2. Which model setting would close the gap? (the check gauge only; a guide, not a calibration)
+    mbf = FF.set_index("site_no").loc[MILL_BROOK]
+    sens = []
+    for label, lag_x, vol_x in [("as built", 1, 1), ("response 2x slower", 2, 1), ("response 4x slower", 4, 1),
+                                ("half the runoff", 1, 0.5), ("half the runoff, response 2x slower", 2, 0.5)]:
+        s2 = history.subnetwork(net, mb_unit)[0]
+        s2.tp_s = sub.tp_s * lag_x
+        s2.qtab = sub.qtab * vol_x
+        row = dict(setting=label)
+        for T in (10, 100):
+            rain = storms.nested_storm(ATLAS, f"{T}yr", 24, ROUTE_STEP_MIN) * arf
+            row[f"model_{T}yr_cfs"] = round(mill_brook_peak(rain, 96, s2))
+            row[f"gauge_{T}yr_cfs"] = float(mbf[f"q{T}_cfs"])
+            row[f"ratio_{T}yr"] = round(row[f"model_{T}yr_cfs"] / row[f"gauge_{T}yr_cfs"], 2)
+        ev = [mill_brook_peak(history.daily_to_steps(
+            pr.reindex(pd.date_range(pd.Timestamp(d) - pd.Timedelta(days=2), pd.Timestamp(d) + pd.Timedelta(days=1)))
+            .to_numpy() * arf, day_shape), 4 * 24 + 48, s2) for d in rain_floods.date]
+        row["median_ratio_rain_floods"] = round(float(np.median(np.array(ev) / rain_floods.measured_cfs.to_numpy())), 2)
+        sens.append(row)
+    SENS = pd.DataFrame(sens)
+    SENS.to_csv(OUT / f"{CHECK_SLUG}_sensitivity.csv", index=False)
+    print(SENS.to_string(index=False))
 
 # ================================================================== C and D. the three historic floods
 print("C. The three historic floods...")
@@ -233,7 +239,7 @@ unit_of[net.cell] = np.arange(net.n)
 land = net.lake_area_m2 == 0
 rain_axis = np.arange(net.qtab.shape[1]) * float(net.qtab_step)
 model_runoff_curve = np.average(net.qtab[land], axis=0, weights=net.area_m2[land])   # inches out per inch in
-lat0, lon0 = TAFTON[1], TAFTON[0]
+lat0, lon0 = REF_POINT[1], REF_POINT[0]
 RS["km"] = [km(lat0, lon0, a, b) for a, b in zip(RS.lat, RS.lon)]
 
 hist_rows, rain_rows, event_peaks = [], [], {}
@@ -253,7 +259,7 @@ for ev, (start, end, story) in HISTORY_EVENTS.items():
     rp_day = atlas_return_period(wettest * WEISS[1], "24-hr")
     for s in complete:
         rain_rows.append(dict(event=ev, station=s, name=RS.set_index("station").loc[s, "name"],
-                              km_from_tafton=round(RS.set_index("station").loc[s, "km"], 1),
+                              **{KM_FROM_REF: round(RS.set_index("station").loc[s, "km"], 1)},
                               storm_total_in=round(float(storm_rain[s].sum()), 2),
                               wettest_day_in=float(storm_rain[s].max()), used_for_model_area=s in near))
     print(f"   {ev}: {storm_story}; {total:.2f} in over {nd} days on the modelled area "
@@ -321,13 +327,12 @@ for ev in HISTORY_EVENTS:
         .to_dict("records")
 
 # ================================================================== summary
-rf = rain_floods
+rf = rain_floods if HAVE_CHECK else None
 d = H.dropna(subset=["measured_runoff_in", "model_runoff_in"])
 d = d[~d.flow_changed_by_dam.astype(bool) & ~d.rain_gauges_missed_storm.astype(bool)]
-summary.update({
-    "regional_skew": round(regional_skew, 2),
-    "gauges_with_frequency_curve": len(FF),
-    "mill_brook": dict(
+check_part = {}
+if HAVE_CHECK:
+    check_part[CHECK_KEY] = dict(
         catchment_sq_mi=round(mb_area, 2), years=int(mbf.natural_years),
         largest_measured_cfs=float(mbf.largest_cfs), largest_date=str(mbf.largest_date),
         gauge_q10=float(mbf.q10_cfs), gauge_q100=float(mbf.q100_cfs), gauge_q100_range=[float(mbf.q100_low), float(mbf.q100_high)],
@@ -335,14 +340,18 @@ summary.update({
         model_q10=float(ROUTED.loc[MILL_BROOK, "routed_peak_cfs_10"]), model_q100=float(ROUTED.loc[MILL_BROOK, "routed_peak_cfs_100"]),
         model_q500=float(ROUTED.loc[MILL_BROOK, "routed_peak_cfs_500"]),
         rain_floods_rerun=len(rf), median_model_over_measured_rain_floods=round(float(rf.model_over_measured.median()), 2),
-        all_floods_rerun=len(MB), median_model_over_measured_all=round(float(MB.model_over_measured.median()), 2)),
+        all_floods_rerun=len(MB), median_model_over_measured_all=round(float(MB.model_over_measured.median()), 2))
+summary.update({
+    "regional_skew": round(regional_skew, 2),
+    "gauges_with_frequency_curve": len(FF),
+    **check_part,
     "regional_comparison": MR.to_dict("records"),
     "runoff_volume": dict(gauge_floods=len(d),
                           median_measured_share=round(float(d.measured_runoff_share_of_rain.median()), 2),
                           median_model_share=round(float(d.model_runoff_share_of_rain.median()), 2),
                           median_model_over_measured=round(float((d.model_runoff_in / d.measured_runoff_in).median()), 2)),
-    "sensitivity_mill_brook": SENS.to_dict("records"),
+    **({f"sensitivity_{CHECK_KEY}": SENS.to_dict("records")} if HAVE_CHECK else {}),
 })
 json.dump(summary, open(OUT / "history_summary.json", "w"), indent=2, default=str)
-print(json.dumps({k: summary[k] for k in ("mill_brook", "runoff_volume")}, indent=2))
+print(json.dumps({k: summary[k] for k in (CHECK_KEY, "runoff_volume") if k in summary}, indent=2))
 print("Done.")

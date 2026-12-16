@@ -43,13 +43,14 @@ from shapely.strtree import STRtree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.config import (BANK_ZONE_M, BANK_ZONE_RISE_M, BANKFULL_WIDTH, BBOX, BREACH_REACH_M, BRIDGE_SQUEEZE,
                               BUILDING_FAIL_WM2, BUILDING_ROAD_M, CELL_M, CROSSING_SNAP_M, CROSSING_ZONE_M,
-                              EDGE_MARGIN_M, FT_PER_M, GRAVITY, MAIN_LAKE, MAJOR_ROADS, MIN_BUILDING_M2, ON_STREAM_LINE_M, NOT_DRIVABLE,
-                              OVERTURE_RELEASE, ROAD_FILL_FAIL_WM2, ROAD_SAMPLE_M, STAGE7_STORMS,
-                              STREAM_MIN_KM2, UTM, VALLEY_ROUGHNESS)
+                              EDGE_MARGIN_M, FT_PER_M, GRAVITY, MAIN_LAKE, MAJOR_ROADS, MIN_BUILDING_M2,
+                              NOT_DRIVABLE, ON_STREAM_LINE_M, OVERTURE_RELEASE, PROCESSED, RAW,
+                              ROAD_FILL_FAIL_WM2, ROAD_SAMPLE_M, STAGE7_STORMS, STREAM_MIN_KM2, UTM,
+                              VALLEY_ROUGHNESS)
 from floodrisk.exposure import HAZARD_MEANS, drain_points, hazard_class, local_speed, washout_index
 from floodrisk.hydro import accumulate, route
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 YEARS = STAGE7_STORMS
 NOTES = [
     "Flows are calibrated to the region's gauged rain floods (step 30): within the gauges' scatter (about 1.4x "

@@ -18,9 +18,9 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, STREAM_POWER_CLASSES, TAFTON
+from floodrisk.config import BBOX, FIGURES, PROCESSED, RAW, REF_POINT, STREAM_POWER_CLASSES
 
-RAW, DATA, FIGS = Path("data/raw"), Path("data/processed"), Path("docs/figures")
+RAW, DATA, FIGS = RAW, PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False,
@@ -52,7 +52,7 @@ def base_map(ax):
                 xy = np.array(poly[0])
                 ax.fill(xy[:, 0], xy[:, 1], color=WATER, lw=0, zorder=2)
     ax.set_xlim(BBOX[0], BBOX[2]); ax.set_ylim(BBOX[1], BBOX[3])
-    ax.scatter(*TAFTON, s=110, marker="*", color="white", edgecolor=INK, lw=1, zorder=12)
+    ax.scatter(*REF_POINT, s=110, marker="*", color="white", edgecolor=INK, lw=1, zorder=12)
 
 
 def draw(ax, ranks, colour, width, z):

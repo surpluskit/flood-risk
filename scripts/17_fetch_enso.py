@@ -23,12 +23,12 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (ENSO_FLOW_GAUGES, ENSO_RAIN_MIN_YEARS, ENSO_RAIN_RADIUS_KM, MM_PER_INCH,
-                              TAFTON)
+from floodrisk.config import (ENSO_FLOW_GAUGES, ENSO_RAIN_MIN_YEARS, ENSO_RAIN_RADIUS_KM, KM_FROM_REF,
+                              MM_PER_INCH, PROCESSED, RAW, REF_POINT)
 
-OUT = Path("data/processed")
+OUT = PROCESSED
 OUT.mkdir(parents=True, exist_ok=True)
-RAIN_DIR = Path("data/raw/enso_rain")
+RAIN_DIR = RAW / "enso_rain"
 RAIN_DIR.mkdir(parents=True, exist_ok=True)
 GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 ONI_URL = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
@@ -92,7 +92,7 @@ for site in ENSO_FLOW_GAUGES:
     print(f"     {site}: {len(dv)} days, {dv.date.iloc[0]} to {dv.date.iloc[-1]}")
 print("5/5  Regional rain gauges (NOAA GHCN-Daily)...")
 names = {l[:11]: l[41:71].strip() for l in get(f"{GHCN}/ghcnd-stations.txt").splitlines()}
-lon0, lat0 = TAFTON
+lon0, lat0 = REF_POINT
 stations = []
 for line in get(f"{GHCN}/ghcnd-inventory.txt").splitlines():
     sid, lat, lon, element, y0, y1 = line.split()
@@ -101,9 +101,9 @@ for line in get(f"{GHCN}/ghcnd-inventory.txt").splitlines():
     lat, lon = float(lat), float(lon)
     km = 6371 * math.hypot(math.radians(lat - lat0), math.radians(lon - lon0) * math.cos(math.radians(lat0)))
     if km <= ENSO_RAIN_RADIUS_KM:
-        stations.append(dict(station=sid, name=names.get(sid, sid), lat=lat, lon=lon, km_from_tafton=round(km, 1),
+        stations.append(dict(station=sid, name=names.get(sid, sid), lat=lat, lon=lon, **{KM_FROM_REF: round(km, 1)},
                              first_year=int(y0), last_year=int(y1)))
-st = pd.DataFrame(stations).sort_values("km_from_tafton")
+st = pd.DataFrame(stations).sort_values(KM_FROM_REF)
 for sid in st.station:
     text = get(f"{GHCN}/csv/by_station/{sid}.csv")
     cols = ["id", "date", "element", "value", "mflag", "qflag", "sflag", "obstime"]

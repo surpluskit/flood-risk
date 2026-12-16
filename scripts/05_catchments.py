@@ -28,10 +28,10 @@ from rasterio.warp import Resampling, calculate_default_transform, reproject, tr
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import BBOX, CELL_M, UTM
+from floodrisk.config import BBOX, CELL_M, CROSSING_SNAP_M, NOT_DRIVABLE, PROCESSED, RAW, STATE_DATA, UTM
 from floodrisk.hydro import accumulate, fill_dips, flow_pointers, trace_branches
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 STREAM_MIN_KM2 = 0.10        # a channel "starts" once 0.10 km2 (25 acres) drains to it
 REACH_CELLS = 30             # cut streams into reaches of about 300 m
 SLOPE_CELLS = 10             # measure local slope over about 100 m of channel
@@ -188,6 +188,64 @@ R.drop(columns=["xy", "mid_x", "mid_y", "in_lake", "slope"]).to_csv(OUT / "reach
 print(f"     {len(R):,} reaches, {R.length_m.sum()/1000:.0f} km of channel in the study area")
 
 # ------------------------------------------------------------------ 5. culverts
+if STATE_DATA is None:
+    # No pipe records: the culverts are the places a mapped road crosses a stream, less the bridges
+    print("5/6  Finding road / stream crossings (no pipe records: national data only)...")
+    import pyarrow.parquet as pq
+    import shapely
+    from shapely.strtree import STRtree
+    roads = pq.read_table(RAW / "overture_roads.parquet").to_pandas()
+    roads = roads[~roads["class"].isin(NOT_DRIVABLE)].reset_index(drop=True)
+    rg = shapely.from_wkb(roads.geometry)
+    xy_ = shapely.get_coordinates(rg)
+    ux, uy = lonlat_to_utm(xy_[:, 0], xy_[:, 1])
+    rg = shapely.set_coordinates(np.array(rg, dtype=object), np.column_stack([ux, uy]))
+    reach_lines = shapely.linestrings([r_xy for r_xy in R.xy])
+    ri, si = STRtree(reach_lines).query(rg, predicate="intersects")
+    bridges = pd.read_csv(OUT / "bridges_nbi.csv")
+    bx, by = lonlat_to_utm(bridges.lon, bridges.lat) if len(bridges) else (np.array([]), np.array([]))
+    btree = cKDTree(np.c_[bx, by]) if len(bridges) else None
+
+    def angle(line, p):
+        s = shapely.line_locate_point(line, p)
+        a = shapely.line_interpolate_point(line, max(s - 20, 0))
+        b = shapely.line_interpolate_point(line, min(s + 20, shapely.length(line)))
+        return np.degrees(np.arctan2(b.y - a.y, b.x - a.x)) % 180
+
+    found = []
+    for k, j in zip(ri, si):
+        road, reach = rg[k], reach_lines[j]
+        pts = shapely.get_coordinates(shapely.intersection(road, reach))
+        if not len(pts):
+            continue
+        p = shapely.Point(pts[0])
+        along = float(shapely.line_locate_point(road, p, normalized=True))
+        flags = roads.road_flags[k] if roads.road_flags[k] is not None else []
+        on_bridge = any("is_bridge" in list(f["values"]) and
+                        (f["between"] is None or f["between"][0] - 0.02 <= along <= f["between"][1] + 0.02)
+                        for f in flags)
+        a_road, a_reach = angle(road, p), angle(reach, p)
+        d_ang = abs(a_road - a_reach)
+        if on_bridge or min(d_ang, 180 - d_ang) < 30:          # a bridge, or a road running beside the stream
+            continue
+        if btree is not None and btree.query([p.x, p.y])[0] <= CROSSING_SNAP_M:
+            continue                                         # an NBI bridge or large culvert: Stage 6 rates it
+        n_ = roads.names[k]
+        found.append(dict(x=p.x, y=p.y, area=float(R.area_km2.iloc[j]), road_class=roads["class"][k],
+                          road=(n_.get("primary") if isinstance(n_, dict) else None) or "",
+                          bearing=round(float(a_road), 1)))
+    X = pd.DataFrame(found)
+    X = X[X.area <= PIPE_MAX_KM2].sort_values("area", ascending=False)       # bigger streams: bridges
+    X["key"] = list(zip((X.x // 30).astype(int), (X.y // 30).astype(int)))
+    X = X.drop_duplicates("key").reset_index(drop=True)
+    xl, yl = transform(UTM, "EPSG:4326", list(X.x), list(X.y))
+    feats_c = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(a, 6), round(b, 6)]},
+                "properties": {"PIPE_ID": f"X{i + 1:05d}", "ROAD": r.road, "ROAD_CLASS": r.road_class,
+                               "ROAD_BEARING": r.bearing}}
+               for i, (a, b, r) in enumerate(zip(xl, yl, X.itertuples()))]
+    json.dump({"type": "FeatureCollection", "features": feats_c}, open(OUT / "culverts.geojson", "w"))
+    print(f"     {len(feats_c):,} crossings without a bridge record: treated as culverts of assumed size")
+
 print("5/6  Measuring the catchment of every culvert...")
 cul = json.load(open(OUT / "culverts.geojson"))["features"]
 cul = [f for f in cul if f.get("geometry")]
@@ -211,13 +269,14 @@ for f, r, c in zip(cul, cr, cc):
         opening = (np.pi * (dia / 24) ** 2) if wid == dia else dia * wid / 144
     a = float(area_km2[sr, sc])
     rows_out.append(dict(
-        cell=int(idx), pipe_id=p.get("PIPE_ID"), route=p.get("ST_RT_NO"), lon=round(f["geometry"]["coordinates"][0], 6),
+        cell=int(idx), pipe_id=p.get("PIPE_ID"), route=p.get("ST_RT_NO", p.get("ROAD")), lon=round(f["geometry"]["coordinates"][0], 6),
         lat=round(f["geometry"]["coordinates"][1], 6), height_in=dia, width_in=wid,
         length_ft=p.get("LENGTH_FEET"), opening_sqft=round(opening, 2) if opening else None,
         area_km2=round(a, 4), area_acres=round(a * 247.105, 1),
         slope_pct=round(float(local_slope(np.array([idx]))[0]) * 100, 2),
         area_is_minimum=bool(touches_edge[sr, sc]),
-        penndot_erosion=p.get("EROSION_SEVERITY"), penndot_flow_cond=p.get("DRAIN_FLOW_COND")))
+        **(dict(penndot_erosion=p.get("EROSION_SEVERITY"), penndot_flow_cond=p.get("DRAIN_FLOW_COND"))
+           if STATE_DATA == "penndot" else {})))
 C = pd.DataFrame(rows_out)
 # "Acres per square foot of opening": how much land each bit of pipe must serve.
 # A first screening number for undersized pipes; Stage 5 does the real capacity maths.

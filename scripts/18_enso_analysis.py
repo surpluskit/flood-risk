@@ -3,7 +3,7 @@
   1. Gives every year since 1870 its phase: Super La Niña, La Niña, Neutral,
      El Niño or Super El Niño (method in floodrisk/enso.py, thresholds in config.py).
   2. Finds the heaviest 1-day and 2-day rain of every year at 31 regional rain
-     gauges, and the highest daily flow at the Lackawaxen River at Hawley.
+     gauges, and the highest daily flow at the first of ENSO_FLOW_GAUGES (the main river gauge).
   3. Works out how much heavier or lighter each phase's yearly worst storm is
      than the all-years average (which is what NOAA Atlas 14 design storms describe).
   4. Re-runs Stage 5 with the design storms scaled by each phase:
@@ -22,9 +22,10 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import enso
-from floodrisk.config import ENSO_FLOW_GAUGES, STREAM_POWER_CLASSES
+from floodrisk.config import (ATLAS14, ENSO_FLOW_GAUGES, ENSO_MAIN_SITE, ENSO_MAIN_SLUG, PROCESSED, RAW,
+                              STREAM_POWER_CLASSES)
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 YEARS = (10, 100, 500)
 MILES_PER_M = 1 / 1609.34
 rng = np.random.default_rng(7)
@@ -71,7 +72,7 @@ tables = {
     "rain_1day_jun_nov": enso.phase_multipliers(rain, "max_1day_warm_rel"),
     "rain_1day_dec_may": enso.phase_multipliers(rain, "max_1day_cool_rel"),
     "flow_daily_peak_all_gauges": enso.phase_multipliers(flow, "max_1day_rel"),
-    "flow_daily_peak_hawley": enso.phase_multipliers(flow[flow.gauge == "01431500"], "max_1day_rel"),
+    f"flow_daily_peak_{ENSO_MAIN_SLUG}": enso.phase_multipliers(flow[flow.gauge == ENSO_MAIN_SITE], "max_1day_rel"),
 }
 mult = pd.concat([t.assign(measure=k) for k, t in tables.items()])
 mult.to_csv(OUT / "enso_multipliers.csv", index=False)
@@ -105,9 +106,9 @@ for phase in ("Super La Niña", "Super El Niño"):
         vals[int(y)] = float(t.loc[t.phase == phase, "multiplier"].iloc[0]) if phase in t.phase.values else None
     loo[phase] = vals
 
-# The biggest measured floods at Hawley, and the phase they came in
+# The biggest measured floods at the main river gauge, and the phase they came in
 pk = pd.read_csv(OUT / "usgs_annual_peaks.csv", dtype={"site_no": str})
-pk = pk[pk.site_no == "01431500"].dropna(subset=["peak_cfs"]).copy()
+pk = pk[pk.site_no == ENSO_MAIN_SITE].dropna(subset=["peak_cfs"]).copy()
 d = pd.to_datetime(pk.date.str.replace("-00", "-01"), errors="coerce")
 pk["enso_year"] = np.where(d.dt.month >= 6, d.dt.year, d.dt.year - 1)
 big = pk.merge(years[["enso_year", "label", "phase", "peak_index"]], on="enso_year", how="left")
@@ -118,7 +119,7 @@ big.to_csv(OUT / "enso_big_floods.csv", index=False)
 R = pd.read_csv(OUT / "reach_flows.csv")
 E = pd.read_csv(OUT / "reach_erosion.csv")
 assert (R["rank"] == E["rank"]).all()
-atlas = pd.read_csv(OUT / "atlas14_tafton.csv").set_index("duration")
+atlas = pd.read_csv(OUT / f"{ATLAS14}.csv").set_index("duration")
 rain24 = {y: float(atlas.loc["24-hr", f"{y}yr"]) for y in YEARS}
 cn = R.curve_number.to_numpy()
 cn_wet = 23 * cn / (10 + 0.13 * cn)      # NRCS: wet or frozen ground ("antecedent condition III")
@@ -214,7 +215,7 @@ summary = {
     "share_of_yearly_maxima_jun_nov": rain.groupby("phase").season_of_max.apply(
         lambda s: round(float((s == "Jun-Nov").mean()), 3)).to_dict(),
     "leave_one_year_out_rain_1day": loo,
-    "biggest_floods_hawley": big.to_dict("records"),
+    f"biggest_floods_{ENSO_MAIN_SLUG}": big.to_dict("records"),
     "reaches_up_to_major_or_severe_super_la_nina_100yr": int(up.sum()),
     "miles_up_to_major_or_severe_super_la_nina_100yr": round(float(miles[up].sum()), 1),
     "design_storm_odds_by_phase": odds,

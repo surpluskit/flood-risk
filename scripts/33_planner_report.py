@@ -14,10 +14,10 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import MAIN_LAKE
+from floodrisk.config import ATLAS14, MAIN_LAKE, PROCESSED, REPORT
 from floodrisk.credits import SOURCES
 
-DATA, OUT = Path("data/processed"), Path("docs/REPORT.md")
+DATA, OUT = PROCESSED, REPORT
 M_PER_MILE = 1609.344
 
 
@@ -28,7 +28,7 @@ def load(name):
 EX, ST, ER = load("exposure_summary"), load("structures_summary"), load("erosion_summary")
 LAKE, ENSO, TYPES, CAL = (load("lake_routing_summary"), load("enso_summary"),
                           load("flood_types_summary"), load("calibration_summary"))
-RAIN = pd.read_csv(DATA / "atlas14_tafton.csv").set_index("duration")
+RAIN = pd.read_csv(DATA / f"{ATLAS14}.csv").set_index("duration")
 GAUGES = pd.read_csv(DATA / "flood_types.csv", dtype=str)["site_no"].nunique()
 
 

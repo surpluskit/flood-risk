@@ -26,10 +26,10 @@ from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.config import (BANK_SHEAR_SHARE, BANK_STRIP_M, CELL_M, CHANNEL_ROUGHNESS, FLOODPLAIN_MAX_M,
-                              FT_PER_M, STREAM_POWER_CLASSES, UTM, VALLEY_ROUGHNESS)
+                              FT_PER_M, PROCESSED, RAW, STREAM_POWER_CLASSES, UTM, VALLEY_ROUGHNESS)
 from floodrisk.erosion import COVER_RESISTANCE, LB_FT2, SOIL_MATERIALS, flood_hydraulics
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 YEARS = (10, 100, 500)
 CFS = 35.3147
 MILES_PER_M = 1 / 1609.34

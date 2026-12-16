@@ -211,3 +211,42 @@ def return_period_of(q, q10, q100, q500):
         out[m] = np.exp(np.log(ta) + f * np.log(tb / ta))
     out[q >= q500] = np.inf
     return out
+
+
+def flow_at_return_period(T, q10, q100, q500):
+    """The flow at return period T (years), between the 10/100/500-year peaks (log-log, as above)."""
+    T = np.asarray(T, float)
+    lo = np.where(T <= 100, q10, q100)
+    hi = np.where(T <= 100, q100, q500)
+    t0, t1 = np.where(T <= 100, 10.0, 100.0), np.where(T <= 100, 100.0, 500.0)
+    f = np.log(T / t0) / np.log(t1 / t0)
+    return np.exp(np.log(np.maximum(lo, 1e-3)) + f * (np.log(np.maximum(hi, 1e-3)) - np.log(np.maximum(lo, 1e-3))))
+
+
+def design_culvert(q_design, slope, length, n, ke, hw_d, pipes_in, box_h_in, box_step_in, box_max_in):
+    """The pipe a designer would choose: the smallest standard size that passes q_design (cfs) with the
+    headwater at most hw_d x its height (inlet and outlet control, no tailwater; HDS-5).
+
+    pipes_in: standard round sizes (inches), tried in order; past the largest, a concrete box
+    box_h_in high, widened box_step_in at a time up to box_max_in (then the widest box is kept).
+    Returns height_in, width_in (equal for a round pipe), is_box.
+    """
+    q_design = np.asarray(q_design, float)
+    k = q_design.size
+    height, width = np.full(k, np.nan), np.full(k, np.nan)
+    box = np.zeros(k, dtype=bool)
+    todo = np.ones(k, dtype=bool)
+    zero = lambda qq: np.zeros_like(qq)
+    sizes = [(d, d, False) for d in pipes_in] + [(box_h_in, w, True) for w in range(box_step_in * 3, box_max_in + 1, box_step_in)]
+    for h_in, w_in, is_box in sizes:
+        if not todo.any():
+            break
+        d, b = np.full(todo.sum(), h_in / 12), np.full(todo.sum(), w_in / 12)
+        ib = np.full(todo.sum(), is_box)
+        hw, _ = culvert_headwater(np.maximum(q_design[todo], 1e-3), d, b, ib, length[todo], slope[todo], 0.0, n, ke)
+        ok = hw <= hw_d * d
+        idx = np.flatnonzero(todo)[ok]
+        height[idx], width[idx], box[idx] = h_in, w_in, is_box
+        todo[idx] = False
+    height[todo], width[todo], box[todo] = box_h_in, box_max_in, True        # bigger than any box tried
+    return height, width, box

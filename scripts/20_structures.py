@@ -1,17 +1,19 @@
 """Step 20 (Stage 6): culverts and bridges against the flood. Where do roads go under?
 
-For each of the 425 state-road culverts that sit on a real channel (Stage 2),
+For each culvert that sits on a real channel (Stage 2): in the pilot the 425 PennDOT state-road
+pipes; elsewhere every road/stream crossing the National Bridge Inventory does not list, with the
+pipe a designer would have chosen for it (CULVERT_DESIGN_* in config.py, an assumption),
 at the peak of the 10-, 100- and 500-year region-wide storms (Stage 4):
   - how much the pipe can carry before the water reaches the road (FHWA HDS-5)
   - how high the water backs up, and whether the road is overtopped
   - if so, how deep the water is over the road, along how much of it,
     and how much of the flood goes over the road instead of through the pipe
 The road's height along its length is read from the terrain (USGS 3DEP).
-Its direction comes from the other PennDOT pipes on the same route.
+Its direction comes from the other PennDOT pipes on the same route (pilot) or the mapped road.
 
 For each bridge over water it compares the flood's width with the bridge
-opening and reports the flood's power there (Stage 5), beside PennDOT's own
-inspection ratings for flooding, scour and the channel.
+opening and reports the flood's power there (Stage 5), beside the inspectors' own
+ratings for flooding, scour and the channel (NBI items 71, 113, 61; PennDOT's copy in the pilot).
 
 The super La Niña scenario (Stage 5, part 2) is run for the 100-year storm too.
 The method is in floodrisk/structures.py.
@@ -31,13 +33,19 @@ from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (BRIDGE_SQUEEZE, CROSSING_CLASSES, PIPE_MATERIAL_ASSUMED, STREAM_POWER_CLASSES, FT_PER_M,
-                              OVERTOP_DEPTHS_FT, PIPE_DEFAULT_LENGTH_FT, PIPE_ENTRANCE_LOSS, PIPE_ROUGHNESS,
-                              ROAD_NEIGHBOUR_M, ROAD_PROFILE_M, ROAD_PROFILE_STEP_M, ROAD_WEIR_COEF, UTM)
-from floodrisk.structures import (CHANNEL_RATING, SCOUR_CRITICAL, WATERWAY_ADEQUACY, culvert_flow, culvert_headwater, outward_barrier,
-                                  return_period_of, solve_crossing)
+from floodrisk.config import (BOX_HEIGHT_IN, BOX_MAX_WIDTH_IN, BOX_WIDTH_STEP_IN, BRIDGE_SQUEEZE,
+                              CROSSING_CLASSES, CULVERT_DESIGN_HW_D, CULVERT_DESIGN_YEARS,
+                              CULVERT_DESIGN_YEARS_OTHER, FLAGS_COL, FT_PER_M, OVERTOP_DEPTHS_FT,
+                              PIPE_DEFAULT_LENGTH_FT, PIPE_ENTRANCE_LOSS, PIPE_MATERIAL_ASSUMED, PIPE_ROUGHNESS,
+                              PROCESSED, RAW, ROAD_NEIGHBOUR_M, ROAD_PROFILE_M, ROAD_PROFILE_STEP_M,
+                              ROAD_WEIR_COEF, STANDARD_PIPES_IN, STATE_DATA, STREAM_POWER_CLASSES,
+                              STRUCTURE_SOURCE, UTM)
+from floodrisk.bridges import load_bridges
+from floodrisk.structures import (CHANNEL_RATING, SCOUR_CRITICAL, WATERWAY_ADEQUACY, culvert_flow, culvert_headwater,
+                                  design_culvert, flow_at_return_period, outward_barrier, return_period_of,
+                                  solve_crossing)
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 NOTES = [
     "Flows are calibrated to the region's gauged rain floods (step 30): within the gauges' scatter (about 1.4x "
     "either way) for 5-300 sq mi, extrapolated below 5 sq mi, where most crossings are. Read depths and capacity "
@@ -118,10 +126,13 @@ def road_profiles(x, y, road_dir):
     return ground_ft(px, py)
 
 
-pipes = pd.DataFrame([dict(pipe_id=f["properties"]["PIPE_ID"], county=f["properties"]["CTY_CODE"],
-                           route=f["properties"]["ST_RT_NO"], invert_depth_ft=f["properties"]["INVERT_DEPTH_FEET"],
+pipes = pd.DataFrame([dict(pipe_id=f["properties"]["PIPE_ID"], county=f["properties"].get("CTY_CODE"),
+                           route=f["properties"].get("ST_RT_NO"), invert_depth_ft=f["properties"].get("INVERT_DEPTH_FEET"),
+                           road_bearing=f["properties"].get("ROAD_BEARING"), road_class=f["properties"].get("ROAD_CLASS"),
                            lon=f["geometry"]["coordinates"][0], lat=f["geometry"]["coordinates"][1])
                       for f in json.load(open(OUT / "culverts.geojson"))["features"] if f.get("geometry")])
+pipes["invert_depth_ft"] = pd.to_numeric(pipes.invert_depth_ft, errors="coerce")
+pipes["road_bearing"] = pd.to_numeric(pipes.road_bearing, errors="coerce")
 pipes["x"], pipes["y"] = to_utm(pipes.lon, pipes.lat)
 
 # ================================================================== CULVERTS
@@ -129,16 +140,32 @@ print("Culverts: reading the road over each pipe from the terrain...")
 C = pd.read_csv(OUT / "culvert_routed.csv")
 cat = pd.read_csv(OUT / "culvert_catchments.csv").drop_duplicates("pipe_id").set_index("pipe_id")
 C = C.drop(columns=["route"]).merge(pipes.drop(columns=["lon", "lat"]).drop_duplicates("pipe_id"), on="pipe_id", how="left")
-n_unknown_size = int(C.height_in.isna().sum())
-C = C[C.height_in.notna()].reset_index(drop=True)                 # pipe size not recorded: cannot assess
 C["width_in"] = C.pipe_id.map(cat.width_in)
 C["length_ft"] = C.pipe_id.map(cat.length_ft)
 C["slope_pct"] = C.pipe_id.map(cat.slope_pct)
+SIZE_ASSUMED = STATE_DATA is None              # no pipe records: every pipe is sized by the design rule
+if SIZE_ASSUMED:
+    # The design flood of each crossing's road class, from the model's 10/100/500-year peaks
+    T_design = C.road_class.map(CULVERT_DESIGN_YEARS).fillna(CULVERT_DESIGN_YEARS_OTHER).to_numpy(float)
+    q_design = flow_at_return_period(T_design, *(C[f"routed_peak_cfs_{y}"].to_numpy(float) for y in (10, 100, 500)))
+    h_in, w_in, _ = design_culvert(q_design, np.clip(C.slope_pct.fillna(1).to_numpy() / 100, 0.001, 0.10),
+                                   np.full(len(C), float(PIPE_DEFAULT_LENGTH_FT)), PIPE_ROUGHNESS, PIPE_ENTRANCE_LOSS,
+                                   CULVERT_DESIGN_HW_D, STANDARD_PIPES_IN, BOX_HEIGHT_IN, BOX_WIDTH_STEP_IN,
+                                   BOX_MAX_WIDTH_IN)
+    C["design_years"], C["design_cfs"] = T_design.astype(int), q_design.round(0)
+    C["height_in"], C["width_in"] = h_in, w_in
+n_unknown_size = int(C.height_in.isna().sum())
+C = C[C.height_in.notna()].reset_index(drop=True)                 # pipe size not recorded: cannot assess
 n = len(C)
 x, y = C.x.to_numpy(), C.y.to_numpy()
 rank, rdist, sdir = nearest_reach(x, y)
-rdir = road_direction(x, y, C.county, C.route, pipes)
-C["road_dir_from"] = np.where(np.isnan(rdir[:, 0]), "square to stream", "PennDOT pipes on the route")
+if SIZE_ASSUMED:                               # the mapped road's own direction (Overture)
+    rad = np.radians(C.road_bearing.to_numpy(float))
+    rdir = np.column_stack([np.cos(rad), np.sin(rad)])
+    C["road_dir_from"] = np.where(np.isnan(rad), "square to stream", "mapped road")
+else:
+    rdir = road_direction(x, y, C.county, C.route, pipes)
+    C["road_dir_from"] = np.where(np.isnan(rdir[:, 0]), "square to stream", "PennDOT pipes on the route")
 rdir = np.where(np.isnan(rdir), np.column_stack([-sdir[:, 1], sdir[:, 0]]), rdir)
 # Angle between road and stream: a pipe whose road runs along the stream is probably a
 # roadside drain credited with the stream's catchment (Stage 2 known limit).
@@ -159,7 +186,7 @@ slope = np.clip(C.slope_pct.fillna(1).to_numpy() / 100, 0.001, 0.10)
 inv = C.invert_depth_ft.to_numpy(dtype=float)
 # PennDOT: depth of the pipe floor below the road. Missing or impossible values: pipe + 2 ft of cover.
 good = (inv >= d) & (inv <= 60)
-C["fill_height_from"] = np.where(good, "PennDOT", "assumed (pipe + 2 ft)")
+C["fill_height_from"] = np.where(good, STRUCTURE_SOURCE, "assumed (pipe + 2 ft)")
 fill = np.where(good, inv, d + 2)
 C["fill_height_ft"] = fill.round(1)
 C["terrain_fill_height_ft"] = (crest - bed).round(1)
@@ -235,8 +262,10 @@ rp = return_period_of(cap, C.routed_peak_cfs_10.to_numpy(float), C.routed_peak_c
 C["capacity_return_period_yr"] = np.where(cap >= C.routed_peak_cfs_500, np.inf, rp).round(0)
 # Small pipe on a big catchment: is it really the stream crossing? (Stage 2 known limit)
 C["check_match"] = (C.height_in < 24) & (C.area_acres > 50) | (C.road_stream_angle < 30)
+C["size_assumed"] = SIZE_ASSUMED
 
 keep = ["pipe_id", "route", "lon", "lat", "area_acres", "height_in", "width_in", "length_ft", "slope_pct",
+        *(["road_class", "design_years", "design_cfs", "size_assumed"] if SIZE_ASSUMED else []),
         "pipe_material_assumed", "fill_height_ft", "fill_height_from", "terrain_fill_height_ft", "road_dir_from", "road_stream_angle",
         "road_slopes_away",
         "check_match", "reach_rank", "capacity_cfs", "capacity_share_of_100yr", "capacity_return_period_yr",
@@ -251,26 +280,24 @@ C.to_csv(OUT / "culvert_capacity.csv", index=False)
 # terrain has the deck removed and smooths the approach fills into the valley), so bridges
 # are judged on what the model can say: how wide the flood is against the bridge opening,
 # and how much power the flood carries there; alongside PennDOT's own inspection ratings.
-print("Bridges: flood width and power against the opening, and PennDOT's ratings...")
-B = pd.DataFrame([f["properties"] | {"lon": f["geometry"]["coordinates"][0], "lat": f["geometry"]["coordinates"][1]}
-                  for name in ("bridges_state.geojson", "bridges_local.geojson")
-                  for f in json.load(open(OUT / name))["features"] if f.get("geometry")])
-B = B[(B.SERVTYPUND == "5") | (B.WATERADEQ.fillna("N") != "N")].drop_duplicates("BRKEY").reset_index(drop=True)
+print(f"Bridges: flood width and power against the opening, and {STRUCTURE_SOURCE}'s ratings...")
+B = load_bridges(OUT, STATE_DATA)
+B = B[(B.service_under == "5") | (B.wateradeq.fillna("N") != "N")].drop_duplicates("brkey").reset_index(drop=True)
 bx, by = to_utm(B.lon, B.lat)
 brank, bdist, _ = nearest_reach(bx, by)
 breach = E.set_index("rank").loc[brank]
 ok = (bdist <= 75) & ~breach.in_lake.to_numpy() & ~breach.below_main_lake.to_numpy()
-opening = B.LENGTH.fillna(B.MAXSPAN).to_numpy(float)
+opening = B.length_ft.fillna(B.maxspan_ft).to_numpy(float)
 out = pd.DataFrame({
-    "brkey": B.BRKEY, "road": B.FACILITY, "crosses": B.FEATINT, "owner": B.MAINT_RESP_DESC,
-    "lon": B.lon.round(5), "lat": B.lat.round(5), "year_built": B.YEARBUILT, "length_ft": opening.round(0),
-    "is_culvert": B.CULVRATING.fillna("N") != "N",
-    "waterway_adequacy": B.WATERADEQ.fillna("N"),
-    "waterway_adequacy_means": B.WATERADEQ.map(WATERWAY_ADEQUACY).fillna("not rated"),
-    "scour_critical": B.SCOURCRIT.fillna("N"),
-    "scour_critical_means": B.SCOURCRIT.map(SCOUR_CRITICAL).fillna("not rated"),
-    "channel_rating": B.CHANRATING.fillna("N"),
-    "channel_rating_means": B.CHANRATING.map(CHANNEL_RATING).fillna("not rated"),
+    "brkey": B.brkey, "road": B.road, "crosses": B.crosses, "owner": B.owner,
+    "lon": B.lon.round(5), "lat": B.lat.round(5), "year_built": B.year_built, "length_ft": opening.round(0),
+    "is_culvert": B.culvrating.fillna("N") != "N",
+    "waterway_adequacy": B.wateradeq.fillna("N"),
+    "waterway_adequacy_means": B.wateradeq.map(WATERWAY_ADEQUACY).fillna("not rated"),
+    "scour_critical": B.scourcrit.fillna("N"),
+    "scour_critical_means": B.scourcrit.map(SCOUR_CRITICAL).fillna("not rated"),
+    "channel_rating": B.chanrating.fillna("N"),
+    "channel_rating_means": B.chanrating.map(CHANNEL_RATING).fillna("not rated"),
     "reach_rank": np.where(ok, brank, -1), "area_sq_mi": np.where(ok, breach.area_sq_mi, np.nan),
     "slope_pct": np.where(ok, breach.slope_pct, np.nan)})
 for y_ in YEARS:
@@ -284,9 +311,9 @@ for y_ in YEARS:
     out[f"stream_power_wm2_{y_}"] = np.where(ok, breach[f"stream_power_wm2_{y_}"], np.nan)
 p = out.stream_power_wm2_100
 penndot = (out.scour_critical.isin(["0", "1", "2", "3"]) | out.waterway_adequacy.isin(["0", "2", "3", "4", "5"])
-           | out.channel_rating.isin(["0", "1", "2", "3", "4"]))
+           | out.channel_rating.isin(["0", "1", "2", "3", "4"]))          # the inspectors' own ratings
 model = (out.reach_rank >= 0) & (p >= STREAM_POWER_CLASSES[2][0]) & (out.squeeze_100 >= BRIDGE_SQUEEZE)
-out["penndot_flags"] = penndot
+out[FLAGS_COL] = penndot
 out["model_flags"] = model
 out["concern"] = np.select([penndot & model, penndot | model], ["High: both", "Medium: one"], "Low")
 out = out.sort_values(["concern", "stream_power_wm2_100"], ascending=[True, False])
@@ -312,27 +339,27 @@ a = out[out.reach_rank >= 0]
 summary["bridges_wider_flood_100yr"] = int((a.squeeze_100 > 1).sum())
 summary["bridges_squeeze_2x_100yr"] = int((a.squeeze_100 >= BRIDGE_SQUEEZE).sum())
 summary["bridges_power_over_480_100yr"] = int((a.stream_power_wm2_100 >= 480).sum())
-summary["bridges_penndot_flags"] = int(out.penndot_flags.sum())
+summary[f"bridges_{FLAGS_COL}"] = int(out[FLAGS_COL].sum())
 summary["bridges_model_flags"] = int(out.model_flags.sum())
 summary["culvert_checks"] = {
     "pipes_flagged_check_match": int(ch.check_match.sum()),
     "road_direction_from_route": int((ch.road_dir_from != "square to stream").sum()),
-    "fill_height_from_penndot": int((ch.fill_height_from == "PennDOT").sum()),
+    f"fill_height_from_{STRUCTURE_SOURCE.lower() if STATE_DATA else 'records'}": int((ch.fill_height_from == STRUCTURE_SOURCE).sum()),
     "road_slopes_away": int(ch.road_slopes_away.sum()),
     "capacity_under_10yr_peak": int((ch.capacity_cfs < ch.peak_cfs_10).sum()),
     "capacity_under_half_10yr_peak": int((ch.capacity_cfs < 0.5 * ch.peak_cfs_10).sum()),
     "capacity_under_half_10yr_peak_well_matched": int((ch.capacity_cfs < 0.5 * ch.peak_cfs_10)[well].sum()),
     "capacity_under_half_100yr_peak": int((ch.capacity_cfs < 0.5 * ch.peak_cfs_100).sum()),
-    "median_fill_height_penndot_ft": float(ch.fill_height_ft[ch.fill_height_from == "PennDOT"].median()),
+    f"median_fill_height_{STRUCTURE_SOURCE.lower() if STATE_DATA else 'records'}_ft": float(ch.fill_height_ft[ch.fill_height_from == STRUCTURE_SOURCE].median()),
     "median_fill_height_terrain_ft": float(ch.terrain_fill_height_ft.median()),
     "median_capacity_share_of_100yr": float(ch.capacity_share_of_100yr.median()),
     "median_capacity_share_of_100yr_well_matched": float(ch.capacity_share_of_100yr[well].median()),
 }
-# Check against PennDOT's waterway adequacy rating (NBI item 71): do the bridges PennDOT expects
+# Check against the inspectors' waterway adequacy rating (NBI item 71): do the bridges they expect
 # to flood more often also squeeze the model's flood harder?
 g = a[a.waterway_adequacy != "N"].assign(r=lambda t: t.waterway_adequacy.map(
     lambda v: "9-8 remote" if v in "98" else ("7 slight" if v == "7" else "6 or below")))
-summary["squeeze_by_penndot_adequacy"] = {k: dict(bridges=int(len(v)), median_squeeze_100=float(v.squeeze_100.median()),
+summary[f"squeeze_by_{'penndot' if STATE_DATA else 'nbi'}_adequacy"] = {k: dict(bridges=int(len(v)), median_squeeze_100=float(v.squeeze_100.median()),
                                                   median_power_100=float(v.stream_power_wm2_100.median()))
                                           for k, v in g.groupby("r")}
 json.dump(summary, open(OUT / "structures_summary.json", "w"), indent=2, default=str)

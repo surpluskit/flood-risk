@@ -18,9 +18,9 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, TAFTON
+from floodrisk.config import BBOX, FIGURES, PROCESSED, RAW, REF_NAME, REF_POINT
 
-DATA, FIGS = Path("data/processed"), Path("docs/figures")
+DATA, FIGS = PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
 # One colour, light to dark: darker and thicker = more erosive energy
 CLASSES = [("Lower half", 0.00, "#f3c9a5", 0.5),
@@ -67,7 +67,7 @@ def number_marker(ax, x, y, n):
 
 # ---------------------------------------------------------------- Figure 4: map
 def energy_map():
-    with rasterio.open("data/raw/dem.tif") as src:
+    with rasterio.open(RAW / "dem.tif") as src:
         elev, b = src.read(1), src.bounds
     lat0 = np.radians((BBOX[1] + BBOX[3]) / 2)
     dy = 111_320 * (b.top - b.bottom) / elev.shape[0]
@@ -91,8 +91,8 @@ def energy_map():
                                          zorder=3 + k))
     for i, t in enumerate(top):
         number_marker(ax, t.lon, t.lat, i + 1)
-    ax.scatter(*TAFTON, s=150, marker="*", color="white", edgecolor=INK, lw=1, zorder=9)
-    ax.annotate("Tafton", TAFTON, xytext=(8, 6), textcoords="offset points", weight="bold",
+    ax.scatter(*REF_POINT, s=150, marker="*", color="white", edgecolor=INK, lw=1, zorder=9)
+    ax.annotate(REF_NAME, REF_POINT, xytext=(8, 6), textcoords="offset points", weight="bold",
                 bbox=dict(fc="white", ec="none", alpha=0.8, pad=2), zorder=9)
     ax.annotate("Gorge below the dam\n(flow controlled by the dam)", (-75.178, 41.466),
                 xytext=(-75.262, 41.489), fontsize=8.5,

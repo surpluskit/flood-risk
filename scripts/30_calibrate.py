@@ -11,11 +11,11 @@ in the runoff maths are tuned (floodrisk/runoff.py):
 WHAT THEY ARE TUNED AGAINST. Only floods the model can make: RAIN floods (step 29 typed every
 yearly flood at the gauges as rain or snowmelt/rain-on-snow). Three targets, each scored as the
 squared log of model / measured, then averaged:
-  1. The regional line for RAIN floods (step 29), 10- and 100-year, for model reaches of 4.8 to
-     300 sq mi (the gauged range), in two size bands: 4 scores.
+  1. The regional line for RAIN floods (step 29), 10- and 100-year, for model reaches inside the
+     gauged range (pilot: 4.8 to 300 sq mi), in its size bands (pilot: two, so 4 scores).
   2. How much of the rain ran off in the historic floods (step 27's 8 natural gauge floods): 1 score.
-Mill Brook (4.84 sq mi, the only gauge with a record whose whole catchment is in the model) is
-reported as a CHECK, not used as a target: its record sits at about 60% of the regional line
+The check gauge (pilot: Mill Brook, 4.84 sq mi, the only gauge with a record whose whole catchment
+is in the model) is reported as a CHECK, not used as a target. For the pilot: its record sits at about 60% of the regional line
 (no big storm fell on it in its 21 years), and as a target that one gauge drags the fit to a
 19-times-slower response and more runoff than textbook, which the measured volumes contradict.
 The settings are kept inside the grid (storage x1 to x2.5, response x1 to x12).
@@ -40,15 +40,15 @@ import pandas as pd
 from scipy import optimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import runoff, storms
-from floodrisk.config import RESPONSE_TIME_FACTOR, ROUTE_STEP_MIN, RUNOFF_STORAGE_FACTOR, WEIR_COEF
+from floodrisk import history, runoff, storms
+from floodrisk.config import (ATLAS14, CHECK_KEY, CHECK_NAME, CHECK_SITE, PROCESSED, RAW, RESPONSE_TIME_FACTOR,
+                              ROUTE_STEP_MIN, RUNOFF_STORAGE_FACTOR, WEIR_COEF)
 from floodrisk.network import Network
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 CFS = 35.3147
-MILL_BROOK = "01431680"
-BANDS = [(0.1, 1.0), (1.0, 4.84), (4.84, 30.0), (30.0, 300.0)]
-FIT_BANDS = BANDS[2:]                        # the gauged range
+MILL_BROOK = CHECK_SITE                      # the check gauge (None if the area has none)
+BANDS, FIT_BANDS = history.gauged_bands(OUT)  # FIT_BANDS: the gauged range
 STORAGE_GRID = [1.0, 1.25, 1.5, 1.75, 2.0, 2.5]
 RESPONSE_GRID = [1, 2, 3, 4, 5, 6, 8, 10, 12]
 
@@ -56,7 +56,7 @@ net = Network(RAW / "network.npz", WEIR_COEF, ROUTE_STEP_MIN)
 base_tp = net.tp_s / float(net.response_factor)          # textbook response, whatever the network was built with
 mix = net.cn_mix.astype("float64")
 cn_axis = np.arange(101, dtype="float64"); cn_axis[0] = 1
-ATLAS = pd.read_csv(OUT / "atlas14_tafton.csv")
+ATLAS = pd.read_csv(OUT / f"{ATLAS14}.csv")
 share = float(runoff.areal_reduction(net.up_area_km2[int(net.main)] / 2.58999))
 factor = net.unit_rain_factor(uniform=share)
 design_rain = {T: storms.nested_storm(ATLAS, f"{T}yr", 24, ROUTE_STEP_MIN) for T in (10, 100, 500)}
@@ -73,8 +73,11 @@ unit_of[net.cell] = np.arange(net.n)
 R = pd.read_csv(OUT / "reach_routed.csv")
 R = R[~R.area_is_minimum & ~R.below_main_lake & (R.area_sq_mi >= 0.1)]
 ru, ra = unit_of[R.cell.to_numpy()], R.area_sq_mi.to_numpy()
-mb_unit = int(pd.read_csv(RAW / "gauge_units.csv", dtype={"site_no": str}).set_index("site_no").loc[MILL_BROOK, "unit"])
-MB = pd.read_csv(OUT / "flood_type_frequency.csv", dtype={"site_no": str}).set_index("site_no").loc[MILL_BROOK]
+GU = pd.read_csv(RAW / "gauge_units.csv", dtype={"site_no": str}).set_index("site_no")
+FTF = pd.read_csv(OUT / "flood_type_frequency.csv", dtype={"site_no": str}).set_index("site_no")
+HAVE_CHECK = bool(MILL_BROOK) and MILL_BROOK in GU.index and MILL_BROOK in FTF.index
+mb_unit = int(GU.loc[MILL_BROOK, "unit"]) if HAVE_CHECK else None
+MB = FTF.loc[MILL_BROOK] if HAVE_CHECK else None
 
 # The historic floods whose volume step 27 could measure (natural flow, rain gauges caught the storm)
 H = pd.read_csv(OUT / "historic_floods.csv", dtype={"site_no": str}).dropna(subset=["measured_runoff_in", "model_runoff_in"])
@@ -106,9 +109,10 @@ def evaluate(storage_factor, response_factor, years=(10, 100), keep=None):
             keep[f"peak_cfs_{T}"] = peak[ru].round(0)
         for lo, hi in BANDS:
             row[f"ratio_{T}yr_{lo:g}-{hi:g}"] = round(float(np.median(ratio[(ra >= lo) & (ra < hi)])), 3)
-        row[f"mill_brook_{T}yr_cfs"] = round(float(peak[mb_unit]))
-        if f"rain_q{T}_cfs" in MB and pd.notna(MB[f"rain_q{T}_cfs"]):
-            row[f"mill_brook_{T}yr_ratio"] = round(float(peak[mb_unit] / MB[f"rain_q{T}_cfs"]), 3)
+        if HAVE_CHECK:
+            row[f"{CHECK_KEY}_{T}yr_cfs"] = round(float(peak[mb_unit]))
+            if f"rain_q{T}_cfs" in MB and pd.notna(MB[f"rain_q{T}_cfs"]):
+                row[f"{CHECK_KEY}_{T}yr_ratio"] = round(float(peak[mb_unit] / MB[f"rain_q{T}_cfs"]), 3)
     scores = [row[f"ratio_{T}yr_{lo:g}-{hi:g}"] for T in (10, 100) for lo, hi in FIT_BANDS]
     scores += [row["volume_ratio"]]
     row["score"] = round(float(np.mean(np.log10(scores) ** 2)), 5)
@@ -143,7 +147,8 @@ CHECK.to_csv(OUT / "calibration_check.csv", index=False)
 print(CHECK.T.to_string())
 near = GRID[GRID.score <= 1.5 * GRID.score.min()]
 summary = dict(
-    targets="rain-flood regional line (10, 100 yr; 4.8-300 sq mi) and historic runoff volumes; Mill Brook as a check",
+    targets=(f"rain-flood regional line (10, 100 yr; {FIT_BANDS[0][0]:.1f}-{FIT_BANDS[-1][1]:g} sq mi) and historic "
+             f"runoff volumes" + (f"; {CHECK_NAME} as a check" if HAVE_CHECK else "")),
     best_storage_factor=round(float(s_best), 3), best_response_factor=round(float(r_best), 3),
     use_storage_factor=s_use, use_response_factor=r_use, score_before=before["score"], score_after=after["score"],
     equally_good_on_grid=near[["storage_factor", "response_factor", "score"]].to_dict("records"),
@@ -151,6 +156,7 @@ summary = dict(
     before=before, after=after)
 json.dump(summary, open(OUT / "calibration_summary.json", "w"), indent=2)
 if not summary["config_matches"]:
-    print(f"NOTE: set RUNOFF_STORAGE_FACTOR = {s_use} and RESPONSE_TIME_FACTOR = {r_use} in floodrisk/config.py,"
-          " then rerun steps 08 onwards.")
+    print(f"NOTE: the calibrated settings (storage x{s_use}, response x{r_use}) differ from the ones in use. "
+          "Rerun steps 08 onwards (scripts/run_locale.py does this), or pin them under [calibration] in the "
+          "locale file.")
 print("Done.")

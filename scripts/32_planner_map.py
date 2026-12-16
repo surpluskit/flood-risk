@@ -9,7 +9,7 @@ with no server and no install. It shows, for the 100- and 500-year region-wide s
   - every road/stream crossing (Stages 6 and 7): closed or open, measured or estimated
   - road stretches that close, and those that on their own would cut people off
   - PennDOT bridges by how much concern they warrant (Stage 6)
-  - the hot spots, and buildings within 15 ft of Lake Wallenpaupack's surface (Stage 4)
+  - the hot spots, and buildings within 15 ft of the main lake's surface (Stage 4)
 
 Clicking anything shows the numbers behind it and the reason it is flagged.
 A "Places to look at first" list zooms to each hot spot and single point of failure.
@@ -35,10 +35,10 @@ import shapely
 import shapely.geometry
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import BBOX, MAIN_LAKE
+from floodrisk.config import ATLAS14, BBOX, MAIN_LAKE, MAP_DIR, PROCESSED, RAW
 from floodrisk.credits import SOURCES
 
-RAW, DATA, OUT = Path("data/raw"), Path("data/processed"), Path("docs/map")
+RAW, DATA, OUT = RAW, PROCESSED, MAP_DIR
 TEMPLATE = Path("floodrisk/map_template.html")
 
 LEAFLET_URL = "https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz"
@@ -243,7 +243,7 @@ def places(stretch_table):
 def summary():
     ex = json.load(open(DATA / "exposure_summary.json"))
     lake = json.load(open(DATA / "lake_routing_summary.json"))
-    rain = pd.read_csv(DATA / "atlas14_tafton.csv")
+    rain = pd.read_csv(DATA / f"{ATLAS14}.csv")
     out = {"buildings_checked": ex["buildings"], "lake": MAIN_LAKE}
     for s in STORMS:
         st = ex["storms"][f"{s}yr"]

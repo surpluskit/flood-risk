@@ -1,6 +1,6 @@
 """Step 19 (Stage 5, El Niño / La Niña): draw the ENSO figures.
 
-  15  the Pacific index since 1870, each year's phase, and the biggest floods at Hawley
+  15  the Pacific index since 1870, each year's phase, and the biggest floods at the main river gauge
   16  how much heavier or lighter each phase's worst storm and flood is, by season
   17  how often today's 100-year storm comes round in each phase, and the miles of
       stream in the Major and Severe erosion classes under each scenario
@@ -23,9 +23,10 @@ from matplotlib.lines import Line2D
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
 from floodrisk import enso
-from floodrisk.config import BBOX, STREAM_POWER_CLASSES, TAFTON
+from floodrisk.config import (BBOX, ENSO_MAIN_CHART, ENSO_MAIN_SHORT, ENSO_MAIN_SITE, ENSO_MAIN_SLUG,
+                              ENSO_MAIN_TOWN, FIGURES, PROCESSED, REF_NAME, REF_POINT, STREAM_POWER_CLASSES)
 
-DATA, FIGS = Path("data/processed"), Path("docs/figures")
+DATA, FIGS = PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False,
@@ -56,21 +57,21 @@ ax.annotate(f"now: {now['oni_c']:+.2f} C\n({now['season']})", xy=(2026.8, now["o
             fontsize=8.5, color=INK, arrowprops=dict(arrowstyle="->", color=INK, lw=0.8))
 ax.set_ylim(-2.7, 3.4)
 ax.set_ylabel("Niño 3.4 sea temperature\nanomaly (C, 3-month)")
-ax.set_title("The tropical Pacific since 1870, and the floods at Hawley")
+ax.set_title(f"The tropical Pacific since 1870, and the floods at {ENSO_MAIN_TOWN}")
 for _, r in years.iterrows():
     ax2.axvspan(r.enso_year + 5 / 12, r.enso_year + 17 / 12, ymin=0, ymax=0.06, color=PHASE_COLOURS[r.phase], lw=0)
 pk = pd.read_csv(DATA / "usgs_annual_peaks.csv", dtype={"site_no": str})
-pk = pk[pk.site_no == "01431500"].dropna(subset=["peak_cfs"])
+pk = pk[pk.site_no == ENSO_MAIN_SITE].dropna(subset=["peak_cfs"])
 d = pd.to_datetime(pk.date.str.replace("-00", "-01"), errors="coerce")
 ey = np.where(d.dt.month >= 6, d.dt.year, d.dt.year - 1)
 ph = pd.Series(ey).map(years.set_index("enso_year").phase).fillna("Neutral")
 x = d.dt.year + d.dt.dayofyear / 366
 ax2.vlines(x, 0, pk.peak_cfs / 1000, color=[PHASE_COLOURS[p] for p in ph], lw=2.2)
-for _, r in pd.DataFrame(S["biggest_floods_hawley"]).head(6).iterrows():
+for _, r in pd.DataFrame(S[f"biggest_floods_{ENSO_MAIN_SLUG}"]).head(6).iterrows():
     dd = pd.to_datetime(r.date.replace("-00", "-01"))
     ax2.text(dd.year + dd.dayofyear / 366, r.peak_cfs / 1000 + 1.2, f"{dd:%b %Y}", fontsize=7.5, ha="center")
 ax2.set_ylim(-3.5, 58)
-ax2.set_ylabel("Yearly flood peak,\nLackawaxen at Hawley\n(1,000 cfs)")
+ax2.set_ylabel(f"Yearly flood peak,\n{ENSO_MAIN_CHART}\n(1,000 cfs)")
 ax2.set_xlim(1869, 2028)
 ax2.set_xlabel("Bars: each year's flood peak. Colour strip along the bottom: phase of each June-May year.",
                fontsize=8.5, color=GREY)
@@ -85,7 +86,7 @@ M = S["multipliers"]
 panels = [("rain_1day", "Worst 1-day rain of the year\n(31 rain gauges)"),
           ("rain_1day_jun_nov", "Worst 1-day rain, June-November\n(hurricane season)"),
           ("rain_1day_dec_may", "Worst 1-day rain, December-May\n(winter and spring storms)"),
-          ("flow_daily_peak_hawley", "Highest daily flow of the year\n(Lackawaxen River at Hawley)")]
+          (f"flow_daily_peak_{ENSO_MAIN_SLUG}", f"Highest daily flow of the year\n({ENSO_MAIN_SHORT})")]
 fig, axes = plt.subplots(1, 4, figsize=(13, 4.4), sharey=True)
 for ax, (key, title) in zip(axes, panels):
     tab = pd.DataFrame(M[key]).set_index("phase").reindex(enso.PHASE_NAMES)
@@ -178,8 +179,8 @@ for label, m, c, lw in groups:
     segs = [np.array(lines[r]) for r in E["rank"][m] if r in lines]
     ax.add_collection(LineCollection(segs, colors=c, linewidths=lw))
     handles.append(Line2D([], [], color=c, lw=max(lw, 1.5), label=f"{label} ({int(m.sum())} reaches)"))
-ax.plot(*TAFTON, "k^", ms=6)
-ax.text(TAFTON[0] + 0.004, TAFTON[1], "Tafton", fontsize=8)
+ax.plot(*REF_POINT, "k^", ms=6)
+ax.text(REF_POINT[0] + 0.004, REF_POINT[1], REF_NAME, fontsize=8)
 ax.set_xlim(BBOX[0], BBOX[2]); ax.set_ylim(BBOX[1], BBOX[3])
 ax.set_aspect(1 / np.cos(lat0))
 ax.set_xticks([]); ax.set_yticks([])

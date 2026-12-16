@@ -9,24 +9,29 @@ Saves to data/processed/:
                           historic floods (1955, 2004, 2006), for measuring how much of the rain
                           ran off
   history_rain_stations.csv / history_rain.csv
-                          every NOAA rain gauge within HISTORY_RAIN_RADIUS_KM of Tafton that
+                          every NOAA rain gauge within HISTORY_RAIN_RADIUS_KM of the reference point that
                           reported during one of the historic floods, and its daily rain over
                           those weeks
 
 Run:  python scripts/26_fetch_flood_history.py     (about a minute)
 """
 import io
+import json
 import math
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import HISTORY_BBOX, HISTORY_EVENTS, HISTORY_RAIN_RADIUS_KM, MM_PER_INCH, TAFTON
+from floodrisk.config import (CHECK_NAME, CHECK_SITE, FREQ_MIN_YEARS, HISTORY_BBOX, HISTORY_BELOW_DAM,
+                              HISTORY_EVENTS, HISTORY_RAIN_RADIUS_KM, KM_FROM_REF, MM_PER_INCH, PROCESSED, RAW,
+                              REF_POINT)
 
-OUT = Path("data/processed")
+from floodrisk.names import gauge_name, stream_part
+OUT = PROCESSED
 SITE_URL = "https://waterservices.usgs.gov/nwis/site/"
 PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
 DV_URL = "https://waterservices.usgs.gov/nwis/dv/"
@@ -85,7 +90,7 @@ print(f"     {dv.groupby(['site_no', 'event']).ngroups} gauge-floods with daily 
 
 print("4/4  Rain gauges (NOAA GHCN-Daily)...")
 names = {l[:11]: l[41:71].strip() for l in get(f"{GHCN}/ghcnd-stations.txt").splitlines()}
-lon0, lat0 = TAFTON
+lon0, lat0 = REF_POINT
 years = {int(start[:4]) for start, _, _ in HISTORY_EVENTS.values()}
 cand = []
 for line in get(f"{GHCN}/ghcnd-inventory.txt").splitlines():
@@ -95,7 +100,7 @@ for line in get(f"{GHCN}/ghcnd-inventory.txt").splitlines():
     lat, lon = float(lat), float(lon)
     km = 6371 * math.hypot(math.radians(lat - lat0), math.radians(lon - lon0) * math.cos(math.radians(lat0)))
     if km <= HISTORY_RAIN_RADIUS_KM:
-        cand.append(dict(station=sid, name=names.get(sid, sid), lat=lat, lon=lon, km_from_tafton=round(km, 1)))
+        cand.append(dict(station=sid, name=names.get(sid, sid), lat=lat, lon=lon, **{KM_FROM_REF: round(km, 1)}))
 rows, keep = [], []
 cols = ["id", "date", "element", "value", "mflag", "qflag", "sflag", "obstime"]
 for st in cand:
@@ -114,7 +119,46 @@ for st in cand:
             got = True
     if got:
         keep.append(st)
-pd.DataFrame(keep).sort_values("km_from_tafton").to_csv(OUT / "history_rain_stations.csv", index=False)
+pd.DataFrame(keep).sort_values(KM_FROM_REF).to_csv(OUT / "history_rain_stations.csv", index=False)
 pd.concat(rows).to_csv(OUT / "history_rain.csv", index=False)
 print(f"     {len(keep)} rain gauges reported through at least one of the floods")
+
+# ------------------------------------------------------------------ the check gauge (step 27, check A)
+if CHECK_SITE:
+    print(f"Check gauge: {CHECK_NAME} ({CHECK_SITE}), set in the locale file")
+else:
+    print("5/5  Choosing the check gauge: whole catchment in the model, a flood record, a rain gauge beside it...")
+    gc = pd.read_csv(OUT / "gauge_check.csv", dtype={"site_no": str})
+    gc = gc[~gc.area_is_minimum.astype(bool) & (gc.difference_pct.abs() <= 25)]     # model's catchment = USGS's
+    pk["year"] = pd.to_datetime(pk.date.str.replace("-00", "-01"), errors="coerce").dt.year
+    codes = pk.codes.fillna("").str.replace(" ", "")
+    natural = pk[pk.peak_cfs.notna() & ~codes.str.contains("1|3|5|6") & ~pk.site_no.isin(HISTORY_BELOW_DAM)]
+    inv = pd.read_csv(io.StringIO(get(f"{GHCN}/ghcnd-inventory.txt")), sep=r"\s+", header=None,
+                      names=["id", "lat", "lon", "element", "y0", "y1"])
+    inv = inv[(inv.element == "PRCP") & inv.id.str.startswith("US")]
+    best = None
+    for r in gc.itertuples():
+        yrs = natural[natural.site_no == r.site_no].year.dropna().astype(int)
+        if len(yrs) < FREQ_MIN_YEARS:
+            continue
+        d = 6371 * np.hypot(np.radians(inv.lat - r.lat), np.radians(inv.lon - r.lon) * np.cos(np.radians(r.lat)))
+        for st in inv[d <= 10].itertuples():
+            overlap = int(((yrs >= st.y0) & (yrs <= st.y1)).sum())
+            if overlap >= 10 and (best is None or overlap > best[0]):
+                best = (overlap, r, st)
+    if best is None:
+        print("     none: check A of step 27 is skipped")
+    else:
+        overlap, r, st = best
+        chosen = dict(site=r.site_no, name=stream_part(gauge_name(r.name)).replace(" R", " River"),
+                      rain_station=st.id, rain_name=names.get(st.id, st.id).title())
+        json.dump(chosen, open(OUT / "check_gauge.json", "w"), indent=2)
+        print(f"     {r.name}: {overlap} flood years with rain measured at {chosen['rain_name']}")
+        text = get(f"{GHCN}/csv/by_station/{st.id}.csv")
+        df = pd.read_csv(io.StringIO(text), dtype=str, **({} if text.startswith("ID") else {"names": cols}))
+        df.columns = cols
+        df = df[(df.element == "PRCP") & df.qflag.isna()]
+        pd.DataFrame({"date": pd.to_datetime(df.date, format="%Y%m%d"),
+                      "rain_in": (df.value.astype(float) / 10 / MM_PER_INCH).round(2)}).sort_values("date").to_csv(
+            OUT / f"daily_rain_{st.id}.csv", index=False)
 print("Done.")

@@ -20,9 +20,9 @@ from rasterio.warp import transform
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, MAIN_LAKE, STORM_TYPES, TAFTON, UTM
+from floodrisk.config import BBOX, FIGURES, MAIN_LAKE, PROCESSED, RAW, REF_NAME, REF_POINT, STORM_TYPES, UTM
 
-RAW, DATA, FIGS = Path("data/raw"), Path("data/processed"), Path("docs/figures")
+RAW, DATA, FIGS = RAW, PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
 LIGHT, DARK = "#7fb3d9", "#0b4a8f"            # 100-year (lighter) and 500-year (darker)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
@@ -65,10 +65,10 @@ def draw_classes(ax, table, column, classes):
     return [Line2D([], [], color=c, lw=w + 0.8, label=l) for l, _, c, w in classes]
 
 
-def tafton(ax, label=True):
-    ax.scatter(*TAFTON, s=130, marker="*", color="white", edgecolor=INK, lw=1, zorder=12)
+def ref_point(ax, label=True):
+    ax.scatter(*REF_POINT, s=130, marker="*", color="white", edgecolor=INK, lw=1, zorder=12)
     if label:
-        ax.annotate("Tafton", TAFTON, xytext=(8, 6), textcoords="offset points", weight="bold",
+        ax.annotate(REF_NAME, REF_POINT, xytext=(8, 6), textcoords="offset points", weight="bold",
                     bbox=dict(fc="white", ec="none", alpha=0.8, pad=2), zorder=12)
 
 
@@ -133,7 +133,7 @@ def timing_map():
     fig, ax = plt.subplots(figsize=(13, 9.6))
     base_map(ax)
     handles = draw_classes(ax, R, "hours_to_peak_100", classes)
-    tafton(ax)
+    ref_point(ax)
     ax.set_title("How soon after the heaviest rain each stream peaks (100-year region-wide storm)")
     ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude")
     fig.legend(handles=handles, title="Time from the heaviest burst of rain to the peak flow "
@@ -185,7 +185,7 @@ def storm_types():
                             bbox=dict(fc="white", ec="none", alpha=0.75, pad=0.8))
             ax.scatter(cx, cy, marker="+", s=120, color="#1f4e9c", lw=2, zorder=11)
         handles = draw_classes(ax, R[~R.below_main_lake], "share", SHARE_CLASSES)
-        tafton(ax, label=False)
+        ref_point(ax, label=False)
         ax.set_title(spec["label"].split(" (")[0], fontsize=12)
         ax.set_xticks([]); ax.set_yticks([])
         for side in ax.spines.values():
@@ -216,7 +216,7 @@ def worst_placement_map():
                ("50% to 70%", 50, "#d2601a", 1.2),
                ("70% or more", 70, "#6b1300", 1.6)]
     handles = draw_classes(ax, W, "one_valley_pct_of_region_100", classes)
-    tafton(ax)
+    ref_point(ax)
     ax.set_title("How hard a single one-valley storm can hit each stream, if it sits in the worst place for it")
     ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude")
     fig.legend(handles=handles, title="Peak flow from the worst-placed 100-year one-valley storm, as a share of the "

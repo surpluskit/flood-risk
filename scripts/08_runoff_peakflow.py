@@ -22,11 +22,11 @@ from rasterio.warp import transform_geom
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import runoff
-from floodrisk.config import CELL_M, FT_PER_M, UTM
+from floodrisk.config import ATLAS14, CELL_M, FT_PER_M, MAIN_LAKE, PROCESSED, RAW, UTM
 from floodrisk.curve_numbers import CURVE_NUMBERS
 from floodrisk.hydro import accumulate, longest_path, route
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 STORMS = ["10yr", "100yr", "500yr"]
 CELL_ACRES = CELL_M ** 2 / 4046.86
 CELL_SQMI = CELL_M ** 2 / 2.58999e6
@@ -51,7 +51,7 @@ cells_up = upstream_sum(np.ones(dem.shape))
 # 24-hour storm depths at Tafton: best estimate plus NOAA's 90% confidence range
 rain = {}
 for kind, suffix in (("best", ""), ("low", "_lower"), ("high", "_upper")):
-    table = pd.read_csv(OUT / f"atlas14_tafton{suffix}.csv").set_index("duration")
+    table = pd.read_csv(OUT / f"{ATLAS14}{suffix}.csv").set_index("duration")
     rain[kind] = {s: float(table.loc["24-hr", s]) for s in STORMS}
 
 # ------------------------------------------------------------------ curve numbers
@@ -137,9 +137,9 @@ C = pd.concat([C, table_for(C.cell)], axis=1)
 C.to_csv(OUT / "culvert_flows.csv", index=False)
 
 # ------------------------------------------------------------------ the lake
-print("5/5  Adding up what flows into Lake Wallenpaupack...")
+print(f"5/5  Adding up what flows into {MAIN_LAKE}...")
 lake = [f for f in json.load(open(OUT / "waterbodies.geojson"))["features"]
-        if f["properties"].get("GNIS_NAME") == "Lake Wallenpaupack"]
+        if f["properties"].get("GNIS_NAME") == MAIN_LAKE]
 lake_mask = rasterize([(transform_geom("EPSG:4326", UTM, f["geometry"]), 1) for f in lake],
                       out_shape=dem.shape, transform=tf, dtype="uint8").astype(bool).ravel()
 outlet = np.flatnonzero(lake_mask)[np.argmax(cells_up[lake_mask])]     # the dam

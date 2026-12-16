@@ -3,6 +3,7 @@
 Run:  python scripts/31_calibration_figures.py
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -13,10 +14,13 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.config import FIGURES, PROCESSED
 from floodrisk import history
+from floodrisk.history import band_label
+from floodrisk.names import gauge_name, two_lines
 from floodrisk.credits import save_figure
 
-DATA, FIGS = Path("data/processed"), Path("docs/figures")
+DATA, FIGS = PROCESSED, FIGURES
 INK, GREY, RAIN, SNOW, BOTH, OLD, NEW = "#111111", "#777777", "#1f5f99", "#7fb2d9", "#111111", "#c4462b", "#2a8c55"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False,
@@ -30,7 +34,11 @@ CAL = json.load(open(DATA / "calibration_summary.json"))
 GRID = pd.read_csv(DATA / "calibration_grid.csv")
 PEAKS = pd.read_csv(DATA / "calibration_reach_peaks.csv")
 MONTHS = "Oct Nov Dec Jan Feb Mar Apr May Jun Jul Aug Sep".split()
-EXAMPLE = "01440300"          # Mill Creek at Mountainhome: the longest small record, both kinds common
+# The example gauge: the smallest with 30+ years and 10+ floods of each kind (pilot: Mill Creek at Mountainhome)
+_ok = FTF[(FTF.years >= 30) & (FTF.rain_years >= 10) & (FTF.snow_years >= 10)]
+EXAMPLE = (_ok if len(_ok) else FTF.sort_values("years", ascending=False).head(1)).sort_values("usgs_sq_mi").site_no.iloc[0]
+N_GAUGES = len(FTF)
+BANDS = [band_label(b) for b in history.gauged_bands(DATA)[0]]
 
 
 def line(kind, T, a):
@@ -47,7 +55,7 @@ def flood_types_chart():
     a1.bar(MONTHS, rain, color=RAIN, label="Rain flood (no snow on the ground)")
     a1.bar(MONTHS, snow, bottom=rain, color=SNOW, label="Snowmelt or rain-on-snow flood")
     a1.set_ylabel("Yearly floods (the biggest of each year)")
-    a1.set_title(f"Each year's biggest flood, by month\n({TS['yearly_floods']} floods at 17 gauges)")
+    a1.set_title(f"Each year's biggest flood, by month\n({TS['yearly_floods']} floods at {FT.site_no.nunique()} gauges)")
     a1.legend(frameon=False, fontsize=8.5, loc="upper left")
     a1.tick_params(axis="x", labelsize=8.5)
 
@@ -77,7 +85,7 @@ def flood_types_chart():
     a2.set_xscale("log"); a2.set_yscale("log"); a2.set_xlim(1, 500); a2.set_ylim(100, 5000)
     a2.set_xticks([1, 2, 5, 10, 25, 100, 500], ["1", "2", "5", "10", "25", "100", "500"])
     a2.set_xlabel("Return period (years)"); a2.set_ylabel("Peak flow (cfs)")
-    a2.set_title(f"Joining the two kinds: Mill Creek at\nMountainhome ({row.usgs_sq_mi:g} sq mi, {int(row.years)} years)")
+    a2.set_title(f"Joining the two kinds: {two_lines(gauge_name(row['name']))} ({row.usgs_sq_mi:g} sq mi, {int(row.years)} years)")
     a2.legend(frameon=False, fontsize=8.2, loc="upper left")
 
     # right: rain floods' share of the T-year flood at every gauge
@@ -88,7 +96,7 @@ def flood_types_chart():
         a3.plot(Tlist, y, "-o", color=RAIN, alpha=0.35, ms=3, lw=1)
     med = [np.median([(r.get(f"rain_q{T}_cfs") if pd.notna(r.get(f"rain_q{T}_cfs")) else 0) / r[f"all_q{T}_cfs"]
                       for _, r in FTF.iterrows()]) for T in Tlist]
-    a3.plot(Tlist, med, "-o", color=INK, lw=2.2, ms=6, label="Median of 12 gauges")
+    a3.plot(Tlist, med, "-o", color=INK, lw=2.2, ms=6, label=f"Median of {N_GAUGES} gauges")
     for T, v in zip(Tlist, med):
         a3.annotate(f"{v:.2f}", (T, v), textcoords="offset points", xytext=(4, -14), fontsize=9)
     a3.set_xscale("log"); a3.set_xticks(Tlist, [str(T) for T in Tlist]); a3.set_ylim(0, 1.12)
@@ -109,7 +117,7 @@ def calibration_chart():
     a1.scatter(PEAKS.area_sq_mi, PEAKS.calibrated_peak_cfs_100, s=3, color=NEW, alpha=0.25, lw=0)
     smallest = REGT.loc[("rain", 100), "smallest_sq_mi"]
     a1.axvspan(0.1, smallest, color="#f2f2f2", zorder=0)
-    a1.plot(A, line("rain", 100, A), color=RAIN, lw=2.2, label="Gauges: 100-year RAIN flood (line through 12)")
+    a1.plot(A, line("rain", 100, A), color=RAIN, lw=2.2, label=f"Gauges: 100-year RAIN flood (line through {int(REGT.loc[('rain', 100), 'gauges'])})")
     se = REGT.loc[("rain", 100), "factor_of_scatter"]
     a1.fill_between(A, line("rain", 100, A) / se, line("rain", 100, A) * se, color=RAIN, alpha=0.12, lw=0,
                     label=f"Gauges' scatter ({se:.2f}x either way)")
@@ -122,8 +130,8 @@ def calibration_chart():
     a1.legend(frameon=False, fontsize=8.3, loc="upper left", markerscale=2.5)
 
     # middle: median ratio by size band and storm, before and after
-    bands = ["0.1-1", "1-4.84", "4.84-30", "30-300"]
-    labels = ["0.1-1", "1-4.8", "4.8-30", "30-300"]
+    bands = BANDS
+    labels = [re.sub(r"(\d+\.\d)\d+", r"\1", b) for b in bands]       # 4.84 -> 4.8
     xs = np.arange(len(bands))
     for i, (T, mk) in enumerate(((10, "o"), (100, "s"), (500, "^"))):
         b = [CAL["before"][f"ratio_{T}yr_{k}"] for k in bands]
@@ -136,10 +144,10 @@ def calibration_chart():
         a2.scatter([], [], marker=mk, color=GREY, label=f"{T}-year flood")
     a2.axhline(1, color=RAIN, lw=1.5)
     a2.axhspan(1 / 1.37, 1.37, color=RAIN, alpha=0.1, lw=0)
-    a2.axvspan(-0.5, 1.5, color="#f2f2f2", zorder=0)
+    a2.axvspan(-0.5, len(bands) - len(history.gauged_bands(DATA)[1]) - 0.5, color="#f2f2f2", zorder=0)
     a2.set_yscale("log"); a2.set_yticks([0.5, 1, 2, 4, 8], ["0.5", "1", "2", "4", "8"])
     a2.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
-    a2.set_xticks(xs, labels); a2.set_xlim(-0.5, 3.5)
+    a2.set_xticks(xs, labels); a2.set_xlim(-0.5, len(bands) - 0.5)
     a2.set_xlabel("Catchment (sq mi); grey = below the smallest gauge")
     a2.set_ylabel("Model / gauges' rain-flood line (median)")
     a2.set_title("Before (red) and after (green)")

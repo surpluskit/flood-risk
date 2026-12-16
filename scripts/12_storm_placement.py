@@ -27,16 +27,17 @@ from rasterio.warp import transform
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import storms
-from floodrisk.config import MAIN_LAKE, PLACEMENT_SPACING_KM, ROUTE_STEP_MIN, STORM_TYPES, UTM, WEIR_COEF
+from floodrisk.config import (ATLAS14, MAIN_LAKE, PLACEMENT_SPACING_KM, PROCESSED, RAW, ROUTE_STEP_MIN,
+                              STORM_TYPES, UTM, WEIR_COEF)
 from floodrisk.network import Network
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 STORMS = ["100yr", "500yr"]
 CFS, ACFT = 35.3147, 1233.48
 AFTER_HOURS = 36                      # keep following the water this long after the rain stops
 
 net = Network(RAW / "network.npz", WEIR_COEF, ROUTE_STEP_MIN)
-table = pd.read_csv(OUT / "atlas14_tafton.csv")
+table = pd.read_csv(OUT / f"{ATLAS14}.csv")
 main = int(net.main)
 lake_acres = net.lake_area_m2[main] / 4046.86
 entry = np.flatnonzero(net.lake_entry == net.lake_no[main])

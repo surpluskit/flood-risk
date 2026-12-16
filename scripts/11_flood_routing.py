@@ -21,10 +21,10 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import runoff, storms
-from floodrisk.config import FT_PER_M, MAIN_LAKE, ROUTE_STEP_MIN, STORM_TYPES, WEIR_COEF
+from floodrisk.config import ATLAS14, FT_PER_M, MAIN_LAKE, PROCESSED, RAW, ROUTE_STEP_MIN, STORM_TYPES, WEIR_COEF
 from floodrisk.network import Network
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 STORMS = ["10yr", "100yr", "500yr"]
 CFS, ACFT = 35.3147, 1233.48          # cubic feet per second in 1 m3/s; m3 in 1 acre-foot
 HOURS = STORM_TYPES["region"]["hours"]
@@ -42,7 +42,7 @@ region_share = float(runoff.areal_reduction(catchment_sq_mi))
 factor = net.unit_rain_factor(uniform=region_share)
 entry = np.flatnonzero(net.lake_entry == net.lake_no[main])          # where streams enter the main lake
 
-tables = {kind: pd.read_csv(OUT / f"atlas14_tafton{suffix}.csv")
+tables = {kind: pd.read_csv(OUT / f"{ATLAS14}{suffix}.csv")
           for kind, suffix in (("best", ""), ("low", "_lower"), ("high", "_upper"))}
 
 print(f"Running the region-wide {HOURS}-hour storm ({region_share:.0%} of NOAA's point depth everywhere)...")

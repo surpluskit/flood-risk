@@ -20,9 +20,10 @@ import rasterio
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk.config import PROCESSED, RAW
 from floodrisk.erosion import SOIL_MATERIALS, UNKNOWN_MATERIAL, classify_soil
 
-RAW, OUT = Path("data/raw"), Path("data/processed")
+RAW, OUT = RAW, PROCESSED
 SDA = "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
 
 

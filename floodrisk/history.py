@@ -117,3 +117,31 @@ def subnetwork(net, outlet):
 def daily_to_steps(daily_in, day_shape):
     """Daily rain totals (inches) to rain per time step, each day spread with `day_shape` (sums to 1)."""
     return np.concatenate([d * day_shape for d in daily_in])
+
+
+def size_bands(gauged_sq_mi):
+    """Catchment-size bands (sq mi) for comparing the model with the gauges' regional line.
+
+    Breaks at 1 and 30 sq mi, at the smallest gauged catchment (below it the line is extended,
+    not measured) and at the top of the gauged range (300 sq mi, or the next round number above
+    the largest gauge). Returns (bands, fit_bands): fit_bands are the ones inside the gauged range.
+    For the pilot: [(0.1, 1), (1, 4.84), (4.84, 30), (30, 300)], fitted on the last two.
+    """
+    a = np.asarray(gauged_sq_mi, float)
+    small = max(round(float(a.min()), 2), 0.1)
+    big = float(a.max())
+    top = 300.0 if big <= 300 else float(np.ceil(big / 10 ** np.floor(np.log10(big))) * 10 ** np.floor(np.log10(big)))
+    edges = sorted({0.1, 1.0, small, 30.0, top})
+    edges = [e for e in edges if e <= top]
+    bands = [(lo, hi) for lo, hi in zip(edges[:-1], edges[1:])]
+    return bands, [b for b in bands if b[0] >= small]
+
+
+def band_label(band):
+    return f"{band[0]:g}-{band[1]:g}"
+
+
+def gauged_bands(processed):
+    """size_bands() for the gauges with a flood-frequency curve (step 27's flood_frequency.csv)."""
+    import pandas as pd
+    return size_bands(pd.read_csv(processed / "flood_frequency.csv").usgs_sq_mi)

@@ -17,10 +17,11 @@ from matplotlib.colors import LightSource
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, FT_PER_M, RAIN_STATIONS, TAFTON
+from floodrisk.config import (ATLAS14, BBOX, FIGURES, FT_PER_M, PLACE, PROCESSED, RAIN_STATIONS, RAW, REF_NAME,
+                              REF_POINT, REF_STATE)
 
-DATA = Path("data/processed")
-FIGS = Path("docs/figures")
+DATA = PROCESSED
+FIGS = FIGURES
 FIGS.mkdir(parents=True, exist_ok=True)
 
 INK, GREY, RED, BLUE = "#111111", "#777777", "#e30613", "#1f6fb2"
@@ -52,7 +53,7 @@ def lines_of(feature):
 
 # ---------------------------------------------------------------- Figure 1
 def terrain_map():
-    with rasterio.open("data/raw/dem.tif") as src:
+    with rasterio.open(RAW / "dem.tif") as src:
         elev_ft = src.read(1) * FT_PER_M
         b = src.bounds
     extent = (b.left, b.right, b.bottom, b.top)
@@ -97,17 +98,17 @@ def terrain_map():
     for name, lon, la in RAIN_STATIONS.values():
         if BBOX[0] < lon < BBOX[2] and BBOX[1] < la < BBOX[3]:
             ax.scatter(lon, la, s=80, marker="v", color="#ffd400", edgecolor=INK, lw=0.8, zorder=5)
-            left = lon < TAFTON[0]      # keep the label clear of the Tafton marker
+            left = lon < REF_POINT[0]      # keep the label clear of the reference point's marker
             ax.annotate(f"Rain gauge: {name}", (lon, la), xytext=(-8 if left else 7, -4),
                         ha="right" if left else "left",
                         textcoords="offset points", fontsize=8, weight="bold",
                         bbox=dict(fc="white", ec="none", alpha=0.75, pad=1.5))
-    ax.scatter(*TAFTON, s=160, marker="*", color=RED, edgecolor="white", lw=1, zorder=6)
-    ax.annotate("Tafton", TAFTON, xytext=(8, 6), textcoords="offset points", weight="bold",
+    ax.scatter(*REF_POINT, s=160, marker="*", color=RED, edgecolor="white", lw=1, zorder=6)
+    ax.annotate(REF_NAME, REF_POINT, xytext=(8, 6), textcoords="offset points", weight="bold",
                 fontsize=11, bbox=dict(fc="white", ec="none", alpha=0.8, pad=2))
 
     ax.set_xlim(BBOX[0], BBOX[2]); ax.set_ylim(BBOX[1], BBOX[3])
-    ax.set_title("Lake Wallenpaupack study area: terrain, water, and road crossings")
+    ax.set_title(f"{PLACE} study area: terrain, water, and road crossings")
     ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude")
     if ax.get_legend_handles_labels()[0]:
         ax.legend(loc="lower right", framealpha=0.92, fontsize=9)
@@ -120,7 +121,7 @@ def terrain_map():
 
 # ---------------------------------------------------------------- Figure 2
 def rain_history():
-    atlas = pd.read_csv(DATA / "atlas14_tafton.csv").set_index("duration")
+    atlas = pd.read_csv(DATA / f"{ATLAS14}.csv").set_index("duration")
     # Keep only gauges with a long record: at least 30 nearly complete years
     records = {}
     for sid, (name, _, _) in RAIN_STATIONS.items():
@@ -155,9 +156,9 @@ def rain_history():
         ax.set_ylabel("Inches")
     axes[0].set_ylim(0, 11.5); axes[0].set_xlim(1895, 2027)
     axes[-1].set_xlabel("Year")
-    fig.suptitle("Wettest single day of each year at rain gauges near Lake Wallenpaupack",
+    fig.suptitle(f"Wettest single day of each year at rain gauges near {PLACE}",
                  x=0.07, ha="left", weight="bold", fontsize=13)
-    fig.text(0.07, 0.005, "Dashed lines: NOAA Atlas 14 24-hour design storms at Tafton. A calendar-day "
+    fig.text(0.07, 0.005, f"Dashed lines: NOAA Atlas 14 24-hour design storms at {REF_NAME}. A calendar-day "
              "reading can split one storm across two days, so true 24-hour totals run about 13% higher.",
              fontsize=8, color=GREY)
     fig.tight_layout(rect=(0, 0.02, 0.93, 0.97))
@@ -168,7 +169,7 @@ def rain_history():
 
 # ---------------------------------------------------------------- Figure 3
 def design_storms():
-    atlas = pd.read_csv(DATA / "atlas14_tafton.csv")
+    atlas = pd.read_csv(DATA / f"{ATLAS14}.csv")
     atlas = atlas[atlas.hours <= 24]
     fig, (a, b) = plt.subplots(1, 2, figsize=(13, 5.4))
     picks = {"2yr": "#9ecae1", "10yr": "#4292c6", "25yr": "#2171b5", "100yr": INK, "500yr": RED}
@@ -189,7 +190,7 @@ def design_storms():
     a.set_title("How much rain falls (depth)"); a.set_ylabel("Inches of rain")
     b.set_title("How hard it falls (intensity)"); b.set_ylabel("Inches per hour"); b.set_yscale("log")
     b.set_yticks([0.2, 0.5, 1, 2, 5, 10]); b.set_yticklabels(["0.2", "0.5", "1", "2", "5", "10"])
-    fig.suptitle("Design storms at Tafton, PA (NOAA Atlas 14)", x=0.06, ha="left",
+    fig.suptitle(f"Design storms at {REF_NAME}{", " + REF_STATE if REF_STATE else ""} (NOAA Atlas 14)", x=0.06, ha="left",
                  weight="bold", fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     save_figure(fig, FIGS / "03_design_storms.png", dpi=170)
