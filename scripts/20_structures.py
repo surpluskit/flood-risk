@@ -33,7 +33,7 @@ from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (BOX_HEIGHT_IN, BOX_MAX_WIDTH_IN, BOX_WIDTH_STEP_IN, BRIDGE_SQUEEZE,
+from floodrisk.config import (BOX_HEIGHT_IN, SIZE_ASSUMED, BOX_MAX_WIDTH_IN, BOX_WIDTH_STEP_IN, BRIDGE_SQUEEZE,
                               CROSSING_CLASSES, CULVERT_DESIGN_HW_D, CULVERT_DESIGN_YEARS,
                               CULVERT_DESIGN_YEARS_OTHER, FLAGS_COL, FT_PER_M, OVERTOP_DEPTHS_FT,
                               PIPE_DEFAULT_LENGTH_FT, PIPE_ENTRANCE_LOSS, PIPE_MATERIAL_ASSUMED, PIPE_ROUGHNESS,
@@ -143,7 +143,6 @@ C = C.drop(columns=["route"]).merge(pipes.drop(columns=["lon", "lat"]).drop_dupl
 C["width_in"] = C.pipe_id.map(cat.width_in)
 C["length_ft"] = C.pipe_id.map(cat.length_ft)
 C["slope_pct"] = C.pipe_id.map(cat.slope_pct)
-SIZE_ASSUMED = STATE_DATA is None              # no pipe records: every pipe is sized by the design rule
 if SIZE_ASSUMED:
     # The design flood of each crossing's road class, from the model's 10/100/500-year peaks
     T_design = C.road_class.map(CULVERT_DESIGN_YEARS).fillna(CULVERT_DESIGN_YEARS_OTHER).to_numpy(float)

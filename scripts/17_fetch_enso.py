@@ -24,7 +24,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.config import (ENSO_FLOW_GAUGES, ENSO_RAIN_MIN_YEARS, ENSO_RAIN_RADIUS_KM, KM_FROM_REF,
-                              MM_PER_INCH, PROCESSED, RAW, REF_POINT)
+                              MM_PER_INCH, PILOT, PROCESSED, RAW, REF_POINT, ROOT)
 
 OUT = PROCESSED
 OUT.mkdir(parents=True, exist_ok=True)
@@ -45,8 +45,23 @@ def get(url, **params):
     return r.text
 
 
+def get_index(url, name):
+    """The ocean indices are the same for every locale: if NOAA can't be reached, reuse the pilot's copy."""
+    try:
+        return get(url)
+    except requests.RequestException as err:
+        pilot = ROOT / "data" / "processed" / name
+        if PILOT or not pilot.exists():
+            raise
+        print(f"     could not reach NOAA ({type(err).__name__}): using the pilot's {name}")
+        return None
+
+
 print("1/5  NOAA Oceanic Niño Index...")
-rows = [line.split() for line in get(ONI_URL).splitlines()[1:] if line.strip()]
+text = get_index(ONI_URL, "enso_oni.csv")
+if text is None:
+    text = "header\n" + "\n".join(f"{r.season} {r.year} 0 {r.oni}" for r in pd.read_csv(OUT / "enso_oni.csv").itertuples())
+rows = [line.split() for line in text.splitlines()[1:] if line.strip()]
 oni = pd.DataFrame(rows, columns=["season", "year", "total_c", "oni"])
 oni["year"] = oni.year.astype(int)
 oni["month"] = oni.season.map(SEASON_MID)          # the middle month of the 3-month season
@@ -56,7 +71,12 @@ print(f"     {len(oni)} seasons, {oni.year.min()}-{oni.year.max()}; latest {oni.
       f"{oni.year.iloc[-1]}: {oni.oni.iloc[-1]:+.2f} C")
 
 print("2/5  Niño 3.4 back to 1870 (HadISST)...")
-lines = get(LONG_URL).splitlines()
+text = get_index(LONG_URL, "enso_nino34_long.csv")
+if text is None:
+    long_ = pd.read_csv(ROOT / "data" / "processed" / "enso_nino34_long.csv")
+    text = "0 0\n" + "\n".join(f"{y} " + " ".join(str(v) for v in g.set_index("month").anom_c.reindex(range(1, 13)).fillna(-99.99))
+                                for y, g in long_.groupby("year"))
+lines = text.splitlines()
 first, last = map(int, lines[0].split())
 recs = []
 for line in lines[1:]:

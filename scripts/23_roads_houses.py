@@ -11,9 +11,10 @@ BUILDINGS (Overture Maps outlines, step 22):
 ROADS (every drivable road, Overture Maps, step 22), checked every 10 m:
   - stretches under water, and how deep and fast
   - stretches at a bank the flood overpowers, with its stream power
-  - every place a road crosses a stream: PennDOT culverts and bridges use the
-    Stage 6 result; township and private crossings, which have no pipe data,
-    get the depth over the road typical of state-road pipes with the same catchment
+  - every place a road crosses a stream: inventoried culverts and bridges use the
+    Stage 6 result (outside Pennsylvania culvert sizes come from a design rule);
+    township and private crossings, which have no pipe data,
+    get the depth over the road typical of the known pipes with the same catchment
   - which roads close, and which buildings are then cut off from the roads
     that lead out of the area
 
@@ -41,7 +42,7 @@ from scipy.spatial import cKDTree
 from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (BANK_ZONE_M, BANK_ZONE_RISE_M, BANKFULL_WIDTH, BBOX, BREACH_REACH_M, BRIDGE_SQUEEZE,
+from floodrisk.config import (BRIDGE_LABEL, CULVERT_LABEL, ID_COL, SIZE_ASSUMED, STRUCTURE_SOURCE, BANK_ZONE_M, BANK_ZONE_RISE_M, BANKFULL_WIDTH, BBOX, BREACH_REACH_M, BRIDGE_SQUEEZE,
                               BUILDING_FAIL_WM2, BUILDING_ROAD_M, CELL_M, CROSSING_SNAP_M, CROSSING_ZONE_M,
                               EDGE_MARGIN_M, FT_PER_M, GRAVITY, MAIN_LAKE, MAJOR_ROADS, MIN_BUILDING_M2,
                               NOT_DRIVABLE, ON_STREAM_LINE_M, OVERTURE_RELEASE, PROCESSED, RAW,
@@ -363,10 +364,10 @@ d_b, i_b = cKDTree(np.column_stack([bux, buy])).query(X[["x", "y"]].to_numpy())
 br_s = S[S.bridge]
 d_o, _ = cKDTree(br_s[["x", "y"]].to_numpy()).query(X[["x", "y"]].to_numpy()) if len(br_s) else (np.full(len(X), np.inf), None)
 X["structure"] = np.select([d_b <= CROSSING_SNAP_M, d_c <= CROSSING_SNAP_M, d_o <= CROSSING_SNAP_M],
-                           ["PennDOT bridge", "PennDOT culvert", "Bridge (no inspection data)"],
+                           [BRIDGE_LABEL, CULVERT_LABEL, "Bridge (no inspection data)"],
                            "Pipe or ford (no data)")
-X["penndot_id"] = np.where(X.structure == "PennDOT culvert", C.pipe_id.to_numpy()[i_c].astype(str),
-                           np.where(X.structure == "PennDOT bridge", B.brkey.to_numpy()[i_b].astype(str), ""))
+X[ID_COL] = np.where(X.structure == CULVERT_LABEL, C.pipe_id.to_numpy()[i_c].astype(str),
+                           np.where(X.structure == BRIDGE_LABEL, B.brkey.to_numpy()[i_b].astype(str), ""))
 X["road"] = Ed.name.to_numpy()[X.edge]
 X["road_class"] = Ed.road_class.to_numpy()[X.edge]
 X["reach_rank"] = ranks[X.reach]
@@ -375,8 +376,8 @@ X["catchment_acres"] = (area_km2[X.reach] * 247.105).round(0)
 X["lon"], X["lat"] = to_lonlat(X.x, X.y)
 X["assessed"] = assessed[X.reach] & ~E.in_lake.to_numpy()[X.reach]
 
-# What a township or private pipe probably does: the depth over the road typical of PennDOT pipes
-# with a catchment of the same size (all 425, median by size band)
+# What a township or private pipe probably does: the depth over the road typical of the known pipes
+# with a catchment of the same size (median by size band)
 size_bins = [0, 50, 200, 1000, 1e9]
 size_labels = ["under 50 acres", "50 to 200 acres", "200 to 1,000 acres", "over 1,000 acres"]
 C["size_bin"] = pd.cut(C.area_acres, size_bins, labels=False)
@@ -393,7 +394,7 @@ def over_road_hazard(depth_ft):
 
 for y in YEARS:
     over = np.full(len(X), np.nan)
-    m = X.structure == "PennDOT culvert"
+    m = X.structure == CULVERT_LABEL
     over[m] = C[f"over_road_depth_ft_{y}"].to_numpy()[i_c[m]]
     # Interstates and main highways are built to far higher standards than typical state-road pipes: not estimated
     m2 = (X.structure == "Pipe or ford (no data)") & ~X.road_class.isin(MAJOR_ROADS)
@@ -401,18 +402,20 @@ for y in YEARS:
     power = E[f"stream_power_wm2_{y}"].to_numpy()[X.reach]
     width_ft = E[f"flood_width_ft_{y}"].to_numpy()[X.reach]
     squeeze = np.full(len(X), np.nan)
-    mb = X.structure == "PennDOT bridge"
+    mb = X.structure == BRIDGE_LABEL
     squeeze[mb] = B[f"squeeze_{y}"].to_numpy()[i_b[mb]] if f"squeeze_{y}" in B else np.nan
     X[f"peak_cfs_{y}"] = E[f"peak_cfs_{y}"].to_numpy()[X.reach]
     X[f"stream_power_wm2_{y}"] = power
     X[f"over_road_depth_ft_{y}"] = np.round(over, 2)
-    X[f"over_road_estimated_{y}"] = m2.to_numpy()
+    # Without pipe records every culvert's size is itself an assumption: its depth is an estimate too
+    est = m2 | (m & SIZE_ASSUMED)
+    X[f"over_road_estimated_{y}"] = est.to_numpy()
     X[f"bridge_squeeze_{y}"] = np.round(squeeze, 1)
     idx_pipe = 100 * np.nan_to_num(over) / 1.0                      # 1 ft over the road = 100
     idx_bridge = np.where(np.nan_to_num(squeeze) >= BRIDGE_SQUEEZE, 100 * power / ROAD_FILL_FAIL_WM2, 0)
     X[f"washout_index_{y}"] = np.where(X.assessed, np.where(mb, idx_bridge, idx_pipe), np.nan).round(0)
     X[f"closed_{y}"] = X.assessed & (over_road_hazard(np.nan_to_num(over)) >= 2)
-    X[f"closed_firm_{y}"] = X[f"closed_{y}"] & ~m2
+    X[f"closed_firm_{y}"] = X[f"closed_{y}"] & ~est
 
 # ------------------------------------------------------------------ 6. road stretches along the streams
 print("5/6  Flooded and undercut road stretches...")
@@ -543,7 +546,7 @@ rcols = ["name", "road_class", "segment_id", "lon", "lat", "length_ft"] + \
         [f"{k}_{y}" for y in YEARS for k in ("flooded_ft", "max_depth_ft", "max_hazard", "undercut_ft",
                                              "bank_power_wm2", "crossing_index", "washout_index", "closed", "closed_firm")] + ["cut_off_if_only_this_closes", "closes_in"]
 R[rshow].sort_values(f"washout_index_{YEARS[0]}", ascending=False)[rcols].to_csv(OUT / "road_risk.csv", index_label="stretch")
-xcols = ["lon", "lat", "road", "road_class", "structure", "penndot_id", "stream", "reach_rank", "catchment_acres",
+xcols = ["lon", "lat", "road", "road_class", "structure", ID_COL, "stream", "reach_rank", "catchment_acres",
          "assessed"] + [f"{k}_{y}" for y in YEARS for k in ("peak_cfs", "stream_power_wm2", "over_road_depth_ft",
                                                             "over_road_estimated", "bridge_squeeze", "washout_index", "closed")] + ["road_stream_angle"]
 X.sort_values(f"washout_index_{YEARS[0]}", ascending=False)[xcols].to_csv(OUT / "road_crossings.csv", index=False)
@@ -587,7 +590,8 @@ summ = {"notes": NOTES, "overture_release": OVERTURE_RELEASE,
                                   "bank_zone_max_ft_above_flood": round(BANK_ZONE_RISE_M * FT, 1),
                                   "building_fail_wm2": BUILDING_FAIL_WM2, "road_fill_fail_wm2": ROAD_FILL_FAIL_WM2,
                                   "below_breach_ft": round(BREACH_REACH_M * FT), "min_building_sqft": round(MIN_BUILDING_M2 * FT ** 2)},
-            "local_crossings": "township and private pipes: median depth over the road of PennDOT pipes with the same catchment size band",
+            "local_crossings": (f"township and private pipes: median depth over the road of {STRUCTURE_SOURCE} pipes with the same catchment size band"
+                                + (", themselves sized by a design rule" if SIZE_ASSUMED else "")),
             "washout_index": "100 = failure threshold: H6 flood (4 m, 4 m/s or 4 m2/s), or bank stream power "
                              f"{BUILDING_FAIL_WM2} W/m2 (buildings) / {ROAD_FILL_FAIL_WM2} W/m2 (roads), or 1 ft of water over a road crossing. Ranking only."},
         "buildings": int(len(bld)), "buildings_by_main_lake_band": {},

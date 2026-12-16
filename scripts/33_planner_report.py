@@ -8,14 +8,18 @@ files of Stages 3 to 8 and the calibration, so rerunning the model rewrites the 
 Run:  python scripts/33_planner_report.py
 """
 import json
+import os
 import sys
+import textwrap
 from pathlib import Path
 
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import ATLAS14, MAIN_LAKE, PROCESSED, REPORT
-from floodrisk.credits import SOURCES
+from floodrisk.config import (ATLAS14, ENSO_MAIN_SHORT, ENSO_MAIN_SLUG, INSPECTORS, MAIN_LAKE, MAP_DIR, PILOT, PLACE,
+                              PLACE_LONG, PROCESSED, REPORT, ROOT, SIZE_ASSUMED)
+from floodrisk.credits import SOURCES, STRUCTURES
+from floodrisk.history import band_label, gauged_bands
 
 DATA, OUT = PROCESSED, REPORT
 M_PER_MILE = 1609.344
@@ -30,6 +34,63 @@ LAKE, ENSO, TYPES, CAL = (load("lake_routing_summary"), load("enso_summary"),
                           load("flood_types_summary"), load("calibration_summary"))
 RAIN = pd.read_csv(DATA / f"{ATLAS14}.csv").set_index("duration")
 GAUGES = pd.read_csv(DATA / "flood_types.csv", dtype=str)["site_no"].nunique()
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+
+
+def link(path):
+    """A path relative to the report, for a Markdown link."""
+    return os.path.relpath(os.path.abspath(path), os.path.abspath(OUT.parent))
+
+
+def rel(path):
+    """A path relative to the repository, as text."""
+    return os.path.relpath(os.path.abspath(path), ROOT)
+
+
+def about(share):
+    """0.52 -> 'about half': the nearest simple fraction, in words."""
+    words = {1 / 10: "about one in ten", 1 / 5: "about one in five", 1 / 4: "about a quarter",
+             1 / 3: "about a third", 1 / 2: "about half", 2 / 3: "about two thirds", 3 / 4: "about three quarters"}
+    return words[min(words, key=lambda f: abs(f - share))]
+
+
+def and_list(items):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def snow_flood_months():
+    """Which months' yearly floods came with snow on the ground, in words."""
+    share = {int(m): v for m, v in TYPES["snow_share_by_month"].items()}
+    winter = lambda m: (m - 10) % 12                                    # October first
+    groups = [("every", lambda v: v >= 0.995), ("most", lambda v: 0.5 <= v < 0.995),
+              ("about a third", lambda v: 0.25 <= v < 0.5), ("a few", lambda v: 0 < v < 0.25)]
+    parts = []
+    for word, test in groups:
+        ms = sorted([m for m in share if test(share[m])], key=winter)
+        if not ms:
+            continue
+        names = and_list([MONTHS[m - 1] for m in ms])
+        parts.append(f"every {names} flood" if word == "every" and len(ms) == 1 else
+                     f"every flood in {names}" if word == "every" else f"{word} in {names}")
+    if not parts:
+        text = "none of them."
+    elif len(parts) == 1:
+        text = parts[0] + "."
+    else:
+        text = ", ".join(parts[:-1]) + (", and " if len(parts) > 2 or " and " in parts[-2] else " and ") + parts[-1] + "."
+    rain_only = [m for m in range(1, 13) if share.get(m, 0) == 0]
+    if rain_only and parts:
+        runs, start = [], rain_only[0]
+        for a, b in zip(rain_only, rain_only[1:] + [None]):
+            if b != a + 1:
+                runs.append((start, a))
+                start = b
+        if len(runs) == 1 and runs[0][1] > runs[0][0]:
+            text += f" From {MONTHS[runs[0][0] - 1]} to {MONTHS[runs[0][1] - 1]} they are all rain floods."
+        else:
+            text += f" In {and_list([MONTHS[m - 1] for m in rain_only])} they are all rain floods."
+    return textwrap.fill("(snowmelt, or rain on snow or frozen ground): " + text, width=96)
 
 
 def ft(v):
@@ -109,7 +170,8 @@ def worst_culverts(k=10):
     rows = []
     for i, x in enumerate(c.itertuples(), 1):
         size = f"{x.height_in:.0f} in" if x.height_in == x.width_in else f"{x.width_in:.0f} x {x.height_in:.0f} in"
-        rows.append(f"| {i} | SR {x.route} | {size} | {x.area_acres:,.0f} | {x.over_road_depth_ft_10:.1f} | "
+        road = f"SR {x.route}" if not SIZE_ASSUMED else (x.route if isinstance(x.route, str) else "(unnamed road)")
+        rows.append(f"| {i} | {road} | {size} | {x.area_acres:,.0f} | {x.over_road_depth_ft_10:.1f} | "
                     f"{x.over_road_depth_ft_100:.1f} | {x.over_road_depth_ft_500:.1f} | {latlon(x)} |")
     return ("| # | Road | Pipe | Drains (acres) | Water over the road, 10-year (ft) | 100-year | 500-year | Location (lat, lon) |\n"
             "|---|---|---|---|---|---|---|---|\n" + "\n".join(rows))
@@ -121,7 +183,7 @@ def flagged_bridges():
     rows = [f"| {x.road} | {x.crosses.title()} | {x.year_built} | {x.length_ft:.0f} | {x.squeeze_100:.1f} | "
             f"{x.stream_power_wm2_100:,.0f} | {x.scour_critical_means}; {x.channel_rating_means} | {latlon(x)} |"
             for x in b.itertuples()]
-    return ("| Road | Crosses | Built | Length (ft) | 100-year flood width ÷ length | Stream power (W/m²) | PennDOT's inspection | Location (lat, lon) |\n"
+    return (f"| Road | Crosses | Built | Length (ft) | 100-year flood width ÷ length | Stream power (W/m²) | {INSPECTORS[0].upper() + INSPECTORS[1:]} inspection | Location (lat, lon) |\n"
             "|---|---|---|---|---|---|---|---|\n" + "\n".join(rows)), len(b)
 
 
@@ -162,9 +224,79 @@ def main():
     mi = lambda s: ER["storms"][f"{s}yr"]["miles_by_class"]
     top_miles = lambda s: mi(s)["Major: road fills at risk"] + mi(s)["Severe: banks very likely torn out"]
 
-    text = f"""# Washout risk around {MAIN_LAKE}: summary for planners
+    # What differs between the pilot (a state's culvert records) and an area run on national data alone
+    if SIZE_ASSUMED:
+        estimated_who = "crossings whose pipes had to be assumed"
+        firm_who = "(roads that flood)"
+        culvert_row = "Culverts (sizes assumed) with over 1 ft of water over the road"
+        no_data = ("a stream crossing whose pipe no public dataset describes; the model sized it by the "
+                   "rule an engineer would have used to build it")
+        settle_where = ("the model assumed the pipe an engineer would size for that road and stream. **A quick look "
+                        "at what is actually under these roads would settle them**")
+        cheap_step = "find out what is under a few roads"
+        unknown_crossings = "**Every culvert size is assumed**: there is no national culvert inventory"
+    else:
+        estimated_who = "township and\nprivate crossings whose pipes had to be estimated"
+        firm_who = "(roads that flood, and state-road pipes of known size)"
+        culvert_row = "State-road culverts with over 1 ft of water over the road"
+        no_data = "a stream crossing that no\n   public dataset describes; the model had to guess the pipe size"
+        settle_where = ("the model gave it the\npipe size typical of state-road pipes draining the same area. **A quick look at what is\n"
+                        "actually under these roads would settle them**")
+        cheap_step = "find out what is under a few township and private roads"
+        unknown_crossings = "**Township and private road crossings are estimated**"
+    culverts = (f"""### State-road culverts most overtopped
 
-*Stage 9 of the Washout Risk pilot. Written for a local planning group. Built by
+PennDOT records the size of every pipe under a state road. In a 100-year storm, water over the
+road is the normal outcome: only {cul100['Carries the flood']} of {ST['culverts']} state-road pipes carry the
+whole flood, and {over_1ft['100']} have more than a foot of water over the road. The 10 deepest, among pipes
+the model is confident it matched to the right stream:
+
+{worst_culverts()}""" if not SIZE_ASSUMED else f"""### Culverts most overtopped (sizes assumed)
+
+No national dataset records the pipes under roads. The model put one wherever a road crosses a
+stream draining up to about 4 square miles, and sized it the way an engineer would design it for
+that road (for a 10- to 100-year flood, depending on the road), so these results show where floods
+exceed what roads are usually built for, not what any real pipe does. In a 100-year storm only
+{cul100['Carries the flood']} of {ST['culverts']} assumed pipes carry the whole flood, and {over_1ft['100']} have more than a foot of water
+over the road. The 10 deepest:
+
+{worst_culverts()}""")
+    bands, fit = gauged_bands(DATA)
+    small, top = fit[0][0], fit[-1][1]
+    below = [b for b in bands if b not in fit]
+    if below:
+        lo, hi = band_label(below[-1]), band_label(below[0])
+        small_streams = f"""- **On small streams the 100- and 500-year floods are still on the high side.** No gauge here
+  drains less than {small:.1f} square miles, which is where most houses and crossings are. Below {small:.0f} sq mi
+  the model's 100-year flood is about {after[f'ratio_100yr_{lo}']:.1f} to {after[f'ratio_100yr_{hi}']:.1f} times the gauges' trend line, and the
+  500-year flood {after[f'ratio_500yr_{lo}']:.1f} to {after[f'ratio_500yr_{hi}']:.1f} times. Read small-stream results as "could be", not "will be".
+"""
+    else:
+        small_streams = ""
+    on_line = pd.read_csv(DATA / "building_risk.csv", usecols=["washout_class_100", "check_location"])
+    on_line = on_line.check_location[on_line.washout_class_100.astype(str).str.startswith(("High", "Severe"))].mean()
+    sev = ENSO["share_of_yearly_maxima_jun_nov"]
+    winter_super = about(1 - sev["Super El Niño"])
+    winter_other = about(1 - sum(v for k, v in sev.items() if k != "Super El Niño") / (len(sev) - 1))
+    if PILOT:
+        la_nina_flood = ("all of it from June to November,\nwhen tropical remnants arrive: Hurricane Diane (1955), "
+                         "the region's worst flood, came in such a\nyear")
+    else:
+        sv = ENSO["season_storm_vs_yearly_average"]
+        summer = sv["Super La Niña"]["jun_nov"]["mean"] / sv["Neutral"]["jun_nov"]["mean"]
+        winter_sl = sv["Super La Niña"]["dec_may"]["mean"] / sv["Neutral"]["dec_may"]["mean"]
+        la_nina_flood = "mostly from June to November" if summer > winter_sl else "mostly from December to May"
+        biggest = (ENSO.get(f"biggest_floods_{ENSO_MAIN_SLUG}") or [{}])[0]
+        if biggest.get("phase") == "Super La Niña":
+            la_nina_flood += (f": the biggest flood on record on the {ENSO_MAIN_SHORT} ({biggest['date'][:4]}) "
+                              "came in such a year")
+    lake_communities = ": most are the single entrance to a lake community" if PILOT else ""
+    cut_off_who = "some lake communities lose their only road" if PILOT else "some places lose their only road"
+    stage_line = ("Stage 9 of the Washout Risk pilot" if PILOT else
+                  f"Washout Risk, Stage 10: {PLACE_LONG}, run from national datasets only")
+    text = f"""# Washout risk around {PLACE}: summary for planners
+
+*{stage_line}. Written for a local planning group. Built by
 `scripts/33_planner_report.py` from the model's result files; rerunning the model rewrites it.*
 
 > **Screening tool only.** This report shows *where* flood damage looks most likely and *why*,
@@ -172,7 +304,7 @@ def main():
 > not be used on its own for safety, insurance or construction decisions about any one
 > property, road or structure.
 
-**The map.** Open [`docs/map/index.html`](map/index.html) in any web browser (download the file
+**The map.** Open [`{rel(MAP_DIR / 'index.html')}`]({link(MAP_DIR / 'index.html')}) in any web browser (download the file
 and double-click it; no install needed). It shows every stream, building, road crossing and
 bridge in this report. Switch between the 100- and 500-year storm at the top left, and click
 anything for its numbers and the reason it is flagged. The "Places to look at first" list zooms
@@ -190,10 +322,9 @@ to each hot spot and single point of failure below.
 3. **Far more people are cut off than flooded.** In a 100-year storm about {n(crossings_closed('100'))} road crossings would have
    about a foot or more of water over them, and {n(storm('100')['buildings_whose_own_road_closes_firm'])} to {n(storm('100')['buildings_whose_own_road_closes'])} buildings
    would have their own road closed. **{n(storm('100')['stretches_that_alone_cut_off_buildings'])} road stretches would each, on their own,
-   leave people with no road out**: most are the single entrance to a lake community.
-4. **The cheapest useful step is to find out what is under a few township and private roads.**
-   {spof_est} of the 10 most important single points of failure rest on a stream crossing that no
-   public dataset describes; the model had to guess the pipe size.
+   leave people with no road out**{lake_communities}.
+4. **The cheapest useful step is to {cheap_step}.**
+   {spof_est} of the 10 most important single points of failure rest on {no_data}.
 5. **{MAIN_LAKE} could rise {lake['100']['lake_rise_ft_best']:.1f} ft in a 100-year storm if the dam released nothing.**
    How the lake is run in a storm decides whether lakeside homes flood: releasing about
    {n(lake['100']['release_cfs_to_cap_rise']['2ft'], 0)} cfs would hold the rise to 2 ft.
@@ -217,14 +348,13 @@ that is about a 1-in-4 chance. A "500-year storm" has a 0.2% chance in any year.
 | Miles of stream that can tear out banks or road fills (Major or Severe) | {top_miles('100'):.0f} of {ER['miles_assessed']:.0f} | {top_miles('500'):.0f} |
 | Miles of road under water too deep or fast to drive | {storm('100')['road_miles_hazard_h2_plus']:.1f} | {storm('500')['road_miles_hazard_h2_plus']:.1f} |
 | Road crossings closed (about 1 ft or more over the road) | {n(crossings_closed('100'))} | {n(crossings_closed('500'))} |
-| State-road culverts with over 1 ft of water over the road | {over_1ft['100']} of {ST['culverts']} | {over_1ft['500']} |
+| {culvert_row} | {over_1ft['100']} of {ST['culverts']} | {over_1ft['500']} |
 | Buildings whose own road closes | {n(storm('100')['buildings_whose_own_road_closes_firm'])} to {n(storm('100')['buildings_whose_own_road_closes'])} | {n(storm('500')['buildings_whose_own_road_closes_firm'])} to {n(storm('500')['buildings_whose_own_road_closes'])} |
 | Buildings with no open road out of the study area | {n(storm('100')['buildings_cut_off_firm_closures_only'])} to {n(storm('100')['buildings_cut_off'])} | {n(storm('500')['buildings_cut_off_firm_closures_only'])} to {n(storm('500')['buildings_cut_off'])} |
 | {MAIN_LAKE} rise if the dam releases nothing | {lake['100']['lake_rise_ft_best']:.1f} ft | {lake['500']['lake_rise_ft_best']:.1f} ft |
 
 Where two numbers are given, the lower one counts only closures the model is fairly sure of
-(roads that flood, and state-road pipes of known size); the higher one adds township and
-private crossings whose pipes had to be estimated.
+{firm_who}; the higher one adds {estimated_who}.
 
 **What the risk classes mean.** *Flooded*: water reaches the building. *High*: water deep or
 fast enough to damage the structure, or a bank the flood is tearing out within 50 ft, or a road
@@ -242,41 +372,32 @@ the most useful result for emergency planning.
 
 {spof}
 
-{spof_est} of these 10 close because of a stream crossing with no public data: the model gave it the
-pipe size typical of state-road pipes draining the same area. **A quick look at what is
-actually under these roads would settle them**: a pipe much larger than typical clears the
+{spof_est} of these 10 close because of a stream crossing with no public data: {settle_where}: a pipe much larger than typical clears the
 concern; a small pipe or a ford makes it real. This is the cheapest way to firm up the road results.
 
 ### Hot spots: groups of buildings at risk
 
 Groups of 3 or more buildings at High or Severe risk within 1,000 ft of each other, in a 100-year
-storm ({n_spots} in all; the top 10 here, all in `data/processed/hot_spots.csv`):
+storm ({n_spots} in all; the top 10 here, all in `{rel(DATA)}/hot_spots.csv`):
 
 {spots}
 
-About 4 in 10 buildings at High or Severe risk stand within 16 ft of the stream line the model
+About {round(10 * on_line)} in 10 buildings at High or Severe risk stand within 16 ft of the stream line the model
 traced from the terrain. They may stand over a piped stream, or the terrain may have put the
 stream in the wrong place. The map marks these; check them on the ground first.
 
-### State-road culverts most overtopped
-
-PennDOT records the size of every pipe under a state road. In a 100-year storm, water over the
-road is the normal outcome: only {cul100['Carries the flood']} of {ST['culverts']} state-road pipes carry the
-whole flood, and {over_1ft['100']} have more than a foot of water over the road. The 10 deepest, among pipes
-the model is confident it matched to the right stream:
-
-{worst_culverts()}
+{culverts}
 
 ### Bridges that warrant a closer look
 
 The model cannot see bridge decks in the terrain, so it does not say whether a bridge floods.
 It asks how much wider the flood is than the bridge, and how much power the water carries
-there. PennDOT's own inspections are an independent check. **{n_bridges} bridges are flagged by both:**
+there. {INSPECTORS} own inspections are an independent check. **{n_bridges} bridges are flagged by both:**
 
 {bridges}
 
-All {n(ST['bridges_over_water'])} bridges over water, with PennDOT's ratings decoded, are on the map and in
-`data/processed/bridge_check.csv`.
+All {n(ST['bridges_over_water'])} bridges over water, with {INSPECTORS} ratings decoded, are on the map and in
+`{rel(DATA)}/bridge_check.csv`.
 
 ### Streams with the most power to do damage
 
@@ -304,8 +425,7 @@ operator's storm plan is the thing to ask about.
 
 **Rain floods and snowmelt floods.** At the {GAUGES} stream gauges in and around the area,
 {pct(TYPES['snow_floods'] / TYPES['yearly_floods'])} of the biggest floods each year came with snow on the ground
-(snowmelt, or rain on snow or frozen ground): every January flood, most in February and March,
-and about a third in December and April. From May to November they are all rain floods.
+{snow_flood_months()}
 
 - **For the rare floods (100- and 500-year), rain is what matters.** Rain floods alone make
   {pct(TYPES['median_rain_share_of_100yr_chance'])} of the 100-year flood's chance at the typical gauge, and the biggest flood on
@@ -320,8 +440,8 @@ and about a third in December and April. From May to November they are all rain 
 
 **This winter (December 2026 to May 2027): a super El Niño.** NOAA's El Niño index stood at
 **+{ENSO['now']['oni_c']:.2f} °C** for {ENSO['now']['season'].replace('SON', 'September to November')}, the highest in NOAA's records since 1950. In past super El Niño
-years the biggest storm of the year came in winter or spring about half the time (in other
-years about a quarter), and winter-spring storms were larger than usual. Falling on wet or
+years the biggest storm of the year came in winter or spring {winter_super} the time (in other
+years {winter_other}), and winter-spring storms were larger than usual. Falling on wet or
 frozen ground, a winter storm of that kind would give **10-year flood peaks about
 {winter['median_peak_change_pct']:.0f}% above the usual 10-year flood**. This rests on only three past super El Niños, so
 treat it as a pattern to watch, not a forecast. It points at the small, frequent floods that wash
@@ -329,10 +449,8 @@ out culverts and road shoulders.
 
 **Next summer and autumn: watch for La Niña.** Of the 5 super El Niños since 1870, 3 were
 followed by a La Niña, 2 of them strong ("super") ones. In strong La Niña years the worst storm
-of the year here has been about {(sla['rain_multiplier'] - 1) * 100:.0f}% heavier, all of it from June to November,
-when tropical remnants arrive: Hurricane Diane (1955), the region's worst flood, came in such a
-year. In those years today's 100-year storm has come round about **once every {odds['best']} years**
-(range {odds['range'][0]} to {odds['range'][1]}), and state-road culverts with over a foot of water over the road would go
+of the year here has been about {(sla['rain_multiplier'] - 1) * 100:.0f}% heavier, {la_nina_flood}. In those years today's 100-year storm has come round about **once every {odds['best']} years**
+(range {odds['range'][0]} to {odds['range'][1]}), and {'culverts' if SIZE_ASSUMED else 'state-road culverts'} with over a foot of water over the road would go
 from {over_1ft['100']} to {over_1ft['100_super_la_nina']} in a 100-year storm. NOAA's Climate Prediction Center publishes a monthly
 El Niño / La Niña outlook; if it calls for a strong La Niña by summer 2027, that hurricane season
 deserves extra preparation.
@@ -341,14 +459,10 @@ deserves extra preparation.
 
 - **The flows are checked against the region's stream gauges.** After calibration the model's
   10- and 100-year floods match the gauges' rain floods to within their own scatter for streams
-  draining 5 to 300 square miles.
-- **On small streams the 100- and 500-year floods are still on the high side.** No gauge here
-  drains less than 4.8 square miles, which is where most houses and crossings are. Below 5 sq mi
-  the model's 100-year flood is about {after['ratio_100yr_1-4.84']:.1f} to {after['ratio_100yr_0.1-1']:.1f} times the gauges' trend line, and the
-  500-year flood {after['ratio_500yr_1-4.84']:.1f} to {after['ratio_500yr_0.1-1']:.1f} times. Read small-stream results as "could be", not "will be".
-- **The ground model is a 10 m (33 ft) grid**, accurate to a foot or two at best. The edge of a
+  draining {small:.0f} to {top:.0f} square miles.
+{small_streams}- **The ground model is a 10 m (33 ft) grid**, accurate to a foot or two at best. The edge of a
   flood can be tens of feet off on gentle ground, and any one building can be wrong either way.
-- **Township and private road crossings are estimated**, as described above.
+- {unknown_crossings}, as described above.
 - **The lake rise is an upper bound** (no release from the dam).
 - **What is not modelled:** snowmelt and ice jams, debris blocking culverts and bridges, dam
   failures, a warming climate (NOAA's storm statistics assume the past climate holds), and how
@@ -361,7 +475,7 @@ deserves extra preparation.
 2. **Walk the hot spots,** starting with buildings the map marks as close to the traced stream
    line, to see whether the stream is really where the model puts it.
 3. **Talk to {MAIN_LAKE}'s operator** about the lake's storm plan and how releases are decided.
-4. **Plan for being cut off.** In a 100-year storm, some lake communities lose their only road
+4. **Plan for being cut off.** In a 100-year storm, {cut_off_who}
    for some hours. Where they are, and who lives there, can go into emergency plans.
 5. **Use the seasons.** Watch culverts and road shoulders in wet winters and thaws, and watch
    NOAA's La Niña outlook ahead of the 2027 hurricane season.
@@ -370,13 +484,13 @@ deserves extra preparation.
 
 ## Where this comes from
 
-The method, every step and every caveat are in the project [README](../README.md): Stages 1 to 8
-and the calibration. Result files are in `data/processed/`; the map is built by
+The method, every step and every caveat are in the project [README]({link(ROOT / 'README.md')}): Stages 1 to 8
+and the calibration. Result files are in `{rel(DATA)}/`; the map is built by
 `scripts/32_planner_map.py` and this report by `scripts/33_planner_report.py`.
 
-**Data credits.** {' '.join(SOURCES[k] for k in ('3dep', 'nhd', 'atlas14', 'ghcn', 'ssurgo', 'esa', 'nwis', 'oni', 'hadisst', 'penndot', 'overture'))}
+**Data credits.** {' '.join(SOURCES[k] for k in ('3dep', 'nhd', 'atlas14', 'ghcn', 'ssurgo', 'esa', 'nwis', 'oni', 'hadisst', STRUCTURES, 'overture'))}
 Flood hazard curves: Australian Institute for Disaster Resilience (2017), Guideline 7-3.
-Full terms in [DATA_SOURCES.md](DATA_SOURCES.md).
+Full terms in [DATA_SOURCES.md]({link(ROOT / 'docs' / 'DATA_SOURCES.md')}).
 
 This report and the map: CC BY-NC 4.0; the building and road results are under the ODbL.
 """

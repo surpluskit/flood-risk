@@ -1,0 +1,79 @@
+"""Stage 10: run the whole pipeline for one area, from its settings file.
+
+    python scripts/run_locale.py ludlow              # locales/ludlow.toml
+    python scripts/run_locale.py locales/ludlow.toml
+    python scripts/run_locale.py ludlow --from 20    # pick up again at step 20 (same pass)
+
+What it does, in order:
+  00          work out the area's settings from national data (saved to <processed>/locale_settings.json)
+  01-29       every stage with the TEXTBOOK runoff settings (first pass). Roads and buildings (22)
+              are fetched before step 05, which needs the roads to place culverts outside Pennsylvania.
+  30          calibrate the runoff settings against the area's stream gauges
+  08-29       again, with the calibrated settings (downloads are not repeated)
+  31-33       calibration figures, the planner's map and report
+
+The locale file can fix the calibration in a [calibration] table instead; then the first pass already
+uses it and step 30 is only run as a check. Each step runs as its own process with FLOODRISK_LOCALE set,
+so any one step can also be rerun by hand:  FLOODRISK_LOCALE=ludlow python scripts/20_structures.py
+"""
+import argparse
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = sorted(p for p in (ROOT / "scripts").glob("[0-9][0-9]_*.py"))
+STEP = {int(p.name[:2]): p for p in SCRIPTS}
+
+FETCH = {1, 2, 3, 7, 14, 17, 22, 26}                  # downloads: not repeated in the second pass
+FIRST = [0, 1, 2, 3, 22, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25,
+         26, 27, 28, 29]
+SECOND = [s for s in range(8, 30) if s not in FETCH]
+LAST = [31, 32, 33]
+
+
+def run(step, env):
+    path = STEP[step]
+    print(f"\n=== {path.name} " + "=" * max(0, 70 - len(path.name)), flush=True)
+    t = time.time()
+    r = subprocess.run([sys.executable, str(path)], cwd=ROOT, env=env)
+    if r.returncode:
+        sys.exit(f"{path.name} failed (exit {r.returncode}). Fix it, then rerun with --from {step}.")
+    print(f"=== {path.name} done in {time.time() - t:.0f} s", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("locale", help="a name in locales/ or a path to a .toml file")
+    ap.add_argument("--from", dest="start", type=int, default=0, help="first step to run")
+    ap.add_argument("--pass", dest="which", choices=["first", "second"], default="first",
+                    help="which pass --from refers to (default: first)")
+    args = ap.parse_args()
+
+    env = dict(os.environ, FLOODRISK_LOCALE=args.locale, MPLBACKEND="Agg")
+    import tomllib
+    path = Path(args.locale) if args.locale.endswith(".toml") else ROOT / "locales" / f"{args.locale}.toml"
+    fixed = "calibration" in tomllib.loads(path.read_text())
+
+    plan = [("first", s) for s in FIRST] + [("calibrate", 30)]
+    if not fixed:
+        plan += [("second", s) for s in SECOND]
+    plan += [("last", s) for s in LAST]
+    if args.start:
+        order = ["first", "calibrate", "second", "last"]
+        begin = next(i for i, (p, s) in enumerate(plan)
+                     if (p == args.which or order.index(p) > order.index(args.which)) and
+                     (s >= args.start or order.index(p) > order.index(args.which)))
+        plan = plan[begin:]
+
+    for phase, step in plan:
+        textbook = phase == "first" and not fixed
+        e = dict(env, FLOODRISK_TEXTBOOK="1") if textbook or phase == "calibrate" else env
+        run(step, e)
+    print("\nAll steps done.")
+
+
+if __name__ == "__main__":
+    main()

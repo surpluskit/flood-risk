@@ -1,7 +1,7 @@
 """Data credits printed under every figure.
 
 Some sources require a credit wherever their data is shown: ESA WorldCover (CC BY 4.0),
-HadISST1 (UK Crown copyright, Non-Commercial Government Licence), PennDOT and
+HadISST1 (UK Crown copyright, Non-Commercial Government Licence), PennDOT (pilot only) and
 OpenStreetMap via Overture Maps (ODbL). The others are
 US government works in the public domain and are credited as good practice.
 Full terms: docs/DATA_SOURCES.md.
@@ -13,6 +13,8 @@ from pathlib import Path
 
 import matplotlib
 from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
+
+from floodrisk.config import STATE_DATA
 
 SOURCES = {
     "3dep": "Elevation: USGS 3DEP.",
@@ -29,6 +31,8 @@ SOURCES = {
                 "Non-Commercial Government Licence (metoffice.gov.uk/hadobs); index computed by "
                 "NOAA PSL. Non-commercial use only."),
     "penndot": "Culverts and bridges: PennDOT open data.",
+    "nbi": ("Bridges: FHWA National Bridge Inventory. Culverts: placed where roads cross streams, "
+            "sizes assumed from a design rule (no national culvert records)."),
     "overture": ("Buildings and roads: © OpenStreetMap contributors (ODbL), Overture Maps "
                  "Foundation; some building outlines from Microsoft and Google."),
 }
@@ -36,6 +40,9 @@ SOURCES = {
 # Everything from Stage 3 on rests on runoff worked out from soils and land cover.
 _RUNOFF = ["3dep", "nhd", "atlas14", "ssurgo", "esa"]
 _ENSO = ["oni", "hadisst", "ghcn"]
+# Road crossings: a state's own culvert and bridge records where the locale file names them,
+# else the national bridge inventory and assumed culverts.
+STRUCTURES = "penndot" if STATE_DATA == "penndot" else "nbi"
 
 FIGURE_SOURCES = {
     "01_study_area.png": ["3dep", "nhd", "nwis"],
@@ -56,12 +63,12 @@ FIGURE_SOURCES = {
     "16_enso_storm_multipliers.png": _ENSO + ["nwis"],
     "17_enso_odds_and_erosion.png": _ENSO + _RUNOFF,
     "18_enso_super_la_nina_map.png": _ENSO + _RUNOFF,
-    "19_crossing_map.png": ["penndot"] + _RUNOFF,
-    "20_culvert_capacity.png": ["penndot"] + _RUNOFF,
-    "21_bridge_check.png": ["penndot"] + _RUNOFF,
-    "22_building_risk_map.png": ["overture", "penndot"] + _RUNOFF,
-    "23_exposure_counts.png": ["overture", "penndot"] + _RUNOFF,
-    "24_road_closures.png": ["overture", "penndot"] + _RUNOFF,
+    "19_crossing_map.png": [STRUCTURES] + _RUNOFF,
+    "20_culvert_capacity.png": [STRUCTURES] + _RUNOFF,
+    "21_bridge_check.png": [STRUCTURES] + _RUNOFF,
+    "22_building_risk_map.png": ["overture", STRUCTURES] + _RUNOFF,
+    "23_exposure_counts.png": ["overture", STRUCTURES] + _RUNOFF,
+    "24_road_closures.png": ["overture", STRUCTURES] + _RUNOFF,
     "25_flood_frequency_check.png": ["nwis"] + _RUNOFF,
     "26_historic_floods.png": ["nwis", "ghcn"] + _RUNOFF,
     "27_runoff_check.png": ["nwis", "ghcn"] + _RUNOFF,

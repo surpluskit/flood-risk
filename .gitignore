@@ -3,3 +3,5 @@ data/raw/
 __pycache__/
 *.pyc
 .venv/
+# The same for every other area (Stage 10): only its processed results are kept
+data/locales/*/raw/

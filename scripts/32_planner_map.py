@@ -8,7 +8,7 @@ with no server and no install. It shows, for the 100- and 500-year region-wide s
   - every building the flood reaches or comes close to (Stage 7), coloured by washout class
   - every road/stream crossing (Stages 6 and 7): closed or open, measured or estimated
   - road stretches that close, and those that on their own would cut people off
-  - PennDOT bridges by how much concern they warrant (Stage 6)
+  - bridges (state or national inventory) by how much concern they warrant (Stage 6)
   - the hot spots, and buildings within 15 ft of the main lake's surface (Stage 4)
 
 Clicking anything shows the numbers behind it and the reason it is flagged.
@@ -35,8 +35,8 @@ import shapely
 import shapely.geometry
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import ATLAS14, BBOX, MAIN_LAKE, MAP_DIR, PROCESSED, RAW
-from floodrisk.credits import SOURCES
+from floodrisk.config import ATLAS14, BBOX, ID_COL, INSPECTORS, MAIN_LAKE, MAP_DIR, PLACE, PROCESSED, RAW, SIZE_ASSUMED
+from floodrisk.credits import SOURCES, STRUCTURES
 
 RAW, DATA, OUT = RAW, PROCESSED, MAP_DIR
 TEMPLATE = Path("floodrisk/map_template.html")
@@ -171,12 +171,12 @@ def crossings():
     x = pd.read_csv(DATA / "road_crossings.csv")
     cap = pd.read_csv(DATA / "culvert_capacity.csv")[
         ["pipe_id", "height_in", "width_in", "capacity_cfs", "capacity_return_period_yr", "check_match"]]
-    x = x.merge(cap, how="left", left_on="penndot_id", right_on="pipe_id")
+    x = x.merge(cap, how="left", left_on=ID_COL, right_on="pipe_id")
     # inf = the pipe carries even the 500-year flood
     rp = x["capacity_return_period_yr"]
     x["capacity_return_period_yr"] = np.where(np.isinf(rp), "more than a 500", rp.map(lambda v: f"{v:,.0f}"))
     x.loc[rp.isna(), "capacity_return_period_yr"] = None
-    cols = ["lat", "lon", "road", "structure", "penndot_id", "stream", "catchment_acres",
+    cols = ["lat", "lon", "road", "structure", ID_COL, "stream", "catchment_acres",
             "height_in", "width_in", "capacity_cfs", "capacity_return_period_yr", "check_match"]
     for s in STORMS:
         x[f"cfs{s}"] = x[f"peak_cfs_{s}"]
@@ -259,6 +259,30 @@ def summary():
     return out
 
 
+def local_wording():
+    """The page is written for the pilot. Elsewhere: the area's own names, and no state pipe records."""
+    words = {"Washout risk: Lake Wallenpaupack planner's map": f"Washout risk: {PLACE} planner's map",
+             "<h1>Washout risk: Lake Wallenpaupack</h1>": f"<h1>Washout risk: {PLACE}</h1>",
+             "Lakeside buildings (Lake Wallenpaupack)": f"Lakeside buildings ({MAIN_LAKE})",
+             'b.lake ? "Lake Wallenpaupack"': f'b.lake ? "{MAIN_LAKE}"',
+             '"Lake Wallenpaupack rise if the dam releases nothing"': f'"{MAIN_LAKE} rise if the dam releases nothing"',
+             "High: PennDOT's ratings": f"High: {INSPECTORS} ratings"}
+    if SIZE_ASSUMED:
+        words |= {
+            '["PennDOT: waterway"': '["NBI: waterway"', '["PennDOT: scour"': '["NBI: scour"',
+            '["PennDOT: channel"': '["NBI: channel"',
+            "closes: over about 1 ft of water on the road (PennDOT pipe, measured size)":
+                "closes: over about 1 ft of water on the road (flooded road)",
+            "closes if the pipe is like state pipes its size (no data: estimated)":
+                "closes if the pipe is the size a design rule gives (no pipe records: estimated)",
+            "(x.penndot_id ? ` (PennDOT pipe ${x.penndot_id})` : \"\")": f"(x.{ID_COL} ? ` (assumed pipe ${{x.{ID_COL}}})` : \"\")",
+            " <i>(estimated from state pipes of this size)</i>": " <i>(estimated: pipe size assumed)</i>",
+            '"firm (flooding or a PennDOT pipe)"': '"firm (road under water)"',
+            '"rests on an estimated township/private crossing"': '"rests on a crossing with an assumed pipe"',
+        }
+    return words
+
+
 def main():
     js, css, licence = leaflet()
     stretch = road_stretches()
@@ -273,7 +297,7 @@ def main():
         "places": places(stretch),
         "summary": summary(),
         "lake_band_ft": LAKE_BAND_FT,
-        "credits": [SOURCES[k] for k in ("3dep", "nhd", "atlas14", "ssurgo", "esa", "nwis", "penndot", "overture", "oni")],
+        "credits": [SOURCES[k] for k in ("3dep", "nhd", "atlas14", "ssurgo", "esa", "nwis", STRUCTURES, "overture", "oni")],
     }
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     page = (TEMPLATE.read_text()
@@ -281,6 +305,9 @@ def main():
             .replace("/*LEAFLET_JS*/", js.replace("</script", "<\\/script"))
             .replace("/*LEAFLET_LICENSE*/", licence.replace("*/", "* /"))
             .replace("/*DATA*/null", payload))
+    for a, b in local_wording().items():
+        assert a in page, a
+        page = page.replace(a, b)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(page)
     n = {k: len(v["rows"]) if isinstance(v, dict) and "rows" in v else len(v)

@@ -17,10 +17,16 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, FIGURES, MAIN_LAKE, PROCESSED, RAW, REF_POINT
+from floodrisk.config import BBOX, FIGURES, MAIN_LAKE, PROCESSED, RAW, REF_POINT, SIZE_ASSUMED
 
 RAW, DATA, FIGS = RAW, PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
+if SIZE_ASSUMED:      # no pipe records: only flooding seen in the terrain is firm
+    FIRM_LABEL, EST_LABEL = "Closed: road under water", "Closed: water over an assumed pipe (estimated)"
+    FIRM_BAR, EST_BAR = "Closure from the terrain", "Crossing with an assumed pipe: depth estimated"
+else:
+    FIRM_LABEL, EST_LABEL = "Closed: flooded road, or PennDOT pipe overtopped", "Closed: township/private crossing (estimated)"
+    FIRM_BAR, EST_BAR = "Closure from the terrain or a PennDOT pipe", "Township/private crossing: depth estimated"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False,
                      "axes.titleweight": "bold", "axes.titlelocation": "left"})
@@ -159,8 +165,8 @@ def closure_map():
     ax.scatter(crit.lon, crit.lat, s=crit.cut_off_if_only_this_closes * 3, facecolor="#d4601f", alpha=0.75,
                edgecolor=INK, lw=0.6, zorder=8)
     ax.set_title("Road closures in a 100-year storm, and the ones that cut people off", fontsize=11.5)
-    handles = [Line2D([], [], ls="", marker="x", ms=6, color=INK, label="Closed: flooded road, or PennDOT pipe overtopped"),
-               Line2D([], [], ls="", marker="x", ms=6, color=GREY, label="Closed: township/private crossing (estimated)"),
+    handles = [Line2D([], [], ls="", marker="x", ms=6, color=INK, label=FIRM_LABEL),
+               Line2D([], [], ls="", marker="x", ms=6, color=GREY, label=EST_LABEL),
                Line2D([], [], ls="", marker="o", ms=9, color="#d4601f", mec=INK, label="This closure alone cuts off\n"
                       "buildings (size = how many)")]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=8.5, frameon=False)
@@ -172,7 +178,7 @@ def closure_map():
     bar.set_xlabel("Buildings with no road out if only this stretch closes")
     bar.set_title("Single points of failure (100-year storm)")
     bar.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=INK), plt.Rectangle((0, 0), 1, 1, color=GREY)],
-               labels=["Closure from the terrain or a PennDOT pipe", "Township/private crossing: depth estimated"],
+               labels=[FIRM_BAR, EST_BAR],
                frameon=False, fontsize=8.5, loc="lower right")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     footnote(fig)

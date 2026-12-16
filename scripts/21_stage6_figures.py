@@ -17,10 +17,14 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, BRIDGE_SQUEEZE, CROSSING_CLASSES, FIGURES, PROCESSED, RAW, REF_POINT
+from floodrisk.config import (BBOX, BRIDGE_SQUEEZE, CROSSING_CLASSES, FIGURES, INSPECTORS, PROCESSED, RAW, REF_POINT,
+                              SIZE_ASSUMED)
 
 RAW, DATA, FIGS = RAW, PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
+# The pilot has the state's pipe records (state roads only); elsewhere pipes are placed and sized by a rule
+ROADS_NOTE = "pipe sizes assumed from a design rule" if SIZE_ASSUMED else "state roads only"
+ON_ROADS = "" if SIZE_ASSUMED else " on state roads"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False,
                      "axes.titleweight": "bold", "axes.titlelocation": "left"})
@@ -83,11 +87,11 @@ def crossing_map():
     handles += [Line2D([], [], ls="", marker="s", ms=7, color=c, mec=INK, label=f"Bridge, concern {n.split(':')[0].lower()}")
                 for n, c in CONCERN.items()]
     fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=9,
-               title="Culverts: depth of water over the road at the flood peak, in screening bands (state roads only).\n"
+               title="Culverts: depth of water over the road at the flood peak, in screening bands ({ROADS_NOTE}).\n"
                      "Bridges: high = flagged both by the model (flood 2x wider than the bridge, over 480 W/m²) "
-                     "and by PennDOT's inspection ratings.",
+                     f"and by {INSPECTORS} inspection ratings.",
                title_fontsize=9.5, bbox_to_anchor=(0.5, -0.01))
-    fig.suptitle("Where floods top the roads: culverts and bridges on state roads", x=0.01, ha="left",
+    fig.suptitle(f"Where floods top the roads: culverts and bridges{ON_ROADS}", x=0.01, ha="left",
                  weight="bold", fontsize=13)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.9, bottom=0.18, wspace=0.04)
     fig.legends[0].set_bbox_to_anchor((0.5, 0.02))
@@ -163,9 +167,9 @@ def bridge_chart():
         left.text(i + 0.32, v.median(), f"{v.median():.1f}x", va="center", fontsize=9)
     left.set_yscale("log")
     left.set_xticks(range(len(order)), [lab for _, lab in order])
-    left.set_xlabel("PennDOT's waterway adequacy rating: chance the bridge or its approaches flood")
+    left.set_xlabel(f"{INSPECTORS} waterway adequacy rating: chance the bridge or its approaches flood")
     left.set_ylabel("100-year flood width ÷ bridge length")
-    left.set_title("The model ranks bridges as PennDOT's inspectors do")
+    left.set_title(f"The model ranks bridges as {INSPECTORS} inspectors do")
     for name, colour in CONCERN.items():
         m = a.concern == name
         right.scatter(a.squeeze_100[m], np.maximum(a.stream_power_wm2_100[m], 1), s=26 if name != "Low" else 14,
