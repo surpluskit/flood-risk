@@ -38,7 +38,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
 - [x] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges. Result: textbook flows too high, 1.5x on large streams, 3-4x on small ones
 - [x] **Calibration.** Gauge floods typed as rain or snowmelt; rain-flood curves joined with snowmelt ones (rain makes nearly all of the 100-year flood); runoff and response speed tuned to the gauges' rain floods; Stages 3-8 rerun
-- [ ] **Stage 9: Planner's map and report.** An interactive map and a plain-English summary
+- [x] **Stage 9: Planner's map and report.** An interactive map ([`docs/map/index.html`](docs/map/index.html)) and a plain-English summary ([`docs/REPORT.md`](docs/REPORT.md)), with a seasonal note on snowmelt floods and the El Niño / La Niña outlook
 - [ ] **Stage 10: Any locale.** Run the same steps for another area from a single settings file, using national datasets only
 
 ## Stage 1 results
@@ -1213,8 +1213,8 @@ whatever its cause. Bulletin 17C itself leaves the detailed rules for typing flo
 to future work, so the typing below is this project's choice.
 
 **How each flood was typed** (`scripts/29_flood_types.py`). NOAA weather stations
-measure the snow on the ground each morning. For each of the 387 yearly floods at the
-17 gauges, the snow depth at the 3 nearest stations within 25 km, on the peak day and
+measure the snow on the ground each morning. For each of the 387 yearly floods at
+15 of the 17 gauges, the snow depth at the 3 nearest stations within 25 km, on the peak day and
 the 3 days before it, decides the type: 1 inch or more of snow (median of the
 stations) makes it a **snowmelt or rain-on-snow** flood; otherwise it is a **rain**
 flood. 367 floods were typed this way; 20 with no snow record nearby were typed by
@@ -1338,6 +1338,53 @@ ground), `flood_type_frequency.csv` (rain, snow and joined curves at every gauge
 `calibration_grid.csv`, `calibration_check.csv`, `calibration_reach_peaks.csv`,
 `calibration_summary.json`.
 
+## Stage 9: the planner's map and report
+
+Stages 1 to 8 answer the questions in hundreds of files and figures. Stage 9 puts the answers
+in front of a local planning group in two forms (steps 32 and 33):
+
+- **[The planner's map](docs/map/index.html)** (`docs/map/index.html`). One self-contained
+  web page: download it and open it in any browser, with no install and no server. It shows
+  every stream coloured by its power to tear out banks, every building the flood reaches,
+  every road crossing (closed or open, measured or estimated), the road stretches that
+  close and the single points of failure, PennDOT's bridges, and the buildings within 15 ft
+  of Lake Wallenpaupack's surface. A switch flips between the 100- and 500-year storm.
+  Clicking anything gives its numbers and the reason it is flagged, with the caveats that
+  apply to it (a pipe that may be matched to the wrong stream, a building right on the
+  traced stream line, a crossing whose pipe size is estimated). A "Places to look at first"
+  list zooms to the 15 hot spots and the 10 most important single points of failure.
+  (GitHub shows the page as code; download it, or serve `docs/` with GitHub Pages.)
+- **[The planner's report](docs/REPORT.md)** (`docs/REPORT.md`). The results in plain
+  English: what a 100- and a 500-year storm would do, the places to look at
+  first (single points of failure, hot spots, culverts, bridges, streams, the lake), the
+  seasons and the year ahead, how far to trust the numbers, and suggested next steps.
+  Every number in it is read from the result files, so rerunning the model rewrites it.
+
+**The seasonal note** asked for by the calibration is in the report. Rain floods make the
+100- and 500-year floods, so the maps answer for all causes at those sizes. For the frequent
+floods (2 to 10 years), snowmelt and rain on frozen ground add risk from December to April,
+which the model does not make. This winter is a super El Niño winter (Stage 5): on wet or
+frozen ground its storms would give 10-year peaks about a third above the usual 10-year
+flood. A strong La Niña would make the 2027 hurricane season the one to prepare for.
+
+**How the map is built.** The map library (Leaflet 1.9.4, BSD 2-Clause) is downloaded once
+from the npm registry, checked against a pinned SHA-256, and written into the page with its
+licence, so the data and the map work offline. Only the background map (USGS The National
+Map, or OpenStreetMap) needs the internet; without it the results still show, over the
+lakes and ponds of 10 acres and up from the USGS National Hydrography Dataset. Stream lines
+are simplified to within about 6 m; positions keep 5 decimals (about 1 m). The page's layout and
+behaviour are in `floodrisk/map_template.html`.
+
+### Read these with care
+
+- **Both inherit every caveat of Stages 3 to 8**, which the report restates in plain words:
+  small-stream floods still on the high side, 10 m terrain, estimated township and private
+  crossings, and a lake rise that assumes no release from the dam.
+- **Road stretches are drawn as points**, at the stretch's flagged spot. The road outlines
+  themselves come from the Overture download (step 22), which is not stored here.
+- **A planner reading one building or crossing on the map is reading a screening result.**
+  Both the map and the report say so on their first screen.
+
 ## Where the data comes from
 
 All sources are public and need no account.
@@ -1433,6 +1480,8 @@ python scripts/29_flood_types.py        # rain or snowmelt: types every yearly f
 python scripts/30_calibrate.py          # fits the two settings; if they differ from config.py, set them there
                                         # and rerun steps 08-28 (the committed results use the fitted values)
 python scripts/31_calibration_figures.py
+python scripts/32_planner_map.py       # Stage 9: docs/map/index.html
+python scripts/33_planner_report.py    # Stage 9: docs/REPORT.md
 python scripts/25_add_figure_credits.py  # checks every figure carries its data credits
 ```
 
@@ -1444,6 +1493,8 @@ python scripts/25_add_figure_credits.py  # checks every figure carries its data 
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce, each with its data credits |
+| `docs/map/` | The planner's interactive map (Stage 9): one self-contained web page; its template is `floodrisk/map_template.html` |
+| `docs/REPORT.md` | The planner's report (Stage 9): the results in plain English |
 | `docs/DATA_SOURCES.md` | Every data source, its terms, and whether it may be copied here |
 
 ## Known limits

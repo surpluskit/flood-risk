@@ -18,6 +18,13 @@ It does NOT cover the data and figures:
     © OpenStreetMap contributors, Overture Maps Foundation. Figures made from them (22 to 24)
     fall under the CC BY-NC terms below and keep their credit strips.
 
+  * The planner's map (docs/map/index.html, Stage 9) bundles three things: the Leaflet 1.9.4
+    map library (BSD 2-Clause, its licence is kept inside the page); building and road data
+    taken from the ODbL files above, which stay under the ODbL; and this project's other results,
+    under CC BY-NC 4.0. Its background maps are fetched live from USGS The National Map (public
+    domain) or OpenStreetMap (© OpenStreetMap contributors) and are not part of this repository.
+    The planner's report (docs/REPORT.md) is a produced work under CC BY-NC 4.0.
+
   * This project's own results and figures (data/processed/ files calculated by the scripts, except the
     ODbL files above, and docs/figures/) are licensed under Creative Commons Attribution-NonCommercial 4.0
     International (CC BY-NC 4.0), https://creativecommons.org/licenses/by-nc/4.0/ , subject to
