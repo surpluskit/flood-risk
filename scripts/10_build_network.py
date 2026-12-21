@@ -22,7 +22,7 @@ from scipy import ndimage
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import runoff
 from floodrisk.config import (BANKFULL_DEPTH, BANKFULL_WIDTH, CELL_M, CHANNEL_ROUGHNESS, FT_PER_M, LAKE_MIN_HA,
-                              MAIN_LAKE, PROCESSED, RAW, RESPONSE_TIME_FACTOR, RUNOFF_STORAGE_FACTOR, UTM,
+                              MAIN_LAKE, MAIN_LAKE_HOLDS, PROCESSED, RAW, RESPONSE_TIME_FACTOR, RUNOFF_STORAGE_FACTOR, UTM,
                               VALLEY_ROUGHNESS)
 from floodrisk.curve_numbers import CURVE_NUMBERS
 from floodrisk.hydro import accumulate, route, trace_branches
@@ -185,7 +185,7 @@ lake_area[L.unit] = L.surface_m2
 lake_no[L.unit] = L.lake
 hold = np.zeros(n, dtype=np.bool_)
 main = int(L.unit[L.name == MAIN_LAKE].iloc[0])
-hold[main] = True
+hold[main] = MAIN_LAKE_HOLDS               # the pilot's reservoir; other main lakes spill
 L["catchment_sq_mi"] = (up_area_km2[L.unit] / 2.58999).round(2)
 L["surface_acres"] = (L.surface_m2 / 4046.86).round(1)
 lon, lat = transform(UTM, "EPSG:4326", *[list(v) for v in (tf * (L.outlet % ncol + 0.5, L.outlet // ncol + 0.5))])

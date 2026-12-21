@@ -11,7 +11,7 @@ git-ignored and is re-downloaded by the scripts, so it is **not** redistributed.
 
 | Verdict | Sources |
 |---|---|
-| **Yes**: public domain (US federal government work) | NOAA GHCN-Daily, NOAA Atlas 14, NOAA CPC ONI, USGS 3DEP, USGS NHD, USGS NWIS (gauges, daily flows, peaks), USDA NRCS SSURGO, USACE and FHWA reference values |
+| **Yes**: public domain (US federal government work) | NOAA GHCN-Daily, NOAA Atlas 14, NOAA CPC ONI, USGS 3DEP, USGS NHD, USGS WBD, USGS NWIS (gauges, daily flows, peaks), USDA NRCS SSURGO, FHWA National Bridge Inventory (Stage 10), USACE and FHWA reference values |
 | **Yes, with attribution** | ESA WorldCover 2021 (CC BY 4.0), PennDOT open data (credit PennDOT; no formal license published) |
 | **Yes, under ODbL (share-alike)** | OpenStreetMap-based buildings and roads via Overture Maps (Stage 7 files, and the building and road data inside the Stage 9 map) |
 | **Yes, but non-commercial only** | HadISST1 Niño 3.4 series (`enso_nino34_long.csv`), UK Crown copyright, Non-Commercial Government Licence |
@@ -40,6 +40,13 @@ in the repo, HadISST included. Credits, a license and the USGS labelling are now
 | 14 | Building outlines; all roads and junctions (Stage 7) | **Overture Maps Foundation** release in `floodrisk/config.py`, on AWS (`overturemaps-us-west-2`) | Raw not stored (`data/raw/overture_*.parquet`). **Derived** files are: `building_risk.csv`, `road_risk.csv`, `road_crossings.csv`, `hot_spots.csv`, `exposure_summary.json`; figures 22 to 24 | Roads and most buildings come from **OpenStreetMap, ODbL 1.0**; other building outlines (Microsoft, Google) come under permissive terms (CDLA-Permissive 2.0 / ODbL as Overture redistributes them). ODbL requires the credit "© OpenStreetMap contributors" and is **share-alike**: a database built from it that is shared publicly must itself be offered under ODbL. Figures are "produced works" and need only the credit. | **Yes, under ODbL**: the derived files are licensed ODbL in LICENSE, not CC BY-NC |
 | 15 | Background maps in the planner's map (Stage 9) | **USGS The National Map** base maps (`basemap.nationalmap.gov`, topographic and aerial photo); **OpenStreetMap** standard tiles (`tile.openstreetmap.org`) | **Not stored.** The viewer's browser fetches them live when the map is opened | USGS base maps are public domain. OpenStreetMap tiles are © OpenStreetMap contributors (ODbL data); the OSM tile usage policy allows light, interactive use with the credit shown, and forbids bulk downloading. The map shows both credits. | **Not copied** (fetched by the browser) |
 | 16 | Map library (Stage 9) | **Leaflet 1.9.4**, from the npm registry (`registry.npmjs.org`), checked against a pinned SHA-256 | Inside `docs/map/index.html` (the package is cached in `data/raw/leaflet/`, not stored) | BSD 2-Clause: may be redistributed with its copyright notice and licence, which the page keeps. | **Yes**, with its licence |
+| 17 | Bridges and large culverts with inspection ratings (items 61, 62, 71, 113), every area but the pilot (Stage 10) | **FHWA National Bridge Inventory**, NBI of June 15, 2023, as published in the US DOT/BTS **National Transportation Atlas Database** map service (`geo.dot.gov`); FHWA's own delimited files (`www.fhwa.dot.gov/bridge/nbi/`) as a fallback | `data/locales/<name>/processed/bridges_nbi.csv`, `bridge_check.csv` | US government work, public domain. The NBI is the public bridge inventory; the detailed inspection reports behind it are held by the bridge owners and are not used. | **Yes** |
+| 18 | Watershed units (HUC-12), to size the terrain for a new area (Stage 10) | **USGS Watershed Boundary Dataset** MapServer (`hydro.nationalmap.gov`) | Only the derived box, in `locale_settings.json` | Public domain. | **Yes** |
+
+**Other areas (Stage 10)** use the same national sources as rows 1 to 7, 10, 11 and 14 to 16, plus
+rows 17 and 18, and no state data. Rows 8 and 9 (PennDOT) are used for the pilot only. Their
+culverts are not data at all: they are placed where mapped roads cross modelled streams and
+sized by a design rule (see `locales/README.md`).
 
 Everything listed was fetched anonymously from public endpoints. No source required an account
 or a click-through agreement.

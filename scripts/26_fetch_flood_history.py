@@ -19,6 +19,7 @@ import io
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -29,17 +30,44 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.config import (CHECK_NAME, CHECK_SITE, FREQ_MIN_YEARS, HISTORY_BBOX, HISTORY_BELOW_DAM,
                               HISTORY_EVENTS, HISTORY_RAIN_RADIUS_KM, KM_FROM_REF, MM_PER_INCH, PROCESSED, RAW,
                               REF_POINT)
-
 from floodrisk.names import gauge_name, stream_part
+
 OUT = PROCESSED
+CACHE = RAW / "history_dv"
+CACHE.mkdir(parents=True, exist_ok=True)
+CHECK_RAIN_KM = 15             # the check gauge's rain gauge: at most this far away
 SITE_URL = "https://waterservices.usgs.gov/nwis/site/"
 PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
 DV_URL = "https://waterservices.usgs.gov/nwis/dv/"
 GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 
 
+def cached(name, url, **params):
+    """get(), kept in RAW/history_dv so a rerun does not download again. A 'no data' answer is kept too."""
+    path = CACHE / name
+    if path.exists():
+        text = path.read_text()
+        if text == "NO DATA":
+            raise FileNotFoundError(name)
+        return text
+    try:
+        text = get(url, **params)
+    except requests.HTTPError:
+        path.write_text("NO DATA")
+        raise
+    path.write_text(text)
+    return text
+
+
 def get(url, **params):
-    r = requests.get(url, params=params, timeout=180)
+    for attempt in range(5):                     # USGS sometimes drops a connection: try again
+        try:
+            r = requests.get(url, params=params, timeout=180)
+            break
+        except (requests.ConnectionError, requests.Timeout):
+            if attempt == 4:
+                raise
+            time.sleep(5 * 2 ** attempt)
     r.raise_for_status()
     return r.text
 
@@ -75,10 +103,12 @@ frames = []
 for site in g.site_no:
     for ev, (start, end, _) in HISTORY_EVENTS.items():
         try:
-            dv = rdb(get(DV_URL, format="rdb", sites=site, parameterCd="00060", statCd="00003",
-                         startDT=start, endDT=end))
+            dv = rdb(cached(f"dv_{site}_{ev}.rdb", DV_URL, format="rdb", sites=site, parameterCd="00060",
+                            statCd="00003", startDT=start, endDT=end))
         except requests.HTTPError:
             continue                                     # no daily flows at this gauge then
+        except FileNotFoundError:
+            continue
         cols = [c for c in dv.columns if c.endswith("_00060_00003")]
         if dv.empty or not cols:
             continue
@@ -142,7 +172,7 @@ else:
         if len(yrs) < FREQ_MIN_YEARS:
             continue
         d = 6371 * np.hypot(np.radians(inv.lat - r.lat), np.radians(inv.lon - r.lon) * np.cos(np.radians(r.lat)))
-        for st in inv[d <= 10].itertuples():
+        for st in inv[d <= CHECK_RAIN_KM].itertuples():
             overlap = int(((yrs >= st.y0) & (yrs <= st.y1)).sum())
             if overlap >= 10 and (best is None or overlap > best[0]):
                 best = (overlap, r, st)

@@ -20,7 +20,8 @@ from rasterio.warp import transform
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, FIGURES, MAIN_LAKE, PROCESSED, RAW, REF_NAME, REF_POINT, STORM_TYPES, UTM
+from floodrisk.config import (BBOX, CALIBRATED, FIGURES, MAIN_LAKE, MAIN_LAKE_HOLDS, PROCESSED, RAW, REF_NAME, REF_POINT,
+                              STORM_TYPES, UTM)
 
 RAW, DATA, FIGS = RAW, PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
@@ -104,16 +105,19 @@ def lake_chart():
         bottom.fill_between(H.hour, rise * s["lake_rise_ft_low"] / s["lake_rise_ft_best"],
                             rise * s["lake_rise_ft_high"] / s["lake_rise_ft_best"], color=colour, alpha=0.22, lw=0)
         bottom.plot(H.hour, rise, color=colour, lw=2.4)
-        bottom.annotate(f"{year}-year storm: {s['lake_rise_ft_best']} ft after four days", (37, rise.iloc[-1]), xytext=(0, 9),
+        bottom.annotate(f"{year}-year storm: {s['lake_rise_ft_best']} ft " + ("after four days" if MAIN_LAKE_HOLDS else "at its highest"), (37, rise.iloc[-1]), xytext=(0, 9),
                         textcoords="offset points", color=DARK if year == "500" else "#3f7fb5", weight="bold")
-    bottom.set_ylabel("Rise in lake level (feet)\nif the dam released nothing")
+    bottom.set_ylabel("Rise in lake level (feet)\n" + ("if the dam released nothing" if MAIN_LAKE_HOLDS else "spilling over its outlet"))
     bottom.set_xlabel("Hours since the storm began (heaviest rain at hour 12)")
     bottom.set_xticks(range(0, 61, 6)); bottom.set_xlim(0, 60)
     bottom.set_ylim(0, None)
     bottom.grid(axis="y", alpha=0.25)
-    fig.text(0.01, 0.005, "Shaded bands: NOAA's 90% confidence range for the storm rainfall. The lake is a managed "
-             "reservoir; the real rise depends on what the operator releases.\nCalibrated to the "
-             "region's gauged rain floods (step 30).", fontsize=8.5, color=GREY)
+    fig.text(0.01, 0.005, "Shaded bands: NOAA's 90% confidence range for the storm rainfall. " +
+             ("The lake is a managed reservoir; the real rise depends on what the operator releases.\n"
+              if MAIN_LAKE_HOLDS else "The outlet is taken as a spillway as wide as the stream below it; "
+              "its real shape sets the rise.\n") +
+             ("Calibrated to the region's gauged rain floods (step 30)." if CALIBRATED else
+              "Textbook runoff settings (not yet calibrated)."), fontsize=8.5, color=GREY)
     fig.subplots_adjust(left=0.09, right=0.92, top=0.95, bottom=0.11)
     save_figure(fig, FIGS / "08_lake_inflow_and_rise.png", dpi=170)
     plt.close(fig)
@@ -191,7 +195,7 @@ def storm_types():
         for side in ax.spines.values():
             side.set_visible(False)
         ax.text(0, -0.03, f"{where}\nInto the lake: {volume:,.0f} acre-feet (a rise of {rise:.1f} ft "
-                "with no release)", transform=ax.transAxes, va="top", fontsize=9.5)
+                f"{'with no release' if MAIN_LAKE_HOLDS else 'spilling over its outlet'})", transform=ax.transAxes, va="top", fontsize=9.5)
     handles.append(Line2D([], [], color="#1f4e9c", lw=1.3, ls=(0, (4, 2)),
                           label="Rain depth as a share of the storm centre"))
     fig.legend(handles=handles, title="Each stream's peak flow, as a share of its peak in the region-wide storm",

@@ -16,8 +16,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (ATLAS14, ENSO_MAIN_SHORT, ENSO_MAIN_SLUG, INSPECTORS, MAIN_LAKE, MAP_DIR, PILOT, PLACE,
-                              PLACE_LONG, PROCESSED, REPORT, ROOT, SIZE_ASSUMED)
+from floodrisk.config import (ATLAS14, ENSO_MAIN_SHORT, ENSO_MAIN_SLUG, INSPECTORS, MAIN_LAKE, MAIN_LAKE_HOLDS, MAP_DIR,
+                              PILOT, PLACE, PLACE_LONG, PROCESSED, REPORT, ROOT, SIZE_ASSUMED)
 from floodrisk.credits import SOURCES, STRUCTURES
 from floodrisk.history import band_label, gauged_bands
 
@@ -294,6 +294,40 @@ over the road. The 10 deepest:
     cut_off_who = "some lake communities lose their only road" if PILOT else "some places lose their only road"
     stage_line = ("Stage 9 of the Washout Risk pilot" if PILOT else
                   f"Washout Risk, Stage 10: {PLACE_LONG}, run from national datasets only")
+    if MAIN_LAKE_HOLDS:
+        lake_point = f"""5. **{MAIN_LAKE} could rise {lake['100']['lake_rise_ft_best']:.1f} ft in a 100-year storm if the dam released nothing.**
+   How the lake is run in a storm decides whether lakeside homes flood: releasing about
+   {n(lake['100']['release_cfs_to_cap_rise']['2ft'], 0)} cfs would hold the rise to 2 ft."""
+        lake_how = "if the dam releases nothing"
+        lake_section = f"""If the dam released nothing, a 100-year
+storm would raise the lake about **{lake['100']['lake_rise_ft_best']:.1f} ft** ({lake['100']['lake_rise_ft_low']:.1f} to {lake['100']['lake_rise_ft_high']:.1f} ft) and a 500-year storm about
+**{lake['500']['lake_rise_ft_best']:.1f} ft**, rising up to {lake['500']['fastest_rise_ft_per_hour']:.1f} ft an hour. To hold the rise in a 100-year storm to:
+
+| Rise | 1 ft | 2 ft | 3 ft | 5 ft |
+|---|---|---|---|---|
+| Release needed (cfs) | {' | '.join(n(lake['100']['release_cfs_to_cap_rise'][k]) for k in ('1ft', '2ft', '3ft', '5ft'))} |
+
+These are upper bounds that ignore the dam's operating rules, which the model does not know.
+**The lake's operator, not the storm, decides whether lakeside buildings flood.** The
+operator's storm plan is the thing to ask about."""
+        lake_caveat = "**The lake rise is an upper bound** (no release from the dam)."
+        lake_step = f"**Talk to {MAIN_LAKE}'s operator** about the lake's storm plan and how releases are decided."
+    else:
+        lake_point = f"""5. **{MAIN_LAKE} could rise about {lake['100']['lake_rise_ft_best']:.1f} ft in a 100-year storm** as the flood spills over its
+   outlet, letting out up to {n(lake['100']['peak_outflow_cfs'])} cfs to the stream below. The shape of the real outlet
+   (a dam, a spillway, a culvert) decides how high it goes."""
+        lake_how = "(spilling over its outlet)"
+        lake_section = f"""Spilling over its outlet,
+the lake would rise about **{lake['100']['lake_rise_ft_best']:.1f} ft** in a 100-year storm ({lake['100']['lake_rise_ft_low']:.1f} to {lake['100']['lake_rise_ft_high']:.1f} ft) and
+about **{lake['500']['lake_rise_ft_best']:.1f} ft** in a 500-year storm, rising up to {lake['500']['fastest_rise_ft_per_hour']:.1f} ft an hour, and let out up to
+{n(lake['100']['peak_outflow_cfs'])} and {n(lake['500']['peak_outflow_cfs'])} cfs to the stream below.
+
+The model has no plans of the outlet. It takes it to be a spillway as wide as the stream below
+the lake: a narrower outlet, or one blocked by debris, would raise the lake higher and let the
+flood out more slowly. **The outlet's real shape is the thing to find out.**"""
+        lake_caveat = "**The lake rise rests on an assumed outlet** (a spillway as wide as the stream below)."
+        lake_step = (f"**Find out how {MAIN_LAKE}'s outlet works** (its dam or spillway, who looks after it, and "
+                     "how it behaved in past floods).")
     text = f"""# Washout risk around {PLACE}: summary for planners
 
 *{stage_line}. Written for a local planning group. Built by
@@ -325,9 +359,7 @@ to each hot spot and single point of failure below.
    leave people with no road out**{lake_communities}.
 4. **The cheapest useful step is to {cheap_step}.**
    {spof_est} of the 10 most important single points of failure rest on {no_data}.
-5. **{MAIN_LAKE} could rise {lake['100']['lake_rise_ft_best']:.1f} ft in a 100-year storm if the dam released nothing.**
-   How the lake is run in a storm decides whether lakeside homes flood: releasing about
-   {n(lake['100']['release_cfs_to_cap_rise']['2ft'], 0)} cfs would hold the rise to 2 ft.
+{lake_point}
 6. **The seasons matter.** Rain storms make the rare, big floods (June to November, often
    tropical remnants). Snowmelt and rain on frozen ground make many of the smaller, frequent
    floods (December to April). This winter is a **super El Niño** winter, which in the past has
@@ -351,7 +383,7 @@ that is about a 1-in-4 chance. A "500-year storm" has a 0.2% chance in any year.
 | {culvert_row} | {over_1ft['100']} of {ST['culverts']} | {over_1ft['500']} |
 | Buildings whose own road closes | {n(storm('100')['buildings_whose_own_road_closes_firm'])} to {n(storm('100')['buildings_whose_own_road_closes'])} | {n(storm('500')['buildings_whose_own_road_closes_firm'])} to {n(storm('500')['buildings_whose_own_road_closes'])} |
 | Buildings with no open road out of the study area | {n(storm('100')['buildings_cut_off_firm_closures_only'])} to {n(storm('100')['buildings_cut_off'])} | {n(storm('500')['buildings_cut_off_firm_closures_only'])} to {n(storm('500')['buildings_cut_off'])} |
-| {MAIN_LAKE} rise if the dam releases nothing | {lake['100']['lake_rise_ft_best']:.1f} ft | {lake['500']['lake_rise_ft_best']:.1f} ft |
+| {MAIN_LAKE} rise {lake_how} | {lake['100']['lake_rise_ft_best']:.1f} ft | {lake['500']['lake_rise_ft_best']:.1f} ft |
 
 Where two numbers are given, the lower one counts only closures the model is fairly sure of
 {firm_who}; the higher one adds {estimated_who}.
@@ -409,17 +441,7 @@ Steepness, more than size, sets the power: short steep tributaries do the most d
 ### {MAIN_LAKE}
 
 {n(sum(band.values()))} buildings stand within 15 ft of the lake's normal surface: {band['under 2 ft']} within 2 ft,
-{band['2 to 5 ft']} more within 5 ft and {band['5 to 10 ft']} more within 10 ft. If the dam released nothing, a 100-year
-storm would raise the lake about **{lake['100']['lake_rise_ft_best']:.1f} ft** ({lake['100']['lake_rise_ft_low']:.1f} to {lake['100']['lake_rise_ft_high']:.1f} ft) and a 500-year storm about
-**{lake['500']['lake_rise_ft_best']:.1f} ft**, rising up to {lake['500']['fastest_rise_ft_per_hour']:.1f} ft an hour. To hold the rise in a 100-year storm to:
-
-| Rise | 1 ft | 2 ft | 3 ft | 5 ft |
-|---|---|---|---|---|
-| Release needed (cfs) | {' | '.join(n(lake['100']['release_cfs_to_cap_rise'][k]) for k in ('1ft', '2ft', '3ft', '5ft'))} |
-
-These are upper bounds that ignore the dam's operating rules, which the model does not know.
-**The lake's operator, not the storm, decides whether lakeside buildings flood.** The
-operator's storm plan is the thing to ask about.
+{band['2 to 5 ft']} more within 5 ft and {band['5 to 10 ft']} more within 10 ft. {lake_section}
 
 ## Seasons and the year ahead
 
@@ -463,7 +485,7 @@ deserves extra preparation.
 {small_streams}- **The ground model is a 10 m (33 ft) grid**, accurate to a foot or two at best. The edge of a
   flood can be tens of feet off on gentle ground, and any one building can be wrong either way.
 - {unknown_crossings}, as described above.
-- **The lake rise is an upper bound** (no release from the dam).
+- {lake_caveat}
 - **What is not modelled:** snowmelt and ice jams, debris blocking culverts and bridges, dam
   failures, a warming climate (NOAA's storm statistics assume the past climate holds), and how
   long water stays over a road (the model gives the depth at the peak only).
@@ -474,7 +496,7 @@ deserves extra preparation.
    tape measure settle most of them.
 2. **Walk the hot spots,** starting with buildings the map marks as close to the traced stream
    line, to see whether the stream is really where the model puts it.
-3. **Talk to {MAIN_LAKE}'s operator** about the lake's storm plan and how releases are decided.
+3. {lake_step}
 4. **Plan for being cut off.** In a 100-year storm, {cut_off_who}
    for some hours. Where they are, and who lives there, can go into emergency plans.
 5. **Use the seasons.** Watch culverts and road shoulders in wet winters and thaws, and watch

@@ -47,8 +47,11 @@ with rasterio.open(RAW / "dem.tif") as src:
     dem = np.full((h, w), np.nan, dtype="float32")
     reproject(rasterio.band(src, 1), dem, dst_transform=tf, dst_crs=UTM,
               dst_nodata=np.nan, resampling=Resampling.bilinear)
-# Converting leaves thin empty wedges at the edges; trim them off.
+# Converting leaves thin empty wedges at the edges; trim them off (at least 60 cells; more far from
+# the centre of the UTM zone, where the grid is turned further)
 TRIM = 60
+while np.isnan(dem[TRIM:-TRIM, TRIM:-TRIM]).any():
+    TRIM += 10
 dem = dem[TRIM:-TRIM, TRIM:-TRIM]
 tf = tf * rasterio.Affine.translation(TRIM, TRIM)
 assert not np.isnan(dem).any(), "terrain grid has holes"
@@ -200,7 +203,7 @@ if STATE_DATA is None:
     xy_ = shapely.get_coordinates(rg)
     ux, uy = lonlat_to_utm(xy_[:, 0], xy_[:, 1])
     rg = shapely.set_coordinates(np.array(rg, dtype=object), np.column_stack([ux, uy]))
-    reach_lines = shapely.linestrings([r_xy for r_xy in R.xy])
+    reach_lines = np.array([shapely.LineString(np.asarray(r_xy)) for r_xy in R.xy], dtype=object)
     ri, si = STRtree(reach_lines).query(rg, predicate="intersects")
     bridges = pd.read_csv(OUT / "bridges_nbi.csv")
     bx, by = lonlat_to_utm(bridges.lon, bridges.lat) if len(bridges) else (np.array([]), np.array([]))
@@ -290,7 +293,9 @@ print("6/6  Checking our catchment sizes against USGS's published ones...")
 g = pd.read_csv(OUT / "stream_gauges.csv", dtype={"site_no": str})
 g = g[~g.name.str.contains(" Div ")]        # a power-plant pipe, not a natural stream
 txt = requests.get("https://waterservices.usgs.gov/nwis/site/", timeout=180, params={
-    "format": "rdb", "sites": ",".join(g.site_no), "siteOutput": "expanded"}).text
+    "format": "rdb", "sites": ",".join(g.site_no), "siteOutput": "expanded"}).text if len(g) else ""
+if not len(g):                                   # no gauges in the area: an empty table
+    txt = "site_no\tdrain_area_va\n5s\t8s"
 lines = [l for l in txt.splitlines() if not l.startswith("#")]
 usgs = pd.read_csv(io.StringIO("\n".join(lines[:1] + lines[2:])), sep="\t", dtype=str)
 g = g.merge(usgs[["site_no", "drain_area_va"]], on="site_no")

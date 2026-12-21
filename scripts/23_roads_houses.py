@@ -42,25 +42,25 @@ from scipy.spatial import cKDTree
 from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (BRIDGE_LABEL, CULVERT_LABEL, ID_COL, SIZE_ASSUMED, STRUCTURE_SOURCE, BANK_ZONE_M, BANK_ZONE_RISE_M, BANKFULL_WIDTH, BBOX, BREACH_REACH_M, BRIDGE_SQUEEZE,
-                              BUILDING_FAIL_WM2, BUILDING_ROAD_M, CELL_M, CROSSING_SNAP_M, CROSSING_ZONE_M,
-                              EDGE_MARGIN_M, FT_PER_M, GRAVITY, MAIN_LAKE, MAJOR_ROADS, MIN_BUILDING_M2,
-                              NOT_DRIVABLE, ON_STREAM_LINE_M, OVERTURE_RELEASE, PROCESSED, RAW,
-                              ROAD_FILL_FAIL_WM2, ROAD_SAMPLE_M, STAGE7_STORMS, STREAM_MIN_KM2, UTM,
-                              VALLEY_ROUGHNESS)
+from floodrisk.config import (BANKFULL_WIDTH, BANK_ZONE_M, BANK_ZONE_RISE_M, BBOX, BREACH_REACH_M, BRIDGE_LABEL,
+                              BRIDGE_SQUEEZE, BUILDING_FAIL_WM2, BUILDING_ROAD_M, CELL_M, CROSSING_SNAP_M,
+                              CROSSING_ZONE_M, CULVERT_LABEL, EDGE_MARGIN_M, FT_PER_M, GRAVITY, ID_COL, MAIN_LAKE,
+                              MAIN_LAKE_HOLDS, MAJOR_ROADS, MIN_BUILDING_M2, NOT_DRIVABLE, ON_STREAM_LINE_M,
+                              OVERTURE_RELEASE, PROCESSED, RAW, ROAD_FILL_FAIL_WM2, ROAD_SAMPLE_M, SIZE_ASSUMED,
+                              STAGE7_STORMS, STREAM_MIN_KM2, STRUCTURE_SOURCE, UTM, VALLEY_ROUGHNESS, flow_note)
 from floodrisk.exposure import HAZARD_MEANS, drain_points, hazard_class, local_speed, washout_index
 from floodrisk.hydro import accumulate, route
 
 RAW, OUT = RAW, PROCESSED
 YEARS = STAGE7_STORMS
 NOTES = [
-    "Flows are calibrated to the region's gauged rain floods (step 30): within the gauges' scatter (about 1.4x "
-    "either way) for 5-300 sq mi, extrapolated below 5 sq mi. Read classes and the washout index as a ranking of "
-    "places to look at, not as predictions.",
+    flow_note("", "Read classes and the washout index as a ranking of places to look at, not as predictions."),
     "Water levels are carried across the valley on 10 m terrain, which smooths road fills and small banks "
     "and has errors of a foot or more: any one building or road can be wrong.",
-    f"{MAIN_LAKE} is assumed to hold the whole flood with no release from the dam (Stage 4), "
-    "so its rise is an upper bound; lakeside buildings are reported apart.",
+    (f"{MAIN_LAKE} is assumed to hold the whole flood with no release from the dam (Stage 4), "
+     "so its rise is an upper bound; lakeside buildings are reported apart." if MAIN_LAKE_HOLDS else
+     f"{MAIN_LAKE} spills over its outlet, taken as a spillway as wide as the stream below it (Stage 4); "
+     "lakeside buildings are reported apart."),
     "Screening tool only: not an engineering study; not for safety, insurance or construction decisions on its own.",
 ]
 WASHOUT_CLASSES = ["Not reached", "At the flood's edge", "Flooded", "High: structural damage possible",

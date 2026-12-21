@@ -27,7 +27,7 @@ from rasterio.warp import transform
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import storms
-from floodrisk.config import (ATLAS14, MAIN_LAKE, PLACEMENT_SPACING_KM, PROCESSED, RAW, ROUTE_STEP_MIN,
+from floodrisk.config import (ATLAS14, FT_PER_M, MAIN_LAKE, MAIN_LAKE_HOLDS, PLACEMENT_SPACING_KM, PROCESSED, RAW, ROUTE_STEP_MIN,
                               STORM_TYPES, UTM, WEIR_COEF)
 from floodrisk.network import Network
 
@@ -68,7 +68,7 @@ for kind in ("one_valley", "several_valleys"):
         lake_rows = []
         for k, (cx, cy) in enumerate(centres):
             factor = net.unit_rain_factor(cx, cy, radius)
-            flow, _, _, main_in, _ = net.run(rain, factor, spec["hours"] + AFTER_HOURS)
+            flow, _, rise_m, main_in, _ = net.run(rain, factor, spec["hours"] + AFTER_HOURS)
             peak = flow.max(axis=1) * CFS
             better = peak > best_peak
             best_peak[better], best_place[better] = peak[better], k
@@ -78,7 +78,7 @@ for kind in ("one_valley", "several_valleys"):
                 rain_at_centre_in=round(float(rain.sum()), 2),
                 avg_rain_over_lake_catchment_in=round(float(rain.sum() * (factor * net.area_m2)[in_lake_catchment].sum()
                                                             / catchment_m2), 2),
-                lake_inflow_acft=round(float(volume)), lake_rise_ft=round(float(volume / lake_acres), 2),
+                lake_inflow_acft=round(float(volume)), lake_rise_ft=round(float(volume / lake_acres if MAIN_LAKE_HOLDS else rise_m[main] * FT_PER_M), 2),
                 streams_peak_cfs=round(float(flow[entry].sum(axis=0).max() * CFS), -1)))
             if (k + 1) % 50 == 0:
                 print(f"   ...{k + 1}")

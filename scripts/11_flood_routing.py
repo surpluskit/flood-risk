@@ -21,7 +21,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import runoff, storms
-from floodrisk.config import ATLAS14, FT_PER_M, MAIN_LAKE, PROCESSED, RAW, ROUTE_STEP_MIN, STORM_TYPES, WEIR_COEF
+from floodrisk.config import (ATLAS14, FT_PER_M, MAIN_LAKE, MAIN_LAKE_HOLDS, PROCESSED, RAW, ROUTE_STEP_MIN, STORM_TYPES,
+                              WEIR_COEF)
 from floodrisk.network import Network
 
 RAW, OUT = RAW, PROCESSED
@@ -84,7 +85,7 @@ def routed_columns(cells):
         t[f"hours_to_peak_{y}"] = res[storm, "best"]["lag"][u].round(2)
         t[f"routed_volume_acft_{y}"] = res[storm, "best"]["volume"][u].round(1)
     t["drains_to_main_lake"] = net.to_main[u]
-    t["below_main_lake"] = net.up_area_km2[u] >= net.up_area_km2[main]
+    t["below_main_lake"] = MAIN_LAKE_HOLDS & (net.up_area_km2[u] >= net.up_area_km2[main])   # flows set by the dam
     return t
 
 
@@ -135,8 +136,31 @@ def release_to_cap(volume_acft, cap_ft):
     return round(hi, -1)
 
 
+def spill(inflow_cfs):
+    """Lake level (ft above normal) and outflow (cfs) when the lake spills over its outlet: the same
+    level-pool routing the network gives every pond (floodrisk/network.py), hour by hour."""
+    area, width, dt = net.lake_area_m2[main], net.weir_width_m[main], net.dt
+    q = np.asarray(inflow_cfs) / CFS
+    h, out_prev, in_prev = 0.0, 0.0, 0.0
+    level, outflow = np.zeros(len(q)), np.zeros(len(q))
+    for t, qt in enumerate(q):
+        inflow = 0.5 * (qt + in_prev)
+        in_prev = qt
+        lo, hi = 0.0, h + inflow * dt / area + 1e-9
+        for _ in range(40):
+            mid = 0.5 * (lo + hi)
+            if area * (mid - h) / dt - inflow + 0.5 * (WEIR_COEF * width * mid ** 1.5 + out_prev) > 0.0:
+                hi = mid
+            else:
+                lo = mid
+        h = 0.5 * (lo + hi)
+        out_prev = WEIR_COEF * width * h ** 1.5
+        level[t], outflow[t] = h * FT_PER_M, out_prev * CFS
+    return level, outflow
+
+
 hourly = pd.DataFrame({"hour": hours})
-summary = {"lake": MAIN_LAKE, "lake_surface_acres": round(lake_acres), "catchment_sq_mi": round(catchment_sq_mi, 1),
+summary = {"lake": MAIN_LAKE, **({} if MAIN_LAKE_HOLDS else {"spills_over_outlet": True}), "lake_surface_acres": round(lake_acres), "catchment_sq_mi": round(catchment_sq_mi, 1),
            "storm_hours": HOURS, "share_of_point_rain": round(region_share, 2), "storms": {}}
 for storm in STORMS:
     y = storm[:-2]
@@ -144,13 +168,17 @@ for storm in STORMS:
     for kind in ("best", "low", "high"):
         r = res[storm, kind]
         volume = np.cumsum(r["main_in"]) * net.dt / CFS / ACFT
+        if not MAIN_LAKE_HOLDS:                       # it spills: the rise is the level over the outlet
+            level, outflow = spill(r["main_in"])
         direct = np.maximum(r["main_in"] - r["streams_in"], 0)            # rain on the lake and its shore
         if kind == "best":
             hourly[f"rain_in_{y}"] = np.cumsum(r["rain"]).round(2)
             hourly[f"streams_cfs_{y}"] = r["streams_in"].round(0)
             hourly[f"rain_on_lake_cfs_{y}"] = direct.round(0)
             hourly[f"volume_acft_{y}"] = volume.round(0)
-            hourly[f"rise_ft_{y}"] = (volume / lake_acres).round(2)
+            hourly[f"rise_ft_{y}"] = (volume / lake_acres if MAIN_LAKE_HOLDS else level).round(2)
+            if not MAIN_LAKE_HOLDS:
+                hourly[f"outflow_cfs_{y}"] = outflow.round(0)
             when = lambda share: float(hours[np.searchsorted(volume, share * volume[-1])])
             entry_out = {
                 "rain_in": round(float(r["rain"].sum()), 2),
@@ -163,8 +191,12 @@ for storm in STORMS:
                 "fastest_rise_ft_per_hour": round(float(np.max(volume[steps_per_hour:] - volume[:-steps_per_hour]) / lake_acres), 2),
                 "release_cfs_to_cap_rise": {f"{c}ft": release_to_cap(volume, c) for c in LAKE_CAPS_FT},
             }
+            if not MAIN_LAKE_HOLDS:
+                entry_out["fastest_rise_ft_per_hour"] = round(float(np.max(level[steps_per_hour:] - level[:-steps_per_hour])), 2)
+                entry_out["peak_outflow_cfs"] = round(float(outflow.max()), -1)
+                entry_out["release_cfs_to_cap_rise"] = None      # the outlet sets the release, not an operator
         entry_out[f"inflow_acft_{kind}"] = round(float(volume[-1]))
-        entry_out[f"lake_rise_ft_{kind}"] = round(float(volume[-1] / lake_acres), 1)
+        entry_out[f"lake_rise_ft_{kind}"] = round(float(volume[-1] / lake_acres if MAIN_LAKE_HOLDS else level.max()), 1)
     summary["storms"][storm] = entry_out
 hourly[hourly.hour % 0.5 == 0].to_csv(OUT / "lake_hourly.csv", index=False)
 

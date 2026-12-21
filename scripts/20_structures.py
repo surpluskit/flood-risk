@@ -33,7 +33,7 @@ from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (BOX_HEIGHT_IN, SIZE_ASSUMED, BOX_MAX_WIDTH_IN, BOX_WIDTH_STEP_IN, BRIDGE_SQUEEZE,
+from floodrisk.config import (flow_note, BOX_HEIGHT_IN, SIZE_ASSUMED, BOX_MAX_WIDTH_IN, BOX_WIDTH_STEP_IN, BRIDGE_SQUEEZE,
                               CROSSING_CLASSES, CULVERT_DESIGN_HW_D, CULVERT_DESIGN_YEARS,
                               CULVERT_DESIGN_YEARS_OTHER, FLAGS_COL, FT_PER_M, OVERTOP_DEPTHS_FT,
                               PIPE_DEFAULT_LENGTH_FT, PIPE_ENTRANCE_LOSS, PIPE_MATERIAL_ASSUMED, PIPE_ROUGHNESS,
@@ -47,9 +47,7 @@ from floodrisk.structures import (CHANNEL_RATING, SCOUR_CRITICAL, WATERWAY_ADEQU
 
 RAW, OUT = RAW, PROCESSED
 NOTES = [
-    "Flows are calibrated to the region's gauged rain floods (step 30): within the gauges' scatter (about 1.4x "
-    "either way) for 5-300 sq mi, extrapolated below 5 sq mi, where most crossings are. Read depths and capacity "
-    "shares as a ranking of crossings, not as predictions.",
+    flow_note(", where most crossings are", "Read depths and capacity shares as a ranking of crossings, not as predictions."),
     "Screening tool only: not an engineering study; not for safety or construction decisions on its own.",
 ]
 YEARS = (10, 100, 500)

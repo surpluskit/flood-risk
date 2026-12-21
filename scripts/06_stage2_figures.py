@@ -18,7 +18,7 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, FIGURES, PROCESSED, RAW, REF_NAME, REF_POINT
+from floodrisk.config import BBOX, FIGURES, PILOT, PROCESSED, RAW, REF_NAME, REF_POINT
 
 DATA, FIGS = PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
@@ -94,10 +94,11 @@ def energy_map():
     ax.scatter(*REF_POINT, s=150, marker="*", color="white", edgecolor=INK, lw=1, zorder=9)
     ax.annotate(REF_NAME, REF_POINT, xytext=(8, 6), textcoords="offset points", weight="bold",
                 bbox=dict(fc="white", ec="none", alpha=0.8, pad=2), zorder=9)
-    ax.annotate("Gorge below the dam\n(flow controlled by the dam)", (-75.178, 41.466),
-                xytext=(-75.262, 41.489), fontsize=8.5,
-                arrowprops=dict(arrowstyle="-", color=INK, lw=0.8),
-                bbox=dict(fc="white", ec="none", alpha=0.85, pad=2), zorder=9)
+    if PILOT:                                    # a pilot landmark
+        ax.annotate("Gorge below the dam\n(flow controlled by the dam)", (-75.178, 41.466),
+                    xytext=(-75.262, 41.489), fontsize=8.5,
+                    arrowprops=dict(arrowstyle="-", color=INK, lw=0.8),
+                    bbox=dict(fc="white", ec="none", alpha=0.85, pad=2), zorder=9)
     ax.set_xlim(BBOX[0], BBOX[2]); ax.set_ylim(BBOX[1], BBOX[3])
     ax.set_title("Where stream channels have the most erosive energy (first-pass ranking)")
     ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude")

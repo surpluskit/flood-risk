@@ -1,0 +1,16 @@
+# Settings for one study area ("locale"): Ludlow, Vermont, on the upper Black River.
+#
+# The second area, run in Stage 10 from national datasets only. Only this first block is
+# written by hand: everything else (terrain extent, map projection, rain gauges, stream gauges,
+# historic floods, the main lake) is worked out by scripts/00_setup_locale.py and saved to
+# data/locales/ludlow/processed/locale_settings.json. See locales/README.md.
+#
+# Why Ludlow: steep Green Mountain streams with homes and roads in narrow valleys, a chain of
+# lakes on the river above the village, and two recent floods to check against
+# (Tropical Storm Irene, August 2011, and July 2023).
+
+name = "ludlow"
+place = "Ludlow, Vermont"
+place_long = "Ludlow, Vermont (upper Black River, Windsor County)"
+bbox = [-72.84, 43.33, -72.58, 43.50]           # west, south, east, north (degrees)
+reference_point = { name = "Ludlow", state = "VT", lon = -72.6995, lat = 43.3962 }

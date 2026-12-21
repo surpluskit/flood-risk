@@ -62,15 +62,15 @@ def main():
         plan += [("second", s) for s in SECOND]
     plan += [("last", s) for s in LAST]
     if args.start:
-        order = ["first", "calibrate", "second", "last"]
-        begin = next(i for i, (p, s) in enumerate(plan)
-                     if (p == args.which or order.index(p) > order.index(args.which)) and
-                     (s >= args.start or order.index(p) > order.index(args.which)))
+        names = {"first": ["first", "calibrate"], "second": ["second", "last"]}[args.which]
+        begin = next((i for i, (p, s) in enumerate(plan) if p in names and s == args.start), None)
+        if begin is None:
+            sys.exit(f"step {args.start} is not in the {args.which} pass")
         plan = plan[begin:]
 
     for phase, step in plan:
-        textbook = phase == "first" and not fixed
-        e = dict(env, FLOODRISK_TEXTBOOK="1") if textbook or phase == "calibrate" else env
+        textbook = phase in ("first", "calibrate") and not fixed   # a pinned calibration is used throughout
+        e = dict(env, FLOODRISK_TEXTBOOK="1") if textbook else env
         run(step, e)
     print("\nAll steps done.")
 

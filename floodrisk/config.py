@@ -116,6 +116,10 @@ RAIN_STATIONS = {r["id"]: (r["name"], r["lon"], r["lat"]) for r in _derived.get(
 # because what the operator would release is a decision, not physics.
 MAIN_LAKE = LOCALE.get("main_lake") or _derived.get("main_lake", "")
 MAIN_LAKE_OPERATOR = LOCALE.get("main_lake_operator", "the lake's owner or operator")
+# A reservoir run by a dam operator (the pilot) is modelled holding the whole flood back: the upper
+# bound on its rise, with nothing passed downstream. Any other main lake spills over its outlet like
+# every other pond (set main_lake_holds = true in the locale file to treat it as a held reservoir).
+MAIN_LAKE_HOLDS = bool(LOCALE.get("main_lake_holds", "main_lake_operator" in LOCALE))
 
 # Presentation choices for the figures, and short notes that only make sense for one area
 # (both optional; [figures] and [notes] in the locale file)
@@ -326,3 +330,20 @@ if os.environ.get("FLOODRISK_TEXTBOOK"):          # step 30's first pass: textbo
 RUNOFF_STORAGE_FACTOR = float(_cal["runoff_storage_factor"])
 RESPONSE_TIME_FACTOR = float(_cal["response_time_factor"])
 CALIBRATED = RUNOFF_STORAGE_FACTOR != 1.0 or RESPONSE_TIME_FACTOR != 1.0
+
+
+def flow_note(where="", tail=""):
+    """The first note of the Stage 6 and 7 summaries: how far the flows have been checked.
+
+    where: added after the small-stream clause (", where most crossings are"); tail: the closing advice."""
+    if PILOT:
+        return ("Flows are calibrated to the region's gauged rain floods (step 30): within the gauges' scatter "
+                f"(about 1.4x either way) for 5-300 sq mi, extrapolated below 5 sq mi{where}. {tail}")
+    freq = PROCESSED / "flood_frequency.csv"
+    if CALIBRATED and freq.exists():
+        from floodrisk.history import gauged_bands
+        _, fit = gauged_bands(PROCESSED)
+        lo, hi = fit[0][0], fit[-1][1]
+        return (f"Flows are calibrated to the region's gauged rain floods (step 30) for {lo:g}-{hi:g} sq mi, the "
+                f"gauges' range, and extrapolated below {lo:g} sq mi{where}. {tail}")
+    return f"Flows use the textbook runoff settings: not yet checked against stream gauges. {tail}"

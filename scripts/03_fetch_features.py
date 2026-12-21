@@ -23,7 +23,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.arcgis import query_layer, save_geojson
 from floodrisk.bridges import fetch_nbi
-from floodrisk.config import BBOX, NBI_YEAR, PROCESSED, record_setting, STATE_DATA, STATES
+from floodrisk.config import BBOX, NBI_YEAR, PILOT, PROCESSED, record_setting, STATE_DATA, STATES, TERRAIN_BBOX
 
 OUT = PROCESSED
 OUT.mkdir(parents=True, exist_ok=True)
@@ -54,7 +54,8 @@ else:
         record_setting("nbi_year", year)
 
 print("Downloading stream gauge list (USGS)...")
-w, s, e, n = BBOX
+# The pilot looked in its own box; elsewhere the whole terrain grid, so gauges just downstream count too
+w, s, e, n = BBOX if PILOT else TERRAIN_BBOX
 r = requests.get("https://waterservices.usgs.gov/nwis/site/", timeout=120, params={
     "format": "rdb", "bBox": f"{w},{s},{e},{n}", "siteType": "ST,LK",
     "hasDataTypeCd": "dv,iv,pk"})

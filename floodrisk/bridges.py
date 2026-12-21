@@ -2,8 +2,10 @@
 
 NATIONAL (every area but the pilot): the National Bridge Inventory (NBI), FHWA's yearly record of
 every public road bridge of more than 20 ft, which every state reports to the same coding guide
-(FHWA Recording and Coding Guide, 1995). Downloaded state by state as comma-delimited text from
-fhwa.dot.gov. Large culverts (over 20 ft) are in it too, coded as culverts (item 62).
+(FHWA Recording and Coding Guide, 1995). Read for the area's box from the copy in the US DOT's
+National Transportation Atlas Database (geo.dot.gov, NBI as of June 2023); if that can't be reached,
+from FHWA's own state files (fhwa.dot.gov), newest year first. Large culverts (over 20 ft) are in
+it too, coded as culverts (item 62).
 
 STATE (the pilot): PennDOT's open data, which carries the same NBI items under its own field names.
 
@@ -17,6 +19,14 @@ import json
 import pandas as pd
 import requests
 
+NTAD_URL = "https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0/query"
+NTAD_YEAR = 2023                      # the NTAD layer's NBI release (June 15, 2023)
+# NTAD's shortened field names -> the NBI item names of FHWA's delimited files
+NTAD_FIELDS = {"structure_": "STRUCTURE_NUMBER_008", "facility_c": "FACILITY_CARRIED_007",
+               "features_d": "FEATURES_DESC_006A", "owner_022": "OWNER_022", "year_built": "YEAR_BUILT_027",
+               "structur_3": "STRUCTURE_LEN_MT_049", "max_span_l": "MAX_SPAN_LEN_MT_048",
+               "service_un": "SERVICE_UND_042B", "waterway_e": "WATERWAY_EVAL_071", "scour_crit": "SCOUR_CRITICAL_113",
+               "channel_co": "CHANNEL_COND_061", "culvert_co": "CULVERT_COND_062", "latdd": "lat", "longdd": "lon"}
 NBI_URL = "https://www.fhwa.dot.gov/bridge/nbi/{year}/delimited/{state}{yy}.txt"
 FT_PER_M = 3.28084
 # NBI item 22 (owner) and 21 (maintenance), the commonest codes
@@ -46,10 +56,34 @@ def _dms(value, deg_digits):
     return d + m / 60 + s / 3600 if d else float("nan")
 
 
-def fetch_nbi(states, bbox, years):
-    """Every NBI record in the box, from the first year in `years` that FHWA has published.
+def fetch_nbi_ntad(bbox):
+    """Every NBI record in the box, from the NTAD map service, in the common form."""
+    rows, offset = [], 0
+    while True:
+        r = requests.get(NTAD_URL, params=dict(
+            where="1=1", geometry=",".join(map(str, bbox)), geometryType="esriGeometryEnvelope", inSR=4326,
+            spatialRel="esriSpatialRelIntersects", outFields=",".join(NTAD_FIELDS), returnGeometry="false",
+            orderByFields="structure_", resultOffset=offset, resultRecordCount=1000, f="json"), timeout=300)
+        r.raise_for_status()
+        page = r.json()
+        if "error" in page:
+            raise requests.HTTPError(str(page["error"]))
+        rows += [f["attributes"] for f in page["features"]]
+        offset += len(page["features"])
+        if not page.get("exceededTransferLimit") or not page["features"]:
+            break
+    raw = pd.DataFrame(rows, columns=list(NTAD_FIELDS)).rename(columns=NTAD_FIELDS)
+    return normalise_nbi(raw)
 
-    Returns (table in the common form, the year used)."""
+
+def fetch_nbi(states, bbox, years):
+    """Every NBI record in the box: NTAD's copy, else the first year in `years` that FHWA has published.
+
+    Returns (table in the common form, the NBI year used)."""
+    try:
+        return fetch_nbi_ntad(bbox), NTAD_YEAR
+    except (requests.RequestException, ValueError, KeyError) as e:
+        print(f"  NTAD bridge service: {e}; trying FHWA's files")
     west, south, east, north = bbox
     for year in years:
         frames = []
@@ -64,7 +98,7 @@ def fetch_nbi(states, bbox, years):
                 if "LAT_016" not in raw.columns:
                     raise ValueError(f"{url}: not the NBI's legacy delimited format")
                 frames.append(raw)
-        except (requests.HTTPError, ValueError) as e:
+        except (requests.RequestException, ValueError) as e:
             print(f"  NBI {year}: {e}; trying an earlier year")
             continue
         raw = pd.concat(frames, ignore_index=True)
@@ -77,7 +111,7 @@ def fetch_nbi(states, bbox, years):
 
 
 def normalise_nbi(raw):
-    s = lambda col: raw[col].astype(str).str.strip().str.strip("'") if col in raw else pd.Series("", index=raw.index)
+    s = lambda col: raw[col].fillna("").astype(str).str.strip().str.strip("'") if col in raw else pd.Series("", index=raw.index)
     num = lambda col: pd.to_numeric(s(col), errors="coerce")
     owner = s("OWNER_022").str.zfill(2)
     return pd.DataFrame({

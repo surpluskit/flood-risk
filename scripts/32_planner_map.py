@@ -35,7 +35,8 @@ import shapely
 import shapely.geometry
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import ATLAS14, BBOX, ID_COL, INSPECTORS, MAIN_LAKE, MAP_DIR, PLACE, PROCESSED, RAW, SIZE_ASSUMED
+from floodrisk.config import (ATLAS14, BBOX, ID_COL, INSPECTORS, MAIN_LAKE, MAIN_LAKE_HOLDS, MAP_DIR, PLACE, PROCESSED,
+                              RAW, SIZE_ASSUMED)
 from floodrisk.credits import SOURCES, STRUCTURES
 
 RAW, DATA, OUT = RAW, PROCESSED, MAP_DIR
@@ -265,7 +266,8 @@ def local_wording():
              "<h1>Washout risk: Lake Wallenpaupack</h1>": f"<h1>Washout risk: {PLACE}</h1>",
              "Lakeside buildings (Lake Wallenpaupack)": f"Lakeside buildings ({MAIN_LAKE})",
              'b.lake ? "Lake Wallenpaupack"': f'b.lake ? "{MAIN_LAKE}"',
-             '"Lake Wallenpaupack rise if the dam releases nothing"': f'"{MAIN_LAKE} rise if the dam releases nothing"',
+             '"Lake Wallenpaupack rise if the dam releases nothing"':
+                 f'"{MAIN_LAKE} rise ' + ('if the dam releases nothing"' if MAIN_LAKE_HOLDS else 'spilling over its outlet"'),
              "High: PennDOT's ratings": f"High: {INSPECTORS} ratings"}
     if SIZE_ASSUMED:
         words |= {

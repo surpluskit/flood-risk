@@ -17,8 +17,8 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import (BBOX, BRIDGE_SQUEEZE, CROSSING_CLASSES, FIGURES, INSPECTORS, PROCESSED, RAW, REF_POINT,
-                              SIZE_ASSUMED)
+from floodrisk.config import (BBOX, BRIDGE_SQUEEZE, CROSSING_CLASSES, FIGURES, INSPECTORS, PILOT, PROCESSED, RAW,
+                              REF_POINT, SIZE_ASSUMED, flow_note)
 
 RAW, DATA, FIGS = RAW, PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
@@ -36,6 +36,9 @@ CLASS_COLOURS = ["#4f8a3a", "#b9c7d3", "#e9b53b", "#d4601f", "#7a0f0f"]
 SHORT = ["Carries the flood", "Ponds against the fill", "Over road < 6 in", "Over road 6 in-1 ft", "Over road > 1 ft"]
 NOTE = ("Note: flows are calibrated to the region's gauged rain floods (about 1.4x scatter either way; streams under 5 sq mi "
         "are below the smallest gauge); read as a ranking, not a prediction. Depth bands are screening choices, not engineering standards.")
+if not PILOT:
+    NOTE = "Note: " + flow_note("", "Read as a ranking, not a prediction. Depth bands are screening choices, "
+                                "not engineering standards.").replace("Flows", "flows", 1)
 
 
 def footnote(fig):
@@ -162,6 +165,8 @@ def bridge_chart():
     for i, (code, label) in enumerate(order):
         m = a.waterway_adequacy.isin(["6", "5", "4", "3", "2"]) if code == "6" else a.waterway_adequacy == code
         v = a.squeeze_100[m]
+        if not len(v):                                  # no bridge with this rating here
+            continue
         left.scatter(i + rng.uniform(-0.18, 0.18, len(v)), v, s=14, color="#3f8fc4", alpha=0.7, lw=0)
         left.hlines(v.median(), i - 0.3, i + 0.3, color=INK, lw=2)
         left.text(i + 0.32, v.median(), f"{v.median():.1f}x", va="center", fontsize=9)

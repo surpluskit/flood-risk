@@ -17,7 +17,8 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
-from floodrisk.config import BBOX, FIGURES, MAIN_LAKE, PROCESSED, RAW, REF_POINT, SIZE_ASSUMED
+from floodrisk.config import (BBOX, FIGURES, MAIN_LAKE, MAIN_LAKE_HOLDS, PILOT, PROCESSED, RAW, REF_POINT, SIZE_ASSUMED,
+                              flow_note)
 
 RAW, DATA, FIGS = RAW, PROCESSED, FIGURES
 INK, GREY, WATER = "#111111", "#777777", "#9cc3e0"
@@ -40,6 +41,9 @@ SHORT = ["At the flood's edge (within 1 ft)", "Flooded", "High: structural damag
 COLOURS = ["#b9c7d3", "#3f8fc4", "#d4601f", "#7a0f0f"]
 NOTE = ("Note: flows are calibrated to the region's gauged rain floods, extrapolated below 5 sq mi; "
         "10 m terrain. Read as places to look at first, not as a prediction for any one building or road.")
+if not PILOT:
+    NOTE = "Note: " + flow_note("", "10 m terrain. Read as places to look at first, not as a prediction for any one "
+                                "building or road.").replace("Flows", "flows", 1)
 
 
 def footnote(fig):
@@ -128,7 +132,7 @@ def count_chart():
         if rise:
             pos = np.interp(rise, [0, 2, 5, 10, 15], [-0.5, 0.5, 1.5, 2.5, 3.5])
             a2.axvline(pos, color=INK, lw=1, ls=ls)
-            a2.text(pos - 0.05, a2.get_ylim()[1] * (0.95 if y == 100 else 0.75), f"{y}-yr rise,\nno release\n({rise:.1f} ft)",
+            a2.text(pos - 0.05, a2.get_ylim()[1] * (0.95 if y == 100 else 0.75), f"{y}-yr rise,\n{'no release' if MAIN_LAKE_HOLDS else 'spilling'}\n({rise:.1f} ft)",
                     fontsize=8, ha="right", va="top", backgroundcolor="white")
     # roads
     keys = [("road_miles_flooded", "Under water"),
