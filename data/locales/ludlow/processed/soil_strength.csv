@@ -1,0 +1,651 @@
+mukey,symbol,soil_name,component,bedrock_cm,material,material_label,permissible_force_pa
+279735,AgA,"Agawam fine sandy loam, 0 to 3 percent slopes",Agawam,,7,Sandy soil,1.7
+279736,AgB,"Agawam fine sandy loam, 3 to 8 percent slopes",Agawam,,7,Sandy soil,1.7
+279737,BdB,"Bernardston silt loam, 3 to 8 percent slopes",Bernardston,,4,Channery or gravelly loam,18.2
+279738,BdC,"Bernardston silt loam, 8 to 15 percent slopes",Bernardston,,4,Channery or gravelly loam,18.2
+279739,BdD,"Bernardston silt loam, 15 to 25 percent slopes",Bernardston,,4,Channery or gravelly loam,18.2
+279740,BeB,"Bernardston stony silt loam, 3 to 8 percent slopes",Bernardston,,4,Channery or gravelly loam,18.2
+279741,BeC,"Bernardston stony silt loam, 8 to 15 percent slopes",Bernardston,,4,Channery or gravelly loam,18.2
+279742,BeD,"Bernardston stony silt loam, 15 to 25 percent slopes",Bernardston,,4,Channery or gravelly loam,18.2
+279743,BeE,"Bernardston stony silt loam, 25 to 50 percent slopes",Bernardston,,4,Channery or gravelly loam,18.2
+279744,Bp,"Borohemists, ponded",Borohemists,,6,"Silt loam or loam, few stones",2.9
+279745,CaB,"Cardigan-Kearsarge silt loams, 3 to 8 percent slopes",Cardigan,43.0,1,Bedrock within 50 cm (20 in),191.5
+279746,CaC,"Cardigan-Kearsarge silt loams, 8 to 15 percent slopes",Cardigan,43.0,1,Bedrock within 50 cm (20 in),191.5
+279747,CaD,"Cardigan-Kearsarge silt loams, 15 to 25 percent slopes",Cardigan,43.0,1,Bedrock within 50 cm (20 in),191.5
+279748,CbC,"Cardigan-Kearsarge-Rock outcrop complex, 8 to 15 percent slopes",Cardigan,0.0,1,Bedrock within 50 cm (20 in),191.5
+279749,CbD,"Cardigan-Kearsarge-Rock outcrop complex, 15 to 25 percent slopes",Cardigan,0.0,1,Bedrock within 50 cm (20 in),191.5
+279750,Ch,Chocorua mucky peat,Chocorua,,7,Sandy soil,1.7
+279753,CoC,"Colton gravelly sandy loam, 8 to 15 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+279754,CoE,"Colton gravelly sandy loam, 15 to 60 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+279755,CyA,"Croghan loamy fine sand, 0 to 8 percent slopes",Croghan,,7,Sandy soil,1.7
+279756,DtB,"Dutchess silt loam, 3 to 8 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+279757,DtC,"Dutchess silt loam, 8 to 15 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+279758,DtD,"Dutchess silt loam, 15 to 25 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+279759,DuC,"Dutchess stony silt loam, 8 to 15 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+279760,DuD,"Dutchess stony silt loam, 15 to 25 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+279761,DuE,"Dutchess stony silt loam, 25 to 50 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+279762,Gw,Greenwood mucky peat,Greenwood,,6,"Silt loam or loam, few stones",2.9
+279763,Ha,"Hadley silt loam, frequently flooded",Hadley,,6,"Silt loam or loam, few stones",2.9
+279764,Hb,"Hadley silt loam, occasionally flooded",Hadley,,6,"Silt loam or loam, few stones",2.9
+279765,HcA,"Haven very fine sandy loam, 0 to 3 percent slopes",Haven,,4,Channery or gravelly loam,18.2
+279766,HcB,"Haven very fine sandy loam, 3 to 8 percent slopes",Haven,,4,Channery or gravelly loam,18.2
+279767,HcC,"Haven very fine sandy loam, 8 to 15 percent slopes",Haven,,4,Channery or gravelly loam,18.2
+279768,HeB,"Hermon sandy loam, 3 to 8 percent slopes",Hermon,,3,Very channery or gravelly loam,20.6
+279769,HeC,"Hermon sandy loam, 8 to 15 percent slopes",Hermon,,3,Very channery or gravelly loam,20.6
+279774,KeE,"Kearsarge-Cardigan-Rock outcrop complex, 25 to 50 percent slopes",Kearsarge,0.0,1,Bedrock within 50 cm (20 in),191.5
+279775,Lk,Limerick silt loam,Limerick,,6,"Silt loam or loam, few stones",2.9
+279776,LsE,"Lyman-Monadnock-Rock outcrop complex, 25 to 50 percent slopes, very stony",Lyman,0.0,1,Bedrock within 50 cm (20 in),191.5
+279777,LuA,"Lyme-Moosilauke loams, 0 to 3 percent slopes",Lyme,,4,Channery or gravelly loam,18.2
+279778,LyA,"Lyme-Moosilauke stony loams, 0 to 3 percent slopes",Lyme,,4,Channery or gravelly loam,18.2
+279779,LyB,"Lyme-Moosilauke stony loams, 3 to 8 percent slopes",Lyme,,4,Channery or gravelly loam,18.2
+279780,MaB,"Marlow fine sandy loam, 3 to 8 percent slopes",Marlow,,7,Sandy soil,1.7
+279781,MaC,"Marlow fine sandy loam, 8 to 15 percent slopes",Marlow,,7,Sandy soil,1.7
+279782,MaD,"Marlow fine sandy loam, 15 to 25 percent slopes",Marlow,,7,Sandy soil,1.7
+279783,MbB,"Marlow fine sandy loam, 0 to 8 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+279784,MbC,"Marlow fine sandy loam, 8 to 15 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+279785,MbD,"Marlow fine sandy loam, 15 to 25 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+279786,MbE,"Marlow fine sandy loam, 25 to 50 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+279787,McB,"Monadnock fine sandy loam, 3 to 8 percent slopes",Monadnock,,4,Channery or gravelly loam,18.2
+279788,McC,"Monadnock fine sandy loam, 8 to 15 percent slopes",Monadnock,,4,Channery or gravelly loam,18.2
+279790,MfB,"Monadnock fine sandy loam, 0 to 8 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+279791,MfC,"Monadnock fine sandy loam, 8 to 15 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+279792,MfD,"Monadnock fine sandy loam, 15 to 25 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+279797,MvB,"Monadnock-Lyman stony fine sandy loams, 3 to 8 percent slopes",Monadnock,38.0,1,Bedrock within 50 cm (20 in),191.5
+279798,MvC,"Monadnock-Lyman stony fine sandy loams, 8 to 15 percent slopes",Monadnock,38.0,1,Bedrock within 50 cm (20 in),191.5
+279799,MvD,"Monadnock-Lyman stony fine sandy loams, 15 to 25 percent slopes",Monadnock,38.0,1,Bedrock within 50 cm (20 in),191.5
+279800,MwB,"Monadnock-Lyman-Rock outcrop complex, 0 to 8 percent slopes",Monadnock,0.0,1,Bedrock within 50 cm (20 in),191.5
+279801,MwC,"Monadnock-Lyman-Rock outcrop complex, 8 to 15 percent slopes",Monadnock,0.0,1,Bedrock within 50 cm (20 in),191.5
+279802,MwD,"Monadnock-Lyman-Rock outcrop complex, 15 to 25 percent slopes",Monadnock,0.0,1,Bedrock within 50 cm (20 in),191.5
+279803,Na,Naumburg loamy sand,Naumburg,,7,Sandy soil,1.7
+279804,NnA,"Ninigret fine sandy loam, 0 to 3 percent slopes",Ninigret,,7,Sandy soil,1.7
+279805,Of,"Ondawa fine sandy loam, 0 to 3 percent slopes, occasionally flooded",Ondawa,,7,Sandy soil,1.7
+279806,Ot,Ossipee mucky peat,Ossipee,,6,"Silt loam or loam, few stones",2.9
+279808,PcB,"Peru fine sandy loam, 3 to 8 percent slopes",Peru,,7,Sandy soil,1.7
+279809,PcC,"Peru fine sandy loam, 8 to 15 percent slopes",Peru,,7,Sandy soil,1.7
+279810,PeB,"Peru fine sandy loam, 0 to 8 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+279811,PeC,"Peru fine sandy loam, 8 to 15 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+279813,PgA,"Pillsbury fine sandy loam, 0 to 8 percent slopes",Pillsbury,,7,Sandy soil,1.7
+279815,PlB,"Pillsbury fine sandy loam, 0 to 8 percent slopes, very stony",Pillsbury,,7,Sandy soil,1.7
+279816,Pr,"Pits, gravel",Pits,,9,"Unknown (open water, no survey)",2.9
+279817,PtA,"Pittstown silt loam, 0 to 3 percent slopes",Pittstown,,4,Channery or gravelly loam,18.2
+279818,PtB,"Pittstown silt loam, 3 to 8 percent slopes",Pittstown,,4,Channery or gravelly loam,18.2
+279819,PtC,"Pittstown silt loam, 8 to 15 percent slopes",Pittstown,,4,Channery or gravelly loam,18.2
+279820,PvB,"Pittstown stony silt loam, 3 to 8 percent slopes",Pittstown,,4,Channery or gravelly loam,18.2
+279821,PvC,"Pittstown stony silt loam, 8 to 15 percent slopes",Pittstown,,4,Channery or gravelly loam,18.2
+279822,Pw,"Podunk fine sandy loam, 0 to 3 percent slopes, frequently flooded",Podunk,,7,Sandy soil,1.7
+279823,QsC,"Quonset-Warwick gravelly fine sandy loams, 8 to 15 percent slopes",Quonset,,3,Very channery or gravelly loam,20.6
+279824,QsD,"Quonset gravelly fine sandy loam, 15 to 35 percent slopes",Quonset,,3,Very channery or gravelly loam,20.6
+279825,Ra,Raynham silt loam,Raynham,,6,"Silt loam or loam, few stones",2.9
+279827,Ru,"Rumney fine sandy loam, 0 to 3 percent slopes, frequently flooded",Rumney,,7,Sandy soil,1.7
+279828,Sa,Saco silt loam,Saco,,6,"Silt loam or loam, few stones",2.9
+279829,Sb,Saco variant mucky silt loam,Saco variant,,6,"Silt loam or loam, few stones",2.9
+279830,SdA,"Scio silt loam, 0 to 3 percent slopes",Scio,,6,"Silt loam or loam, few stones",2.9
+279831,SdB,"Scio silt loam, 3 to 8 percent slopes",Scio,,6,"Silt loam or loam, few stones",2.9
+279832,SgA,"Stissing silt loam, 0 to 5 percent slopes",Stissing,,4,Channery or gravelly loam,18.2
+279833,ShA,"Stissing stony silt loam, 0 to 3 percent slopes",Stissing,,4,Channery or gravelly loam,18.2
+279834,ShB,"Stissing stony silt loam, 3 to 8 percent slopes",Stissing,,4,Channery or gravelly loam,18.2
+279835,SnA,"Sunapee fine sandy loam, 0 to 3 percent slopes",Sunapee,,4,Channery or gravelly loam,18.2
+279836,SnB,"Sunapee fine sandy loam, 3 to 8 percent slopes",Sunapee,,4,Channery or gravelly loam,18.2
+279837,SoB,"Sunapee fine sandy loam, 0 to 8 percent slopes, very stony",Sunapee,,4,Channery or gravelly loam,18.2
+279838,SoC,"Sunapee fine sandy loam, 8 to 15 percent slopes",Sunapee,,4,Channery or gravelly loam,18.2
+279839,Su,Sunday loamy sand,Sunday,,7,Sandy soil,1.7
+279840,Ub,"Udorthents, smoothed",Udorthents,,9,"Unknown (open water, no survey)",2.9
+279841,UnB,"Unadilla variant silt loam, 3 to 8 percent slopes",Unadilla variant,,6,"Silt loam or loam, few stones",2.9
+279842,UnC,"Unadilla variant silt loam, 8 to 15 percent slopes",Unadilla variant,,6,"Silt loam or loam, few stones",2.9
+279843,UnE,"Unadilla variant silt loam, 15 to 50 percent slopes",Unadilla variant,,6,"Silt loam or loam, few stones",2.9
+279844,Ur,Urban land,Urban land,,9,"Unknown (open water, no survey)",2.9
+279845,W,Water,Water (less than 40,,9,"Unknown (open water, no survey)",2.9
+279847,WaB,"Warwick-Quonset gravelly fine sandy loams, 3 to 8 percent slopes",Warwick,,3,Very channery or gravelly loam,20.6
+279848,WdA,"Windsor loamy sand, 0 to 3 percent slopes",Windsor,,7,Sandy soil,1.7
+279849,WdB,"Windsor loamy sand, 3 to 8 percent slopes",Windsor,,7,Sandy soil,1.7
+279850,WdC,"Windsor loamy sand, 8 to 15 percent slopes",Windsor,,7,Sandy soil,1.7
+279851,WdE,"Windsor loamy sand, 15 to 60 percent slopes",Windsor,,7,Sandy soil,1.7
+279852,Wn,Winooski silt loam,Winooski,,6,"Silt loam or loam, few stones",2.9
+281330,102C,"Mundal fine sandy loam, 8 to 15 percent slopes",Mundal,,4,Channery or gravelly loam,18.2
+281337,104B,"Colton gravelly sandy loam, 3 to 8 percent slopes, extremely stony",Colton,,3,Very channery or gravelly loam,20.6
+281338,104C,"Colton gravelly sandy loam, 8 to 15 percent slopes, extremely stony",Colton,,3,Very channery or gravelly loam,20.6
+281340,104E,"Colton gravelly sandy loam, 15 to 50 percent slopes, extremely stony",Colton,,3,Very channery or gravelly loam,20.6
+281341,105B,"Monadnock fine sandy loam, 0 to 8 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+281342,105C,"Monadnock fine sandy loam, 8 to 15 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+281343,105D,"Monadnock fine sandy loam, 15 to 25 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+281344,105E,"Monadnock fine sandy loam, 25 to 50 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+281345,106B,"Berkshire fine sandy loam, 0 to 8 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+281346,106C,"Berkshire fine sandy loam, 8 to 15 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+281347,106D,"Berkshire fine sandy loam, 15 to 25 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+281348,106E,"Berkshire fine sandy loam, 25 to 50 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+281352,108B,"Peru fine sandy loam, 0 to 8 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+281353,108C,"Peru fine sandy loam, 8 to 15 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+281354,108D,"Peru fine sandy loam, 15 to 25 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+281356,109C,"Tunbridge-Berkshire complex, 8 to 15 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+281357,109D,"Tunbridge-Berkshire complex, 15 to 25 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+281358,109E,"Tunbridge-Berkshire complex, 25 to 50 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+281364,111C,"Rawsonville-Houghtonville complex, 8 to 15 percent slopes, rocky",Rawsonville,63.0,4,Channery or gravelly loam,18.2
+281365,111D,"Rawsonville-Houghtonville complex, 15 to 25 percent slopes, rocky",Rawsonville,63.0,4,Channery or gravelly loam,18.2
+281366,111E,"Rawsonville-Houghtonville complex, 25 to 60 percent slopes, rocky",Rawsonville,63.0,4,Channery or gravelly loam,18.2
+281369,112D,"Rawsonville-Hogback complex, 15 to 25 percent slopes, very rocky",Rawsonville,43.0,1,Bedrock within 50 cm (20 in),191.5
+281370,112E,"Rawsonville-Hogback complex, 25 to 60 percent slopes, very rocky",Rawsonville,43.0,1,Bedrock within 50 cm (20 in),191.5
+281371,113B,"Cabot silt loam, 0 to 8 percent slopes, very stony",Cabot,,6,"Silt loam or loam, few stones",2.9
+281375,114C,"Mundal fine sandy loam, 8 to 15 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+281376,114D,"Mundal fine sandy loam, 15 to 25 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+281377,115B,"Peru fine sandy loam, 3 to 8 percent slopes",Peru,,7,Sandy soil,1.7
+281378,115C,"Peru fine sandy loam, 8 to 15 percent slopes",Peru,,7,Sandy soil,1.7
+281379,115D,"Peru fine sandy loam, 15 to 25 percent slopes",Peru,,7,Sandy soil,1.7
+281381,116D,"Lyman-Tunbridge-Rock outcrop complex, 15 to 25 percent slopes",Lyman,0.0,1,Bedrock within 50 cm (20 in),191.5
+281383,116F,"Lyman-Tunbridge-Rock outcrop complex, 25 to 60 percent slopes",Lyman,46.0,1,Bedrock within 50 cm (20 in),191.5
+281384,117B,"Berkshire fine sandy loam, 3 to 8 percent slopes",Berkshire,,7,Sandy soil,1.7
+281385,117C,"Berkshire fine sandy loam, 8 to 15 percent slopes",Berkshire,,7,Sandy soil,1.7
+281387,118C,"Tunbridge-Lyman complex, 8 to 15 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+281388,118D,"Tunbridge-Lyman complex, 15 to 25 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+281389,118E,"Tunbridge-Lyman complex, 25 to 60 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+281411,18E,"Windsor loamy sand, 15 to 60 percent slopes",Windsor,,7,Sandy soil,1.7
+281417,21A,"Limerick silt loam, 0 to 3 percent slopes",Limerick,,6,"Silt loam or loam, few stones",2.9
+281419,221F,"Tunbridge-Berkshire association, 35 to 80 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+281422,23A,"Adrian and Saco soils, 0 to 2 percent slopes",Adrian,,8,"Muck, peat or wet silt",2.2
+281424,24A,"Carlisle mucky peat, 0 to 2 percent slopes",Carlisle,,8,"Muck, peat or wet silt",2.2
+281429,26A,"Raynham silt loam, 0 to 3 percent slopes",Raynham,,6,"Silt loam or loam, few stones",2.9
+281432,27B,"Udipsamments and Udorthents, gently sloping",Udipsamments,,4,Channery or gravelly loam,18.2
+281434,28A,"Udifluvents, loamy-skeletal",Udifluvents,,9,"Unknown (open water, no survey)",2.9
+281436,29A,"Occum fine sandy loam, 0 to 3 percent slopes",Occum,,7,Sandy soil,1.7
+281455,34A,"Pootatuck fine sandy loam, 0 to 3 percent slopes",Pootatuck,,7,Sandy soil,1.7
+281463,3A,"Copake gravelly fine sandy loam, 0 to 3 percent slopes",Copake,,3,Very channery or gravelly loam,20.6
+281465,3B,"Copake gravelly fine sandy loam, 3 to 8 percent slopes",Copake,,3,Very channery or gravelly loam,20.6
+281467,3C,"Copake gravelly fine sandy loam, 8 to 15 percent slopes",Copake,,3,Very channery or gravelly loam,20.6
+281469,3D,"Copake gravelly fine sandy loam, 15 to 25 percent slopes",Copake,,3,Very channery or gravelly loam,20.6
+281471,3E,"Copake gravelly fine sandy loam, 25 to 60 percent slopes",Copake,,3,Very channery or gravelly loam,20.6
+281474,403B,"Cabot-Carlisle association, undulating, very stony",Cabot,,7,Sandy soil,1.7
+281477,405D,"Tunbridge-Berkshire association, 3 to 35 percent slopes, very rocky",Berkshire,71.0,7,Sandy soil,1.7
+281480,40B,"Galway-Nellis-Farmington complex, 3 to 8 percent slopes, rocky",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+281481,40C,"Galway-Nellis-Farmington complex, 8 to 15 percent slopes, rocky",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+281482,40D,"Galway-Nellis-Farmington complex, 15 to 25 percent slopes, rocky",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+281484,413D,"Peru-Berkshire-Cabot association, 15 to 35 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+281486,41C,"Galway-Farmington complex, 8 to 15 percent slopes, very rocky",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+281487,41D,"Galway-Farmington complex, 15 to 25 percent slopes, very rocky",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+281488,41E,"Galway-Farmington complex, 25 to 50 percent slopes, very rocky",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+281508,47C,"Dutchess channery loam, 8 to 15 percent slopes, very stony",Dutchess,,4,Channery or gravelly loam,18.2
+281509,47D,"Dutchess channery loam, 15 to 25 percent slopes, very stony",Dutchess,,4,Channery or gravelly loam,18.2
+281526,52A,"Mansfield mucky silt loam, 0 to 3 percent slopes, very stony",Mansfield,,4,Channery or gravelly loam,18.2
+281541,66B,"Georgia loam, 3 to 8 percent slopes",Georgia,,6,"Silt loam or loam, few stones",2.9
+281542,66C,"Georgia loam, 8 to 15 percent slopes",Georgia,,6,"Silt loam or loam, few stones",2.9
+281543,66D,"Georgia loam, 15 to 25 percent slopes",Georgia,,6,"Silt loam or loam, few stones",2.9
+281545,67B,"Georgia loam, 3 to 8 percent slopes, very stony",Georgia,,6,"Silt loam or loam, few stones",2.9
+281546,67C,"Georgia loam, 8 to 15 percent slopes, very stony",Georgia,,6,"Silt loam or loam, few stones",2.9
+281550,69A,"Massena silt loam, 0 to 3 percent slopes, very stony",Massena,,4,Channery or gravelly loam,18.2
+281553,702E,"Rawsonville-Hogback association, very hilly, very rocky",Rawsonville,43.0,1,Bedrock within 50 cm (20 in),191.5
+281556,703C,"Mundal-Houghtonville association, rolling, very stony",Mundal,,4,Channery or gravelly loam,18.2
+281559,705D,"Rawsonville-Houghtonville-Mundal association, hilly, rocky",Rawsonville,63.0,4,Channery or gravelly loam,18.2
+281563,70A,"Groton gravelly fine sandy loam, 0 to 3 percent slopes",Groton,,3,Very channery or gravelly loam,20.6
+281565,70B,"Groton gravelly fine sandy loam, 3 to 8 percent slopes",Groton,,3,Very channery or gravelly loam,20.6
+281569,70D,"Groton gravelly fine sandy loam, 15 to 25 percent slopes",Groton,,3,Very channery or gravelly loam,20.6
+281571,70E,"Groton gravelly fine sandy loam, 25 to 60 percent slopes",Groton,,3,Very channery or gravelly loam,20.6
+281573,71A,"Hero gravelly fine sandy loam, 0 to 3 percent slopes",Hero,,3,Very channery or gravelly loam,20.6
+281574,71B,"Hero gravelly fine sandy loam, 3 to 8 percent slopes",Hero,,3,Very channery or gravelly loam,20.6
+281577,72A,"Fredon fine sandy loam, 0 to 3 percent slopes",Fredon,,4,Channery or gravelly loam,18.2
+281587,84B,"Nellis silt loam, 3 to 8 percent slopes",Nellis,,6,"Silt loam or loam, few stones",2.9
+281592,85C,"Nellis silt loam, 8 to 15 percent slopes, very stony",Nellis,,6,"Silt loam or loam, few stones",2.9
+281593,85D,"Nellis silt loam, 15 to 25 percent slopes, very stony",Nellis,,6,"Silt loam or loam, few stones",2.9
+281594,85E,"Nellis silt loam, 25 to 50 percent slopes, very stony",Nellis,,6,"Silt loam or loam, few stones",2.9
+281609,902F,"Hogback-Rawsonville-Rock outcrop association, very steep, very stony",Hogback,43.0,1,Bedrock within 50 cm (20 in),191.5
+281615,905D,"Houghtonville-Monadnock association, hilly, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+281620,90E,"Berkshire fine sandy loam, 15 to 50 percent slopes, extremely stony",Berkshire,,7,Sandy soil,1.7
+281622,913E,"Glebe-Stratton association, very hilly, very rocky",Glebe,48.0,1,Bedrock within 50 cm (20 in),191.5
+281627,923B,"Wilmington-Mundal association, undulating, very stony",Wilmington,,4,Channery or gravelly loam,18.2
+281632,93B,"Pittsfield fine sandy loam, 3 to 8 percent slopes",Pittsfield,,7,Sandy soil,1.7
+281633,93C,"Pittsfield fine sandy loam, 8 to 15 percent slopes",Pittsfield,,7,Sandy soil,1.7
+281634,93D,"Pittsfield fine sandy loam, 15 to 25 percent slopes",Pittsfield,,7,Sandy soil,1.7
+281635,94B,"Pittsfield fine sandy loam, 3 to 8 percent slopes, very stony",Pittsfield,,7,Sandy soil,1.7
+281636,94C,"Pittsfield fine sandy loam, 8 to 15 percent slopes, very stony",Pittsfield,,7,Sandy soil,1.7
+281637,94D,"Pittsfield fine sandy loam, 15 to 25 percent slopes, very stony",Pittsfield,,7,Sandy soil,1.7
+281638,94E,"Pittsfield fine sandy loam, 25 to 50 percent slopes, very stony",Pittsfield,,7,Sandy soil,1.7
+281640,95C,"Houghtonville fine sandy loam, 8 to 15 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+281641,95D,"Houghtonville fine sandy loam, 15 to 25 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+281642,95E,"Houghtonville fine sandy loam, 25 to 60 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+281646,96F,"Hogback-Rawsonville-Rock outcrop complex, 25 to 70 percent slopes, very stony",Hogback,43.0,1,Bedrock within 50 cm (20 in),191.5
+281654,W,Water,Water,,9,"Unknown (open water, no survey)",2.9
+281957,10A,"Agawam fine sandy loam, 0 to 3 percent slopes",Agawam,,7,Sandy soil,1.7
+281959,11B,"Monadnock and Berkshire soils, 3 to 8 percent slopes",Monadnock,,4,Channery or gravelly loam,18.2
+281960,11C,"Monadnock and Berkshire soils, 8 to 15 percent slopes",Monadnock,,4,Channery or gravelly loam,18.2
+281961,11D,"Monadnock and Berkshire soils, 15 to 25 percent slopes",Monadnock,,4,Channery or gravelly loam,18.2
+281963,12D,"Stratton-Glebe complex, 15 to 25 percent slopes, very rocky",Stratton,41.0,1,Bedrock within 50 cm (20 in),191.5
+281964,12E,"Stratton-Glebe complex, 25 to 50 percent slopes, very rocky",Stratton,41.0,1,Bedrock within 50 cm (20 in),191.5
+281965,16B,"Adams loamy sand, 3 to 8 percent slopes",Adams,,7,Sandy soil,1.7
+281966,16C,"Adams loamy sand, 8 to 15 percent slopes",Adams,,7,Sandy soil,1.7
+281967,16D,"Adams loamy sand, 15 to 25 percent slopes",Adams,,7,Sandy soil,1.7
+281968,16E,"Adams loamy sand, 25 to 60 percent slopes",Adams,,7,Sandy soil,1.7
+281969,17B,"Worden loam, 3 to 8 percent slopes",Worden,,7,Sandy soil,1.7
+281970,17C,"Worden loam, 8 to 15 percent slopes",Worden,,7,Sandy soil,1.7
+281971,18B,"Worden loam, 3 to 8 percent slopes, very bouldery",Worden,,4,Channery or gravelly loam,18.2
+281972,18C,"Worden loam, 8 to 15 percent slopes, very bouldery",Worden,,4,Channery or gravelly loam,18.2
+281973,18D,"Worden loam, 15 to 25 percent slopes, very bouldery",Worden,,4,Channery or gravelly loam,18.2
+281974,1A,"Unadilla silt loam, 0 to 3 percent slopes",Unadilla,,6,"Silt loam or loam, few stones",2.9
+281975,1B,"Unadilla silt loam, 3 to 8 percent slopes",Unadilla,,6,"Silt loam or loam, few stones",2.9
+281976,1C,"Unadilla silt loam, 8 to 15 percent slopes",Unadilla,,6,"Silt loam or loam, few stones",2.9
+281977,1D,"Unadilla silt loam, 15 to 25 percent slopes",Unadilla,,6,"Silt loam or loam, few stones",2.9
+281978,1E,"Udorthents, steep",Udorthents,,6,"Silt loam or loam, few stones",2.9
+281979,20B,"Tunbridge-Lyman complex, 0 to 8 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+281980,20C,"Tunbridge-Lyman complex, 8 to 15 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+281981,20D,"Tunbridge-Lyman complex, 15 to 25 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+281982,20E,"Tunbridge-Lyman complex, 25 to 60 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+281983,21B,"Marlow fine sandy loam, 3 to 8 percent slopes",Marlow,,7,Sandy soil,1.7
+281984,21C,"Marlow fine sandy loam, 8 to 15 percent slopes",Marlow,,7,Sandy soil,1.7
+281985,21D,"Marlow fine sandy loam, 15 to 25 percent slopes",Marlow,,7,Sandy soil,1.7
+281986,22B,"Marlow fine sandy loam, 0 to 8 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+281987,22C,"Marlow fine sandy loam, 8 to 15 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+281988,22D,"Marlow fine sandy loam, 15 to 25 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+281989,22E,"Marlow fine sandy loam, 25 to 50 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+281990,23,"Ondawa fine sandy loam, 0 to 3 percent slopes, occasionally flooded",Ondawa,,7,Sandy soil,1.7
+281991,24,"Podunk fine sandy loam, 0 to 3 percent slopes, occasionally flooded",Podunk,,7,Sandy soil,1.7
+281992,25B,"Westbury fine sandy loam, 3 to 8 percent slopes",Westbury,,4,Channery or gravelly loam,18.2
+281993,25C,"Westbury fine sandy loam, 8 to 15 percent slopes",Westbury,,4,Channery or gravelly loam,18.2
+281994,26B,"Westbury fine sandy loam, 3 to 8 percent slopes, very stony",Westbury,,4,Channery or gravelly loam,18.2
+281995,26C,"Westbury fine sandy loam, 8 to 15 percent slopes, very stony",Westbury,,4,Channery or gravelly loam,18.2
+281996,26D,"Westbury fine sandy loam, 15 to 25 percent slopes, very stony",Westbury,,4,Channery or gravelly loam,18.2
+281997,29,"Walpole sandy loam, 0 to 3 percent slopes",Walpole,,4,Channery or gravelly loam,18.2
+281998,2A,"Belgrade silt loam, 0 to 3 percent slopes",Belgrade,,6,"Silt loam or loam, few stones",2.9
+281999,31B,"Wilmington sandy loam, 0 to 8 percent slopes, very stony",Wilmington,,4,Channery or gravelly loam,18.2
+282000,33,"Rumney fine sandy loam, 0 to 3 percent slopes, frequently flooded",Rumney,,7,Sandy soil,1.7
+282001,34C,"Lyman-Rock outcrop complex, 8 to 15 percent slopes",Lyman,0.0,1,Bedrock within 50 cm (20 in),191.5
+282002,34D,"Lyman-Rock outcrop complex, 15 to 25 percent slopes",Lyman,0.0,1,Bedrock within 50 cm (20 in),191.5
+282003,34E,"Lyman-Rock outcrop complex, 25 to 50 percent slopes",Lyman,0.0,1,Bedrock within 50 cm (20 in),191.5
+282004,37,Hadley silt loam,Hadley,,6,"Silt loam or loam, few stones",2.9
+282005,39,Winooski silt loam,Winooski,,6,"Silt loam or loam, few stones",2.9
+282006,3B,"Quonset and Warwick soils, 2 to 8 percent slopes",Quonset,,3,Very channery or gravelly loam,20.6
+282007,3C,"Quonset and Warwick soils, 8 to 15 percent slopes",Quonset,,3,Very channery or gravelly loam,20.6
+282008,3D,"Quonset and Warwick soils, 15 to 25 percent slopes",Quonset,,3,Very channery or gravelly loam,20.6
+282009,3E,"Quonset and Warwick soils, 25 to 70 percent slopes",Quonset,,3,Very channery or gravelly loam,20.6
+282010,40,Limerick silt loam,Limerick,,6,"Silt loam or loam, few stones",2.9
+282011,41D,"Londonderry-Stratton silt loams, 8 to 25 percent slopes, very rocky",Londonderry,13.0,1,Bedrock within 50 cm (20 in),191.5
+282012,41E,"Londonderry-Stratton silt loams, 25 to 70 percent slopes, very rocky",Londonderry,13.0,1,Bedrock within 50 cm (20 in),191.5
+282013,43B,"Mundal fine sandy loam, 3 to 8 percent slopes",Mundal,,4,Channery or gravelly loam,18.2
+282014,43C,"Mundal fine sandy loam, 8 to 15 percent slopes",Mundal,,4,Channery or gravelly loam,18.2
+282015,43D,"Mundal fine sandy loam, 15 to 25 percent slopes",Mundal,,4,Channery or gravelly loam,18.2
+282016,44B,"Mundal fine sandy loam, 3 to 8 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+282017,44C,"Mundal fine sandy loam, 8 to 15 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+282018,44D,"Mundal fine sandy loam, 15 to 25 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+282019,44E,"Mundal fine sandy loam, 25 to 50 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+282020,46B,"Monadnock and Berkshire soils, 0 to 8 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+282021,46C,"Monadnock and Berkshire soils, 8 to 15 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+282022,46D,"Monadnock and Berkshire soils, 15 to 25 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+282023,46E,"Monadnock and Berkshire soils, 25 to 60 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+282024,47,Lupton mucky peat,Lupton,,8,"Muck, peat or wet silt",2.2
+282025,48B,"Rawsonville-Hogback fine sandy loams, 3 to 8 percent slopes rocky",Rawsonville,38.0,1,Bedrock within 50 cm (20 in),191.5
+282026,48C,"Rawsonville-Hogback fine sandy loams, 8 to 15 percent slopes, rocky",Rawsonville,38.0,1,Bedrock within 50 cm (20 in),191.5
+282027,48D,"Rawsonville-Hogback fine sandy loams, 15 to 25 percent slopes, rocky",Rawsonville,38.0,1,Bedrock within 50 cm (20 in),191.5
+282028,48E,"Rawsonville-Hogback fine sandy loams, 25 to 50 percent slopes, rocky",Rawsonville,38.0,1,Bedrock within 50 cm (20 in),191.5
+282029,49B,"Houghtonville-Rawsonville fine sandy loams, 3 to 8 percent slopes, very bouldery",Houghtonville,71.0,4,Channery or gravelly loam,18.2
+282030,49C,"Houghtonville-Rawsonville fine sandy loams, 8 to 15 percent slopes, very bouldery",Houghtonville,71.0,4,Channery or gravelly loam,18.2
+282031,49D,"Houghtonville-Rawsonville fine sandy loams, 15 to 25 percent slopes, very bouldery",Houghtonville,71.0,4,Channery or gravelly loam,18.2
+282032,49E,"Houghtonville-Rawsonville fine sandy loams, 25 to 50 percent slopes, very bouldery",Houghtonville,71.0,4,Channery or gravelly loam,18.2
+282033,50B,"Colton gravelly sandy loam, 3 to 8 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+282034,50C,"Colton gravelly sandy loam, 8 to 15 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+282035,50D,"Colton gravelly sandy loam, 15 to 25 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+282036,50E,"Colton gravelly sandy loam, 25 to 60 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+282037,52A,"Sheepscot fine sandy loam, 0 to 3 percent slopes",Sheepscot,,3,Very channery or gravelly loam,20.6
+282038,52B,"Sheepscot fine sandy loam, 3 to 8 percent slopes",Sheepscot,,3,Very channery or gravelly loam,20.6
+282039,56B,"Monadnock fine sandy loam, 0 to 8 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+282040,56C,"Monadnock fine sandy loam, 8 to 15 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+282041,56D,"Monadnock fine sandy loam, 15 to 25 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+282042,56E,"Monadnock fine sandy loam, 25 to 50 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+282043,5B,"Windsor loamy sand, 3 to 8 percent slopes",Windsor,,7,Sandy soil,1.7
+282044,5C,"Windsor loamy sand, 8 to 15 percent slopes",Windsor,,7,Sandy soil,1.7
+282045,5D,"Windsor loamy sand, 15 to 25 percent slopes",Windsor,,7,Sandy soil,1.7
+282046,5E,"Windsor loamy sand, 25 to 60 percent slopes",Windsor,,7,Sandy soil,1.7
+282047,60B,"Houghtonville fine sandy loam, 3 to 8 percent slopes",Houghtonville,,4,Channery or gravelly loam,18.2
+282048,60C,"Houghtonville fine sandy loam, 8 to 15 percent slopes",Houghtonville,,4,Channery or gravelly loam,18.2
+282049,60D,"Houghtonville fine sandy loam, 15 to 25 percent slopes",Houghtonville,,4,Channery or gravelly loam,18.2
+282050,61B,"Houghtonville fine sandy loam, 3 to 8 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+282051,61C,"Houghtonville fine sandy loam, 8 to 15 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+282052,61D,"Houghtonville fine sandy loam, 15 to 25 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+282053,61E,"Houghtonville fine sandy loam, 25 to 50 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+282054,62,"Wonsqueak and Pondicherry mucks, 0 to 2 percent slopes",Wonsqueak,,8,"Muck, peat or wet silt",2.2
+282055,63C,"Berkshire-Tunbridge complex, 8 to 15 percent slopes, very stony",Berkshire,71.0,7,Sandy soil,1.7
+282056,63D,"Berkshire-Tunbridge complex, 15 to 25 percent slopes, very stony",Berkshire,71.0,7,Sandy soil,1.7
+282057,63E,"Berkshire-Tunbridge complex, 25 to 50 percent slopes, very stony",Berkshire,71.0,7,Sandy soil,1.7
+282058,64,"Udifluvents, loamy",Udifluvents,,9,"Unknown (open water, no survey)",2.9
+282059,65C,"Hogback-Rawsonville fine sandy loams, 8 to 15 percent slopes, very rocky",Hogback,38.0,1,Bedrock within 50 cm (20 in),191.5
+282060,65D,"Hogback-Rawsonville fine sandy loams, 15 to 25 percent slopes, very rocky",Hogback,38.0,1,Bedrock within 50 cm (20 in),191.5
+282061,65E,"Hogback-Rawsonville fine sandy loams, 25 to 50 percent slopes, very rocky",Hogback,38.0,1,Bedrock within 50 cm (20 in),191.5
+282062,66B,"Houghtonville-Rawsonville fine sandy loams, 3 to 8 percent slopes, rocky",Houghtonville,71.0,4,Channery or gravelly loam,18.2
+282063,66C,"Houghtonville-Rawsonville fine sandy loams, 8 to 15 percent slopes, rocky",Houghtonville,71.0,4,Channery or gravelly loam,18.2
+282064,67B,"Berkshire-Tunbridge complex, 3 to 8 percent slopes, rocky",Berkshire,63.0,7,Sandy soil,1.7
+282065,67C,"Berkshire-Tunbridge complex, 8 to 15 percent slopes, rocky",Berkshire,63.0,7,Sandy soil,1.7
+282066,68D,"Taconic-Hubbardton-Rock outcrop complex, 8 to 25 percent slopes",Taconic,0.0,1,Bedrock within 50 cm (20 in),191.5
+282067,68E,"Taconic-Hubbardton-Rock outcrop complex, 25 to 70 percent slopes",Taconic,0.0,1,Bedrock within 50 cm (20 in),191.5
+282068,69C,"Macomber-Taconic complex, 8 to 15 percent slopes, very rocky",Macomber,48.0,1,Bedrock within 50 cm (20 in),191.5
+282069,69D,"Macomber-Taconic complex, 15 to 25 percent slopes, very rocky",Macomber,48.0,1,Bedrock within 50 cm (20 in),191.5
+282070,69E,"Macomber-Taconic complex, 25 to 70 percent slopes, very rocky",Macomber,48.0,1,Bedrock within 50 cm (20 in),191.5
+282071,70C,"Dummerston-Macomber complex, 8 to 15 percent slopes, very stony",Dummerston,86.0,4,Channery or gravelly loam,18.2
+282072,70D,"Dummerston-Macomber complex, 15 to 25 percent slopes, very stony",Dummerston,86.0,4,Channery or gravelly loam,18.2
+282073,70E,"Dummerston-Macomber complex, 25 to 70 percent slopes very stony",Dummerston,86.0,4,Channery or gravelly loam,18.2
+282075,71C,"Dummerston silt loam, 8 to 15 percent slopes",Dummerston,,4,Channery or gravelly loam,18.2
+282076,71D,"Dummerston silt loam, 15 to 25 percent slopes",Dummerston,,4,Channery or gravelly loam,18.2
+282077,72C,"Dummerston silt loam, 8 to 15 percent slopes, very stony",Dummerston,,4,Channery or gravelly loam,18.2
+282078,72D,"Dummerston silt loam, 15 to 25 percent slopes, very stony",Dummerston,,4,Channery or gravelly loam,18.2
+282079,72E,"Dummerston silt loam, 25 to 70 percent slopes, very stony",Dummerston,,4,Channery or gravelly loam,18.2
+282080,73B,"Fullam silt loam, 3 to 8 percent slopes",Fullam,,4,Channery or gravelly loam,18.2
+282081,73C,"Fullam silt loam, 8 to 15 percent slopes",Fullam,,4,Channery or gravelly loam,18.2
+282082,73D,"Fullam silt loam, 15 to 25 percent slopes",Fullam,,4,Channery or gravelly loam,18.2
+282083,74B,"Fullam silt loam, 3 to 8 percent slopes, very stony",Fullam,,4,Channery or gravelly loam,18.2
+282084,74C,"Fullam silt loam, 8 to 15 percent slopes, very stony",Fullam,,4,Channery or gravelly loam,18.2
+282085,74D,"Fullam silt loam, 15 to 25 percent slopes, very stony",Fullam,,4,Channery or gravelly loam,18.2
+282086,74E,"Fullam silt loam, 25 to 35 percent slopes, very stony",Fullam,,4,Channery or gravelly loam,18.2
+282087,75B,"Brayton silt loam, 2 to 8 percent slopes, very stony",Brayton,,4,Channery or gravelly loam,18.2
+282088,76B,"Dummerston-Macomber complex, 3 to 8 percent slopes, rocky",Dummerston,66.0,4,Channery or gravelly loam,18.2
+282089,76C,"Dummerston-Macomber complex, 8 to 15 percent slopes, rocky",Dummerston,66.0,4,Channery or gravelly loam,18.2
+282090,9B,"Deerfield loamy fine sand, 3 to 8 percent slopes",Deerfield,,7,Sandy soil,1.7
+282091,W,Water,Water,,9,"Unknown (open water, no survey)",2.9
+282103,104B,"Groton gravelly loam, 2 to 8 percent slopes",Groton,,3,Very channery or gravelly loam,20.6
+282107,105,Tioga fine sandy loam,Tioga,,7,Sandy soil,1.7
+282110,106,Middlebury loam,Middlebury,,7,Sandy soil,1.7
+282111,108,Hamlin silt loam,Hamlin,,6,"Silt loam or loam, few stones",2.9
+282112,109,"Teel silt loam, sandy substratum",Teel,,6,"Silt loam or loam, few stones",2.9
+282117,110,Limerick silt loam,Limerick,,6,"Silt loam or loam, few stones",2.9
+282121,118C,"Adams loamy sand, 8 to 15 percent slopes",Adams,,7,Sandy soil,1.7
+282126,11C,"Taconic-Hubbardton complex, 8 to 25 percent slopes, very rocky",Taconic,13.0,1,Bedrock within 50 cm (20 in),191.5
+282130,122B,"Lyme fine sandy loam, 0 to 8 percent slopes, very stony",Lyme,,4,Channery or gravelly loam,18.2
+282131,122C,"Lyme fine sandy loam, 8 to 15 percent slopes, very stony",Lyme,,4,Channery or gravelly loam,18.2
+282132,123B,"Sheepscot fine sandy loam, 2 to 8 percent slopes",Sheepscot,,3,Very channery or gravelly loam,20.6
+282133,123C,"Sheepscot fine sandy loam, 8 to 15 percent slopes",Sheepscot,,3,Very channery or gravelly loam,20.6
+282134,124B,"Sunapee fine sandy loam, 0 to 8 percent slopes, very stony",Sunapee,,4,Channery or gravelly loam,18.2
+282135,124C,"Sunapee fine sandy loam, 8 to 15 percent slopes, very stony",Sunapee,,4,Channery or gravelly loam,18.2
+282136,124D,"Sunapee fine sandy loam, 15 to 35 percent slopes, very stony",Sunapee,,4,Channery or gravelly loam,18.2
+282137,124E,"Sunapee fine sandy loam, 35 to 60 percent slopes, very stony",Sunapee,,4,Channery or gravelly loam,18.2
+282138,125B,"Berkshire fine sandy loam, 0 to 8 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+282139,125C,"Berkshire fine sandy loam, 8 to 15 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+282140,125D,"Berkshire fine sandy loam, 15 to 35 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+282141,125E,"Berkshire fine sandy loam, 35 to 60 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+282143,127C,"Houghtonville gravelly fine sandy loam, 8 to 15 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+282144,127D,"Houghtonville gravelly fine sandy loam, 15 to 35 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+282145,127E,"Houghtonville gravelly fine sandy loam, 35 to 60 percent slopes, very stony",Houghtonville,,4,Channery or gravelly loam,18.2
+282146,128C,"Rawsonville-Houghtonville complex, 8 to 15 percent slopes, rocky",Rawsonville,76.0,4,Channery or gravelly loam,18.2
+282147,128D,"Rawsonville-Houghtonville complex, 15 to 35 percent slopes, rocky",Rawsonville,76.0,4,Channery or gravelly loam,18.2
+282148,128E,"Rawsonville-Houghtonville complex, 35 to 60 percent slopes, rocky",Rawsonville,76.0,4,Channery or gravelly loam,18.2
+282149,129D,"Killington-Rawsonville complex, 15 to 35 percent slopes, very rocky",Killington,43.0,1,Bedrock within 50 cm (20 in),191.5
+282151,129F,"Killington-Rawsonville complex, 35 to 70 percent slopes, very rocky",Killington,43.0,1,Bedrock within 50 cm (20 in),191.5
+282154,12F,"Taconic-Hubbardton-Macomber complex, 25 to 80 percent slopes, very rocky",Taconic,13.0,1,Bedrock within 50 cm (20 in),191.5
+282155,130B,"Tunbridge-Berkshire complex, 0 to 8 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+282156,130C,"Tunbridge-Berkshire complex, 8 to 15 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+282157,130D,"Tunbridge-Berkshire complex, 15 to 35 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+282158,130E,"Tunbridge-Berkshire complex, 35 to 60 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+282159,131D,"Lyman-Tunbridge-Rock outcrop complex, 15 to 35 percent slopes",Lyman,0.0,1,Bedrock within 50 cm (20 in),191.5
+282160,131E,"Lyman-Tunbridge-Rock outcrop complex, 35 to 60 percent slopes",Lyman,46.0,1,Bedrock within 50 cm (20 in),191.5
+282161,132C,"Glebe-Stratton complex, 8 to 25 percent slopes, very stony",Glebe,46.0,1,Bedrock within 50 cm (20 in),191.5
+282162,132E,"Glebe-Stratton complex, 25 to 60 percent slopes, very stony",Glebe,46.0,1,Bedrock within 50 cm (20 in),191.5
+282168,134F,"Stratton-Londonderry-Ricker complex, 15 to 80 percent slopes, very rocky",Stratton,18.0,1,Bedrock within 50 cm (20 in),191.5
+282169,135D,"Mundal loam, 15 to 35 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+282170,135E,"Mundal loam, 35 to 60 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+282172,138C,"Berkshire fine sandy loam, 8 to 15 percent slopes",Berkshire,,7,Sandy soil,1.7
+282173,139B,"Sunapee fine sandy loam, 3 to 8 percent slopes",Sunapee,,4,Channery or gravelly loam,18.2
+282174,139C,"Sunapee fine sandy loam, 8 to 15 percent slopes",Sunapee,,4,Channery or gravelly loam,18.2
+282176,13B,"Hinckley gravelly loamy fine sand, 0 to 8 percent slopes",Hinckley,,3,Very channery or gravelly loam,20.6
+282177,13C,"Hinckley gravelly loamy fine sand, 8 to 15 percent slopes",Hinckley,,3,Very channery or gravelly loam,20.6
+282178,13D,"Hinckley gravelly loamy fine sand, 15 to 25 percent slopes",Hinckley,,3,Very channery or gravelly loam,20.6
+282179,13E,"Hinckley gravelly loamy fine sand, 25 to 40 percent slopes",Hinckley,,3,Very channery or gravelly loam,20.6
+282189,148B,"Bomoseen and Pittstown soils, 2 to 8 percent slopes",Bomoseen,,4,Channery or gravelly loam,18.2
+282190,148C,"Bomoseen and Pittstown soils, 8 to 15 percent slopes",Bomoseen,,4,Channery or gravelly loam,18.2
+282191,148D,"Bomoseen and Pittstown soils, 15 to 25 percent slopes",Bomoseen,,4,Channery or gravelly loam,18.2
+282192,149B,"Bomoseen and Pittstown soils, 3 to 8 percent slopes, very stony",Bomoseen,,4,Channery or gravelly loam,18.2
+282193,149C,"Bomoseen and Pittstown soils, 8 to 15 percent slopes, very stony",Bomoseen,,4,Channery or gravelly loam,18.2
+282194,149D,"Bomoseen and Pittstown soils, 15 to 25 percent slopes, very stony",Bomoseen,,4,Channery or gravelly loam,18.2
+282195,149E,"Bomoseen and Pittstown soils, 25 to 40 percent slopes, very stony",Bomoseen,,4,Channery or gravelly loam,18.2
+282196,14A,"Sudbury fine sandy loam, 0 to 3 percent slopes",Sudbury,,4,Channery or gravelly loam,18.2
+282197,14B,"Sudbury fine sandy loam, 3 to 8 percent slopes",Sudbury,,4,Channery or gravelly loam,18.2
+282199,150A,"Peacham mucky peat, 0 to 3 percent slopes",Peacham,,7,Sandy soil,1.7
+282200,152,Lyons silt loam,Lyons,,4,Channery or gravelly loam,18.2
+282202,15A,"Walpole sandy loam, 0 to 3 percent slopes",Walpole,,4,Channery or gravelly loam,18.2
+282206,163,Canandaigua silt loam,Canandaigua,,6,"Silt loam or loam, few stones",2.9
+282212,177,Pawling silt loam,Pawling,,4,Channery or gravelly loam,18.2
+282228,18B,"Windsor loamy sand, 3 to 8 percent slopes",Windsor,,7,Sandy soil,1.7
+282229,18C,"Windsor loamy sand, 8 to 15 percent slopes",Windsor,,7,Sandy soil,1.7
+282230,18D,"Windsor loamy sand, 15 to 25 percent slopes",Windsor,,7,Sandy soil,1.7
+282231,18E,"Windsor loamy sand, 25 to 60 percent slopes",Windsor,,7,Sandy soil,1.7
+282234,1B,"Marlow fine sandy loam, 3 to 8 percent slopes",Marlow,,7,Sandy soil,1.7
+282235,1C,"Marlow fine sandy loam, 8 to 15 percent slopes",Marlow,,7,Sandy soil,1.7
+282236,1D,"Marlow fine sandy loam, 15 to 25 percent slopes",Marlow,,7,Sandy soil,1.7
+282241,202E,"Rawsonville-Killington association, very hilly, very rocky",Rawsonville,43.0,1,Bedrock within 50 cm (20 in),191.5
+282246,203D,"Peru-Marlow association, hilly, very stony",Peru,,4,Channery or gravelly loam,18.2
+282248,205D,"Tunbridge-Berkshire-Marlow association, 8 to 45 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+282251,21,Rippowam fine sandy loam,Rippowam,,7,Sandy soil,1.7
+282252,213E,"Glebe-Stratton association, very hilly, very rocky",Glebe,46.0,1,Bedrock within 50 cm (20 in),191.5
+282255,22,Saco mucky silt loam,Saco,,6,"Silt loam or loam, few stones",2.9
+282256,221F,"Tunbridge-Berkshire association, 35 to 80 percent slopes, very stony",Tunbridge,71.0,4,Channery or gravelly loam,18.2
+282262,23,Adrian muck,Adrian,,8,"Muck, peat or wet silt",2.2
+282264,24,Pinnebog muck,Pinnebog,,8,"Muck, peat or wet silt",2.2
+282266,25A,"Belgrade silt loam, 0 to 3 percent slopes",Belgrade,,6,"Silt loam or loam, few stones",2.9
+282267,25B,"Belgrade silt loam, 3 to 8 percent slopes",Belgrade,,6,"Silt loam or loam, few stones",2.9
+282268,25C,"Belgrade silt loam, 8 to 15 percent slopes",Belgrade,,6,"Silt loam or loam, few stones",2.9
+282269,26A,"Raynham silt loam, 0 to 4 percent slopes",Raynham,,6,"Silt loam or loam, few stones",2.9
+282271,28,"Udifluvents and Fluvaquents, nearly level",Udifluvents,,9,"Unknown (open water, no survey)",2.9
+282273,29,"Histosols and Aquents, ponded",Histosols,,8,"Muck, peat or wet silt",2.2
+282276,2C,"Marlow fine sandy loam, 8 to 15 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+282277,2D,"Marlow fine sandy loam, 15 to 35 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+282278,2E,"Marlow fine sandy loam, 35 to 60 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+282280,30B,"Paxton fine sandy loam, 2 to 8 percent slopes",Paxton,,4,Channery or gravelly loam,18.2
+282281,30C,"Paxton fine sandy loam, 8 to 15 percent slopes",Paxton,,4,Channery or gravelly loam,18.2
+282282,30D,"Paxton fine sandy loam, 15 to 25 percent slopes",Paxton,,4,Channery or gravelly loam,18.2
+282284,31B,"Paxton fine sandy loam, 2 to 8 percent slopes, very stony",Paxton,,4,Channery or gravelly loam,18.2
+282285,31C,"Paxton fine sandy loam, 8 to 15 percent slopes, very stony",Paxton,,4,Channery or gravelly loam,18.2
+282286,31D,"Paxton fine sandy loam, 15 to 25 percent slopes, very stony",Paxton,,4,Channery or gravelly loam,18.2
+282287,31E,"Paxton fine sandy loam, 25 to 35 percent slopes, very stony",Paxton,,4,Channery or gravelly loam,18.2
+282302,38A,"Tisbury silt loam, 0 to 3 percent slopes",Tisbury,,4,Channery or gravelly loam,18.2
+282304,39B,"Galway-Nellis-Farmington complex, 3 to 8 percent slopes, rocky",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+282306,3B,"Peru fine sandy loam, 3 to 8 percent slopes",Peru,,7,Sandy soil,1.7
+282307,3C,"Peru fine sandy loam, 8 to 15 percent slopes",Peru,,7,Sandy soil,1.7
+282310,402D,"Tunbridge-Lyman association, hilly, rocky",Tunbridge,28.0,1,Bedrock within 50 cm (20 in),191.5
+282314,403C,"Brayton-Cabot-Pinnebog association, rolling, very stony",Brayton,,4,Channery or gravelly loam,18.2
+282319,405D,"Tunbridge-Berkshire association, 3 to 35 percent slopes, very rocky",Berkshire,71.0,7,Sandy soil,1.7
+282324,40C,"Galway-Nellis-Farmington complex, 8 to 15 percent slopes, rocky",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+282325,40D,"Galway-Nellis-Farmington complex, 15 to 25 percent slopes, rocky, very stony",Galway,46.0,1,Bedrock within 50 cm (20 in),191.5
+282327,41C,"Farmington-Galway-Galoo complex, 5 to 25 percent slopes, very rocky",Farmington,8.0,1,Bedrock within 50 cm (20 in),191.5
+282329,41E,"Farmington-Galway-Galoo complex, 25 to 50 percent slopes, very rocky",Farmington,8.0,1,Bedrock within 50 cm (20 in),191.5
+282331,42C,"Macomber-Taconic complex, 8 to 15 percent slopes, rocky",Macomber,46.0,1,Bedrock within 50 cm (20 in),191.5
+282332,42D,"Macomber-Taconic complex, 15 to 25 percent slopes, rocky",Macomber,46.0,1,Bedrock within 50 cm (20 in),191.5
+282334,42F,"Macomber-Taconic complex, 25 to 80 percent slopes, rocky",Macomber,46.0,1,Bedrock within 50 cm (20 in),191.5
+282336,43C,"Taconic-Macomber complex, 8 to 25 percent slopes, very rocky",Taconic,46.0,1,Bedrock within 50 cm (20 in),191.5
+282339,44B,"Dutchess silt loam, 3 to 8 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+282340,44C,"Dutchess silt loam, 8 to 15 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+282341,44D,"Dutchess silt loam, 15 to 25 percent slopes",Dutchess,,4,Channery or gravelly loam,18.2
+282349,47B,"Dutchess silt loam, 3 to 8 percent slopes, very stony",Dutchess,,4,Channery or gravelly loam,18.2
+282350,47C,"Dutchess silt loam, 8 to 15 percent slopes, very stony",Dutchess,,4,Channery or gravelly loam,18.2
+282351,47D,"Dutchess silt loam, 15 to 25 percent slopes, very stony",Dutchess,,4,Channery or gravelly loam,18.2
+282352,47E,"Dutchess silt loam, 25 to 60 percent slopes, very stony",Dutchess,,4,Channery or gravelly loam,18.2
+282362,4B,"Peru fine sandy loam, 0 to 8 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+282363,4C,"Peru fine sandy loam, 8 to 15 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+282364,4D,"Peru fine sandy loam, 15 to 25 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+282365,505D,"Berkshire-Colton association, hilly, stony",Berkshire,,4,Channery or gravelly loam,18.2
+282366,50A,"Massena silt loam, 0 to 8 percent slopes",Massena,,4,Channery or gravelly loam,18.2
+282372,52B,"Macomber-Dutchess complex, 3 to 8 percent slopes",Macomber,91.0,3,Very channery or gravelly loam,20.6
+282373,53,Elvers silt loam,Elvers,,8,"Muck, peat or wet silt",2.2
+282374,54A,"Ninigret fine sandy loam, 0 to 3 percent slopes",Ninigret,,7,Sandy soil,1.7
+282377,56B,"Colton-Duxbury complex, 2 to 8 percent slopes, very stony",Colton,,3,Very channery or gravelly loam,20.6
+282378,56C,"Colton-Duxbury complex, 8 to 15 percent slopes, very stony",Colton,,3,Very channery or gravelly loam,20.6
+282379,56D,"Colton-Duxbury complex, 15 to 25 percent slopes, very stony",Colton,,3,Very channery or gravelly loam,20.6
+282380,56E,"Colton-Duxbury complex, 25 to 50 percent slopes, very stony",Colton,,3,Very channery or gravelly loam,20.6
+282381,57B,"Duxbury-Colton complex, 2 to 8 percent slopes",Duxbury,,4,Channery or gravelly loam,18.2
+282386,58C,"Colton-Duxbury complex, 8 to 15 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+282387,58D,"Colton-Duxbury complex, 15 to 25 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+282388,59A,"Deerfield loamy fine sand, 0 to 3 percent slopes",Deerfield,,7,Sandy soil,1.7
+282395,61A,"Eldridge fine sandy loam, 0 to 3 percent slopes",Eldridge,,7,Sandy soil,1.7
+282396,61B,"Eldridge fine sandy loam, 3 to 8 percent slopes",Eldridge,,7,Sandy soil,1.7
+282397,62,Enosburg loamy fine sand,Enosburg,,7,Sandy soil,1.7
+282401,64B,"Stockbridge gravelly silt loam, 3 to 8 percent slopes",Stockbridge,,4,Channery or gravelly loam,18.2
+282403,64C,"Stockbridge gravelly silt loam, 8 to 15 percent slopes",Stockbridge,,4,Channery or gravelly loam,18.2
+282405,64D,"Stockbridge gravelly silt loam, 15 to 25 percent slopes",Stockbridge,,4,Channery or gravelly loam,18.2
+282406,65B,"Stockbridge gravelly silt loam, 3 to 8 percent slopes, very stony",Stockbridge,,4,Channery or gravelly loam,18.2
+282407,65C,"Stockbridge gravelly silt loam, 8 to 15 percent slopes, very stony",Stockbridge,,4,Channery or gravelly loam,18.2
+282408,65D,"Stockbridge gravelly silt loam, 15 to 25 percent slopes, very stony",Stockbridge,,4,Channery or gravelly loam,18.2
+282409,65E,"Stockbridge gravelly silt loam, 25 to 45 percent slopes, very stony",Stockbridge,,4,Channery or gravelly loam,18.2
+282411,66B,"Georgia and Amenia soils, 3 to 8 percent slopes",Georgia,,4,Channery or gravelly loam,18.2
+282412,66C,"Georgia and Amenia soils, 8 to 15 percent slopes",Georgia,,4,Channery or gravelly loam,18.2
+282415,67B,"Georgia and Amenia soils, 3 to 8 percent slopes, very stony",Georgia,,4,Channery or gravelly loam,18.2
+282416,67C,"Georgia and Amenia soils, 8 to 15 percent slopes, very stony",Georgia,,4,Channery or gravelly loam,18.2
+282417,67D,"Georgia and Amenia soils, 15 to 25 percent slopes, very stony",Georgia,,4,Channery or gravelly loam,18.2
+282418,68A,"Massena silt loam, 0 to 8 percent slopes, very stony",Massena,,4,Channery or gravelly loam,18.2
+282422,6A,"Cabot silt loam, 0 to 8 percent slopes, very stony",Cabot,,6,"Silt loam or loam, few stones",2.9
+282427,702F,"Killington-Ricker-Rock outcrop association, very steep, very stony",Killington,41.0,1,Bedrock within 50 cm (20 in),191.5
+282431,703D,"Mundal-Cabot association, hilly, very stony",Mundal,,4,Channery or gravelly loam,18.2
+282434,705D,"Rawsonville-Houghtonville association, hilly, rocky",Rawsonville,76.0,4,Channery or gravelly loam,18.2
+282441,71A,"Castile gravelly fine sandy loam, 0 to 3 percent slopes",Castile,,3,Very channery or gravelly loam,20.6
+282444,72A,"Fredon gravelly loam, 0 to 3 percent slopes",Fredon,,3,Very channery or gravelly loam,20.6
+282445,73,"Scarboro muck, 0 to 3 percent slopes",Scarboro,,4,Channery or gravelly loam,18.2
+282460,7C,"Brayton loam, 8 to 15 percent slopes, very stony",Brayton,,4,Channery or gravelly loam,18.2
+282478,86,Linwood muck,Linwood,,8,"Muck, peat or wet silt",2.2
+282482,88,Birdsall muck,Birdsall,,6,"Silt loam or loam, few stones",2.9
+282485,9,Pits-Dumps complex,Dumps,0.0,1,Bedrock within 50 cm (20 in),191.5
+282486,90B,"Hartland silt loam, 3 to 8 percent slopes",Hartland,,6,"Silt loam or loam, few stones",2.9
+282487,90C,"Hartland silt loam, 8 to 15 percent slopes",Hartland,,6,"Silt loam or loam, few stones",2.9
+282488,90D,"Hartland silt loam, 15 to 25 percent slopes",Hartland,,6,"Silt loam or loam, few stones",2.9
+282499,95,Udorthents loamy,Udorthents,,4,Channery or gravelly loam,18.2
+282500,96,"Udipsamments, nearly level",Udipsamments,,4,Channery or gravelly loam,18.2
+282502,97B,"Warwick-Quonset complex, 3 to 8 percent slopes",Warwick,,3,Very channery or gravelly loam,20.6
+282503,97C,"Warwick-Quonset complex, 8 to 15 percent slopes",Warwick,,3,Very channery or gravelly loam,20.6
+282504,97D,"Warwick-Quonset complex, 15 to 25 percent slopes",Warwick,,3,Very channery or gravelly loam,20.6
+282508,98E,"Quonset-Warwick complex, 25 to 45 percent slopes",Quonset,,3,Very channery or gravelly loam,20.6
+282509,99B,"Copake gravelly fine sandy loam, 2 to 8 percent slopes",Copake,,3,Very channery or gravelly loam,20.6
+282512,W,Water,Water,,9,"Unknown (open water, no survey)",2.9
+283113,10C,"Marlow fine sandy loam, 8 to 15 percent slopes",Marlow,,7,Sandy soil,1.7
+283114,10D,"Marlow fine sandy loam, 15 to 25 percent slopes",Marlow,,7,Sandy soil,1.7
+283116,11C,"Marlow fine sandy loam, 8 to 15 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+283117,11D,"Marlow fine sandy loam, 15 to 35 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+283118,11E,"Marlow fine sandy loam, 35 to 60 percent slopes, very stony",Marlow,,4,Channery or gravelly loam,18.2
+283120,12C,"Tunbridge-Lyman complex, 8 to 15 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+283121,12D,"Tunbridge-Lyman complex, 15 to 35 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+283122,12E,"Tunbridge-Lyman complex, 35 to 60 percent slopes, very rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+283125,14B,"Hinckley sandy loam, 0 to 8 percent slopes",Hinckley,,3,Very channery or gravelly loam,20.6
+283126,14C,"Hinckley sandy loam, 8 to 15 percent slopes",Hinckley,,3,Very channery or gravelly loam,20.6
+283127,14D,"Hinckley sandy loam, 15 to 25 percent slopes",Hinckley,,3,Very channery or gravelly loam,20.6
+283128,14E,"Hinckley sandy loam, 25 to 50 percent slopes",Hinckley,,3,Very channery or gravelly loam,20.6
+283129,15B,"Dummerston fine sandy loam, 3 to 8 percent slopes",Dummerston,,4,Channery or gravelly loam,18.2
+283130,15C,"Dummerston fine sandy loam, 8 to 15 percent slopes",Dummerston,,4,Channery or gravelly loam,18.2
+283131,15D,"Dummerston fine sandy loam, 15 to 25 percent slopes",Dummerston,,4,Channery or gravelly loam,18.2
+283134,16C,"Dummerston fine sandy loam, 8 to 15 percent slopes, very stony",Dummerston,,4,Channery or gravelly loam,18.2
+283135,16D,"Dummerston fine sandy loam, 15 to 35 percent slopes, very stony",Dummerston,,4,Channery or gravelly loam,18.2
+283136,16E,"Dummerston fine sandy loam, 35 to 60 percent slopes, very stony",Dummerston,,4,Channery or gravelly loam,18.2
+283137,17B,"Peru, Skerry, and Colonel soils, 3 to 8 percent slopes",Peru,,7,Sandy soil,1.7
+283138,17C,"Peru, Skerry, and Colonel soils, 8 to 15 percent slopes",Peru,,7,Sandy soil,1.7
+283139,17D,"Peru, Skerry, and Colonel soils, 15 to 25 percent slopes",Peru,,7,Sandy soil,1.7
+283140,18B,"Peru, Skerry, and Colonel soils, 0 to 8 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+283141,18C,"Peru, Skerry, and Colonel soils, 8 to 15 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+283142,18D,"Becket fine sandy loam association, 15 to 35 percent slopes, very stony",Becket,,4,Channery or gravelly loam,18.2
+283143,19B,"Vershire-Dummerston complex, 3 to 8 percent slopes, rocky",Vershire,66.0,4,Channery or gravelly loam,18.2
+283144,19C,"Vershire-Dummerston complex, 8 to 15 percent slopes, rocky",Vershire,66.0,4,Channery or gravelly loam,18.2
+283145,19D,"Vershire-Dummerston complex, 15 to 25 percent slopes, rocky",Vershire,66.0,4,Channery or gravelly loam,18.2
+283146,19E,"Vershire-Dummerston complex, 25 to 60 percent slopes, rocky",Vershire,66.0,4,Channery or gravelly loam,18.2
+283147,1B,"Hitchcock silt loam, 3 to 8 percent slopes",Hitchcock,,6,"Silt loam or loam, few stones",2.9
+283148,1C,"Hitchcock silt loam, 8 to 15 percent slopes",Hitchcock,,6,"Silt loam or loam, few stones",2.9
+283149,1D,"Hitchcock silt loam, 15 to 25 percent slopes",Hitchcock,,6,"Silt loam or loam, few stones",2.9
+283150,1E,"Hitchcock silt loam, 25 to 50 percent slopes, eroded",Hitchcock,,6,"Silt loam or loam, few stones",2.9
+283152,20C,"Glover-Vershire complex, 3 to 15 percent slopes, very rocky",Glover,35.0,1,Bedrock within 50 cm (20 in),191.5
+283153,20D,"Glover-Vershire complex, 15 to 35 percent slopes, very rocky",Glover,35.0,1,Bedrock within 50 cm (20 in),191.5
+283154,20E,"Glover-Vershire complex, 35 to 60 percent slopes, very rocky",Glover,35.0,1,Bedrock within 50 cm (20 in),191.5
+283155,21B,"Shelburne fine sandy loam, 3 to 8 percent slopes",Shelburne,,7,Sandy soil,1.7
+283156,21C,"Shelburne fine sandy loam, 8 to 15 percent slopes",Shelburne,,7,Sandy soil,1.7
+283157,21D,"Shelburne fine sandy loam, 15 to 25 percent slopes",Shelburne,,7,Sandy soil,1.7
+283159,22B,"Shelburne fine sandy loam, 3 to 8 percent slopes, very stony",Shelburne,,7,Sandy soil,1.7
+283160,22C,"Shelburne fine sandy loam, 8 to 15 percent slopes, very stony",Shelburne,,7,Sandy soil,1.7
+283161,22D,"Shelburne fine sandy loam, 15 to 35 percent slopes, very stony",Shelburne,,7,Sandy soil,1.7
+283163,23,"Ondawa fine sandy loam, 0 to 3 percent slopes, occasionally flooded",Ondawa,,7,Sandy soil,1.7
+283165,24,"Podunk fine sandy loam, 0 to 3 percent slopes, occasionally flooded",Podunk,,7,Sandy soil,1.7
+283167,25B,"Buckland loam, 3 to 8 percent slopes",Buckland,,6,"Silt loam or loam, few stones",2.9
+283168,25C,"Buckland loam, 8 to 15 percent slopes",Buckland,,6,"Silt loam or loam, few stones",2.9
+283169,25D,"Buckland loam, 15 to 25 percent slopes",Buckland,,6,"Silt loam or loam, few stones",2.9
+283170,26B,"Buckland loam, 0 to 8 percent slopes, very stony",Buckland,,7,Sandy soil,1.7
+283171,26C,"Buckland loam, 8 to 15 percent slopes, very stony",Buckland,,7,Sandy soil,1.7
+283172,26D,"Buckland loam, 15 to 35 percent slopes, very stony",Buckland,,7,Sandy soil,1.7
+283174,28,Udorthents and Udipsamments,Udorthents,,3,Very channery or gravelly loam,20.6
+283175,29A,"Grange very fine sandy loam, 0 to 3 percent slopes",Grange,,7,Sandy soil,1.7
+283177,2A,"Belgrade silt loam, 0 to 3 percent slopes",Belgrade,,6,"Silt loam or loam, few stones",2.9
+283178,2B,"Belgrade silt loam, 3 to 8 percent slopes",Belgrade,,6,"Silt loam or loam, few stones",2.9
+283179,3,"Pits, quarry-Dumps, mine complex",Pits,0.0,1,Bedrock within 50 cm (20 in),191.5
+283181,30B,"Cabot silt loam, 0 to 8 percent slopes",Cabot,,7,Sandy soil,1.7
+283182,30C,"Cabot silt loam, 8 to 15 percent slopes",Cabot,,7,Sandy soil,1.7
+283184,31B,"Cabot silt loam, 0 to 8 percent slopes, very stony",Cabot,,6,"Silt loam or loam, few stones",2.9
+283185,31C,"Cabot silt loam, 8 to 15 percent slopes, very stony",Cabot,,6,"Silt loam or loam, few stones",2.9
+283186,32B,"Urban land-Windsor-Agawam complex, 0 to 8 percent slopes",Urban land,,9,"Unknown (open water, no survey)",2.9
+283187,33,"Rumney fine sandy loam, 0 to 3 percent slopes, frequently flooded",Rumney,,7,Sandy soil,1.7
+283194,36C,"Teago-Pomfret complex, 8 to 15 percent slopes, rocky",Teago,81.0,7,Sandy soil,1.7
+283195,36D,"Teago-Pomfret complex, 15 to 25 percent slopes, rocky",Teago,81.0,7,Sandy soil,1.7
+283196,36E,"Teago-Pomfret complex, 25 to 50 percent slopes, rocky",Teago,81.0,7,Sandy soil,1.7
+283198,38,"Hadley very fine sandy loam, 0 to 3 percent slopes, occasionally flooded",Hadley,,7,Sandy soil,1.7
+283200,39,"Winooski silt loam, 0 to 3 percent slopes, occasionally flooded",Winooski,,6,"Silt loam or loam, few stones",2.9
+283202,40,"Limerick silt loam, 0 to 2 percent slopes, frequently flooded",Limerick,,6,"Silt loam or loam, few stones",2.9
+283204,41,"Saco silt loam, 0 to 2 percent slopes, frequently flooded",Saco,,6,"Silt loam or loam, few stones",2.9
+283206,42D,"Lyman-Rock outcrop complex, 15 to 35 percent slopes",Lyman,0.0,1,Bedrock within 50 cm (20 in),191.5
+283207,42F,"Lyman-Rock outcrop complex, 35 to 60 percent slopes",Lyman,0.0,1,Bedrock within 50 cm (20 in),191.5
+283209,43D,"Hogback-Rock outcrop-Rawsonville complex, 15 to 35 percent slopes, very bouldery",Hogback,0.0,1,Bedrock within 50 cm (20 in),191.5
+283210,43F,"Hogback-Rock outcrop-Rawsonville complex, 35 to 70 percent slopes, very bouldery",Hogback,0.0,1,Bedrock within 50 cm (20 in),191.5
+283211,45B,"Eldridge fine sandy loam, 3 to 8 percent slopes",Eldridge,,7,Sandy soil,1.7
+283212,45C,"Eldridge fine sandy loam, 8 to 15 percent slopes",Eldridge,,7,Sandy soil,1.7
+283213,45D,"Eldridge fine sandy loam, 15 to 25 percent slopes",Eldridge,,7,Sandy soil,1.7
+283214,45E,"Eldridge fine sandy loam, 25 to 50 percent slopes",Eldridge,,7,Sandy soil,1.7
+283215,47,"Wonsqueak and Pondicherry mucks, 0 to 2 percent slopes",Wonsqueak,,8,"Muck, peat or wet silt",2.2
+283217,48,"Pits, Sand, and Pits, gravel",Pits,,3,Very channery or gravelly loam,20.6
+283218,49B,"Vershire-Buckland complex, 3 to 8 percent slopes",Vershire,66.0,4,Channery or gravelly loam,18.2
+283219,49C,"Vershire-Buckland complex, 8 to 15 percent slopes",Vershire,66.0,4,Channery or gravelly loam,18.2
+283220,49D,"Vershire-Buckland complex, 15 to 25 percent slopes",Vershire,66.0,4,Channery or gravelly loam,18.2
+283221,4A,"Raynham silt loam, 0 to 3 percent slopes",Raynham,,6,"Silt loam or loam, few stones",2.9
+283235,54B,"Tunbridge-Lyman complex, 3 to 8 percent slopes, rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+283236,54C,"Tunbridge-Lyman complex, 8 to 15 percent slopes, rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+283237,54D,"Tunbridge-Lyman complex, 15 to 25 percent slopes, rocky",Tunbridge,46.0,1,Bedrock within 50 cm (20 in),191.5
+283238,56,"Bucksport muck, 0 to 2 percent slopes",Bucksport,,8,"Muck, peat or wet silt",2.2
+283240,58C,"Berkshire-Tunbridge complex, 8 to 15 percent slopes, very stony",Berkshire,71.0,7,Sandy soil,1.7
+283241,58D,"Berkshire-Tunbridge complex, 15 to 35 percent slopes, very stony",Berkshire,71.0,7,Sandy soil,1.7
+283242,58E,"Berkshire-Tunbridge complex, 35 to 50 percent slopes, very stony",Berkshire,71.0,7,Sandy soil,1.7
+283243,59C,"Rawsonville-Houghtonville complex, 8 to 15 percent slopes, rocky",Rawsonville,61.0,7,Sandy soil,1.7
+283244,59D,"Rawsonville-Houghtonville complex, 15 to 35 percent slopes, rocky",Rawsonville,61.0,7,Sandy soil,1.7
+283245,59E,"Rawsonville-Houghtonville complex, 35 to 60 percent slopes, rocky",Rawsonville,61.0,7,Sandy soil,1.7
+283247,5B,"Windsor loamy sand, 0 to 8 percent slopes",Windsor,,7,Sandy soil,1.7
+283248,5C,"Windsor loamy sand, 8 to 15 percent slopes",Windsor,,7,Sandy soil,1.7
+283249,5D,"Windsor loamy sand, 15 to 25 percent slopes",Windsor,,7,Sandy soil,1.7
+283250,5E,"Windsor loamy sand, 25 to 60 percent slopes",Windsor,,7,Sandy soil,1.7
+283251,60D,"Glebe-Stratton complex, 15 to 35 percent slopes, very stony",Glebe,48.0,1,Bedrock within 50 cm (20 in),191.5
+283252,60F,"Glebe-Stratton complex, 35 to 70 percent slopes, very stony",Glebe,48.0,1,Bedrock within 50 cm (20 in),191.5
+283253,61D,"Ricker-Londonderry-Stratton complex, 15 to 35 percent slopes, very rocky",Ricker,25.0,1,Bedrock within 50 cm (20 in),191.5
+283254,61F,"Ricker-Londonderry-Stratton complex, 35 to 70 percent slopes, very rocky",Ricker,25.0,1,Bedrock within 50 cm (20 in),191.5
+283255,62C,"Hogback-Rawsonville complex, 8 to 15 percent slopes, very rocky",Hogback,46.0,1,Bedrock within 50 cm (20 in),191.5
+283256,62D,"Hogback-Rawsonville complex, 15 to 35 percent slopes, very rocky",Hogback,46.0,1,Bedrock within 50 cm (20 in),191.5
+283257,62E,"Hogback-Rawsonville complex, 35 to 60 percent slopes, very rocky",Hogback,46.0,1,Bedrock within 50 cm (20 in),191.5
+283259,63C,"Monadnock and Berkshire soils, 8 to 15 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+283260,63D,"Monadnock and Berkshire soils, 15 to 35 percent slopes, very stony",Berkshire,,7,Sandy soil,1.7
+283261,63E,"Monadnock and Berkshire soils, 35 to 60 percent slopes, very stony",Monadnock,,4,Channery or gravelly loam,18.2
+283262,64B,"Colton gravelly sandy loam, 3 to 8 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+283263,64C,"Colton gravelly sandy loam, 8 to 15 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+283264,64D,"Colton gravelly sandy loam, 15 to 25 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+283265,64E,"Colton gravelly sandy loam, 25 to 60 percent slopes",Colton,,3,Very channery or gravelly loam,20.6
+283269,68B,"Monadnock and Berkshire soils, 3 to 8 percent slopes",Monadnock,,4,Channery or gravelly loam,18.2
+283270,68C,"Monadnock and Berkshire soils, 8 to 15 percent slopes",Monadnock,,4,Channery or gravelly loam,18.2
+283271,68D,"Monadnock and Berkshire soils, 15 to 25 percent slopes",Monadnock,,4,Channery or gravelly loam,18.2
+283278,70B,"Adams loamy sand, 3 to 8 percent slopes",Adams,,7,Sandy soil,1.7
+283279,70C,"Adams loamy sand, 8 to 15 percent slopes",Adams,,7,Sandy soil,1.7
+283280,70D,"Adams loamy sand, 15 to 25 percent slopes",Adams,,7,Sandy soil,1.7
+283281,70E,"Adams loamy sand, 25 to 60 percent slopes",Adams,,7,Sandy soil,1.7
+283282,71B,"Croghan and Sheepscot soils, 0 to 8 percent slopes",Sheepscot,,3,Very channery or gravelly loam,20.6
+283283,71C,"Croghan and Sheepscot soils, 8 to 15 percent slopes",Croghan,,7,Sandy soil,1.7
+283287,74C,"Mundal fine sandy loam, 8 to 15 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+283288,74D,"Mundal fine sandy loam, 15 to 35 percent slopes, very stony",Mundal,,4,Channery or gravelly loam,18.2
+283297,82,"Udifluvents, cobbly, frequently flooded",Udifluvents,,7,Sandy soil,1.7
+283298,8A,"Agawam fine sandy loam, 0 to 3 percent slopes",Agawam,,7,Sandy soil,1.7
+283299,8B,"Agawam fine sandy loam, 3 to 8 percent slopes",Agawam,,7,Sandy soil,1.7
+283302,9B,"Ninigret fine sandy loam, 0 to 8 percent slopes",Ninigret,,7,Sandy soil,1.7
+283304,W,Water,Water,,9,"Unknown (open water, no survey)",2.9
+283306,26E,"Buckland loam, 35 to 60 percent slopes, very stony",Buckland,,7,Sandy soil,1.7
+283308,75B,"Urban land-Colton-Croghan complex, 0 to 8 percent slopes",Urban land,,9,"Unknown (open water, no survey)",2.9
+283312,79D,"Dummerston-Macomber complex, 15 to 25 percent slopes, very stony",Dummerston,84.0,4,Channery or gravelly loam,18.2
+283313,80C,"Macomber-Taconic complex, 8 to 15 percent slopes, very rocky",Macomber,38.0,1,Bedrock within 50 cm (20 in),191.5
+283314,80D,"Macomber-Taconic complex, 15 to 25 percent slopes, very rocky",Macomber,38.0,1,Bedrock within 50 cm (20 in),191.5
+283315,80F,"Macomber-Taconic complex, 25 to 70 percent slopes, very rocky",Macomber,38.0,1,Bedrock within 50 cm (20 in),191.5
+283316,81F,"Taconic-Hubbardton-Rock outcrop complex, 25 to 70 percent slopes",Taconic,0.0,1,Bedrock within 50 cm (20 in),191.5
+283317,81D,"Taconic-Hubbardton-Rock outcrop complex, 8 to 25 percent slopes",Taconic,0.0,1,Bedrock within 50 cm (20 in),191.5
+283319,85C,"Fullam silt loam, 8 to 15 percent slopes",Fullam,,7,Sandy soil,1.7
+283320,85D,"Fullam silt loam, 15 to 25 percent slopes",Fullam,,7,Sandy soil,1.7
+283321,85B,"Fullam silt loam, 3 to 8 percent slopes",Fullam,,7,Sandy soil,1.7
+283324,86D,"Fullam silt loam, 15 to 35 percent slopes, very stony",Fullam,,7,Sandy soil,1.7
+283325,86C,"Fullam silt loam, 8 to 15 percent slopes, very stony",Fullam,,7,Sandy soil,1.7
+283327,89C,"Dummerston-Macomber complex, 8 to 15 percent slopes, rocky",Dummerston,84.0,4,Channery or gravelly loam,18.2
+283331,95B,"Nicholville-Adams complex, 3 to 8 percent slopes",Nicholville,,7,Sandy soil,1.7
+283335,202E,"Rawsonville-Hogback-Houghtonville complex, 8 to 60 percent slopes, very rocky",Rawsonville,46.0,1,Bedrock within 50 cm (20 in),191.5
+283338,203D,"Peru-Colonel-Marlow association, 3 to 35 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+283344,403B,"Cabot-Pondicherry-Wonsqueak association, 0 to 8 percent slopes, very stony",Cabot,,6,"Silt loam or loam, few stones",2.9
+283351,425D,"Peru-Tunbridge-Berkshire complex, 8 to 35 percent slopes, rocky",Peru,64.0,7,Sandy soil,1.7
+283352,505D,"Peru-Berkshire-Colton association, 3 to 35 percent slopes, very stony",Peru,,7,Sandy soil,1.7
+283355,702F,"Hogback-Ricker-Rock outcrop complex, 15 to 70 percent slopes, very stony",Hogback,0.0,1,Bedrock within 50 cm (20 in),191.5
+283358,705D,"Rawsonville-Houghtonville-Mundal complex, 8 to 50 percent slopes, rocky",Rawsonville,61.0,7,Sandy soil,1.7

@@ -1,0 +1,75 @@
+{
+  "targets": "rain-flood regional line (10, 100 yr; 0.8-700 sq mi) and historic runoff volumes; M Br Williams River Tr as a check",
+  "best_storage_factor": 1.136,
+  "best_response_factor": 12.0,
+  "use_storage_factor": 1.15,
+  "use_response_factor": 12.0,
+  "score_before": 0.30134,
+  "score_after": 0.00722,
+  "equally_good_on_grid": [
+    {
+      "storage_factor": 1.25,
+      "response_factor": 12,
+      "score": 0.00874
+    },
+    {
+      "storage_factor": 1.25,
+      "response_factor": 10,
+      "score": 0.00896
+    },
+    {
+      "storage_factor": 1.0,
+      "response_factor": 12,
+      "score": 0.00912
+    }
+  ],
+  "config_matches": false,
+  "before": {
+    "storage_factor": 1.0,
+    "response_factor": 1.0,
+    "volume_ratio": 0.818,
+    "ratio_10yr_0.1-0.82": 5.47,
+    "ratio_10yr_0.82-1": 6.058,
+    "ratio_10yr_1-30": 5.422,
+    "ratio_10yr_30-700": 1.569,
+    "m_br_williams_river_tr_10yr_cfs": 1359,
+    "m_br_williams_river_tr_10yr_ratio": 4.118,
+    "ratio_100yr_0.1-0.82": 4.199,
+    "ratio_100yr_0.82-1": 4.752,
+    "ratio_100yr_1-30": 4.47,
+    "ratio_100yr_30-700": 1.504,
+    "m_br_williams_river_tr_100yr_cfs": 2874,
+    "m_br_williams_river_tr_100yr_ratio": 3.341,
+    "ratio_500yr_0.1-0.82": 3.494,
+    "ratio_500yr_0.82-1": 4.001,
+    "ratio_500yr_1-30": 3.92,
+    "ratio_500yr_30-700": 1.489,
+    "m_br_williams_river_tr_500yr_cfs": 4310,
+    "m_br_williams_river_tr_500yr_ratio": 2.799,
+    "score": 0.30134
+  },
+  "after": {
+    "storage_factor": 1.15,
+    "response_factor": 12.0,
+    "volume_ratio": 0.735,
+    "ratio_10yr_0.1-0.82": 1.014,
+    "ratio_10yr_0.82-1": 1.172,
+    "ratio_10yr_1-30": 1.293,
+    "ratio_10yr_30-700": 0.874,
+    "m_br_williams_river_tr_10yr_cfs": 347,
+    "m_br_williams_river_tr_10yr_ratio": 1.053,
+    "ratio_100yr_0.1-0.82": 0.799,
+    "ratio_100yr_0.82-1": 0.943,
+    "ratio_100yr_1-30": 1.085,
+    "ratio_100yr_30-700": 0.793,
+    "m_br_williams_river_tr_100yr_cfs": 754,
+    "m_br_williams_river_tr_100yr_ratio": 0.877,
+    "ratio_500yr_0.1-0.82": 0.698,
+    "ratio_500yr_0.82-1": 0.842,
+    "ratio_500yr_1-30": 0.991,
+    "ratio_500yr_30-700": 0.765,
+    "m_br_williams_river_tr_500yr_cfs": 1190,
+    "m_br_williams_river_tr_500yr_ratio": 0.773,
+    "score": 0.00722
+  }
+}

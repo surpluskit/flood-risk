@@ -49,6 +49,7 @@ RAW, OUT = RAW, PROCESSED
 CFS = 35.3147
 MILL_BROOK = CHECK_SITE                      # the check gauge (None if the area has none)
 BANDS, FIT_BANDS = history.gauged_bands(OUT)  # FIT_BANDS: the gauged range
+MIN_BAND_REACHES = 5                            # a band needs this many model reaches to be scored
 STORAGE_GRID = [1.0, 1.25, 1.5, 1.75, 2.0, 2.5]
 RESPONSE_GRID = [1, 2, 3, 4, 5, 6, 8, 10, 12]
 
@@ -73,6 +74,8 @@ unit_of[net.cell] = np.arange(net.n)
 R = pd.read_csv(OUT / "reach_routed.csv")
 R = R[~R.area_is_minimum & ~R.below_main_lake & (R.area_sq_mi >= 0.1)]
 ru, ra = unit_of[R.cell.to_numpy()], R.area_sq_mi.to_numpy()
+# Only the gauged size bands the model has streams in can be scored (an area can be smaller than its gauges)
+FIT_BANDS = [(lo, hi) for lo, hi in FIT_BANDS if ((ra >= lo) & (ra < hi)).sum() >= MIN_BAND_REACHES]
 GU = pd.read_csv(RAW / "gauge_units.csv", dtype={"site_no": str}).set_index("site_no")
 FTF = pd.read_csv(OUT / "flood_type_frequency.csv", dtype={"site_no": str}).set_index("site_no")
 HAVE_CHECK = bool(MILL_BROOK) and MILL_BROOK in GU.index and MILL_BROOK in FTF.index

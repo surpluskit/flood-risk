@@ -1,0 +1,1727 @@
+{
+  "now": {
+    "season": "SON 2026",
+    "oni_c": 2.73,
+    "phase_if_it_holds": "Super El Niño",
+    "record_peak_before": 2.71,
+    "record_peak_year": "1877-78"
+  },
+  "index": {
+    "years": [
+      1870,
+      2025
+    ],
+    "hadisst_vs_oni_correlation_1950_on": 0.991
+  },
+  "years_by_phase": {
+    "Super La Niña": [
+      "1889-90",
+      "1916-17",
+      "1955-56",
+      "1973-74",
+      "1975-76",
+      "1988-89",
+      "1998-99",
+      "1999-00",
+      "2007-08",
+      "2010-11"
+    ],
+    "La Niña": [
+      "1870-71",
+      "1872-73",
+      "1873-74",
+      "1874-75",
+      "1875-76",
+      "1886-87",
+      "1890-91",
+      "1892-93",
+      "1893-94",
+      "1894-95",
+      "1903-04",
+      "1908-09",
+      "1909-10",
+      "1910-11",
+      "1924-25",
+      "1933-34",
+      "1938-39",
+      "1942-43",
+      "1949-50",
+      "1950-51",
+      "1964-65",
+      "1970-71",
+      "1971-72",
+      "1974-75",
+      "1983-84",
+      "1984-85",
+      "1995-96",
+      "2000-01",
+      "2005-06",
+      "2008-09",
+      "2011-12",
+      "2017-18",
+      "2020-21",
+      "2021-22",
+      "2022-23"
+    ],
+    "Neutral": [
+      "1871-72",
+      "1878-79",
+      "1879-80",
+      "1881-82",
+      "1882-83",
+      "1883-84",
+      "1891-92",
+      "1895-96",
+      "1897-98",
+      "1898-99",
+      "1901-02",
+      "1906-07",
+      "1907-08",
+      "1912-13",
+      "1915-16",
+      "1917-18",
+      "1920-21",
+      "1921-22",
+      "1922-23",
+      "1926-27",
+      "1927-28",
+      "1928-29",
+      "1929-30",
+      "1931-32",
+      "1932-33",
+      "1934-35",
+      "1935-36",
+      "1936-37",
+      "1937-38",
+      "1943-44",
+      "1944-45",
+      "1945-46",
+      "1946-47",
+      "1947-48",
+      "1948-49",
+      "1952-53",
+      "1954-55",
+      "1956-57",
+      "1958-59",
+      "1959-60",
+      "1960-61",
+      "1961-62",
+      "1962-63",
+      "1966-67",
+      "1967-68",
+      "1969-70",
+      "1978-79",
+      "1979-80",
+      "1980-81",
+      "1981-82",
+      "1985-86",
+      "1989-90",
+      "1990-91",
+      "1992-93",
+      "1993-94",
+      "1996-97",
+      "2001-02",
+      "2003-04",
+      "2012-13",
+      "2013-14",
+      "2016-17",
+      "2024-25",
+      "2025-26"
+    ],
+    "El Niño": [
+      "1876-77",
+      "1880-81",
+      "1884-85",
+      "1885-86",
+      "1887-88",
+      "1896-97",
+      "1899-00",
+      "1900-01",
+      "1902-03",
+      "1904-05",
+      "1905-06",
+      "1911-12",
+      "1913-14",
+      "1914-15",
+      "1918-19",
+      "1919-20",
+      "1923-24",
+      "1925-26",
+      "1930-31",
+      "1939-40",
+      "1940-41",
+      "1941-42",
+      "1951-52",
+      "1953-54",
+      "1957-58",
+      "1963-64",
+      "1965-66",
+      "1968-69",
+      "1972-73",
+      "1976-77",
+      "1977-78",
+      "1986-87",
+      "1987-88",
+      "1991-92",
+      "1994-95",
+      "2002-03",
+      "2004-05",
+      "2006-07",
+      "2009-10",
+      "2014-15",
+      "2018-19",
+      "2019-20",
+      "2023-24"
+    ],
+    "Super El Niño": [
+      "1877-78",
+      "1888-89",
+      "1982-83",
+      "1997-98",
+      "2015-16"
+    ]
+  },
+  "rain_gauges": 27,
+  "rain_gauge_years": 1703,
+  "rain_years": [
+    1885,
+    2025
+  ],
+  "multipliers": {
+    "rain_1day": [
+      {
+        "phase": "Super La Niña",
+        "years": 10,
+        "gauge_years": 144,
+        "multiplier": 1.212,
+        "low": 1.079,
+        "high": 1.353,
+        "p_value": 0.015,
+        "share_top10pct": 0.236
+      },
+      {
+        "phase": "La Niña",
+        "years": 29,
+        "gauge_years": 345,
+        "multiplier": 1.017,
+        "low": 0.936,
+        "high": 1.106,
+        "p_value": 0.718,
+        "share_top10pct": 0.128
+      },
+      {
+        "phase": "Neutral",
+        "years": 57,
+        "gauge_years": 710,
+        "multiplier": 0.984,
+        "low": 0.953,
+        "high": 1.017,
+        "p_value": 0.549,
+        "share_top10pct": 0.089
+      },
+      {
+        "phase": "El Niño",
+        "years": 40,
+        "gauge_years": 462,
+        "multiplier": 0.956,
+        "low": 0.923,
+        "high": 0.992,
+        "p_value": 0.217,
+        "share_top10pct": 0.063
+      },
+      {
+        "phase": "Super El Niño",
+        "years": 4,
+        "gauge_years": 42,
+        "multiplier": 0.885,
+        "low": 0.873,
+        "high": 0.914,
+        "p_value": 0.328,
+        "share_top10pct": 0.024
+      }
+    ],
+    "rain_2day": [
+      {
+        "phase": "Super La Niña",
+        "years": 10,
+        "gauge_years": 144,
+        "multiplier": 1.244,
+        "low": 1.107,
+        "high": 1.379,
+        "p_value": 0.009,
+        "share_top10pct": 0.285
+      },
+      {
+        "phase": "La Niña",
+        "years": 29,
+        "gauge_years": 345,
+        "multiplier": 1.039,
+        "low": 0.955,
+        "high": 1.129,
+        "p_value": 0.409,
+        "share_top10pct": 0.148
+      },
+      {
+        "phase": "Neutral",
+        "years": 57,
+        "gauge_years": 710,
+        "multiplier": 0.995,
+        "low": 0.957,
+        "high": 1.033,
+        "p_value": 0.842,
+        "share_top10pct": 0.089
+      },
+      {
+        "phase": "El Niño",
+        "years": 40,
+        "gauge_years": 462,
+        "multiplier": 0.911,
+        "low": 0.881,
+        "high": 0.943,
+        "p_value": 0.012,
+        "share_top10pct": 0.03
+      },
+      {
+        "phase": "Super El Niño",
+        "years": 4,
+        "gauge_years": 42,
+        "multiplier": 0.914,
+        "low": 0.826,
+        "high": 1.065,
+        "p_value": 0.524,
+        "share_top10pct": 0.048
+      }
+    ],
+    "rain_1day_jun_nov": [
+      {
+        "phase": "Super La Niña",
+        "years": 9,
+        "gauge_years": 141,
+        "multiplier": 1.263,
+        "low": 1.108,
+        "high": 1.416,
+        "p_value": 0.013,
+        "share_top10pct": 0.262
+      },
+      {
+        "phase": "La Niña",
+        "years": 28,
+        "gauge_years": 334,
+        "multiplier": 1.011,
+        "low": 0.931,
+        "high": 1.101,
+        "p_value": 0.81,
+        "share_top10pct": 0.102
+      },
+      {
+        "phase": "Neutral",
+        "years": 57,
+        "gauge_years": 689,
+        "multiplier": 0.972,
+        "low": 0.935,
+        "high": 1.011,
+        "p_value": 0.349,
+        "share_top10pct": 0.089
+      },
+      {
+        "phase": "El Niño",
+        "years": 40,
+        "gauge_years": 447,
+        "multiplier": 0.965,
+        "low": 0.929,
+        "high": 1.005,
+        "p_value": 0.356,
+        "share_top10pct": 0.074
+      },
+      {
+        "phase": "Super El Niño",
+        "years": 4,
+        "gauge_years": 41,
+        "multiplier": 0.855,
+        "low": 0.813,
+        "high": 0.901,
+        "p_value": 0.244,
+        "share_top10pct": 0.024
+      }
+    ],
+    "rain_1day_dec_may": [
+      {
+        "phase": "Super La Niña",
+        "years": 10,
+        "gauge_years": 141,
+        "multiplier": 1.027,
+        "low": 0.943,
+        "high": 1.108,
+        "p_value": 0.714,
+        "share_top10pct": 0.106
+      },
+      {
+        "phase": "La Niña",
+        "years": 29,
+        "gauge_years": 331,
+        "multiplier": 1.016,
+        "low": 0.941,
+        "high": 1.101,
+        "p_value": 0.692,
+        "share_top10pct": 0.124
+      },
+      {
+        "phase": "Neutral",
+        "years": 57,
+        "gauge_years": 692,
+        "multiplier": 0.988,
+        "low": 0.948,
+        "high": 1.029,
+        "p_value": 0.65,
+        "share_top10pct": 0.092
+      },
+      {
+        "phase": "El Niño",
+        "years": 40,
+        "gauge_years": 443,
+        "multiplier": 0.996,
+        "low": 0.956,
+        "high": 1.037,
+        "p_value": 0.898,
+        "share_top10pct": 0.093
+      },
+      {
+        "phase": "Super El Niño",
+        "years": 4,
+        "gauge_years": 41,
+        "multiplier": 1.011,
+        "low": 0.954,
+        "high": 1.083,
+        "p_value": 0.936,
+        "share_top10pct": 0.098
+      }
+    ],
+    "flow_daily_peak_all_gauges": [
+      {
+        "phase": "Super La Niña",
+        "years": 9,
+        "gauge_years": 18,
+        "multiplier": 1.1,
+        "low": 0.982,
+        "high": 1.204,
+        "p_value": 0.44,
+        "share_top10pct": 0.222
+      },
+      {
+        "phase": "La Niña",
+        "years": 21,
+        "gauge_years": 45,
+        "multiplier": 1.045,
+        "low": 0.909,
+        "high": 1.197,
+        "p_value": 0.569,
+        "share_top10pct": 0.156
+      },
+      {
+        "phase": "Neutral",
+        "years": 47,
+        "gauge_years": 105,
+        "multiplier": 1.002,
+        "low": 0.928,
+        "high": 1.078,
+        "p_value": 0.961,
+        "share_top10pct": 0.105
+      },
+      {
+        "phase": "El Niño",
+        "years": 29,
+        "gauge_years": 62,
+        "multiplier": 0.937,
+        "low": 0.868,
+        "high": 1.007,
+        "p_value": 0.336,
+        "share_top10pct": 0.032
+      },
+      {
+        "phase": "Super El Niño",
+        "years": 3,
+        "gauge_years": 5,
+        "multiplier": 0.978,
+        "low": 0.892,
+        "high": 1.106,
+        "p_value": 0.921,
+        "share_top10pct": 0.0
+      }
+    ],
+    "flow_daily_peak_west_hartford": [
+      {
+        "phase": "Super La Niña",
+        "years": 9,
+        "gauge_years": 9,
+        "multiplier": 1.144,
+        "low": 1.003,
+        "high": 1.28,
+        "p_value": 0.231,
+        "share_top10pct": 0.222
+      },
+      {
+        "phase": "La Niña",
+        "years": 21,
+        "gauge_years": 21,
+        "multiplier": 0.994,
+        "low": 0.857,
+        "high": 1.138,
+        "p_value": 0.942,
+        "share_top10pct": 0.143
+      },
+      {
+        "phase": "Neutral",
+        "years": 47,
+        "gauge_years": 47,
+        "multiplier": 0.997,
+        "low": 0.932,
+        "high": 1.063,
+        "p_value": 0.935,
+        "share_top10pct": 0.085
+      },
+      {
+        "phase": "El Niño",
+        "years": 29,
+        "gauge_years": 29,
+        "multiplier": 0.964,
+        "low": 0.888,
+        "high": 1.039,
+        "p_value": 0.564,
+        "share_top10pct": 0.069
+      },
+      {
+        "phase": "Super El Niño",
+        "years": 3,
+        "gauge_years": 3,
+        "multiplier": 1.007,
+        "low": 0.882,
+        "high": 1.132,
+        "p_value": 0.975,
+        "share_top10pct": 0.0
+      }
+    ]
+  },
+  "season_storm_vs_yearly_average": {
+    "Super La Niña": {
+      "jun_nov": {
+        "mean": 1.184,
+        "low": 1.045,
+        "high": 1.328,
+        "years": 9
+      },
+      "dec_may": {
+        "mean": 0.731,
+        "low": 0.67,
+        "high": 0.792,
+        "years": 10
+      }
+    },
+    "La Niña": {
+      "jun_nov": {
+        "mean": 0.954,
+        "low": 0.878,
+        "high": 1.037,
+        "years": 28
+      },
+      "dec_may": {
+        "mean": 0.719,
+        "low": 0.663,
+        "high": 0.779,
+        "years": 29
+      }
+    },
+    "Neutral": {
+      "jun_nov": {
+        "mean": 0.915,
+        "low": 0.879,
+        "high": 0.953,
+        "years": 57
+      },
+      "dec_may": {
+        "mean": 0.701,
+        "low": 0.673,
+        "high": 0.729,
+        "years": 57
+      }
+    },
+    "El Niño": {
+      "jun_nov": {
+        "mean": 0.909,
+        "low": 0.874,
+        "high": 0.946,
+        "years": 40
+      },
+      "dec_may": {
+        "mean": 0.709,
+        "low": 0.68,
+        "high": 0.737,
+        "years": 40
+      }
+    },
+    "Super El Niño": {
+      "jun_nov": {
+        "mean": 0.803,
+        "low": 0.76,
+        "high": 0.85,
+        "years": 4
+      },
+      "dec_may": {
+        "mean": 0.717,
+        "low": 0.681,
+        "high": 0.759,
+        "years": 4
+      }
+    },
+    "All years": {
+      "jun_nov": {
+        "mean": 0.941,
+        "low": 0.913,
+        "high": 0.97,
+        "years": 138
+      },
+      "dec_may": {
+        "mean": 0.71,
+        "low": 0.691,
+        "high": 0.729,
+        "years": 140
+      }
+    }
+  },
+  "share_of_yearly_maxima_jun_nov": {
+    "El Niño": 0.721,
+    "La Niña": 0.748,
+    "Neutral": 0.715,
+    "Super El Niño": 0.5,
+    "Super La Niña": 0.861
+  },
+  "leave_one_year_out_rain_1day": {
+    "Super La Niña": {
+      "1889": 1.213,
+      "1916": 1.229,
+      "1955": 1.229,
+      "1973": 1.176,
+      "1975": 1.249,
+      "1988": 1.249,
+      "1998": 1.218,
+      "1999": 1.133,
+      "2007": 1.244,
+      "2010": 1.202
+    },
+    "Super El Niño": {
+      "1888": 0.879,
+      "1982": 0.901,
+      "1997": 0.888,
+      "2015": 0.877
+    }
+  },
+  "biggest_floods_west_hartford": [
+    {
+      "date": "1927-11-04",
+      "peak_cfs": 120000.0,
+      "label": "1927-28",
+      "phase": "Neutral",
+      "peak_index": -0.16
+    },
+    {
+      "date": "2011-08-29",
+      "peak_cfs": 90100.0,
+      "label": "2011-12",
+      "phase": "La Niña",
+      "peak_index": -1.02
+    },
+    {
+      "date": "1938-09-22",
+      "peak_cfs": 47600.0,
+      "label": "1938-39",
+      "phase": "La Niña",
+      "peak_index": -0.85
+    },
+    {
+      "date": "1936-03-18",
+      "peak_cfs": 45400.0,
+      "label": "1935-36",
+      "phase": "Neutral",
+      "peak_index": 0.42
+    },
+    {
+      "date": "1973-06-30",
+      "peak_cfs": 42300.0,
+      "label": "1973-74",
+      "phase": "Super La Niña",
+      "peak_index": -2.04
+    },
+    {
+      "date": "2023-07-10",
+      "peak_cfs": 40000.0,
+      "label": "2023-24",
+      "phase": "El Niño",
+      "peak_index": 1.99
+    },
+    {
+      "date": "2002-04-14",
+      "peak_cfs": 36300.0,
+      "label": "2001-02",
+      "phase": "Neutral",
+      "peak_index": -0.33
+    },
+    {
+      "date": "1922-04-12",
+      "peak_cfs": 35500.0,
+      "label": "1921-22",
+      "phase": "Neutral",
+      "peak_index": -0.65
+    },
+    {
+      "date": "1998-06-27",
+      "peak_cfs": 34500.0,
+      "label": "1998-99",
+      "phase": "Super La Niña",
+      "peak_index": -1.51
+    },
+    {
+      "date": "1976-04-01",
+      "peak_cfs": 34300.0,
+      "label": "1975-76",
+      "phase": "Super La Niña",
+      "peak_index": -1.58
+    },
+    {
+      "date": "1987-04-01",
+      "peak_cfs": 32600.0,
+      "label": "1986-87",
+      "phase": "El Niño",
+      "peak_index": 1.21
+    },
+    {
+      "date": "1925-03-29",
+      "peak_cfs": 31200.0,
+      "label": "1924-25",
+      "phase": "La Niña",
+      "peak_index": -0.92
+    },
+    {
+      "date": "1947-06-03",
+      "peak_cfs": 31100.0,
+      "label": "1947-48",
+      "phase": "Neutral",
+      "peak_index": -0.57
+    },
+    {
+      "date": "1948-12-31",
+      "peak_cfs": 31000.0,
+      "label": "1948-49",
+      "phase": "Neutral",
+      "peak_index": 0.24
+    },
+    {
+      "date": "1919-03-28",
+      "peak_cfs": 30000.0,
+      "label": "1918-19",
+      "phase": "El Niño",
+      "peak_index": 1.36
+    }
+  ],
+  "reaches_up_to_major_or_severe_super_la_nina_100yr": 279,
+  "miles_up_to_major_or_severe_super_la_nina_100yr": 50.6,
+  "design_storm_odds_by_phase": {
+    "Super La Niña": {
+      "10yr": {
+        "best": 4,
+        "range": [
+          3,
+          7
+        ]
+      },
+      "100yr": {
+        "best": 30,
+        "range": [
+          16,
+          61
+        ]
+      },
+      "500yr": {
+        "best": 142,
+        "range": [
+          70,
+          303
+        ]
+      }
+    },
+    "La Niña": {
+      "10yr": {
+        "best": 9,
+        "range": [
+          6,
+          14
+        ]
+      },
+      "100yr": {
+        "best": 90,
+        "range": [
+          52,
+          152
+        ]
+      },
+      "500yr": {
+        "best": 447,
+        "range": [
+          257,
+          785
+        ]
+      }
+    },
+    "Neutral": {
+      "10yr": {
+        "best": 11,
+        "range": [
+          9,
+          13
+        ]
+      },
+      "100yr": {
+        "best": 111,
+        "range": [
+          90,
+          136
+        ]
+      },
+      "500yr": {
+        "best": 558,
+        "range": [
+          447,
+          695
+        ]
+      }
+    },
+    "El Niño": {
+      "10yr": {
+        "best": 13,
+        "range": [
+          10,
+          15
+        ]
+      },
+      "100yr": {
+        "best": 133,
+        "range": [
+          105,
+          166
+        ]
+      },
+      "500yr": {
+        "best": 680,
+        "range": [
+          528,
+          864
+        ]
+      }
+    },
+    "Super El Niño": {
+      "10yr": {
+        "best": 19,
+        "range": [
+          16,
+          20
+        ]
+      },
+      "100yr": {
+        "best": 218,
+        "range": [
+          177,
+          238
+        ]
+      },
+      "500yr": {
+        "best": 1000,
+        "range": [
+          924,
+          1000
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "All years (Stage 5 as published)",
+      "key": "all_years",
+      "rain_multiplier": 1.0,
+      "rain_multiplier_range": [
+        1.0,
+        1.0
+      ],
+      "wet_ground": false,
+      "storms": {
+        "10yr": {
+          "rain_in_24hr": 4.38,
+          "median_peak_change_pct": 0.0,
+          "miles_by_class_best": {
+            "Low": 298.9,
+            "Widening likely": 130.7,
+            "Major: road fills at risk": 42.2,
+            "Severe: banks very likely torn out": 20.9
+          },
+          "miles_major_or_severe_best": 63.1,
+          "miles_by_class_low": {
+            "Low": 298.9,
+            "Widening likely": 130.7,
+            "Major: road fills at risk": 42.2,
+            "Severe: banks very likely torn out": 20.9
+          },
+          "miles_major_or_severe_low": 63.1,
+          "miles_by_class_high": {
+            "Low": 298.9,
+            "Widening likely": 130.7,
+            "Major: road fills at risk": 42.2,
+            "Severe: banks very likely torn out": 20.9
+          },
+          "miles_major_or_severe_high": 63.1,
+          "miles_by_class_steep": {
+            "Low": 189.2,
+            "Widening likely": 112.1,
+            "Major: road fills at risk": 34.6,
+            "Severe: banks very likely torn out": 19.7
+          },
+          "miles_by_class_gentle": {
+            "Low": 109.7,
+            "Widening likely": 18.6,
+            "Major: road fills at risk": 7.6,
+            "Severe: banks very likely torn out": 1.2
+          },
+          "share_banks_overpowered": 0.902
+        },
+        "100yr": {
+          "rain_in_24hr": 6.5,
+          "median_peak_change_pct": 0.0,
+          "miles_by_class_best": {
+            "Low": 179.9,
+            "Widening likely": 143.0,
+            "Major: road fills at risk": 72.6,
+            "Severe: banks very likely torn out": 97.2
+          },
+          "miles_major_or_severe_best": 169.8,
+          "miles_by_class_low": {
+            "Low": 179.9,
+            "Widening likely": 143.0,
+            "Major: road fills at risk": 72.6,
+            "Severe: banks very likely torn out": 97.2
+          },
+          "miles_major_or_severe_low": 169.8,
+          "miles_by_class_high": {
+            "Low": 179.9,
+            "Widening likely": 143.0,
+            "Major: road fills at risk": 72.6,
+            "Severe: banks very likely torn out": 97.2
+          },
+          "miles_major_or_severe_high": 169.8,
+          "miles_by_class_steep": {
+            "Low": 75.4,
+            "Widening likely": 124.2,
+            "Major: road fills at risk": 62.6,
+            "Severe: banks very likely torn out": 93.4
+          },
+          "miles_by_class_gentle": {
+            "Low": 104.5,
+            "Widening likely": 18.8,
+            "Major: road fills at risk": 10.0,
+            "Severe: banks very likely torn out": 3.8
+          },
+          "share_banks_overpowered": 0.937
+        },
+        "500yr": {
+          "rain_in_24hr": 8.33,
+          "median_peak_change_pct": 0.0,
+          "miles_by_class_best": {
+            "Low": 148.2,
+            "Widening likely": 105.5,
+            "Major: road fills at risk": 75.5,
+            "Severe: banks very likely torn out": 163.4
+          },
+          "miles_major_or_severe_best": 238.9,
+          "miles_by_class_low": {
+            "Low": 148.2,
+            "Widening likely": 105.5,
+            "Major: road fills at risk": 75.5,
+            "Severe: banks very likely torn out": 163.4
+          },
+          "miles_major_or_severe_low": 238.9,
+          "miles_by_class_high": {
+            "Low": 148.2,
+            "Widening likely": 105.5,
+            "Major: road fills at risk": 75.5,
+            "Severe: banks very likely torn out": 163.4
+          },
+          "miles_major_or_severe_high": 238.9,
+          "miles_by_class_steep": {
+            "Low": 47.3,
+            "Widening likely": 87.9,
+            "Major: road fills at risk": 65.0,
+            "Severe: banks very likely torn out": 155.5
+          },
+          "miles_by_class_gentle": {
+            "Low": 100.9,
+            "Widening likely": 17.6,
+            "Major: road fills at risk": 10.5,
+            "Severe: banks very likely torn out": 7.9
+          },
+          "share_banks_overpowered": 0.951
+        }
+      }
+    },
+    {
+      "scenario": "Super La Niña",
+      "key": "super_la_nina",
+      "rain_multiplier": 1.212,
+      "rain_multiplier_range": [
+        1.079,
+        1.353
+      ],
+      "wet_ground": false,
+      "storms": {
+        "10yr": {
+          "rain_in_24hr": 5.31,
+          "median_peak_change_pct": 43.5,
+          "miles_by_class_best": {
+            "Low": 240.1,
+            "Widening likely": 142.9,
+            "Major: road fills at risk": 60.5,
+            "Severe: banks very likely torn out": 49.1
+          },
+          "miles_major_or_severe_best": 109.6,
+          "miles_by_class_low": {
+            "Low": 273.5,
+            "Widening likely": 142.7,
+            "Major: road fills at risk": 47.0,
+            "Severe: banks very likely torn out": 29.5
+          },
+          "miles_major_or_severe_low": 76.4,
+          "miles_by_class_high": {
+            "Low": 205.6,
+            "Widening likely": 149.6,
+            "Major: road fills at risk": 66.9,
+            "Severe: banks very likely torn out": 70.6
+          },
+          "miles_major_or_severe_high": 137.5,
+          "miles_by_class_steep": {
+            "Low": 132.2,
+            "Widening likely": 125.2,
+            "Major: road fills at risk": 51.4,
+            "Severe: banks very likely torn out": 46.8
+          },
+          "miles_by_class_gentle": {
+            "Low": 107.9,
+            "Widening likely": 17.7,
+            "Major: road fills at risk": 9.1,
+            "Severe: banks very likely torn out": 2.3
+          },
+          "share_banks_overpowered": 0.924
+        },
+        "100yr": {
+          "rain_in_24hr": 7.88,
+          "median_peak_change_pct": 36.5,
+          "miles_by_class_best": {
+            "Low": 156.2,
+            "Widening likely": 117.4,
+            "Major: road fills at risk": 78.2,
+            "Severe: banks very likely torn out": 140.8
+          },
+          "miles_major_or_severe_best": 219.0,
+          "miles_by_class_low": {
+            "Low": 168.2,
+            "Widening likely": 135.3,
+            "Major: road fills at risk": 73.8,
+            "Severe: banks very likely torn out": 115.3
+          },
+          "miles_major_or_severe_low": 189.1,
+          "miles_by_class_high": {
+            "Low": 145.5,
+            "Widening likely": 101.9,
+            "Major: road fills at risk": 76.5,
+            "Severe: banks very likely torn out": 168.8
+          },
+          "miles_major_or_severe_high": 245.2,
+          "miles_by_class_steep": {
+            "Low": 53.9,
+            "Widening likely": 100.3,
+            "Major: road fills at risk": 67.4,
+            "Severe: banks very likely torn out": 134.0
+          },
+          "miles_by_class_gentle": {
+            "Low": 102.3,
+            "Widening likely": 17.1,
+            "Major: road fills at risk": 10.8,
+            "Severe: banks very likely torn out": 6.8
+          },
+          "share_banks_overpowered": 0.951
+        },
+        "500yr": {
+          "rain_in_24hr": 10.1,
+          "median_peak_change_pct": 33.3,
+          "miles_by_class_best": {
+            "Low": 133.7,
+            "Widening likely": 82.5,
+            "Major: road fills at risk": 70.4,
+            "Severe: banks very likely torn out": 206.0
+          },
+          "miles_major_or_severe_best": 276.4,
+          "miles_by_class_low": {
+            "Low": 142.3,
+            "Widening likely": 95.8,
+            "Major: road fills at risk": 75.3,
+            "Severe: banks very likely torn out": 179.2
+          },
+          "miles_major_or_severe_low": 254.5,
+          "miles_by_class_high": {
+            "Low": 127.4,
+            "Widening likely": 73.9,
+            "Major: road fills at risk": 61.2,
+            "Severe: banks very likely torn out": 230.1
+          },
+          "miles_major_or_severe_high": 291.3,
+          "miles_by_class_steep": {
+            "Low": 36.4,
+            "Widening likely": 63.7,
+            "Major: road fills at risk": 60.7,
+            "Severe: banks very likely torn out": 194.8
+          },
+          "miles_by_class_gentle": {
+            "Low": 97.3,
+            "Widening likely": 18.8,
+            "Major: road fills at risk": 9.7,
+            "Severe: banks very likely torn out": 11.2
+          },
+          "share_banks_overpowered": 0.964
+        }
+      }
+    },
+    {
+      "scenario": "La Niña",
+      "key": "la_nina",
+      "rain_multiplier": 1.017,
+      "rain_multiplier_range": [
+        0.936,
+        1.106
+      ],
+      "wet_ground": false,
+      "storms": {
+        "10yr": {
+          "rain_in_24hr": 4.45,
+          "median_peak_change_pct": 3.3,
+          "miles_by_class_best": {
+            "Low": 291.8,
+            "Widening likely": 135.0,
+            "Major: road fills at risk": 42.7,
+            "Severe: banks very likely torn out": 23.1
+          },
+          "miles_major_or_severe_best": 65.8,
+          "miles_by_class_low": {
+            "Low": 320.2,
+            "Widening likely": 124.6,
+            "Major: road fills at risk": 34.2,
+            "Severe: banks very likely torn out": 13.5
+          },
+          "miles_major_or_severe_low": 47.7,
+          "miles_by_class_high": {
+            "Low": 264.7,
+            "Widening likely": 145.1,
+            "Major: road fills at risk": 49.1,
+            "Severe: banks very likely torn out": 33.7
+          },
+          "miles_major_or_severe_high": 82.8,
+          "miles_by_class_steep": {
+            "Low": 182.2,
+            "Widening likely": 116.3,
+            "Major: road fills at risk": 35.0,
+            "Severe: banks very likely torn out": 22.1
+          },
+          "miles_by_class_gentle": {
+            "Low": 109.5,
+            "Widening likely": 18.7,
+            "Major: road fills at risk": 7.7,
+            "Severe: banks very likely torn out": 1.0
+          },
+          "share_banks_overpowered": 0.909
+        },
+        "100yr": {
+          "rain_in_24hr": 6.61,
+          "median_peak_change_pct": 2.8,
+          "miles_by_class_best": {
+            "Low": 177.7,
+            "Widening likely": 140.6,
+            "Major: road fills at risk": 72.4,
+            "Severe: banks very likely torn out": 101.8
+          },
+          "miles_major_or_severe_best": 174.2,
+          "miles_by_class_low": {
+            "Low": 193.7,
+            "Widening likely": 147.1,
+            "Major: road fills at risk": 70.6,
+            "Severe: banks very likely torn out": 81.2
+          },
+          "miles_major_or_severe_low": 151.8,
+          "miles_by_class_high": {
+            "Low": 165.1,
+            "Widening likely": 130.0,
+            "Major: road fills at risk": 75.9,
+            "Severe: banks very likely torn out": 121.7
+          },
+          "miles_major_or_severe_high": 197.5,
+          "miles_by_class_steep": {
+            "Low": 73.3,
+            "Widening likely": 122.4,
+            "Major: road fills at risk": 62.4,
+            "Severe: banks very likely torn out": 97.6
+          },
+          "miles_by_class_gentle": {
+            "Low": 104.5,
+            "Widening likely": 18.3,
+            "Major: road fills at risk": 10.1,
+            "Severe: banks very likely torn out": 4.2
+          },
+          "share_banks_overpowered": 0.944
+        },
+        "500yr": {
+          "rain_in_24hr": 8.47,
+          "median_peak_change_pct": 2.6,
+          "miles_by_class_best": {
+            "Low": 146.6,
+            "Widening likely": 103.4,
+            "Major: road fills at risk": 76.6,
+            "Severe: banks very likely torn out": 166.0
+          },
+          "miles_major_or_severe_best": 242.6,
+          "miles_by_class_low": {
+            "Low": 156.1,
+            "Widening likely": 115.6,
+            "Major: road fills at risk": 75.6,
+            "Severe: banks very likely torn out": 145.3
+          },
+          "miles_major_or_severe_low": 220.9,
+          "miles_by_class_high": {
+            "Low": 140.8,
+            "Widening likely": 91.8,
+            "Major: road fills at risk": 72.8,
+            "Severe: banks very likely torn out": 187.2
+          },
+          "miles_major_or_severe_high": 260.0,
+          "miles_by_class_steep": {
+            "Low": 45.7,
+            "Widening likely": 85.8,
+            "Major: road fills at risk": 66.0,
+            "Severe: banks very likely torn out": 158.1
+          },
+          "miles_by_class_gentle": {
+            "Low": 100.9,
+            "Widening likely": 17.6,
+            "Major: road fills at risk": 10.6,
+            "Severe: banks very likely torn out": 7.9
+          },
+          "share_banks_overpowered": 0.958
+        }
+      }
+    },
+    {
+      "scenario": "Neutral",
+      "key": "neutral",
+      "rain_multiplier": 0.984,
+      "rain_multiplier_range": [
+        0.953,
+        1.017
+      ],
+      "wet_ground": false,
+      "storms": {
+        "10yr": {
+          "rain_in_24hr": 4.31,
+          "median_peak_change_pct": -3.1,
+          "miles_by_class_best": {
+            "Low": 306.0,
+            "Widening likely": 127.8,
+            "Major: road fills at risk": 39.7,
+            "Severe: banks very likely torn out": 19.1
+          },
+          "miles_major_or_severe_best": 58.8,
+          "miles_by_class_low": {
+            "Low": 316.4,
+            "Widening likely": 124.7,
+            "Major: road fills at risk": 36.2,
+            "Severe: banks very likely torn out": 15.3
+          },
+          "miles_major_or_severe_low": 51.5,
+          "miles_by_class_high": {
+            "Low": 291.8,
+            "Widening likely": 135.0,
+            "Major: road fills at risk": 42.7,
+            "Severe: banks very likely torn out": 23.1
+          },
+          "miles_major_or_severe_high": 65.8,
+          "miles_by_class_steep": {
+            "Low": 196.0,
+            "Widening likely": 109.2,
+            "Major: road fills at risk": 32.4,
+            "Severe: banks very likely torn out": 18.0
+          },
+          "miles_by_class_gentle": {
+            "Low": 110.1,
+            "Widening likely": 18.6,
+            "Major: road fills at risk": 7.2,
+            "Severe: banks very likely torn out": 1.2
+          },
+          "share_banks_overpowered": 0.902
+        },
+        "100yr": {
+          "rain_in_24hr": 6.4,
+          "median_peak_change_pct": -2.7,
+          "miles_by_class_best": {
+            "Low": 183.1,
+            "Widening likely": 147.0,
+            "Major: road fills at risk": 69.3,
+            "Severe: banks very likely torn out": 93.3
+          },
+          "miles_major_or_severe_best": 162.5,
+          "miles_by_class_low": {
+            "Low": 190.0,
+            "Widening likely": 147.3,
+            "Major: road fills at risk": 69.3,
+            "Severe: banks very likely torn out": 86.1
+          },
+          "miles_major_or_severe_low": 155.3,
+          "miles_by_class_high": {
+            "Low": 177.7,
+            "Widening likely": 140.6,
+            "Major: road fills at risk": 72.4,
+            "Severe: banks very likely torn out": 101.8
+          },
+          "miles_major_or_severe_high": 174.2,
+          "miles_by_class_steep": {
+            "Low": 78.5,
+            "Widening likely": 127.7,
+            "Major: road fills at risk": 59.9,
+            "Severe: banks very likely torn out": 89.4
+          },
+          "miles_by_class_gentle": {
+            "Low": 104.6,
+            "Widening likely": 19.3,
+            "Major: road fills at risk": 9.3,
+            "Severe: banks very likely torn out": 3.8
+          },
+          "share_banks_overpowered": 0.937
+        },
+        "500yr": {
+          "rain_in_24hr": 8.2,
+          "median_peak_change_pct": -2.5,
+          "miles_by_class_best": {
+            "Low": 149.2,
+            "Widening likely": 108.7,
+            "Major: road fills at risk": 75.1,
+            "Severe: banks very likely torn out": 159.7
+          },
+          "miles_major_or_severe_best": 234.7,
+          "miles_by_class_low": {
+            "Low": 153.9,
+            "Widening likely": 112.6,
+            "Major: road fills at risk": 76.4,
+            "Severe: banks very likely torn out": 149.7
+          },
+          "miles_major_or_severe_low": 226.1,
+          "miles_by_class_high": {
+            "Low": 146.6,
+            "Widening likely": 103.4,
+            "Major: road fills at risk": 76.6,
+            "Severe: banks very likely torn out": 166.0
+          },
+          "miles_major_or_severe_high": 242.6,
+          "miles_by_class_steep": {
+            "Low": 48.1,
+            "Widening likely": 91.1,
+            "Major: road fills at risk": 64.5,
+            "Severe: banks very likely torn out": 151.9
+          },
+          "miles_by_class_gentle": {
+            "Low": 101.1,
+            "Widening likely": 17.6,
+            "Major: road fills at risk": 10.6,
+            "Severe: banks very likely torn out": 7.7
+          },
+          "share_banks_overpowered": 0.951
+        }
+      }
+    },
+    {
+      "scenario": "El Niño",
+      "key": "el_nino",
+      "rain_multiplier": 0.956,
+      "rain_multiplier_range": [
+        0.923,
+        0.992
+      ],
+      "wet_ground": false,
+      "storms": {
+        "10yr": {
+          "rain_in_24hr": 4.19,
+          "median_peak_change_pct": -8.5,
+          "miles_by_class_best": {
+            "Low": 315.3,
+            "Widening likely": 125.5,
+            "Major: road fills at risk": 35.9,
+            "Severe: banks very likely torn out": 15.9
+          },
+          "miles_major_or_severe_best": 51.8,
+          "miles_by_class_low": {
+            "Low": 324.8,
+            "Widening likely": 121.7,
+            "Major: road fills at risk": 33.1,
+            "Severe: banks very likely torn out": 13.0
+          },
+          "miles_major_or_severe_low": 46.1,
+          "miles_by_class_high": {
+            "Low": 304.1,
+            "Widening likely": 128.3,
+            "Major: road fills at risk": 40.8,
+            "Severe: banks very likely torn out": 19.4
+          },
+          "miles_major_or_severe_high": 60.2,
+          "miles_by_class_steep": {
+            "Low": 205.1,
+            "Widening likely": 106.5,
+            "Major: road fills at risk": 28.9,
+            "Severe: banks very likely torn out": 15.0
+          },
+          "miles_by_class_gentle": {
+            "Low": 110.1,
+            "Widening likely": 19.0,
+            "Major: road fills at risk": 7.0,
+            "Severe: banks very likely torn out": 1.0
+          },
+          "share_banks_overpowered": 0.902
+        },
+        "100yr": {
+          "rain_in_24hr": 6.21,
+          "median_peak_change_pct": -7.3,
+          "miles_by_class_best": {
+            "Low": 189.5,
+            "Widening likely": 147.6,
+            "Major: road fills at risk": 68.4,
+            "Severe: banks very likely torn out": 87.1
+          },
+          "miles_major_or_severe_best": 155.5,
+          "miles_by_class_low": {
+            "Low": 198.5,
+            "Widening likely": 148.2,
+            "Major: road fills at risk": 68.5,
+            "Severe: banks very likely torn out": 77.4
+          },
+          "miles_major_or_severe_low": 145.9,
+          "miles_by_class_high": {
+            "Low": 181.4,
+            "Widening likely": 144.8,
+            "Major: road fills at risk": 71.1,
+            "Severe: banks very likely torn out": 95.4
+          },
+          "miles_major_or_severe_high": 166.5,
+          "miles_by_class_steep": {
+            "Low": 84.7,
+            "Widening likely": 128.3,
+            "Major: road fills at risk": 59.2,
+            "Severe: banks very likely torn out": 83.5
+          },
+          "miles_by_class_gentle": {
+            "Low": 104.8,
+            "Widening likely": 19.3,
+            "Major: road fills at risk": 9.3,
+            "Severe: banks very likely torn out": 3.6
+          },
+          "share_banks_overpowered": 0.937
+        },
+        "500yr": {
+          "rain_in_24hr": 7.96,
+          "median_peak_change_pct": -6.7,
+          "miles_by_class_best": {
+            "Low": 153.1,
+            "Widening likely": 112.0,
+            "Major: road fills at risk": 76.7,
+            "Severe: banks very likely torn out": 150.8
+          },
+          "miles_major_or_severe_best": 227.5,
+          "miles_by_class_low": {
+            "Low": 157.0,
+            "Widening likely": 116.7,
+            "Major: road fills at risk": 78.1,
+            "Severe: banks very likely torn out": 140.8
+          },
+          "miles_major_or_severe_low": 218.9,
+          "miles_by_class_high": {
+            "Low": 148.5,
+            "Widening likely": 107.4,
+            "Major: road fills at risk": 75.0,
+            "Severe: banks very likely torn out": 161.7
+          },
+          "miles_major_or_severe_high": 236.7,
+          "miles_by_class_steep": {
+            "Low": 51.5,
+            "Widening likely": 94.9,
+            "Major: road fills at risk": 65.8,
+            "Severe: banks very likely torn out": 143.4
+          },
+          "miles_by_class_gentle": {
+            "Low": 101.6,
+            "Widening likely": 17.1,
+            "Major: road fills at risk": 11.0,
+            "Severe: banks very likely torn out": 7.4
+          },
+          "share_banks_overpowered": 0.951
+        }
+      }
+    },
+    {
+      "scenario": "Super El Niño",
+      "key": "super_el_nino",
+      "rain_multiplier": 0.885,
+      "rain_multiplier_range": [
+        0.873,
+        0.914
+      ],
+      "wet_ground": false,
+      "storms": {
+        "10yr": {
+          "rain_in_24hr": 3.88,
+          "median_peak_change_pct": -21.8,
+          "miles_by_class_best": {
+            "Low": 339.3,
+            "Widening likely": 115.7,
+            "Major: road fills at risk": 27.1,
+            "Severe: banks very likely torn out": 10.5
+          },
+          "miles_major_or_severe_best": 37.6,
+          "miles_by_class_low": {
+            "Low": 343.9,
+            "Widening likely": 112.3,
+            "Major: road fills at risk": 26.9,
+            "Severe: banks very likely torn out": 9.5
+          },
+          "miles_major_or_severe_low": 36.4,
+          "miles_by_class_high": {
+            "Low": 328.8,
+            "Widening likely": 118.6,
+            "Major: road fills at risk": 32.6,
+            "Severe: banks very likely torn out": 12.6
+          },
+          "miles_major_or_severe_high": 45.3,
+          "miles_by_class_steep": {
+            "Low": 228.2,
+            "Widening likely": 97.1,
+            "Major: road fills at risk": 20.5,
+            "Severe: banks very likely torn out": 9.8
+          },
+          "miles_by_class_gentle": {
+            "Low": 111.1,
+            "Widening likely": 18.6,
+            "Major: road fills at risk": 6.6,
+            "Severe: banks very likely torn out": 0.7
+          },
+          "share_banks_overpowered": 0.893
+        },
+        "100yr": {
+          "rain_in_24hr": 5.75,
+          "median_peak_change_pct": -18.8,
+          "miles_by_class_best": {
+            "Low": 210.1,
+            "Widening likely": 148.2,
+            "Major: road fills at risk": 66.1,
+            "Severe: banks very likely torn out": 68.3
+          },
+          "miles_major_or_severe_best": 134.3,
+          "miles_by_class_low": {
+            "Low": 215.3,
+            "Widening likely": 146.5,
+            "Major: road fills at risk": 65.8,
+            "Severe: banks very likely torn out": 65.1
+          },
+          "miles_major_or_severe_low": 130.9,
+          "miles_by_class_high": {
+            "Low": 200.8,
+            "Widening likely": 149.3,
+            "Major: road fills at risk": 67.0,
+            "Severe: banks very likely torn out": 75.6
+          },
+          "miles_major_or_severe_high": 142.5,
+          "miles_by_class_steep": {
+            "Low": 103.9,
+            "Widening likely": 129.6,
+            "Major: road fills at risk": 56.8,
+            "Severe: banks very likely torn out": 65.3
+          },
+          "miles_by_class_gentle": {
+            "Low": 106.3,
+            "Widening likely": 18.6,
+            "Major: road fills at risk": 9.2,
+            "Severe: banks very likely torn out": 2.9
+          },
+          "share_banks_overpowered": 0.931
+        },
+        "500yr": {
+          "rain_in_24hr": 7.37,
+          "median_peak_change_pct": -17.4,
+          "miles_by_class_best": {
+            "Low": 160.2,
+            "Widening likely": 123.5,
+            "Major: road fills at risk": 76.9,
+            "Severe: banks very likely torn out": 132.1
+          },
+          "miles_major_or_severe_best": 209.0,
+          "miles_by_class_low": {
+            "Low": 162.0,
+            "Widening likely": 123.9,
+            "Major: road fills at risk": 78.0,
+            "Severe: banks very likely torn out": 128.7
+          },
+          "miles_major_or_severe_low": 206.7,
+          "miles_by_class_high": {
+            "Low": 157.1,
+            "Widening likely": 118.0,
+            "Major: road fills at risk": 78.3,
+            "Severe: banks very likely torn out": 139.2
+          },
+          "miles_major_or_severe_high": 217.5,
+          "miles_by_class_steep": {
+            "Low": 57.0,
+            "Widening likely": 106.5,
+            "Major: road fills at risk": 65.8,
+            "Severe: banks very likely torn out": 126.2
+          },
+          "miles_by_class_gentle": {
+            "Low": 103.1,
+            "Widening likely": 16.9,
+            "Major: road fills at risk": 11.1,
+            "Severe: banks very likely torn out": 5.8
+          },
+          "share_banks_overpowered": 0.951
+        }
+      }
+    },
+    {
+      "scenario": "Super El Niño winter-spring, wet or frozen ground",
+      "key": "super_el_nino_winter_wet",
+      "rain_multiplier": 0.717,
+      "rain_multiplier_range": [
+        0.681,
+        0.759
+      ],
+      "wet_ground": true,
+      "storms": {
+        "10yr": {
+          "rain_in_24hr": 3.14,
+          "median_peak_change_pct": 5.5,
+          "miles_by_class_best": {
+            "Low": 289.5,
+            "Widening likely": 136.2,
+            "Major: road fills at risk": 43.9,
+            "Severe: banks very likely torn out": 23.0
+          },
+          "miles_major_or_severe_best": 67.0,
+          "miles_by_class_low": {
+            "Low": 304.9,
+            "Widening likely": 130.9,
+            "Major: road fills at risk": 38.8,
+            "Severe: banks very likely torn out": 18.1
+          },
+          "miles_major_or_severe_low": 56.8,
+          "miles_by_class_high": {
+            "Low": 274.1,
+            "Widening likely": 141.7,
+            "Major: road fills at risk": 47.7,
+            "Severe: banks very likely torn out": 29.1
+          },
+          "miles_major_or_severe_high": 76.8,
+          "miles_by_class_steep": {
+            "Low": 180.2,
+            "Widening likely": 117.5,
+            "Major: road fills at risk": 36.2,
+            "Severe: banks very likely torn out": 21.7
+          },
+          "miles_by_class_gentle": {
+            "Low": 109.3,
+            "Widening likely": 18.7,
+            "Major: road fills at risk": 7.7,
+            "Severe: banks very likely torn out": 1.4
+          },
+          "share_banks_overpowered": 0.912
+        },
+        "100yr": {
+          "rain_in_24hr": 4.66,
+          "median_peak_change_pct": -5.9,
+          "miles_by_class_best": {
+            "Low": 186.6,
+            "Widening likely": 148.8,
+            "Major: road fills at risk": 68.4,
+            "Severe: banks very likely torn out": 88.9
+          },
+          "miles_major_or_severe_best": 157.2,
+          "miles_by_class_low": {
+            "Low": 197.3,
+            "Widening likely": 151.0,
+            "Major: road fills at risk": 66.4,
+            "Severe: banks very likely torn out": 77.9
+          },
+          "miles_major_or_severe_low": 144.3,
+          "miles_by_class_high": {
+            "Low": 178.2,
+            "Widening likely": 141.9,
+            "Major: road fills at risk": 70.6,
+            "Severe: banks very likely torn out": 101.8
+          },
+          "miles_major_or_severe_high": 172.5,
+          "miles_by_class_steep": {
+            "Low": 82.0,
+            "Widening likely": 129.5,
+            "Major: road fills at risk": 59.0,
+            "Severe: banks very likely torn out": 85.0
+          },
+          "miles_by_class_gentle": {
+            "Low": 104.6,
+            "Widening likely": 19.3,
+            "Major: road fills at risk": 9.3,
+            "Severe: banks very likely torn out": 3.8
+          },
+          "share_banks_overpowered": 0.939
+        },
+        "500yr": {
+          "rain_in_24hr": 5.97,
+          "median_peak_change_pct": -10.9,
+          "miles_by_class_best": {
+            "Low": 154.7,
+            "Widening likely": 115.0,
+            "Major: road fills at risk": 79.9,
+            "Severe: banks very likely torn out": 143.0
+          },
+          "miles_major_or_severe_best": 223.0,
+          "miles_by_class_low": {
+            "Low": 159.2,
+            "Widening likely": 121.6,
+            "Major: road fills at risk": 78.5,
+            "Severe: banks very likely torn out": 133.3
+          },
+          "miles_major_or_severe_low": 211.8,
+          "miles_by_class_high": {
+            "Low": 149.4,
+            "Widening likely": 109.2,
+            "Major: road fills at risk": 77.6,
+            "Severe: banks very likely torn out": 156.5
+          },
+          "miles_major_or_severe_high": 234.1,
+          "miles_by_class_steep": {
+            "Low": 52.6,
+            "Widening likely": 97.6,
+            "Major: road fills at risk": 69.5,
+            "Severe: banks very likely torn out": 135.8
+          },
+          "miles_by_class_gentle": {
+            "Low": 102.1,
+            "Widening likely": 17.4,
+            "Major: road fills at risk": 10.4,
+            "Severe: banks very likely torn out": 7.2
+          },
+          "share_banks_overpowered": 0.952
+        }
+      }
+    }
+  ]
+}

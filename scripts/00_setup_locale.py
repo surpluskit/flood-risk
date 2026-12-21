@@ -5,7 +5,7 @@ reference point. This step fills in the rest and saves it as locale_settings.jso
 area's results. Anything the locale file gives under [derived] is kept as given.
 
   states            the states the area touches (USGS Watershed Boundary Dataset, HUC-12 units)
-  terrain_bbox      a box around every HUC-12 unit that drains into the study area, so the
+  terrain_bbox      a box around every HUC-12 unit that drains into the study area (plus a margin), so the
                     terrain covers the whole watershed (capped at MAX_TERRAIN_DEG on a side;
                     beyond that, catchment sizes are flagged as minimums, as in the pilot)
   utm               the NAD83 UTM zone of the area's centre
@@ -21,7 +21,6 @@ Run:  python scripts/00_setup_locale.py      (a few minutes; FLOODRISK_LOCALE pi
 """
 import io
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -42,6 +41,9 @@ PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
 GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 MAX_TERRAIN_DEG = 1.5          # the terrain box is at most this many degrees on a side
 SEARCH_DEG = 1.0               # look this far round the area for HUC-12 units upstream of it
+# Room round the watershed: step 5 trims the terrain's edges after turning it onto the UTM grid (up to
+# about 2 km far from a zone's centre), and a catchment that touches the edge is marked "minimum"
+TERRAIN_PAD_DEG = 0.04
 HISTORY_PAD_DEG = 0.2          # gauges this far round the watershed are used in Stage 8
 RAIN_KM, RAIN_MIN_YEARS, N_RAIN = 30, 30, 3
 EVENT_MONTHS = range(5, 12)    # May to November: rain floods (snowmelt floods are typed in step 29)
@@ -108,10 +110,11 @@ shed = bounds_of([props[h] for h in up if h in props] + inside)
 states = sorted({st.strip() for f in inside for st in (f["properties"].get("states") or "").split(",") if st.strip()})
 cx, cy = (w + e) / 2, (s + n) / 2
 half = MAX_TERRAIN_DEG / 2
-terrain = [round(max(min(shed[0], w), cx - half) - 0.01, 2), round(max(min(shed[1], s), cy - half) - 0.01, 2),
-           round(min(max(shed[2], e), cx + half) + 0.01, 2), round(min(max(shed[3], n), cy + half) + 0.01, 2)]
-capped = terrain != [round(min(shed[0], w) - 0.01, 2), round(min(shed[1], s) - 0.01, 2),
-                     round(max(shed[2], e) + 0.01, 2), round(max(shed[3], n) + 0.01, 2)]
+P = TERRAIN_PAD_DEG
+terrain = [round(max(min(shed[0], w), cx - half) - P, 2), round(max(min(shed[1], s), cy - half) - P, 2),
+           round(min(max(shed[2], e), cx + half) + P, 2), round(min(max(shed[3], n), cy + half) + P, 2)]
+capped = terrain != [round(min(shed[0], w) - P, 2), round(min(shed[1], s) - P, 2),
+                     round(max(shed[2], e) + P, 2), round(max(shed[3], n) + P, 2)]
 out.update(states=states, terrain_bbox=terrain, utm=_utm_for(cx, cy), watershed_huc12_units=len(up),
            terrain_bbox_capped=bool(capped))
 print(f"     {len(inside_ids)} units in the area, {len(up)} including those upstream; states {states}")
@@ -246,7 +249,9 @@ else:
         a, b = wettest, wettest
         while a - pd.Timedelta(days=1) in area.index and area[a - pd.Timedelta(days=1)] >= 0.25:
             a -= pd.Timedelta(days=1)
-        while b + pd.Timedelta(days=1) in area.index and b < first and area[b + pd.Timedelta(days=1)] >= 0.25:
+        # Up to the day after the peak: most co-op gauges are read in the morning, so a storm's last
+        # afternoon is logged on the next day's date
+        while b + pd.Timedelta(days=1) in area.index and b <= first and area[b + pd.Timedelta(days=1)] >= 0.25:
             b += pd.Timedelta(days=1)
         total = float(area[a:b].sum())
         if total < 1.0:

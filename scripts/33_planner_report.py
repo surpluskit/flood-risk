@@ -212,6 +212,8 @@ def main():
     spof, spof_est = single_points_of_failure()
     spots, n_spots = hot_spots()
     bridges, n_bridges = flagged_bridges()
+    both_line = (f"**{n_bridges} bridges are flagged by both:**\n\n{bridges}" if n_bridges else
+                 "**No bridge is flagged by both.**")
     lake = {s: LAKE["storms"][f"{s}yr"] for s in ("10", "100", "500")}
     band = EX["buildings_by_main_lake_band"]
     winter = scenario("super_el_nino_winter_wet")["storms"]["10yr"]
@@ -264,7 +266,22 @@ over the road. The 10 deepest:
     bands, fit = gauged_bands(DATA)
     small, top = fit[0][0], fit[-1][1]
     below = [b for b in bands if b not in fit]
-    if below:
+    if below and not PILOT:
+        r100 = sorted({round(after[f"ratio_100yr_{band_label(b)}"], 1) for b in below})
+        r500 = sorted({round(after[f"ratio_500yr_{band_label(b)}"], 1) for b in below})
+        span = lambda r: f"{r[0]:.1f}" if len(r) == 1 else f"{r[0]:.1f} to {r[-1]:.1f}"
+        if r100[0] > 1.15:
+            side, read = "still on the high side", 'Read small-stream results as "could be", not "will be".'
+        elif r100[-1] < 0.87:
+            side, read = "on the low side", "Small streams could flood more than shown."
+        else:
+            side, read = "close to the gauges' trend, but unchecked", "No gauge confirms them."
+        small_streams = f"""- **On small streams the 100- and 500-year floods are {side}.** No gauge here
+  drains less than {small:g} square miles, which is where most houses and crossings are. Below {small:g} sq mi
+  the model's 100-year flood is about {span(r100)} times the gauges' trend line (extended below the gauges), and the
+  500-year flood {span(r500)} times. {read}
+"""
+    elif below:
         lo, hi = band_label(below[-1]), band_label(below[0])
         small_streams = f"""- **On small streams the 100- and 500-year floods are still on the high side.** No gauge here
   drains less than {small:.1f} square miles, which is where most houses and crossings are. Below {small:.0f} sq mi
@@ -424,9 +441,7 @@ stream in the wrong place. The map marks these; check them on the ground first.
 
 The model cannot see bridge decks in the terrain, so it does not say whether a bridge floods.
 It asks how much wider the flood is than the bridge, and how much power the water carries
-there. {INSPECTORS} own inspections are an independent check. **{n_bridges} bridges are flagged by both:**
-
-{bridges}
+there. {INSPECTORS[0].upper() + INSPECTORS[1:]} own inspections are an independent check. {both_line}
 
 All {n(ST['bridges_over_water'])} bridges over water, with {INSPECTORS} ratings decoded, are on the map and in
 `{rel(DATA)}/bridge_check.csv`.

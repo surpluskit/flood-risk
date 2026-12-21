@@ -1,0 +1,831 @@
+stretch,name,road_class,segment_id,lon,lat,length_ft,flooded_ft_100,max_depth_ft_100,max_hazard_100,undercut_ft_100,bank_power_wm2_100,crossing_index_100,washout_index_100,closed_100,closed_firm_100,flooded_ft_500,max_depth_ft_500,max_hazard_500,undercut_ft_500,bank_power_wm2_500,crossing_index_500,washout_index_500,closed_500,closed_firm_500,cut_off_if_only_this_closes,closes_in
+3272,Jenny Coolidge Road,unclassified,6b4145d0-9412-4636-8bee-bb59f98a1b2e,-72.81409,43.33985,6415.0,33.0,2.0,5.0,524.0,1960.0,7.0,408.0,True,True,196.0,3.0,5.0,687.0,2484.0,18.0,518.0,True,True,1,100-yr and up
+1587,Gulli Road,residential,ee787d3d-f174-48e7-975e-79f492e48939,-72.70015,43.42929,2276.0,878.0,12.7,6.0,0.0,,,408.0,True,True,878.0,12.7,6.0,0.0,,,408.0,True,True,9,100-yr and up
+434,Lake Ninevah Road,residential,8b1360d4-6a72-4864-857a-885ec91fb81b,-72.72522,43.47607,7590.0,0.0,0.0,0.0,785.0,1682.0,0.0,350.0,False,False,65.0,0.5,1.0,1047.0,2622.0,8.0,546.0,False,False,0,
+1140,Davis Road,residential,dd347838-72ce-4c3c-971b-68d27b0c42fc,-72.61934,43.40199,4582.0,164.0,2.5,5.0,295.0,1458.0,3.0,304.0,True,True,229.0,4.1,5.0,425.0,2108.0,51.0,439.0,True,True,6,100-yr and up
+2305,Okemo Mountain Road,unclassified,2c71af91-15b8-4a34-92a8-e64f5770e8b7,-72.70909,43.40033,703.0,32.0,1.4,4.0,32.0,1400.0,,292.0,True,True,64.0,2.1,5.0,32.0,1669.0,,348.0,True,True,0,100-yr and up
+3637,"(service road, unnamed)",service,7d78618c-23da-411d-8237-912151f1a963,-72.60228,43.36277,5897.0,33.0,0.2,1.0,33.0,1380.0,0.0,288.0,False,False,33.0,0.5,1.0,33.0,2120.0,19.0,442.0,False,False,0,
+2011,Tarbelville Road,residential,175172f1-61c8-4925-af73-08f0ec3b567e,-72.83262,43.41137,858.0,32.0,1.5,4.0,64.0,1269.0,81.0,264.0,True,True,32.0,2.3,5.0,64.0,1793.0,142.0,374.0,True,True,0,100-yr and up
+1172,Brook Road,unclassified,964a6f3e-a441-4f45-98ae-652a7494fdfa,-72.59134,43.40482,2773.0,0.0,0.0,0.0,294.0,1222.0,84.0,255.0,False,False,130.0,2.4,3.0,294.0,1255.0,144.0,261.0,True,True,2,500-yr only
+3681,"(service road, unnamed)",service,539057b2-b77a-4476-b75a-12b45bbd554a,-72.67117,43.36605,3365.0,33.0,1.0,2.0,33.0,1203.0,6.0,251.0,True,True,33.0,1.5,4.0,33.0,1219.0,15.0,254.0,True,True,0,100-yr and up
+1185,Brook Road,unclassified,26b18ad8-bc30-4881-9588-67557f0c5b0d,-72.60008,43.4112,656.0,0.0,0.0,0.0,63.0,1192.0,128.0,248.0,True,False,63.0,0.3,1.0,63.0,1299.0,223.0,271.0,True,False,0,100-yr and up
+1200,Brook Road,unclassified,c3bc63ca-488f-4efd-a9e3-6dd28ec096a8,-72.60186,43.4114,1335.0,33.0,0.8,1.0,33.0,1192.0,151.0,248.0,True,False,33.0,2.0,4.0,65.0,1299.0,260.0,271.0,True,True,0,100-yr and up
+1199,"(track road, unnamed)",track,7836326c-4b03-4f4e-bcd8-a204f15b950a,-72.60035,43.4113,434.0,0.0,0.0,0.0,31.0,1192.0,,248.0,False,False,0.0,0.0,0.0,31.0,1299.0,,271.0,False,False,0,
+1186,Brook Road,unclassified,26b18ad8-bc30-4881-9588-67557f0c5b0d,-72.60066,43.4113,384.0,0.0,0.0,0.0,64.0,1192.0,,248.0,False,False,0.0,0.0,0.0,64.0,1299.0,,271.0,False,False,0,
+3628,"(service road, unnamed)",service,4aa8292d-9e70-445c-b54a-d2b261fbe2e8,-72.65238,43.3668,9667.0,33.0,0.9,2.0,164.0,1158.0,121.0,241.0,True,True,33.0,1.6,4.0,164.0,1807.0,180.0,376.0,True,True,0,100-yr and up
+1946,"(service road, unnamed)",service,406d20ab-d7b7-45be-af39-0274178e1a8b,-72.77373,43.42719,189.0,0.0,0.0,0.0,63.0,1145.0,,239.0,False,False,94.0,1.1,2.0,63.0,1284.0,,268.0,True,True,0,500-yr only
+1944,"(service road, unnamed)",service,3ecd3108-3951-4c38-b4bd-0fc02a4820cc,-72.7733,43.42734,438.0,0.0,0.0,0.0,94.0,1145.0,,239.0,False,False,31.0,0.2,1.0,157.0,1284.0,,268.0,False,False,0,
+3481,Chase Brook Road,residential,eab837e9-7b95-48a0-b2f8-5b4ab9cc15be,-72.6539,43.33162,3214.0,66.0,0.8,1.0,492.0,1100.0,0.0,229.0,False,False,131.0,1.9,4.0,590.0,1103.0,0.0,230.0,True,True,5,500-yr only
+1181,"(service road, unnamed)",service,58554c82-3252-41d8-ad2a-3d35e771bfee,-72.59489,43.40823,325.0,0.0,0.0,0.0,65.0,1092.0,,228.0,False,False,65.0,0.7,1.0,163.0,1266.0,,264.0,False,False,0,
+27,Lovejoy Brook Road,unclassified,98783c16-fdd2-4d14-90c1-1dfd61963722,-72.69827,43.32901,1961.0,0.0,0.0,0.0,33.0,1089.0,89.0,227.0,False,False,0.0,0.0,0.0,131.0,1707.0,142.0,356.0,True,False,0,500-yr only
+3575,Smokeshire Road,unclassified,3ef77679-5fee-4418-8816-eaa91fb17474,-72.63347,43.34563,2215.0,261.0,2.6,4.0,651.0,1067.0,,222.0,True,True,521.0,4.7,5.0,1042.0,1286.0,,268.0,True,True,2,100-yr and up
+1352,Brook Road,unclassified,61ff80fc-c5e4-4e07-b4b6-4d21dd16ae9c,-72.60698,43.41544,1367.0,0.0,0.0,0.0,228.0,1038.0,38.0,216.0,False,False,65.0,0.6,1.0,293.0,995.0,65.0,207.0,False,False,0,
+2862,Plumley Avenue,residential,97ac3ddf-aad1-4ce5-9091-e035330864bb,-72.7074,43.38797,1336.0,0.0,0.0,0.0,652.0,1029.0,,214.0,False,False,98.0,1.1,2.0,782.0,1029.0,,214.0,True,True,17,500-yr only
+387,Dublin Road,residential,f43e4d1f-1e95-4b95-82d4-53f659684349,-72.71971,43.47598,1523.0,0.0,0.0,0.0,32.0,1017.0,84.0,212.0,False,False,0.0,0.0,0.0,65.0,1439.0,144.0,300.0,True,False,3,500-yr only
+3294,100 / Vermont Route 100,primary,3da5e20a-8faf-439b-a093-32bed3e7d54e,-72.76893,43.3508,275.0,0.0,0.0,0.0,31.0,1008.0,,210.0,False,False,0.0,0.0,0.0,31.0,1537.0,,320.0,False,False,0,
+3596,Smokeshire Road,unclassified,7568bfda-7730-46c0-ba58-6fd450568dbc,-72.63635,43.34688,1165.0,97.0,1.9,4.0,518.0,1001.0,0.0,209.0,True,True,259.0,3.9,5.0,615.0,1252.0,0.0,261.0,True,True,2,100-yr and up
+348,Dublin Road,residential,51a340db-1d88-40e2-a68d-8e67352411fd,-72.71364,43.47323,4247.0,0.0,0.0,0.0,196.0,962.0,84.0,200.0,False,False,0.0,0.0,0.0,392.0,862.0,144.0,180.0,True,False,18,500-yr only
+3290,100 / Vermont Route 100,primary,3da5e20a-8faf-439b-a093-32bed3e7d54e,-72.77669,43.34534,1065.0,32.0,2.0,4.0,32.0,936.0,,195.0,True,True,32.0,2.9,5.0,65.0,873.0,,182.0,True,True,3,100-yr and up
+3291,100 / Vermont Route 100,primary,3da5e20a-8faf-439b-a093-32bed3e7d54e,-72.77658,43.34538,204.0,29.0,2.0,4.0,29.0,936.0,,195.0,True,True,29.0,2.9,5.0,29.0,873.0,,182.0,True,True,0,100-yr and up
+2218,Mountain Road,service,fa0e6473-c114-44ed-ad7a-cb9e91126c04,-72.71903,43.40295,1680.0,32.0,0.7,1.0,32.0,930.0,,194.0,False,False,32.0,1.2,2.0,32.0,1263.0,,263.0,True,True,20,500-yr only
+3224,"(track road, unnamed)",track,1076b273-8faa-4806-8a32-0424af98868c,-72.82363,43.36341,6622.0,0.0,0.0,0.0,164.0,895.0,71.0,186.0,False,False,0.0,0.0,0.0,229.0,1185.0,112.0,247.0,True,False,0,500-yr only
+362,Kingdom Road,tertiary,b4cdf3ae-789d-431e-91ec-408a70d29957,-72.68809,43.46931,2781.0,0.0,0.0,0.0,98.0,874.0,5.0,182.0,False,False,0.0,0.0,0.0,98.0,1239.0,19.0,258.0,False,False,0,
+670,Grasshopper Lane,unclassified,b515902e-2d75-4a50-8b00-4ed62137cdaa,-72.59094,43.47487,433.0,0.0,0.0,0.0,0.0,,174.0,174.0,True,False,0.0,0.0,0.0,0.0,,260.0,260.0,True,False,0,100-yr and up
+662,"(service road, unnamed)",service,43def0fa-0275-42d1-8553-d6205fb89550,-72.58553,43.47286,600.0,0.0,0.0,0.0,32.0,827.0,,172.0,False,False,0.0,0.0,0.0,32.0,1259.0,,262.0,False,False,0,
+781,"(service road, unnamed)",service,04355c05-38cd-4344-9a5b-c3769c5e438e,-72.65046,43.45503,611.0,0.0,0.0,0.0,0.0,,171.0,171.0,True,False,0.0,0.0,0.0,0.0,,287.0,287.0,True,False,1,100-yr and up
+1559,Buttermilk Falls Road,residential,d7993d46-247d-452f-8e08-659adbdf7655,-72.7213,43.43317,3192.0,261.0,0.9,1.0,749.0,811.0,7.0,169.0,False,False,749.0,2.6,4.0,945.0,1024.0,35.0,213.0,True,True,3,500-yr only
+889,Whitesville Road,unclassified,f629cfcf-2849-4dc0-a174-dd39295527c2,-72.59927,43.39349,1663.0,33.0,0.0,1.0,326.0,807.0,0.0,168.0,False,False,98.0,1.5,2.0,359.0,1014.0,1.0,211.0,True,True,8,500-yr only
+3139,"(service road, unnamed)",service,5813d917-ff5d-4cb5-b7e5-a12afa90a677,-72.68328,43.36512,984.0,0.0,0.0,0.0,33.0,800.0,64.0,167.0,False,False,0.0,0.0,0.0,33.0,1011.0,112.0,211.0,True,False,2,500-yr only
+584,Tyson Road,tertiary,31b03209-dbc1-4b23-b4bf-c516506a6df1,-72.59157,43.47534,760.0,0.0,0.0,0.0,32.0,798.0,,166.0,False,False,0.0,0.0,0.0,32.0,827.0,,172.0,False,False,0,
+3576,Smokeshire Road,unclassified,3ef77679-5fee-4418-8816-eaa91fb17474,-72.62697,43.34541,1004.0,356.0,3.0,5.0,551.0,781.0,,163.0,True,True,454.0,4.9,5.0,648.0,1080.0,,225.0,True,True,1,100-yr and up
+3597,Smokeshire Road,unclassified,d00af8ed-5cea-4248-8fac-f47cc814aa38,-72.63986,43.34618,622.0,164.0,1.7,3.0,360.0,770.0,,160.0,True,True,327.0,3.5,5.0,360.0,901.0,,188.0,True,True,1,100-yr and up
+570,Bartley Road,residential,087cd370-c1a3-4ea6-bc01-2716067076e0,-72.59634,43.47862,3028.0,0.0,0.0,0.0,163.0,751.0,119.0,156.0,True,False,33.0,1.1,2.0,228.0,826.0,216.0,216.0,True,True,6,100-yr and up
+1556,"(service road, unnamed)",service,46fb4895-c274-4583-a42c-fd276e5b7140,-72.73485,43.43559,125.0,0.0,0.0,0.0,31.0,743.0,,155.0,False,False,0.0,0.0,0.0,31.0,1025.0,,214.0,False,False,0,
+3142,East Hill Road,unclassified,24e4a408-9413-48cf-ad80-a8fdd6955a90,-72.67643,43.36445,3064.0,33.0,1.1,2.0,65.0,741.0,,154.0,True,True,33.0,1.8,4.0,65.0,1063.0,,221.0,True,True,1,100-yr and up
+3507,Cemetery Road,residential,e801ec60-d476-4853-b970-14fa1d97a0c4,-72.64464,43.34065,333.0,61.0,0.1,1.0,61.0,726.0,,151.0,False,False,61.0,0.4,1.0,61.0,1161.0,,242.0,False,False,0,
+547,Weld Cemetery Road,residential,1fd9f5a8-d616-4db3-a756-db89b263487f,-72.61516,43.49155,2158.0,0.0,0.0,0.0,98.0,720.0,,150.0,False,False,0.0,0.0,0.0,164.0,904.0,,188.0,False,False,0,
+1173,Brook Road,unclassified,964a6f3e-a441-4f45-98ae-652a7494fdfa,-72.59676,43.40991,1380.0,0.0,0.0,0.0,96.0,715.0,,149.0,False,False,32.0,0.9,1.0,128.0,765.0,,159.0,False,False,0,
+3620,103 / Calvin Coolidge Memorial Highway,trunk,930addcc-3583-4971-ad6c-1c3320bd09f6,-72.63406,43.35989,6792.0,65.0,0.2,1.0,784.0,716.0,0.0,149.0,False,False,131.0,0.8,1.0,816.0,1115.0,61.0,232.0,False,False,0,
+1178,"(service road, unnamed)",service,ef3c6939-314e-4bec-9025-76d85b8d0b2e,-72.59582,43.40838,125.0,31.0,0.7,1.0,31.0,715.0,,149.0,False,False,31.0,1.9,4.0,62.0,765.0,,159.0,True,True,1,500-yr only
+285,Shunpike Road,residential,12a489f9-3ad9-4538-aed6-2b747a1e00df,-72.80345,43.46977,3078.0,0.0,0.0,0.0,0.0,,147.0,147.0,True,False,0.0,0.0,0.0,0.0,,214.0,214.0,True,False,12,100-yr and up
+656,South Puckerbrush Road,unclassified,a0d33c40-493e-4432-9067-2c9ab5229ba6,-72.60556,43.47104,5012.0,0.0,0.0,0.0,0.0,,146.0,146.0,True,False,0.0,0.0,0.0,0.0,,204.0,204.0,True,False,6,100-yr and up
+3109,Brooks Road,residential,184de6ee-ff34-4293-a868-7cc26296f822,-72.72174,43.36968,1420.0,0.0,0.0,0.0,65.0,655.0,143.0,143.0,True,False,0.0,0.0,0.0,161.0,721.0,228.0,228.0,True,False,17,100-yr and up
+3242,"(track road, unnamed)",track,eb999fcc-ae63-401d-b4a9-f9eca8867e94,-72.82224,43.38248,7503.0,0.0,0.0,0.0,33.0,676.0,71.0,141.0,False,False,0.0,0.0,0.0,66.0,1035.0,108.0,216.0,True,False,1,500-yr only
+633,"(track road, unnamed)",track,a763316b-f9cf-44bd-b7d3-3d8e83e0da0a,-72.65564,43.47505,3157.0,33.0,0.8,1.0,260.0,676.0,84.0,141.0,False,False,33.0,1.5,4.0,325.0,1049.0,128.0,219.0,True,True,0,500-yr only
+2854,100 / 43rd Infantry Division Memorial Highway,primary,3ca6678c-b69c-4394-b840-a46a186b36d6,-72.71003,43.38521,266.0,0.0,0.0,0.0,59.0,674.0,,140.0,False,False,0.0,0.0,0.0,59.0,765.0,,159.0,False,False,0,
+2485,Deroo Lane,residential,786d667f-7bbe-49a5-b0d8-d45d12f42cf5,-72.67779,43.39307,969.0,0.0,0.0,0.0,97.0,667.0,,139.0,False,False,0.0,0.0,0.0,97.0,753.0,,157.0,False,False,0,
+1925,"(residential road, unnamed)",residential,c78ac72e-c943-4ba9-8639-ca876f4aaf65,-72.82958,43.41388,447.0,0.0,0.0,0.0,0.0,,137.0,137.0,True,False,0.0,0.0,0.0,0.0,,240.0,240.0,True,False,4,100-yr and up
+1139,Davis Road,residential,dd347838-72ce-4c3c-971b-68d27b0c42fc,-72.61174,43.40144,2831.0,65.0,1.1,2.0,260.0,645.0,17.0,134.0,True,True,163.0,2.8,5.0,293.0,838.0,44.0,175.0,True,True,6,100-yr and up
+3273,Greendale Road,residential,c8c772e8-491a-4a67-a516-39178b138865,-72.819,43.35014,5000.0,0.0,0.0,0.0,359.0,622.0,11.0,130.0,False,False,131.0,0.7,1.0,621.0,646.0,33.0,135.0,False,False,0,
+3087,South Hill Road,unclassified,63ce1e97-d28b-48d8-82fd-1dd92c3d2680,-72.69186,43.37166,532.0,0.0,0.0,0.0,0.0,,129.0,129.0,True,False,0.0,0.0,0.0,0.0,,203.0,203.0,True,False,0,100-yr and up
+3515,Smokeshire Road,unclassified,d7d1c407-a321-4c2a-bc85-065d8b95c8b0,-72.64141,43.34566,1405.0,425.0,2.3,4.0,653.0,614.0,,128.0,True,True,719.0,3.9,5.0,817.0,793.0,,165.0,True,True,4,100-yr and up
+3343,Trailview Road,residential,23c47bc1-230c-441a-804c-2cd9d0b22f2f,-72.72474,43.35781,632.0,0.0,0.0,0.0,0.0,,126.0,126.0,True,False,0.0,0.0,0.0,0.0,,192.0,192.0,True,False,3,100-yr and up
+2007,Chadburn Road,residential,f862bd9b-59ed-4783-aa3b-9b08f355c438,-72.83568,43.40967,190.0,0.0,0.0,0.0,0.0,,125.0,125.0,True,False,0.0,0.0,0.0,0.0,,195.0,195.0,True,False,2,100-yr and up
+2580,Bridge Street,unclassified,6355423f-f306-4b40-9d1c-95ae0a3ccb49,-72.70374,43.39327,917.0,0.0,0.0,0.0,33.0,593.0,0.0,124.0,False,False,0.0,0.0,0.0,33.0,882.0,52.0,184.0,False,False,0,
+2009,Doty Lane,residential,fdb6d71e-342c-4ae9-8d21-a1480315a664,-72.8318,43.41226,407.0,0.0,0.0,0.0,0.0,,121.0,121.0,True,False,0.0,0.0,0.0,0.0,,188.0,188.0,True,False,1,100-yr and up
+2593,"(service road, unnamed)",service,8e59520e-76b8-40da-a705-f878c9ad7938,-72.70508,43.39373,214.0,0.0,0.0,0.0,184.0,575.0,,120.0,False,False,31.0,0.3,1.0,214.0,620.0,,129.0,False,False,0,
+3697,Bailey Hill Road,residential,d2a48a94-af55-49f9-af26-45f78cd4d2a5,-72.63505,43.37589,1269.0,0.0,0.0,0.0,0.0,,119.0,119.0,True,False,0.0,0.0,0.0,0.0,,194.0,194.0,True,False,2,100-yr and up
+74,Belmont Road,residential,8b479acc-ccd9-4341-ba66-a1ae3f428c64,-72.82557,43.44667,350.0,0.0,0.0,0.0,0.0,,119.0,119.0,True,False,0.0,0.0,0.0,0.0,,205.0,205.0,True,False,4,100-yr and up
+505,Eastham Road,residential,b95ef782-787a-4129-8118-8eaf39881fdc,-72.82334,43.49841,1075.0,0.0,0.0,0.0,0.0,,119.0,119.0,True,False,0.0,0.0,0.0,0.0,,250.0,250.0,True,False,3,100-yr and up
+4018,Ina Butler Road,residential,0b5590d8-3482-446f-b6c5-b3297ba800ba,-72.59735,43.37809,4056.0,0.0,0.0,0.0,33.0,566.0,0.0,118.0,False,False,0.0,0.0,0.0,33.0,761.0,30.0,159.0,False,False,0,
+3257,100 / Vermont Route 100,primary,97ec7931-25dd-492f-82a9-b6ed71c5dae2,-72.78241,43.34069,1594.0,0.0,0.0,0.0,98.0,553.0,0.0,115.0,False,False,0.0,0.0,0.0,130.0,499.0,0.0,104.0,False,False,0,
+569,North Puckerbrush Road,residential,c4f6b3dd-717d-4aa6-b736-044595a4e939,-72.59977,43.48252,116.0,0.0,0.0,0.0,0.0,,114.0,114.0,True,False,0.0,0.0,0.0,0.0,,196.0,196.0,True,False,0,100-yr and up
+3288,Ettinger Road,residential,a3d97d41-7502-43e9-81e0-ecf044fd2bb2,-72.78962,43.34634,501.0,94.0,0.4,1.0,125.0,205.0,114.0,114.0,True,False,94.0,1.3,2.0,125.0,243.0,210.0,210.0,True,True,3,100-yr and up
+3227,155 / Vermont Route 155,secondary,33abaeb3-022f-4bf9-a206-afd89bcf4327,-72.79149,43.34953,6069.0,0.0,0.0,0.0,197.0,173.0,112.0,112.0,True,False,0.0,0.0,0.0,295.0,658.0,200.0,200.0,True,False,1,100-yr and up
+1568,Buttermilk Falls Road,residential,6dbf21b7-e305-41f8-84a6-980c58899e20,-72.71644,43.42857,3296.0,294.0,2.5,4.0,751.0,535.0,3.0,111.0,True,True,653.0,4.3,5.0,979.0,725.0,9.0,151.0,True,True,11,100-yr and up
+496,Frank Lord Road,residential,69ecda75-514f-45b6-bd8f-00fde305c0fc,-72.82402,43.47889,2578.0,0.0,0.0,0.0,0.0,,110.0,110.0,True,False,0.0,0.0,0.0,0.0,,174.0,174.0,True,False,7,100-yr and up
+264,"(service road, unnamed)",service,c61fd2ea-ba1f-4ab7-bf71-ce19ebab9a76,-72.70567,43.46344,338.0,0.0,0.0,0.0,31.0,530.0,,110.0,False,False,0.0,0.0,0.0,61.0,435.0,,91.0,False,False,0,
+61,Sharon Lane,residential,b05f1e4d-3db3-4b8f-b8aa-b89d9f852826,-72.83384,43.44158,644.0,32.0,0.4,1.0,32.0,525.0,,109.0,False,False,32.0,0.8,1.0,32.0,796.0,,166.0,False,False,0,
+1397,Brook Road,unclassified,51d4c8c7-3f67-4ad8-b39d-a0189501ef83,-72.60585,43.41386,111.0,0.0,0.0,0.0,0.0,,109.0,109.0,True,False,0.0,0.0,0.0,0.0,,164.0,164.0,True,False,0,100-yr and up
+1053,Bixby Road,residential,dcbe6797-630d-4cb9-b2f0-e98ee683c06c,-72.67047,43.39218,527.0,0.0,0.0,0.0,62.0,516.0,,108.0,False,False,0.0,0.0,0.0,93.0,439.0,,91.0,False,False,0,
+359,Kingdom Road,tertiary,931e2ec2-7197-4bd3-b717-d347c30b832e,-72.68102,43.47057,1326.0,0.0,0.0,0.0,97.0,510.0,0.0,106.0,False,False,0.0,0.0,0.0,97.0,783.0,46.0,163.0,False,False,0,
+537,Brown Schoolhouse Road,residential,a761dee7-a78f-4ea1-bac6-7856f628d7c1,-72.61117,43.49697,4860.0,33.0,0.4,1.0,261.0,507.0,44.0,106.0,False,False,33.0,0.9,1.0,261.0,816.0,85.0,170.0,False,False,0,
+3567,Cavendish Gulf Road,unclassified,fb85b4d0-9e9d-4d11-a978-123b6135b744,-72.60992,43.35074,699.0,0.0,0.0,0.0,0.0,,105.0,105.0,True,False,0.0,0.0,0.0,0.0,,205.0,205.0,True,False,3,100-yr and up
+91,"(service road, unnamed)",service,6c3c660e-6838-4d66-bc69-b678d97cb7bf,-72.82129,43.44761,156.0,0.0,0.0,0.0,0.0,,105.0,105.0,True,False,0.0,0.0,0.0,0.0,,182.0,182.0,True,False,2,100-yr and up
+3477,Smokeshire Road,unclassified,e29ed627-b731-419a-8a29-c61ac5836fab,-72.6717,43.33914,2258.0,425.0,2.4,4.0,687.0,501.0,42.0,104.0,True,True,622.0,4.0,5.0,851.0,668.0,84.0,139.0,True,True,0,100-yr and up
+3475,Smokeshire Road,unclassified,e29ed627-b731-419a-8a29-c61ac5836fab,-72.68295,43.33683,7262.0,1178.0,3.0,5.0,2421.0,498.0,21.0,104.0,True,True,2061.0,4.3,5.0,2813.0,628.0,46.0,131.0,True,True,11,100-yr and up
+3869,"(service road, unnamed)",service,195639c4-3d14-4b28-a8aa-f2550860c8d5,-72.6073,43.38112,760.0,380.0,13.5,6.0,0.0,,,103.0,True,True,380.0,18.4,6.0,0.0,,,140.0,True,True,1,100-yr and up
+3499,"(service road, unnamed)",service,2d6484cf-89c5-43b3-89fa-d9ff9e67cbd7,-72.67402,43.33966,286.0,0.0,0.0,0.0,64.0,490.0,0.0,102.0,False,False,32.0,0.3,1.0,64.0,594.0,0.0,124.0,False,False,0,
+2211,Kettlebrook Road,residential,6d5b2c8e-1c17-4558-a11e-3ce5f024876c,-72.71753,43.40526,742.0,0.0,0.0,0.0,32.0,486.0,,101.0,False,False,0.0,0.0,0.0,32.0,719.0,,150.0,False,False,0,
+3,Moses Pond Road,unclassified,ccb15ef3-2f2f-41f0-a33f-eedafe40ecd1,-72.83323,43.34079,3300.0,0.0,0.0,0.0,0.0,,101.0,101.0,False,False,0.0,0.0,0.0,0.0,,173.0,173.0,True,False,0,500-yr only
+3407,"(service road, unnamed)",service,28f87ca6-57fe-4239-b6ad-1741e7b232dd,-72.69907,43.35401,657.0,31.0,0.1,1.0,63.0,484.0,,101.0,False,False,31.0,0.4,1.0,94.0,775.0,,161.0,False,False,0,
+326,Perry Road,residential,0ae5daf7-4f78-41cd-a07e-3a04308da804,-72.79873,43.47398,3055.0,228.0,1.2,2.0,325.0,482.0,80.0,100.0,True,True,390.0,1.8,3.0,325.0,512.0,104.0,107.0,True,True,3,100-yr and up
+1865,"(track road, unnamed)",track,b228b4ff-7ed8-4a81-812c-e7370699f180,-72.76132,43.42915,8105.0,33.0,0.1,1.0,33.0,478.0,9.0,100.0,False,False,33.0,0.4,1.0,33.0,716.0,29.0,149.0,False,False,0,
+559,Reading Pond Road,track,1af444af-d221-4135-b449-bb8066b4f15f,-72.65624,43.49458,4731.0,0.0,0.0,0.0,0.0,,99.0,99.0,False,False,0.0,0.0,0.0,0.0,,160.0,160.0,True,False,0,500-yr only
+865,131 / Vermont Route 131,secondary,af100486-c9d8-4dcb-a3ef-19ef5639e86c,-72.58573,43.40558,3243.0,98.0,4.9,5.0,393.0,473.0,,99.0,True,True,524.0,8.8,5.0,491.0,583.0,,121.0,True,True,0,100-yr and up
+3123,Brooks Road,residential,2faaeede-bd35-43f0-878c-ee93a54e4340,-72.72182,43.36604,1467.0,0.0,0.0,0.0,0.0,,99.0,99.0,False,False,0.0,0.0,0.0,0.0,,175.0,175.0,True,False,2,500-yr only
+3517,Smokeshire Road,unclassified,f2d389c8-3508-4239-bb28-4fa672b094b9,-72.64552,43.33634,4166.0,230.0,1.2,2.0,853.0,476.0,8.0,99.0,True,True,787.0,3.2,5.0,1083.0,588.0,19.0,123.0,True,True,1,100-yr and up
+3536,Blood Road,residential,784f1229-6c7b-41b7-a287-0343bad2300a,-72.58665,43.33721,3158.0,0.0,0.0,0.0,65.0,473.0,,99.0,False,False,33.0,0.3,1.0,65.0,691.0,,144.0,False,False,0,
+3573,Cavendish Road,unclassified,2570f2f0-78b8-40ed-9201-a9419f7821e8,-72.6107,43.34712,669.0,0.0,0.0,0.0,0.0,,99.0,99.0,False,False,0.0,0.0,0.0,0.0,,146.0,146.0,True,False,6,500-yr only
+3720,Greven Road,residential,2c393521-e491-4702-93e3-325860da86ff,-72.6393,43.37835,93.0,0.0,0.0,0.0,0.0,,97.0,97.0,False,False,0.0,0.0,0.0,0.0,,154.0,154.0,True,False,0,500-yr only
+1938,South Stewart Road,residential,0f7f8be0-0aa1-4e3d-a51f-c76ed0741eef,-72.79075,43.42669,3055.0,32.0,0.5,1.0,32.0,457.0,,95.0,False,False,32.0,0.9,1.0,65.0,681.0,,142.0,False,False,0,
+3667,Cutoff Road,residential,e8dbbae7-f1b1-4ced-98d0-3f337c332ee1,-72.63963,43.36888,178.0,0.0,0.0,0.0,0.0,,95.0,95.0,False,False,0.0,0.0,0.0,0.0,,142.0,142.0,True,False,0,500-yr only
+1579,Rod and Gun Club Road,unclassified,6033368c-e581-4273-bb42-e372943ba42c,-72.71706,43.43043,133.0,0.0,0.0,0.0,0.0,,95.0,95.0,False,False,0.0,0.0,0.0,0.0,,101.0,101.0,False,False,0,
+1702,"(service road, unnamed)",service,5ac9404d-25ef-4e85-b3aa-292426b04088,-72.71895,43.42225,809.0,0.0,0.0,0.0,0.0,,95.0,95.0,False,False,0.0,0.0,0.0,0.0,,203.0,203.0,True,False,0,500-yr only
+3471,South Hill Road,unclassified,f7d3381f-91d1-45bd-84ce-2f9a45d32ca5,-72.69551,43.33413,1663.0,33.0,0.6,1.0,65.0,437.0,,91.0,False,False,33.0,1.8,3.0,65.0,504.0,,105.0,True,True,4,500-yr only
+1451,Nelson Road,residential,f2f197fa-e4d4-44e6-9227-5e5e83870962,-72.67182,43.43869,1910.0,32.0,0.1,1.0,32.0,437.0,0.0,91.0,False,False,32.0,0.4,1.0,32.0,677.0,8.0,141.0,False,False,0,
+390,Davis Road,residential,3e740396-b861-41fa-9554-f6ebbf7cd346,-72.71856,43.47713,998.0,0.0,0.0,0.0,0.0,,91.0,91.0,False,False,0.0,0.0,0.0,0.0,,153.0,153.0,True,False,8,500-yr only
+1989,Greendale Road,residential,d49266b5-7785-4e3c-ae0e-1699e5a0822a,-72.83356,43.39454,3686.0,0.0,0.0,0.0,0.0,,90.0,90.0,False,False,0.0,0.0,0.0,0.0,,146.0,146.0,True,False,6,500-yr only
+435,Townsend Barn Road,residential,da2d4feb-e4f8-498f-bbc3-b39057c8dee1,-72.74854,43.47592,818.0,0.0,0.0,0.0,0.0,,90.0,90.0,False,False,0.0,0.0,0.0,0.0,,157.0,157.0,True,False,0,500-yr only
+1454,"(service road, unnamed)",service,166889a3-8362-40b7-93a7-ff7d357ca568,-72.65622,43.434,259.0,0.0,0.0,0.0,65.0,429.0,,89.0,False,False,32.0,0.4,1.0,65.0,384.0,,80.0,False,False,0,
+42,"(service road, unnamed)",service,d3bdffb7-8ce4-458b-9ac9-a514e0358f75,-72.61518,43.32983,718.0,228.0,2.3,4.0,131.0,423.0,,88.0,True,True,261.0,4.3,5.0,131.0,533.0,,111.0,True,True,1,100-yr and up
+566,Brown Schoolhouse Road,residential,5f63359f-fe86-47c1-91bb-6b9dcf9a7244,-72.60921,43.48779,3541.0,66.0,1.7,3.0,131.0,407.0,88.0,88.0,True,True,66.0,2.6,5.0,131.0,567.0,128.0,128.0,True,True,6,100-yr and up
+1198,East Road,unclassified,66b5ba81-7a6d-4a03-a72e-30fb7991d40d,-72.58362,43.41247,201.0,0.0,0.0,0.0,0.0,,88.0,88.0,False,False,0.0,0.0,0.0,0.0,,141.0,141.0,True,False,0,500-yr only
+1002,"(service road, unnamed)",service,39038405-f304-4887-b05b-f22171d567ab,-72.66862,43.38558,283.0,0.0,0.0,0.0,0.0,,86.0,86.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,1,500-yr only
+753,"(track road, unnamed)",track,9c95cc5d-2d34-4b3f-9e68-da9130747ccc,-72.65585,43.45734,916.0,0.0,0.0,0.0,0.0,,86.0,86.0,False,False,0.0,0.0,0.0,0.0,,131.0,131.0,True,False,0,500-yr only
+3347,"(service road, unnamed)",service,9e4209dc-5e16-4dc3-b5f1-d9a537786051,-72.725,43.35703,321.0,0.0,0.0,0.0,0.0,,85.0,85.0,False,False,0.0,0.0,0.0,0.0,,131.0,131.0,True,False,1,500-yr only
+2558,100 / Andover Street,primary,5b1d3522-cfb1-40e4-bb68-7eff638ae91e,-72.70306,43.39509,453.0,32.0,0.1,1.0,32.0,406.0,,85.0,False,False,97.0,1.5,2.0,32.0,388.0,,81.0,True,True,12,500-yr only
+3709,Parker Avenue,residential,4ebae602-3fac-451c-b8a7-674c21a5a605,-72.6394,43.37814,945.0,0.0,0.0,0.0,0.0,,85.0,85.0,False,False,0.0,0.0,0.0,0.0,,146.0,146.0,True,False,8,500-yr only
+2557,Pond Street,unclassified,8d696442-684b-48ab-a59a-d0cdbe8d8b98,-72.70437,43.39431,156.0,0.0,0.0,0.0,0.0,,85.0,85.0,False,False,0.0,0.0,0.0,0.0,,81.0,81.0,False,False,0,
+2528,Pleasant Street,residential,e7f6d91c-20db-4256-92e5-b4fd2f78a8e5,-72.703,43.39512,15.0,0.0,0.0,0.0,15.0,406.0,,85.0,False,False,15.0,0.9,1.0,15.0,388.0,,81.0,False,False,0,
+3144,East Hill Road,unclassified,24e4a408-9413-48cf-ad80-a8fdd6955a90,-72.68459,43.36495,2532.0,0.0,0.0,0.0,32.0,23.0,85.0,85.0,False,False,0.0,0.0,0.0,32.0,23.0,134.0,134.0,True,False,9,500-yr only
+2535,100 / Andover Street,primary,bcee77ee-02ca-4ca6-9c94-687d03259e9c,-72.70289,43.39528,229.0,65.0,1.6,3.0,65.0,406.0,,85.0,True,True,65.0,3.0,5.0,65.0,388.0,,81.0,True,True,2,100-yr and up
+2534,100 / Andover Street,primary,bcee77ee-02ca-4ca6-9c94-687d03259e9c,-72.703,43.39515,50.0,25.0,0.2,1.0,50.0,406.0,,85.0,False,False,50.0,1.6,3.0,50.0,388.0,,81.0,True,True,0,500-yr only
+1967,South Gates Road,residential,5e0e0e7b-4311-4de7-970d-ca00add0c5e6,-72.83261,43.43684,2601.0,0.0,0.0,0.0,33.0,409.0,6.0,85.0,False,False,0.0,0.0,0.0,33.0,618.0,22.0,129.0,False,False,0,
+280,Library Road,residential,a9cf472d-c4f5-48f4-83ef-921255d8389e,-72.70512,43.46493,562.0,0.0,0.0,0.0,0.0,,84.0,84.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,2,500-yr only
+287,Hortonville Road,residential,e9effd35-f1ee-463d-bd40-2323f5378dcc,-72.81145,43.46579,2009.0,32.0,0.6,1.0,0.0,,84.0,84.0,False,False,65.0,1.2,2.0,0.0,,112.0,112.0,True,True,4,500-yr only
+846,Twenty Mile Stream Road,tertiary,91a0ce39-0189-48ca-93c4-7f8bc439ce06,-72.65311,43.43489,1411.0,33.0,0.2,1.0,0.0,,84.0,84.0,False,False,131.0,0.9,1.0,0.0,,144.0,144.0,True,False,0,500-yr only
+803,Meadowbrook Farm Road,residential,7f2db73b-3618-4abd-9149-3bdaa5bcc8d2,-72.6528,43.44817,528.0,0.0,0.0,0.0,0.0,,84.0,84.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,1,500-yr only
+843,"(service road, unnamed)",service,051b7abb-3818-44a7-8999-2b9d1290628b,-72.65312,43.44179,599.0,0.0,0.0,0.0,0.0,,84.0,84.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,6,500-yr only
+385,Tatro Road,residential,c0219b90-9dc0-4df4-9323-b9df7d591fa1,-72.71454,43.47449,106.0,0.0,0.0,0.0,0.0,,84.0,84.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,6,500-yr only
+2015,Tarbelville Road,residential,c49fc909-e3c4-4a00-b345-360af35ca40a,-72.83966,43.40914,1328.0,0.0,0.0,0.0,0.0,,84.0,84.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,1,500-yr only
+1942,Branch Brook Road,residential,740688af-1a6e-49a0-91a2-8550aad6f864,-72.77198,43.4276,283.0,0.0,0.0,0.0,0.0,,84.0,84.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,38,500-yr only
+312,Old Turnpike Road,unclassified,88c2e780-23b3-4b25-8763-7191df76155f,-72.83204,43.45782,3051.0,0.0,0.0,0.0,0.0,,84.0,84.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,8,500-yr only
+1525,"(service road, unnamed)",service,9887b2e4-4e0f-4211-98c3-f3735b97b458,-72.75122,43.43803,774.0,32.0,1.1,2.0,0.0,,84.0,84.0,True,True,97.0,2.5,3.0,0.0,,144.0,144.0,True,True,4,100-yr and up
+1461,"(service road, unnamed)",service,c3156879-567d-49f8-9ff8-6ea47defa27f,-72.6538,43.43916,852.0,0.0,0.0,0.0,66.0,122.0,84.0,84.0,False,False,33.0,0.7,1.0,66.0,170.0,144.0,144.0,True,False,3,500-yr only
+289,Lord Road,residential,31a2de0e-925a-41f0-80db-5ecda6b4ae07,-72.81574,43.46496,1772.0,0.0,0.0,0.0,0.0,,84.0,84.0,False,False,0.0,0.0,0.0,0.0,,144.0,144.0,True,False,3,500-yr only
+548,Weld Cemetery Road,residential,1fd9f5a8-d616-4db3-a756-db89b263487f,-72.61838,43.49261,947.0,0.0,0.0,0.0,0.0,,82.0,82.0,False,False,0.0,0.0,0.0,0.0,,129.0,129.0,True,False,0,500-yr only
+577,Malagash Road,residential,b79e1732-0af3-4ee3-94f9-ad7b6dbcd63b,-72.58805,43.47503,2210.0,0.0,0.0,0.0,0.0,,81.0,81.0,False,False,0.0,0.0,0.0,0.0,,127.0,127.0,True,False,11,500-yr only
+3480,"(track road, unnamed)",track,6316366a-41b5-4206-a25e-234aca12b72b,-72.67692,43.3403,6944.0,0.0,0.0,0.0,33.0,391.0,,81.0,False,False,33.0,0.4,1.0,33.0,426.0,,89.0,False,False,0,
+1869,Healdville Road,residential,9aef826d-70b6-4b89-9fa0-fcea91481459,-72.78151,43.42707,4478.0,0.0,0.0,0.0,0.0,,81.0,81.0,False,False,0.0,0.0,0.0,0.0,,120.0,120.0,True,False,18,500-yr only
+1513,Tarbelville-Healdville Road,residential,dd290443-85ab-4227-bc23-1c20fa6b851a,-72.76349,43.43894,445.0,0.0,0.0,0.0,0.0,,78.0,78.0,False,False,0.0,0.0,0.0,0.0,,122.0,122.0,True,False,1,500-yr only
+3868,"(service road, unnamed)",service,195639c4-3d14-4b28-a8aa-f2550860c8d5,-72.60832,43.38111,107.0,107.0,10.1,5.0,0.0,,,77.0,True,True,107.0,15.0,6.0,0.0,,,114.0,True,True,1,100-yr and up
+3233,U.S. Forest Road 299,track,0505e7df-ecd5-4efe-93c2-6e6814bbd9dc,-72.79546,43.36454,1266.0,32.0,0.0,1.0,227.0,370.0,,77.0,False,False,97.0,0.7,1.0,227.0,292.0,,61.0,False,False,0,
+3870,"(service road, unnamed)",service,f7a2ce1e-c635-4474-9822-d668a6699721,-72.60811,43.38113,37.0,37.0,10.1,5.0,0.0,,,77.0,True,True,37.0,15.0,6.0,0.0,,,115.0,True,True,0,100-yr and up
+3502,"(service road, unnamed)",service,bce6b608-9dea-455c-8659-19f9c8c39aee,-72.66698,43.3414,395.0,0.0,0.0,0.0,0.0,,77.0,77.0,False,False,0.0,0.0,0.0,0.0,,128.0,128.0,True,False,0,500-yr only
+1959,Frost Hill Road,residential,ddd9e074-bc20-4a5e-bd70-9fe22391f0a9,-72.82364,43.43872,1545.0,0.0,0.0,0.0,0.0,,76.0,76.0,False,False,0.0,0.0,0.0,0.0,,132.0,132.0,True,False,10,500-yr only
+804,Meadowbrook Farm Road,residential,7f2db73b-3618-4abd-9149-3bdaa5bcc8d2,-72.65446,43.45058,945.0,0.0,0.0,0.0,0.0,,76.0,76.0,False,False,0.0,0.0,0.0,0.0,,126.0,126.0,True,False,5,500-yr only
+3568,Cavendish Gulf Road,unclassified,fb85b4d0-9e9d-4d11-a978-123b6135b744,-72.61006,43.34954,829.0,128.0,1.5,2.0,0.0,,76.0,76.0,True,True,128.0,2.4,3.0,0.0,,105.0,105.0,True,True,3,100-yr and up
+3585,"(service road, unnamed)",service,138343ea-eccd-42cf-90fd-88ace752b7ed,-72.62606,43.35042,527.0,0.0,0.0,0.0,0.0,,75.0,75.0,False,False,0.0,0.0,0.0,0.0,,120.0,120.0,True,False,2,500-yr only
+3351,Jewell Brook Farm Road,residential,fa900bf8-bf65-42bd-9ec0-f01f0eccabec,-72.72582,43.35565,492.0,0.0,0.0,0.0,0.0,,75.0,75.0,False,False,0.0,0.0,0.0,0.0,,120.0,120.0,True,False,4,500-yr only
+449,Catamount Trail,track,cf33fa5b-cd67-4073-8309-b2771edcde8f,-72.7645,43.48434,2518.0,0.0,0.0,0.0,164.0,357.0,,74.0,False,False,0.0,0.0,0.0,164.0,522.0,,109.0,False,False,0,
+3842,Greven Road,residential,8f7165c6-38fc-4358-83f4-0a2e755a83af,-72.64787,43.3816,1017.0,623.0,3.5,3.0,0.0,,74.0,74.0,True,True,656.0,6.4,5.0,0.0,,109.0,109.0,True,True,4,100-yr and up
+3656,Cavendish Gulf Road,unclassified,705cbe64-6173-4e79-963a-753458210971,-72.60605,43.36073,1029.0,32.0,0.3,1.0,32.0,48.0,74.0,74.0,False,False,32.0,1.0,2.0,32.0,59.0,104.0,104.0,True,True,0,500-yr only
+128,"(residential road, unnamed)",residential,43bcfba1-bae9-4b82-a3a3-7799efd07da1,-72.75972,43.44287,902.0,0.0,0.0,0.0,0.0,,74.0,74.0,False,False,0.0,0.0,0.0,0.0,,132.0,132.0,True,False,1,500-yr only
+3379,100 / Vermont Route 100 South,primary,5cf3486b-ea33-4a63-b512-7093d828022d,-72.72697,43.35186,1763.0,33.0,0.4,1.0,65.0,351.0,,73.0,False,False,33.0,0.6,1.0,65.0,424.0,,88.0,False,False,0,
+643,Twenty Mile Stream Road,tertiary,8b08a8c9-042b-4824-9a7b-23cbbb199ba4,-72.64899,43.45788,82.0,0.0,0.0,0.0,0.0,,73.0,73.0,False,False,0.0,0.0,0.0,0.0,,113.0,113.0,True,False,0,500-yr only
+3488,Smokeshire Road,unclassified,6784b381-8a61-41b7-a53f-03530f4349fb,-72.66188,43.33716,1421.0,420.0,2.7,4.0,581.0,344.0,,72.0,True,True,484.0,4.1,5.0,581.0,425.0,,89.0,True,True,0,100-yr and up
+560,Reading Pond Trail,track,721f7f56-7fb7-4f6f-97ca-b3614c1da5de,-72.65371,43.49237,4988.0,261.0,0.5,1.0,98.0,167.0,72.0,72.0,False,False,359.0,0.7,1.0,98.0,182.0,126.0,126.0,True,False,0,500-yr only
+125,Sawyer Hill Road,residential,8a925ced-523a-46c4-9a18-36cce767e374,-72.76131,43.44048,1359.0,0.0,0.0,0.0,0.0,,71.0,71.0,False,False,0.0,0.0,0.0,0.0,,108.0,108.0,True,False,5,500-yr only
+562,Tyson Road,tertiary,059b1ed6-0726-4b4f-a01b-d9335b5ea0a5,-72.62527,43.48154,2822.0,0.0,0.0,0.0,32.0,336.0,27.0,70.0,False,False,0.0,0.0,0.0,32.0,334.0,74.0,74.0,False,False,0,
+2878,Parker Avenue,residential,002294c6-ba9b-4a7a-8377-279dea97f6c6,-72.70725,43.3924,207.0,0.0,0.0,0.0,0.0,,70.0,70.0,False,False,0.0,0.0,0.0,0.0,,112.0,112.0,True,False,2,500-yr only
+3579,"(service road, unnamed)",service,94de898a-ddfc-4f3b-a4ec-2ffd6e34f321,-72.62511,43.34913,268.0,0.0,0.0,0.0,0.0,,69.0,69.0,False,False,0.0,0.0,0.0,0.0,,108.0,108.0,True,False,0,500-yr only
+2302,Okemo Mountain Road,unclassified,6a55eb2c-8a57-433e-8dde-5632f2e89104,-72.71267,43.39937,1013.0,0.0,0.0,0.0,0.0,,69.0,69.0,False,False,0.0,0.0,0.0,0.0,,125.0,125.0,True,False,0,500-yr only
+3490,Smokeshire Road,unclassified,6784b381-8a61-41b7-a53f-03530f4349fb,-72.65423,43.33709,2072.0,65.0,1.0,1.0,162.0,326.0,66.0,68.0,False,False,162.0,2.3,4.0,259.0,434.0,75.0,90.0,True,True,0,500-yr only
+3640,"(service road, unnamed)",service,e7f5310f-ae1d-4f77-87c5-73006be02be7,-72.6045,43.36365,296.0,0.0,0.0,0.0,0.0,,68.0,68.0,False,False,0.0,0.0,0.0,0.0,,125.0,125.0,True,False,1,500-yr only
+659,"(service road, unnamed)",service,78613b86-02ac-4db6-9d02-8d0d304a89b1,-72.59207,43.47415,390.0,0.0,0.0,0.0,33.0,326.0,,68.0,False,False,0.0,0.0,0.0,33.0,489.0,,102.0,False,False,0,
+365,Scout Camp Road,residential,530f3ca6-75be-427f-b514-db916ae06d79,-72.6933,43.46947,1146.0,0.0,0.0,0.0,0.0,,67.0,67.0,False,False,0.0,0.0,0.0,0.0,,128.0,128.0,True,False,3,500-yr only
+3864,Mill Street,unclassified,57e9c579-7eaa-497a-b929-aa31b7cff135,-72.6087,43.38018,788.0,63.0,8.8,5.0,0.0,,0.0,67.0,True,True,63.0,14.1,6.0,0.0,,0.0,107.0,True,True,3,100-yr and up
+3489,Smokeshire Road,unclassified,6784b381-8a61-41b7-a53f-03530f4349fb,-72.65827,43.338,654.0,0.0,0.0,0.0,65.0,315.0,0.0,66.0,False,False,33.0,0.7,1.0,65.0,361.0,9.0,75.0,False,False,0,
+1527,"(service road, unnamed)",service,3f7ad66a-0c58-43e0-a9c7-3ce9ad446ee9,-72.75602,43.43551,137.0,0.0,0.0,0.0,0.0,,66.0,66.0,False,False,0.0,0.0,0.0,0.0,,101.0,101.0,False,False,0,
+194,North Shore Drive,residential,7dbb93de-e9db-446b-8b09-f00b420016be,-72.70425,43.44796,645.0,258.0,8.7,5.0,0.0,,,66.0,True,True,419.0,12.3,5.0,0.0,,,94.0,True,True,2,100-yr and up
+1353,Brook Road,unclassified,61ff80fc-c5e4-4e07-b4b6-4d21dd16ae9c,-72.60791,43.41747,1428.0,0.0,0.0,0.0,0.0,,66.0,66.0,False,False,0.0,0.0,0.0,0.0,,95.0,95.0,False,False,0,
+3733,East Hill Road,unclassified,60f183c1-3b76-48e7-a5b1-7c30bcecd5b1,-72.66972,43.38357,2518.0,0.0,0.0,0.0,0.0,,65.0,65.0,False,False,0.0,0.0,0.0,0.0,,121.0,121.0,True,False,0,500-yr only
+666,Tyson Road,tertiary,170399d4-c2d2-4ca5-acea-8d8832d49baa,-72.58723,43.47331,544.0,0.0,0.0,0.0,0.0,,64.0,64.0,False,False,0.0,0.0,0.0,0.0,,138.0,138.0,True,False,1,500-yr only
+1713,Ranta Road,residential,eb32d6bf-1785-435e-9e41-95769c397968,-72.71242,43.42118,320.0,0.0,0.0,0.0,0.0,,64.0,64.0,False,False,0.0,0.0,0.0,0.0,,99.0,99.0,False,False,0,
+210,Sumner Road,residential,1b91ecae-05a9-45f7-99b1-f5a69f98fb46,-72.70734,43.45334,895.0,0.0,0.0,0.0,64.0,306.0,,64.0,False,False,32.0,0.2,1.0,64.0,497.0,,104.0,False,False,0,
+2247,Dug Road,residential,5e3284e2-8c36-4420-83ed-bbadcc85be5d,-72.70677,43.40349,2029.0,1047.0,8.4,5.0,0.0,,,64.0,True,True,1113.0,12.2,5.0,0.0,,,93.0,True,True,2,100-yr and up
+3188,Site 1 Road,residential,bc71a701-177e-4ebe-99f3-e239e83d17f6,-72.72995,43.3642,830.0,0.0,0.0,0.0,0.0,,64.0,64.0,False,False,0.0,0.0,0.0,0.0,,101.0,101.0,False,False,0,
+3014,"(track road, unnamed)",track,d408005c-30d7-41ef-9deb-033f2d28f654,-72.72169,43.3814,3082.0,0.0,0.0,0.0,0.0,,63.0,63.0,False,False,0.0,0.0,0.0,0.0,,107.0,107.0,True,False,1,500-yr only
+1545,Healdville Road,residential,b5693265-4c1b-4db4-9904-90ea33e2e581,-72.76482,43.43385,1701.0,0.0,0.0,0.0,131.0,35.0,63.0,63.0,False,False,0.0,0.0,0.0,131.0,55.0,110.0,110.0,True,False,2,500-yr only
+928,Duttonsville School Drive,service,9bc97a0a-78d6-49df-876e-044cf6d6295c,-72.60536,43.38584,306.0,0.0,0.0,0.0,31.0,302.0,,63.0,False,False,0.0,0.0,0.0,31.0,467.0,,97.0,False,False,0,
+3534,Dean Brook Road,unclassified,24f8729f-67ba-4a78-b563-fafeb5e35793,-72.61026,43.34553,1708.0,97.0,1.5,2.0,0.0,,62.0,62.0,True,True,129.0,2.5,3.0,0.0,,93.0,93.0,True,True,5,100-yr and up
+693,Tattle Street,unclassified,110b553e-d2bc-4479-8083-811f4b5d611d,-72.61928,43.4784,3351.0,0.0,0.0,0.0,0.0,,61.0,61.0,False,False,0.0,0.0,0.0,0.0,,103.0,103.0,False,False,0,
+1420,South Reading Road,unclassified,0d9ae0c2-7839-40a9-8e66-5988c02acc46,-72.62145,43.43186,2677.0,0.0,0.0,0.0,65.0,295.0,0.0,61.0,False,False,0.0,0.0,0.0,98.0,439.0,23.0,91.0,False,False,0,
+504,Hinckley Road,residential,917717f8-b4db-4c46-8617-1729eb2b1e80,-72.81931,43.49919,1613.0,0.0,0.0,0.0,0.0,,60.0,60.0,False,False,65.0,0.5,1.0,0.0,,84.0,84.0,False,False,0,
+402,Weaver Hill Road,residential,61a3abc8-2b29-4f34-929d-68d85d8167ba,-72.68376,43.4716,3352.0,0.0,0.0,0.0,0.0,,60.0,60.0,False,False,0.0,0.0,0.0,0.0,,117.0,117.0,True,False,21,500-yr only
+446,Lake Ninevah Road,residential,7c208dd9-fd32-4e7f-a633-75c524e0188b,-72.7511,43.47723,2740.0,0.0,0.0,0.0,0.0,,60.0,60.0,False,False,0.0,0.0,0.0,0.0,,87.0,87.0,False,False,0,
+2113,"(service road, unnamed)",service,98576ffe-4b19-4ed5-9b67-06f79ab01b22,-72.70596,43.40727,1484.0,97.0,6.4,4.0,32.0,290.0,0.0,60.0,True,True,355.0,10.0,5.0,32.0,371.0,4.0,77.0,True,True,0,100-yr and up
+3521,Cavendish Road,unclassified,d68b31af-4ff7-425e-ad58-0b4d88d0b88d,-72.61524,43.33492,2327.0,0.0,0.0,0.0,66.0,38.0,60.0,60.0,False,False,0.0,0.0,0.0,66.0,46.0,73.0,73.0,False,False,0,
+1050,Squirrel Hill Extended,residential,afc3041a-c61a-4879-afc9-372a610f2a71,-72.67097,43.39185,224.0,0.0,0.0,0.0,0.0,,59.0,59.0,False,False,0.0,0.0,0.0,0.0,,126.0,126.0,True,False,31,500-yr only
+168,Carpenter's Point Road,residential,599a8227-8105-41e7-bd35-3ea114dac67b,-72.7035,43.44675,879.0,261.0,7.7,5.0,0.0,,,59.0,True,True,261.0,11.3,5.0,0.0,,,86.0,True,True,6,100-yr and up
+558,Reading Pond Road,track,1af444af-d221-4135-b449-bb8066b4f15f,-72.65539,43.49267,5943.0,0.0,0.0,0.0,0.0,,59.0,59.0,False,False,0.0,0.0,0.0,0.0,,100.0,100.0,False,False,0,
+327,Perry Road,residential,0ae5daf7-4f78-41cd-a07e-3a04308da804,-72.7867,43.4798,1775.0,0.0,0.0,0.0,0.0,,59.0,59.0,False,False,0.0,0.0,0.0,0.0,,96.0,96.0,False,False,0,
+3865,Mill Street,unclassified,57e9c579-7eaa-497a-b929-aa31b7cff135,-72.60855,43.3812,106.0,106.0,7.8,5.0,0.0,,,59.0,True,True,106.0,12.7,5.0,0.0,,,96.0,True,True,0,100-yr and up
+158,Red Bridge Road,residential,f9a28f02-8526-40b3-80e0-9ec4760f29ae,-72.69955,43.44517,1139.0,358.0,7.4,5.0,0.0,,,57.0,True,True,586.0,11.0,5.0,0.0,,,84.0,True,True,10,100-yr and up
+1526,"(service road, unnamed)",service,c7be45ce-7be0-4871-92da-9f06ec084add,-72.75396,43.43607,245.0,0.0,0.0,0.0,0.0,,57.0,57.0,False,False,0.0,0.0,0.0,0.0,,94.0,94.0,False,False,0,
+2115,Rublee Road,residential,65327b84-6181-4b1d-bc07-5f499d8aad8d,-72.70717,43.40662,1309.0,294.0,7.5,5.0,0.0,,0.0,57.0,True,True,360.0,11.1,5.0,131.0,13.0,0.0,84.0,True,True,4,100-yr and up
+201,"(service road, unnamed)",service,eb9c0d1d-7a77-4053-8827-88bce627d6b0,-72.69427,43.45102,603.0,0.0,0.0,0.0,0.0,,55.0,55.0,False,False,0.0,0.0,0.0,0.0,,102.0,102.0,False,False,0,
+493,Shrewsbury Road,residential,76172ce5-a4e8-4a3e-8bdd-c5c5a2848cc9,-72.80783,43.4909,6427.0,0.0,0.0,0.0,0.0,,55.0,55.0,False,False,0.0,0.0,0.0,0.0,,101.0,101.0,False,False,0,
+1415,"(service road, unnamed)",service,b7ecc6c8-3d70-4335-8b09-d79f67fb6f66,-72.61663,43.42675,588.0,0.0,0.0,0.0,0.0,,55.0,55.0,False,False,0.0,0.0,0.0,0.0,,96.0,96.0,False,False,0,
+25,"(service road, unnamed)",service,b631d357-3cc8-46f2-8ff5-f7e567837b2d,-72.72514,43.33084,690.0,0.0,0.0,0.0,0.0,,55.0,55.0,False,False,0.0,0.0,0.0,0.0,,97.0,97.0,False,False,0,
+230,"(service road, unnamed)",service,943f3f1b-2f7d-4f68-9fad-42a7cfc14579,-72.70174,43.45587,208.0,208.0,7.1,5.0,0.0,,,54.0,True,True,208.0,10.7,5.0,0.0,,,82.0,True,True,4,100-yr and up
+1222,"(service road, unnamed)",service,5a4bf99c-331c-4de1-863a-d62814259907,-72.64729,43.40783,1212.0,0.0,0.0,0.0,33.0,261.0,,54.0,False,False,0.0,0.0,0.0,33.0,411.0,,86.0,False,False,0,
+405,"(service road, unnamed)",service,300e4c74-8ae1-4fd4-bbda-c508d58fd30e,-72.69654,43.47803,242.0,212.0,6.9,5.0,0.0,,,53.0,True,True,242.0,10.7,5.0,0.0,,,82.0,True,True,0,100-yr and up
+374,Pollard Road,residential,81d0b3d4-277a-49ad-ac91-ec8fb8500fa8,-72.68342,43.47134,165.0,0.0,0.0,0.0,0.0,,53.0,53.0,False,False,0.0,0.0,0.0,0.0,,128.0,128.0,True,False,27,500-yr only
+3201,Site 1 Road,residential,0a84f411-bb59-4338-95bb-e5415e172f9d,-72.72468,43.3621,1869.0,33.0,2.6,5.0,0.0,,52.0,52.0,True,True,33.0,3.1,5.0,0.0,,86.0,86.0,True,True,0,100-yr and up
+602,"(service road, unnamed)",service,9556263c-9a5d-458d-a9eb-072bd17c7a24,-72.65318,43.47917,187.0,0.0,0.0,0.0,0.0,,52.0,52.0,False,False,0.0,0.0,0.0,0.0,,99.0,99.0,False,False,0,
+487,Tabor Road,residential,d6166f7c-3737-48ad-b609-a8c36ba87896,-72.80113,43.49225,3131.0,0.0,0.0,0.0,0.0,,51.0,51.0,False,False,0.0,0.0,0.0,0.0,,85.0,85.0,False,False,0,
+97,Summit Road,residential,1a565f90-2a40-4728-89c2-d3eec04c0430,-72.80479,43.45287,2170.0,0.0,0.0,0.0,0.0,,50.0,50.0,False,False,0.0,0.0,0.0,0.0,,76.0,76.0,False,False,0,
+393,"(service road, unnamed)",service,5d32cbf1-96b9-41af-9d12-aa5c3f8d9294,-72.7031,43.47607,99.0,99.0,6.6,5.0,0.0,,,50.0,True,True,99.0,10.4,5.0,0.0,,,79.0,True,True,0,100-yr and up
+1291,Bixby Road,residential,fed74ce5-3c54-45df-90d7-49ebd3d52383,-72.6751,43.4224,1244.0,0.0,0.0,0.0,33.0,240.0,6.0,50.0,False,False,0.0,0.0,0.0,33.0,369.0,30.0,77.0,False,False,0,
+1515,Greenstand Road,residential,44a1793d-c9af-4268-8917-b7a1ad925b75,-72.76063,43.43682,2740.0,391.0,3.3,4.0,652.0,234.0,,49.0,True,True,489.0,4.6,5.0,685.0,243.0,,51.0,True,True,6,100-yr and up
+3341,Trailview Road,residential,23c47bc1-230c-441a-804c-2cd9d0b22f2f,-72.72488,43.35646,587.0,0.0,0.0,0.0,65.0,233.0,,49.0,False,False,0.0,0.0,0.0,65.0,259.0,,54.0,False,False,0,
+344,Loop Road,residential,138780a3-c280-460c-ae6a-b6477ca7bbb7,-72.74956,43.47358,641.0,0.0,0.0,0.0,0.0,,49.0,49.0,False,False,0.0,0.0,0.0,0.0,,91.0,91.0,False,False,0,
+2248,Dug Road,residential,5e3284e2-8c36-4420-83ed-bbadcc85be5d,-72.70703,43.40581,138.0,28.0,6.4,4.0,0.0,,,49.0,True,True,28.0,10.0,5.0,0.0,,,76.0,True,True,0,100-yr and up
+1792,"(track road, unnamed)",track,3403ab7c-fe64-47dd-976f-a412619370f8,-72.70666,43.4147,944.0,0.0,0.0,0.0,0.0,,48.0,48.0,False,False,0.0,0.0,0.0,0.0,,97.0,97.0,False,False,0,
+1399,"(service road, unnamed)",service,8b970473-88c2-484a-9827-3fedb552cde5,-72.58289,43.41487,884.0,0.0,0.0,0.0,0.0,,48.0,48.0,False,False,0.0,0.0,0.0,0.0,,110.0,110.0,True,False,2,500-yr only
+267,Dillon Lane,residential,655d0646-ada9-4b8d-b112-01941d13760c,-72.70599,43.45935,2522.0,590.0,6.2,4.0,0.0,,2.0,47.0,True,True,622.0,9.8,5.0,0.0,,6.0,75.0,True,True,3,100-yr and up
+457,Scout Camp Road,residential,a54c39eb-df4c-4167-9c67-8a32520721a2,-72.69602,43.47891,7731.0,491.0,6.2,4.0,197.0,208.0,,47.0,True,True,1048.0,10.0,5.0,262.0,324.0,,76.0,True,True,10,100-yr and up
+3232,155 / Vermont Route 155,secondary,33abaeb3-022f-4bf9-a206-afd89bcf4327,-72.79358,43.38073,1200.0,0.0,0.0,0.0,32.0,216.0,0.0,45.0,False,False,0.0,0.0,0.0,32.0,175.0,0.0,36.0,False,False,0,
+433,Lake Ninevah Road,residential,8b1360d4-6a72-4864-857a-885ec91fb81b,-72.74823,43.47605,73.0,0.0,0.0,0.0,0.0,,45.0,45.0,False,False,0.0,0.0,0.0,0.0,,87.0,87.0,False,False,0,
+1966,South Gates Road,residential,5e0e0e7b-4311-4de7-970d-ca00add0c5e6,-72.82943,43.43426,2308.0,0.0,0.0,0.0,33.0,132.0,45.0,45.0,False,False,0.0,0.0,0.0,33.0,125.0,79.0,79.0,False,False,0,
+465,"(service road, unnamed)",service,f1d1f78b-3a4c-4eec-8700-403a7687ec74,-72.70785,43.49042,174.0,87.0,5.9,4.0,0.0,,,45.0,True,True,174.0,9.5,5.0,0.0,,,73.0,True,True,0,100-yr and up
+1448,Nelson Road,residential,f2f197fa-e4d4-44e6-9227-5e5e83870962,-72.6657,43.43184,1855.0,0.0,0.0,0.0,33.0,217.0,,45.0,False,False,0.0,0.0,0.0,33.0,334.0,,70.0,False,False,0,
+1270,Twenty Mile Stream Road,tertiary,1880c25b-70b9-4320-b76d-6d2f5d3e2d87,-72.65108,43.41555,4542.0,0.0,0.0,0.0,0.0,,44.0,44.0,False,False,0.0,0.0,0.0,0.0,,92.0,92.0,False,False,0,
+1983,155 / Vermont Route 155,secondary,bbb417ca-cf10-44d0-b4c1-fd1911a4967e,-72.82933,43.39862,801.0,160.0,5.8,4.0,0.0,,,44.0,True,True,192.0,8.1,5.0,0.0,,,61.0,True,True,4,100-yr and up
+3287,"(track road, unnamed)",track,f5d53b79-0b65-4f7a-a43b-3f90475fbeee,-72.78938,43.34549,254.0,32.0,0.7,1.0,191.0,205.0,,43.0,False,False,127.0,1.6,2.0,191.0,243.0,,51.0,True,True,1,500-yr only
+3532,Dean Brook Road,unclassified,24f8729f-67ba-4a78-b563-fafeb5e35793,-72.5938,43.33705,5086.0,978.0,2.5,3.0,945.0,207.0,5.0,43.0,True,True,1598.0,3.5,4.0,978.0,243.0,27.0,51.0,True,True,4,100-yr and up
+296,Shunpike Road,residential,7021c3c7-1bda-4f50-9974-9a7d78e9aa87,-72.78258,43.45787,3118.0,0.0,0.0,0.0,0.0,,43.0,43.0,False,False,0.0,0.0,0.0,0.0,,67.0,67.0,False,False,0,
+1595,100 / Vermont Route 100 North,primary,8608b2f9-08ed-44f4-9a65-68e7c30ca6bc,-72.69848,43.42963,1483.0,677.0,5.5,4.0,0.0,,,42.0,True,True,1451.0,9.1,5.0,0.0,,,69.0,True,True,2,100-yr and up
+2875,West Hill Road,residential,fad4cd1b-92b6-44b0-9cc1-488639c659d5,-72.72078,43.39376,1249.0,0.0,0.0,0.0,0.0,,42.0,42.0,False,False,0.0,0.0,0.0,0.0,,97.0,97.0,False,False,0,
+3111,Town Farm Road,residential,45aa3030-2387-4c04-833b-6760841487bc,-72.70521,43.36211,1031.0,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0.0,0.0,0.0,0.0,,72.0,72.0,False,False,0,
+2254,"(unknown road, unnamed)",unknown,be7c536b-f6a7-4ef4-b487-08307d235e82,-72.70691,43.40232,292.0,292.0,5.4,4.0,0.0,,,41.0,True,True,292.0,9.2,5.0,0.0,,,70.0,True,True,1,100-yr and up
+632,"(track road, unnamed)",track,012cad5a-2d3e-467a-ad81-5fbd9e4f7f25,-72.66488,43.46941,2383.0,0.0,0.0,0.0,0.0,,40.0,40.0,False,False,0.0,0.0,0.0,0.0,,86.0,86.0,False,False,0,
+1562,Station Road,service,32491387-6a8e-4aaa-b891-6b906f6a6c5b,-72.76432,43.4319,549.0,32.0,2.2,5.0,0.0,,0.0,40.0,True,True,65.0,3.3,5.0,0.0,,0.0,53.0,True,True,0,100-yr and up
+3565,Cavendish Gulf Road,unclassified,fb85b4d0-9e9d-4d11-a978-123b6135b744,-72.60685,43.35903,2682.0,0.0,0.0,0.0,98.0,48.0,40.0,40.0,False,False,0.0,0.0,0.0,131.0,59.0,72.0,72.0,False,False,0,
+1994,Maple Hill Road,residential,efea2808-3cef-4d02-8cb6-a70712981092,-72.82218,43.39849,2181.0,0.0,0.0,0.0,0.0,,39.0,39.0,False,False,0.0,0.0,0.0,0.0,,95.0,95.0,False,False,0,
+2006,Tarbelville Road,residential,40a08159-d69f-4292-9243-0234e1167238,-72.83508,43.41008,583.0,0.0,0.0,0.0,0.0,,39.0,39.0,False,False,0.0,0.0,0.0,0.0,,86.0,86.0,False,False,0,
+206,East Lake Road,residential,a15261a5-ade2-4018-a384-f6857ce4b24f,-72.6948,43.44978,597.0,0.0,0.0,0.0,0.0,,39.0,39.0,False,False,0.0,0.0,0.0,0.0,,86.0,86.0,False,False,0,
+3780,"(service road, unnamed)",service,b6874dae-9143-4b0f-a44b-558864d166d2,-72.63253,43.38554,408.0,0.0,0.0,0.0,0.0,,39.0,39.0,False,False,0.0,0.0,0.0,0.0,,68.0,68.0,False,False,0,
+3871,"(service road, unnamed)",service,a35e76bb-7f0c-4b34-9dd5-b9147d75a122,-72.60842,43.38144,163.0,33.0,5.0,4.0,0.0,,,38.0,True,True,33.0,7.4,5.0,0.0,,,57.0,True,True,2,100-yr and up
+3866,Mill Street,unclassified,57e9c579-7eaa-497a-b929-aa31b7cff135,-72.60847,43.38149,117.0,117.0,5.0,4.0,0.0,,,38.0,True,True,117.0,7.4,5.0,0.0,,,57.0,True,True,0,100-yr and up
+3833,103 / Vermont Route 103,trunk,336bd8c0-3dae-4196-93fb-8b02af2426b2,-72.64516,43.38105,2294.0,328.0,5.0,4.0,426.0,114.0,0.0,38.0,True,True,1180.0,7.9,5.0,426.0,145.0,0.0,60.0,True,True,2,100-yr and up
+701,Colby Pond Road,unclassified,f14058cb-7a88-46fa-b69b-a47ce0558925,-72.66438,43.46691,563.0,0.0,0.0,0.0,0.0,,38.0,38.0,False,False,0.0,0.0,0.0,0.0,,83.0,83.0,False,False,0,
+2545,Hurricane Heights,residential,ac088192-4f1a-46bb-bd38-d878765ebef9,-72.70596,43.39559,172.0,0.0,0.0,0.0,29.0,184.0,,38.0,False,False,0.0,0.0,0.0,29.0,225.0,,47.0,False,False,0,
+2665,"(service road, unnamed)",service,f2ee8c57-dc00-43e9-ae08-592bdff53504,-72.70569,43.39582,144.0,0.0,0.0,0.0,58.0,184.0,,38.0,False,False,0.0,0.0,0.0,58.0,225.0,,47.0,False,False,0,
+3695,Peaceful Valley Road,residential,000a1562-7f7b-4a8b-abeb-ca34df235e80,-72.63529,43.37442,757.0,284.0,4.9,4.0,0.0,,,37.0,True,True,316.0,5.2,4.0,0.0,,,39.0,True,True,1,100-yr and up
+187,Monroe Point,residential,4d553481-1f94-4a4f-836a-cd361666fad5,-72.70426,43.4487,540.0,191.0,4.9,4.0,0.0,,,37.0,True,True,318.0,8.5,5.0,0.0,,,65.0,True,True,2,100-yr and up
+1868,Healdville Road,residential,9aef826d-70b6-4b89-9fa0-fcea91481459,-72.78704,43.4241,497.0,0.0,0.0,0.0,0.0,,37.0,37.0,False,False,0.0,0.0,0.0,0.0,,64.0,64.0,False,False,0,
+1899,Branch Brook Road,residential,13dfa425-448e-43dc-beeb-c6581b03da0d,-72.77306,43.41909,720.0,0.0,0.0,0.0,0.0,,37.0,37.0,False,False,0.0,0.0,0.0,0.0,,73.0,73.0,False,False,0,
+1487,100 / Vermont Route 100 North,primary,6b4fec6a-3797-46f2-a932-e93ec1079d9c,-72.69888,43.43829,1222.0,611.0,4.8,4.0,0.0,,,37.0,True,True,708.0,8.4,5.0,0.0,,,64.0,True,True,5,100-yr and up
+1320,Quent Phelan Road,residential,0e2f673c-af29-4b09-acff-9b165d9493f0,-72.65508,43.42374,2134.0,0.0,0.0,0.0,0.0,,37.0,37.0,False,False,0.0,0.0,0.0,0.0,,60.0,60.0,False,False,0,
+1992,Spruce Lane,residential,979cd51b-8afb-41f1-8e23-4a5cbd87b443,-72.82955,43.39906,497.0,0.0,0.0,0.0,0.0,,37.0,37.0,False,False,0.0,0.0,0.0,0.0,,50.0,50.0,False,False,0,
+513,Bailey Road,residential,f9129897-1933-40e5-84c5-50858d97bfb3,-72.80268,43.49916,3484.0,0.0,0.0,0.0,0.0,,37.0,37.0,False,False,0.0,0.0,0.0,0.0,,78.0,78.0,False,False,0,
+381,100 / Vermont Route 100,primary,06bb0314-ffcc-406c-9f37-c29ea4e6ee20,-72.70337,43.47676,1402.0,489.0,4.9,4.0,0.0,,,37.0,True,True,782.0,8.7,5.0,0.0,,,66.0,True,True,2,100-yr and up
+204,"(service road, unnamed)",service,1f8ab97d-e76e-46f8-85b2-82dac7e6027e,-72.69421,43.45299,618.0,0.0,0.0,0.0,0.0,,37.0,37.0,False,False,0.0,0.0,0.0,0.0,,71.0,71.0,False,False,0,
+1479,Thompson Drive,residential,53d60b32-0bcf-46f0-9537-352684c2a10c,-72.69706,43.44065,1222.0,32.0,4.8,4.0,0.0,,,37.0,True,True,32.0,8.4,5.0,0.0,,,64.0,True,True,5,100-yr and up
+1485,100 / Vermont Route 100 North,primary,6b4fec6a-3797-46f2-a932-e93ec1079d9c,-72.6988,43.43739,698.0,603.0,4.8,4.0,0.0,,,37.0,True,True,698.0,8.4,5.0,0.0,,,64.0,True,True,1,100-yr and up
+1226,"(track road, unnamed)",track,18b3503d-b202-46f9-8629-ac4fbfbce56a,-72.66326,43.40775,2340.0,33.0,0.1,1.0,33.0,173.0,,36.0,False,False,33.0,0.3,1.0,33.0,152.0,,32.0,False,False,0,
+274,Echo View Drive,residential,c80a89e3-951c-454c-aa3f-c76da9564498,-72.69453,43.46743,2068.0,0.0,0.0,0.0,0.0,,36.0,36.0,False,False,0.0,0.0,0.0,0.0,,78.0,78.0,False,False,0,
+163,"(service road, unnamed)",service,cae9d1a9-5fbb-41fb-b81b-18dd49b46663,-72.69446,43.44556,609.0,160.0,4.7,4.0,0.0,,,36.0,True,True,192.0,8.3,5.0,0.0,,,63.0,True,True,10,100-yr and up
+232,Fishing Access Road,residential,ce49a67a-63ab-4b53-97bc-0275a15e38f7,-72.70191,43.45532,748.0,423.0,4.5,4.0,0.0,,,35.0,True,True,455.0,8.1,5.0,0.0,,,62.0,True,True,14,100-yr and up
+378,100 / Vermont Route 100,primary,06bb0314-ffcc-406c-9f37-c29ea4e6ee20,-72.70314,43.47016,2861.0,1333.0,4.6,4.0,260.0,53.0,,35.0,True,True,2243.0,8.4,5.0,293.0,63.0,,64.0,True,True,10,100-yr and up
+283,Sawyer Hill Road,residential,9819125d-d25d-4ca9-87e4-9c30f32f2f0b,-72.74674,43.46243,3360.0,0.0,0.0,0.0,0.0,,35.0,35.0,False,False,0.0,0.0,0.0,0.0,,61.0,61.0,False,False,0,
+349,"(service road, unnamed)",service,c6235592-949f-4c21-be4e-2ff63e001a26,-72.69953,43.46792,682.0,32.0,4.4,4.0,0.0,,,34.0,True,True,32.0,8.2,5.0,0.0,,,63.0,True,True,5,100-yr and up
+467,Campground Road,residential,cb0c7c89-d181-4d4f-8ff5-4eb72fbd108d,-72.70941,43.49016,936.0,0.0,0.0,0.0,65.0,163.0,,34.0,False,False,0.0,0.0,0.0,65.0,177.0,,37.0,False,False,0,
+3276,Greendale Road,residential,c8c772e8-491a-4a67-a516-39178b138865,-72.82299,43.35203,807.0,32.0,0.9,1.0,226.0,162.0,,34.0,False,False,129.0,1.8,3.0,226.0,164.0,,34.0,True,True,0,500-yr only
+1484,100 / Vermont Route 100 North,primary,6b4fec6a-3797-46f2-a932-e93ec1079d9c,-72.69834,43.43532,516.0,258.0,4.5,4.0,0.0,,,34.0,True,True,258.0,8.1,5.0,0.0,,,62.0,True,True,0,100-yr and up
+3218,Site 1 Road,residential,75e87be4-3000-4121-b550-61642f311a24,-72.72854,43.36586,602.0,63.0,2.4,4.0,32.0,79.0,,34.0,True,True,63.0,2.6,5.0,63.0,66.0,,36.0,True,True,4,100-yr and up
+4011,"(track road, unnamed)",track,26173617-2893-4d13-8ba2-25dcba54ea91,-72.60046,43.37912,909.0,0.0,0.0,0.0,0.0,,34.0,34.0,False,False,0.0,0.0,0.0,0.0,,64.0,64.0,False,False,0,
+2828,"(track road, unnamed)",track,a7b5a6f1-52e8-4430-8d36-ae3eb22f1153,-72.75154,43.39012,5941.0,0.0,0.0,0.0,0.0,,33.0,33.0,False,False,0.0,0.0,0.0,0.0,,65.0,65.0,False,False,0,
+2753,Upper Crossroad,residential,87276ac0-f947-45bb-9d19-c71125e8020c,-72.71811,43.39901,509.0,0.0,0.0,0.0,0.0,,33.0,33.0,False,False,0.0,0.0,0.0,0.0,,88.0,88.0,False,False,0,
+3338,Old Weston Mountain Road,residential,498532a1-5382-48af-a2db-4797965f010f,-72.7507,43.35738,2106.0,0.0,0.0,0.0,0.0,,33.0,33.0,False,False,0.0,0.0,0.0,0.0,,57.0,57.0,False,False,0,
+421,"(service road, unnamed)",service,bb61b59e-cfe5-4b57-978e-dd90c1082343,-72.69842,43.47701,662.0,221.0,4.3,4.0,0.0,,,33.0,True,True,410.0,8.1,5.0,0.0,,,62.0,True,True,2,100-yr and up
+1503,"(service road, unnamed)",service,d10f9761-9d26-480b-84f5-6b6bef977b40,-72.69867,43.43595,136.0,136.0,4.3,4.0,0.0,,,33.0,True,True,136.0,7.9,5.0,0.0,,,60.0,True,True,4,100-yr and up
+3872,"(service road, unnamed)",service,2082fdca-5a2a-4503-86b2-772cd7083fb3,-72.60837,43.38176,23.0,23.0,4.3,4.0,0.0,,,33.0,True,True,23.0,6.7,5.0,0.0,,,51.0,True,True,1,100-yr and up
+455,Dublin Road,residential,b9ce37f5-d10b-4e41-971a-0267158a0cd5,-72.72892,43.48587,915.0,0.0,0.0,0.0,0.0,,33.0,33.0,False,False,0.0,0.0,0.0,0.0,,55.0,55.0,False,False,0,
+2296,"(service road, unnamed)",service,ef6eb848-2305-4136-9a32-6086195f8b52,-72.71652,43.3988,561.0,0.0,0.0,0.0,0.0,,33.0,33.0,False,False,0.0,0.0,0.0,0.0,,71.0,71.0,False,False,0,
+208,East Lake Road,residential,a15261a5-ade2-4018-a384-f6857ce4b24f,-72.69443,43.45342,187.0,31.0,0.4,1.0,31.0,152.0,,32.0,False,False,31.0,0.9,1.0,31.0,183.0,,38.0,False,False,0,
+205,"(service road, unnamed)",service,4a997e58-bfd3-438c-a33c-c3149cd5387f,-72.69449,43.45347,363.0,30.0,0.4,1.0,30.0,152.0,,32.0,False,False,30.0,0.9,1.0,30.0,183.0,,38.0,False,False,0,
+122,"(service road, unnamed)",service,a6f20250-caf8-4145-836b-ad97b076ae10,-72.76365,43.44012,169.0,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0.0,0.0,0.0,0.0,,56.0,56.0,False,False,0,
+123,Sawyer Hill Road,residential,8a925ced-523a-46c4-9a18-36cce767e374,-72.76357,43.44001,89.0,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0.0,0.0,0.0,0.0,,56.0,56.0,False,False,0,
+2687,"(service road, unnamed)",service,a1f94caf-fed5-4ccb-aab5-6dc4aac88853,-72.70217,43.39672,278.0,0.0,0.0,0.0,31.0,154.0,,32.0,False,False,62.0,0.6,1.0,31.0,173.0,,36.0,False,False,0,
+857,South Reading Road,unclassified,31525b8e-7cbc-4fb9-9405-a0b1210100ea,-72.62272,43.4474,4719.0,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0.0,0.0,0.0,0.0,,61.0,61.0,False,False,0,
+209,East Lake Road,residential,a15261a5-ade2-4018-a384-f6857ce4b24f,-72.69439,43.45368,1690.0,0.0,0.0,0.0,32.0,152.0,,32.0,False,False,0.0,0.0,0.0,32.0,183.0,,38.0,False,False,0,
+1339,"(service road, unnamed)",service,48b020ea-8bc6-4a49-8e4a-51742e99ec3c,-72.61268,43.42342,642.0,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0.0,0.0,0.0,0.0,,98.0,98.0,False,False,0,
+124,Sawyer Hill Road,residential,8a925ced-523a-46c4-9a18-36cce767e374,-72.76332,43.44004,396.0,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0.0,0.0,0.0,0.0,,56.0,56.0,False,False,0,
+3862,"(service road, unnamed)",service,aaa8bbef-3170-4fdb-b792-e958a8c6b306,-72.63898,43.38023,1184.0,896.0,4.2,4.0,0.0,,,32.0,True,True,928.0,6.2,5.0,0.0,,,47.0,True,True,2,100-yr and up
+63,Belmont Road,residential,a92bbb04-8fb6-4da5-8980-af45f5484cb0,-72.82548,43.44568,640.0,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0.0,0.0,0.0,0.0,,49.0,49.0,False,False,0,
+964,"(service road, unnamed)",service,3a548835-9e3c-4ff6-8c4a-6fee186fa6a4,-72.63884,43.38951,508.0,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0.0,0.0,0.0,0.0,,50.0,50.0,False,False,0,
+2508,Pleasant Street,residential,8da2fe66-b050-4fc5-bd29-c96f74c3dae3,-72.69221,43.39442,1331.0,32.0,0.5,1.0,162.0,152.0,4.0,32.0,False,False,325.0,3.3,3.0,162.0,212.0,16.0,44.0,True,True,27,500-yr only
+4019,Ina Butler Road,residential,0b5590d8-3482-446f-b6c5-b3297ba800ba,-72.60007,43.37836,673.0,0.0,0.0,0.0,0.0,,31.0,31.0,False,False,0.0,0.0,0.0,0.0,,58.0,58.0,False,False,0,
+3248,100 / Vermont Route 100,primary,b9cb3fc0-c207-40b9-94a9-d97381cc9bb9,-72.7856,43.33592,2597.0,32.0,1.1,2.0,195.0,149.0,10.0,31.0,True,True,32.0,2.2,3.0,292.0,210.0,144.0,144.0,True,True,9,100-yr and up
+959,North Star Hill,residential,1530c65a-dff1-470d-b6ca-945c08d84947,-72.63978,43.39178,359.0,0.0,0.0,0.0,0.0,,31.0,31.0,False,False,0.0,0.0,0.0,0.0,,67.0,67.0,False,False,0,
+2777,Village IV,residential,bd2e7f0d-0760-45b5-99ec-a8f2ed3cebe2,-72.73595,43.39886,394.0,0.0,0.0,0.0,0.0,,31.0,31.0,False,False,0.0,0.0,0.0,0.0,,81.0,81.0,False,False,0,
+3221,"(service road, unnamed)",service,de6bf6c6-7b10-4366-afdc-a123e553ace4,-72.74221,43.36573,1198.0,0.0,0.0,0.0,0.0,,31.0,31.0,False,False,0.0,0.0,0.0,0.0,,98.0,98.0,False,False,0,
+866,131 / Vermont Route 131,secondary,d9c1b034-f2ba-4ad7-8238-0e012ace0363,-72.58964,43.3978,3006.0,98.0,2.4,3.0,261.0,150.0,24.0,31.0,True,True,327.0,5.7,5.0,327.0,215.0,61.0,61.0,True,True,4,100-yr and up
+3867,Mill Street,unclassified,57e9c579-7eaa-497a-b929-aa31b7cff135,-72.6084,43.38181,130.0,130.0,4.0,4.0,0.0,,,31.0,True,True,130.0,6.4,4.0,0.0,,,49.0,True,True,0,100-yr and up
+2781,Trailside Road,residential,29bd53ab-1797-4518-9fff-4f1ef53e9d47,-72.73158,43.39699,2011.0,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0.0,0.0,0.0,0.0,,53.0,53.0,False,False,0,
+3526,Sugarbush Road,residential,cb2d59dc-1a9e-4828-9461-eeb9c28101c6,-72.62994,43.33993,828.0,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0.0,0.0,0.0,0.0,,56.0,56.0,False,False,0,
+624,Tyson Road,tertiary,e1af13d9-26fe-44cc-af0c-bc9d89c928f8,-72.65835,43.47571,1795.0,0.0,0.0,0.0,65.0,144.0,,30.0,False,False,0.0,0.0,0.0,65.0,198.0,,41.0,False,False,0,
+2028,Straight Road,residential,36ee5b09-a91a-4ead-b891-c5e571e43fbb,-72.8138,43.39665,7140.0,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0.0,0.0,0.0,0.0,,67.0,67.0,False,False,0,
+1802,"(service road, unnamed)",service,5793c071-5348-479a-9ce3-3416895cc6f3,-72.70093,43.41476,233.0,0.0,0.0,0.0,29.0,144.0,,30.0,False,False,0.0,0.0,0.0,29.0,125.0,,26.0,False,False,0,
+529,100 / Vermont Route 100,primary,e527da92-e424-407e-9830-6048e7d6d806,-72.71291,43.49675,2801.0,65.0,1.1,2.0,0.0,,0.0,30.0,True,True,65.0,1.1,2.0,0.0,,44.0,44.0,True,True,8,100-yr and up
+1483,100 / Vermont Route 100 North,primary,6b4fec6a-3797-46f2-a932-e93ec1079d9c,-72.69815,43.43436,374.0,312.0,4.0,4.0,0.0,,,30.0,True,True,312.0,7.6,5.0,0.0,,,58.0,True,True,0,100-yr and up
+1803,"(service road, unnamed)",service,5793c071-5348-479a-9ce3-3416895cc6f3,-72.70103,43.41479,172.0,0.0,0.0,0.0,29.0,144.0,,30.0,False,False,0.0,0.0,0.0,29.0,125.0,,26.0,False,False,0,
+1273,"(service road, unnamed)",service,2703eef9-f2d2-490e-a9c7-ce08006ce1e9,-72.63524,43.41669,964.0,0.0,0.0,0.0,32.0,143.0,,30.0,False,False,0.0,0.0,0.0,32.0,100.0,,21.0,False,False,0,
+2916,"(service road, unnamed)",service,4b8f1d8a-9b80-4467-a4b6-b8d38249cfdc,-72.67903,43.39217,670.0,159.0,3.8,3.0,64.0,14.0,,29.0,True,True,159.0,6.8,5.0,64.0,13.0,,52.0,True,True,6,100-yr and up
+3277,Greendale Campground Spur,service,659940fa-f0ce-4b3b-be68-82fa80afa3d2,-72.82151,43.35054,332.0,60.0,1.5,2.0,91.0,140.0,,29.0,True,True,91.0,2.4,4.0,91.0,165.0,,34.0,True,True,0,100-yr and up
+1504,"(service road, unnamed)",service,d10f9761-9d26-480b-84f5-6b6bef977b40,-72.69919,43.43595,652.0,358.0,3.8,3.0,0.0,,,29.0,True,True,619.0,7.4,5.0,0.0,,,57.0,True,True,2,100-yr and up
+521,Billings Road,residential,288f9446-500c-4da5-ba77-e89e0626dc2e,-72.71092,43.49981,809.0,291.0,3.8,3.0,0.0,,25.0,29.0,True,True,291.0,6.8,5.0,0.0,,32.0,52.0,True,True,0,100-yr and up
+545,North Puckerbrush Road,residential,bdd37f5b-f338-44aa-8f74-61c80006e08b,-72.59273,43.48886,6432.0,0.0,0.0,0.0,0.0,,29.0,29.0,False,False,0.0,0.0,0.0,0.0,,71.0,71.0,False,False,0,
+3718,103 / Vermont Route 103,trunk,09eda7d4-020d-454e-ac7e-7029ac622722,-72.6385,43.37816,812.0,32.0,0.5,1.0,32.0,139.0,,29.0,False,False,32.0,1.2,2.0,65.0,218.0,,45.0,True,True,1,500-yr only
+1424,Twenty Mile Stream Road,tertiary,4b2f185e-eeb4-4511-af6d-32ff72e27e32,-72.65341,43.42612,1324.0,0.0,0.0,0.0,65.0,141.0,12.0,29.0,False,False,65.0,0.5,1.0,97.0,191.0,61.0,61.0,False,False,0,
+3840,Greven Road,residential,8f7165c6-38fc-4358-83f4-0a2e755a83af,-72.64493,43.37979,338.0,338.0,3.8,3.0,31.0,28.0,,29.0,True,True,338.0,6.7,5.0,31.0,40.0,,51.0,True,True,10,100-yr and up
+175,Slacks Pasture Road,residential,719565ef-bb8f-4511-8f71-4004e9c42995,-72.7028,43.44546,988.0,32.0,3.9,3.0,0.0,,,29.0,True,True,159.0,7.5,5.0,0.0,,,57.0,True,True,14,100-yr and up
+470,Scout Camp Road,residential,dbd30428-40d8-4033-9b35-1a3323121092,-72.70664,43.49415,1876.0,615.0,3.6,3.0,0.0,,21.0,28.0,True,True,1100.0,6.0,4.0,0.0,,29.0,45.0,True,True,6,100-yr and up
+2892,Lacava Lane,residential,2551a74b-1c86-4ac0-91fd-4548a142baf6,-72.70214,43.39043,812.0,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0.0,0.0,0.0,0.0,,73.0,73.0,False,False,0,
+2486,"(service road, unnamed)",service,ab5d994a-273a-4bb7-9884-b9c903a7eb03,-72.68059,43.39399,158.0,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0.0,0.0,0.0,0.0,,52.0,52.0,False,False,0,
+2467,103 / Calvin Coolidge Memorial Highway,trunk,44654477-8973-4321-ac8f-8ab7450be6aa,-72.6806,43.39415,469.0,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0.0,0.0,0.0,0.0,,52.0,52.0,False,False,0,
+2482,"(service road, unnamed)",service,67c2517e-40ae-4b25-b070-c3c8aaf18def,-72.68053,43.3942,556.0,98.0,1.0,2.0,65.0,9.0,28.0,28.0,True,True,131.0,1.4,2.0,65.0,10.0,52.0,52.0,True,True,1,100-yr and up
+987,Twenty Mile Stream Road,tertiary,e2acf470-8043-4b02-a826-ba2011eab228,-72.63565,43.38713,740.0,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0.0,0.0,0.0,0.0,,73.0,73.0,False,False,0,
+1501,"(service road, unnamed)",service,ccdf31c5-f355-42f3-a26d-a863f271b7c9,-72.69901,43.43589,40.0,40.0,3.7,3.0,0.0,,,28.0,True,True,40.0,7.3,5.0,0.0,,,56.0,True,True,2,100-yr and up
+2902,Partridge Road,residential,6926e073-d24b-4c50-b967-9ec3ef632caf,-72.70203,43.39016,1009.0,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0.0,0.0,0.0,0.0,,67.0,67.0,False,False,0,
+1500,"(service road, unnamed)",service,44ec571e-a951-4dbf-9560-c993d58b85a2,-72.69905,43.4358,125.0,125.0,3.6,3.0,0.0,,,28.0,True,True,125.0,7.2,5.0,0.0,,,55.0,True,True,0,100-yr and up
+3694,Peaceful Valley Road,residential,000a1562-7f7b-4a8b-abeb-ca34df235e80,-72.63562,43.374,263.0,29.0,3.5,3.0,0.0,,0.0,27.0,True,True,29.0,3.8,3.0,0.0,,0.0,29.0,True,True,2,100-yr and up
+1499,"(service road, unnamed)",service,22a19df9-ccdf-48ab-ae17-4554060120ad,-72.69894,43.43581,485.0,194.0,3.5,3.0,0.0,,,27.0,True,True,291.0,7.1,5.0,0.0,,,54.0,True,True,0,100-yr and up
+1548,"(service road, unnamed)",service,a67631a9-3d1f-4be0-82cd-e53dbfe12176,-72.7614,43.43411,173.0,0.0,0.0,0.0,29.0,128.0,,27.0,False,False,0.0,0.0,0.0,29.0,153.0,,32.0,False,False,0,
+1538,Station Road,residential,ec5f998b-8af0-4dfc-a0d6-814b24a48130,-72.76091,43.43426,1404.0,0.0,0.0,0.0,490.0,128.0,,27.0,False,False,65.0,0.2,1.0,490.0,153.0,,32.0,False,False,0,
+2284,"(service road, unnamed)",service,4fc2e392-902a-4fda-8f46-4ec91e0cdc94,-72.71674,43.40083,113.0,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0.0,0.0,0.0,0.0,,69.0,69.0,False,False,0,
+2244,100 / 103 / Calvin Coolidge Memorial Highway,trunk,db55657e-6c9a-4e54-b7bc-bc1a39db33e0,-72.70729,43.40269,413.0,222.0,3.6,3.0,0.0,,0.0,27.0,True,True,222.0,7.4,5.0,0.0,,19.0,56.0,True,True,0,100-yr and up
+1537,Station Road,residential,ec5f998b-8af0-4dfc-a0d6-814b24a48130,-72.76132,43.4341,124.0,0.0,0.0,0.0,93.0,128.0,,27.0,False,False,0.0,0.0,0.0,93.0,153.0,,32.0,False,False,0,
+3747,Vermont Barns Road,residential,86c65df6-6985-45b2-ae3a-14ad6bf632e6,-72.65257,43.38511,850.0,0.0,0.0,0.0,65.0,131.0,,27.0,False,False,0.0,0.0,0.0,65.0,169.0,,35.0,False,False,0,
+450,Unknown Soldier Road,residential,69452aef-9740-45cc-8024-a798ff6b6df5,-72.75815,43.48017,3269.0,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0.0,0.0,0.0,0.0,,70.0,70.0,False,False,0,
+3782,131 / Main Street,secondary,e34af690-467a-450b-87b0-55ad4b26393b,-72.6329,43.38508,206.0,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0.0,0.0,0.0,0.0,,59.0,59.0,False,False,0,
+652,Twenty Mile Stream Road,tertiary,8b08a8c9-042b-4824-9a7b-23cbbb199ba4,-72.65176,43.46848,497.0,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0.0,0.0,0.0,0.0,,75.0,75.0,False,False,0,
+998,"(service road, unnamed)",service,fb81aacf-741b-4a68-9093-f51b460ebf68,-72.6542,43.38706,289.0,160.0,3.4,3.0,0.0,,,26.0,True,True,160.0,5.9,5.0,0.0,,,45.0,True,True,0,100-yr and up
+3660,"(service road, unnamed)",service,21d53597-9dc3-4128-9c96-eb48dc4559b4,-72.61897,43.37028,810.0,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0.0,0.0,0.0,0.0,,88.0,88.0,False,False,0,
+1112,"(service road, unnamed)",service,c1357b52-ecdf-4392-bd4d-8a0bd8dd3b2f,-72.66704,43.40424,628.0,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0.0,0.0,0.0,0.0,,78.0,78.0,False,False,0,
+2398,"(service road, unnamed)",service,305a3b20-3693-46c6-865b-7c599eec6c08,-72.69426,43.39739,313.0,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0.0,0.0,0.0,0.0,,51.0,51.0,False,False,0,
+3223,"(service road, unnamed)",service,9c885250-7f8e-4c18-9753-f8dae9082348,-72.78663,43.37289,2647.0,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0.0,0.0,0.0,0.0,,63.0,63.0,False,False,0,
+231,Fishing Access Road,residential,ce49a67a-63ab-4b53-97bc-0275a15e38f7,-72.7018,43.45537,424.0,65.0,3.3,3.0,0.0,,,25.0,True,True,98.0,6.9,5.0,0.0,,,52.0,True,True,19,100-yr and up
+2785,Timber Creek Road,residential,35775a27-f78e-4403-a442-d16668445f41,-72.72672,43.39243,1660.0,0.0,0.0,0.0,0.0,,25.0,25.0,False,False,0.0,0.0,0.0,0.0,,43.0,43.0,False,False,0,
+848,Twenty Mile Stream Road,tertiary,91a0ce39-0189-48ca-93c4-7f8bc439ce06,-72.6529,43.44026,1064.0,32.0,1.3,2.0,97.0,122.0,,25.0,True,True,161.0,2.2,4.0,97.0,170.0,,35.0,True,True,0,100-yr and up
+828,Frog Pond Road,residential,df2926ad-b58c-4c9f-a153-88a47353b577,-72.64464,43.44597,594.0,0.0,0.0,0.0,0.0,,25.0,25.0,False,False,0.0,0.0,0.0,0.0,,50.0,50.0,False,False,0,
+1669,"(service road, unnamed)",service,136d0466-b2c9-4420-95d8-4db57b150133,-72.70774,43.4239,312.0,312.0,1.9,3.0,0.0,,,25.0,True,True,312.0,1.9,3.0,0.0,,,25.0,True,True,1,100-yr and up
+1661,"(service road, unnamed)",service,37548a8c-d513-4256-9b8e-7fbe914f20b6,-72.71727,43.42345,68.0,0.0,0.0,0.0,23.0,120.0,,25.0,False,False,0.0,0.0,0.0,23.0,175.0,,36.0,False,False,0,
+3520,103 / Vermont Route 103 North,trunk,e1beb425-1dd9-44f9-bd05-59aba1aa5146,-72.61773,43.33785,1382.0,32.0,0.9,1.0,161.0,114.0,,24.0,False,False,32.0,1.1,2.0,321.0,125.0,,26.0,True,True,5,500-yr only
+855,"(track road, unnamed)",track,6e8c2f8f-8d27-46d6-9178-fc88999b48ee,-72.64003,43.44339,3358.0,0.0,0.0,0.0,65.0,116.0,16.0,24.0,False,False,33.0,0.1,1.0,65.0,168.0,55.0,55.0,False,False,0,
+1591,Rod and Gun Club Road,unclassified,0ea579a4-e4ae-4168-a6a5-b952ba429538,-72.71386,43.43055,552.0,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0.0,0.0,0.0,0.0,,54.0,54.0,False,False,0,
+3524,Whitmore Brook Road,residential,170d13b3-10f0-4d96-840c-39398442e77b,-72.61939,43.34014,1175.0,65.0,0.5,1.0,131.0,114.0,,24.0,False,False,65.0,0.8,1.0,131.0,125.0,,26.0,False,False,0,
+3528,103 / Vermont Route 103 North,trunk,504bb0c7-d4a6-47e4-a19a-4c8963996f09,-72.619,43.34013,1418.0,0.0,0.0,0.0,64.0,114.0,0.0,24.0,False,False,0.0,0.0,0.0,97.0,385.0,36.0,80.0,False,False,0,
+712,Chapman Road,residential,765100bc-0227-4cb7-88a1-bcde6c81f435,-72.66594,43.45587,1390.0,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0.0,0.0,0.0,0.0,,49.0,49.0,False,False,0,
+462,100 / Vermont Route 100,primary,8d376f90-0c52-4b8e-a866-d6fa21db7357,-72.70508,43.48338,2331.0,162.0,3.2,3.0,0.0,,,24.0,True,True,1036.0,6.8,5.0,0.0,,,52.0,True,True,4,100-yr and up
+3661,"(service road, unnamed)",service,21d53597-9dc3-4128-9c96-eb48dc4559b4,-72.62127,43.37007,516.0,0.0,0.0,0.0,0.0,,23.0,23.0,False,False,0.0,0.0,0.0,0.0,,46.0,46.0,False,False,0,
+2495,"(service road, unnamed)",service,22ca2f15-5ac9-494d-aa7c-6a45c4802ea4,-72.67986,43.39274,602.0,348.0,3.0,4.0,32.0,14.0,,23.0,True,True,348.0,5.2,5.0,32.0,13.0,,40.0,True,True,0,100-yr and up
+398,"(service road, unnamed)",service,cfd7b9c5-09e3-43d8-ba0e-cd54313215d2,-72.69618,43.4752,226.0,194.0,1.6,2.0,194.0,110.0,,23.0,True,True,194.0,2.5,4.0,194.0,154.0,,32.0,True,True,3,100-yr and up
+397,"(service road, unnamed)",service,cfd7b9c5-09e3-43d8-ba0e-cd54313215d2,-72.69671,43.47506,211.0,151.0,2.1,3.0,151.0,110.0,,23.0,True,True,181.0,3.0,4.0,151.0,154.0,,32.0,True,True,2,100-yr and up
+44,Clemens Road,residential,ea5b3b7c-2aca-4ecc-a76c-5694edfd44b3,-72.6035,43.33253,2398.0,0.0,0.0,0.0,0.0,,23.0,23.0,False,False,0.0,0.0,0.0,0.0,,57.0,57.0,False,False,0,
+1208,Heald Road,unclassified,881d53d5-6d49-419c-89c8-a1a9b4de671f,-72.63618,43.40596,693.0,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+2363,"(service road, unnamed)",service,6edcf7d1-addf-460e-a2a9-5f3bb574020c,-72.68991,43.39802,195.0,162.0,1.5,2.0,0.0,,,22.0,True,True,162.0,1.6,2.0,0.0,,,23.0,True,True,2,100-yr and up
+3627,"(service road, unnamed)",service,7523a28a-6b77-4cfb-82b6-fa3a2c312257,-72.66737,43.3423,11999.0,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0.0,0.0,0.0,0.0,,65.0,65.0,False,False,0,
+1122,"(service road, unnamed)",service,aed02cbb-94cb-4115-8a95-2a456ff4739e,-72.63594,43.40553,180.0,60.0,1.0,2.0,30.0,107.0,,22.0,True,True,90.0,2.3,3.0,30.0,143.0,,30.0,True,True,3,100-yr and up
+377,"(service road, unnamed)",service,9174243d-03ea-4a66-acf9-784c35e06b86,-72.70277,43.47265,175.0,175.0,2.9,3.0,0.0,,,22.0,True,True,175.0,6.7,5.0,0.0,,,51.0,True,True,0,100-yr and up
+1668,"(service road, unnamed)",service,5596cb77-9cd7-45eb-b07c-0dc917f3587e,-72.70823,43.42407,524.0,327.0,1.5,2.0,0.0,,,22.0,True,True,327.0,1.5,2.0,0.0,,,22.0,True,True,0,100-yr and up
+1480,"(service road, unnamed)",service,4396f915-a996-4c79-825c-8bbd12458df4,-72.69869,43.43789,234.0,88.0,2.8,3.0,0.0,,,22.0,True,True,234.0,6.4,4.0,0.0,,,49.0,True,True,1,100-yr and up
+1497,"(service road, unnamed)",service,52b344f8-f861-470f-a467-e23d9c9a8db9,-72.69899,43.43577,381.0,222.0,2.7,3.0,0.0,,,21.0,True,True,254.0,6.3,4.0,0.0,,,48.0,True,True,1,100-yr and up
+1965,"(service road, unnamed)",service,4edfc44d-f293-4c41-8071-d072db3258d3,-72.83191,43.43561,844.0,0.0,0.0,0.0,32.0,101.0,,21.0,False,False,0.0,0.0,0.0,32.0,97.0,,20.0,False,False,0,
+1884,Healdville Road,residential,643bd951-d35d-4d96-8ba3-72d7984d65a4,-72.78953,43.42086,1164.0,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0.0,0.0,0.0,0.0,,50.0,50.0,False,False,0,
+1719,Barton Drive,residential,200da582-e3a6-4368-9b0d-f6dc88335075,-72.70549,43.42017,573.0,255.0,2.8,3.0,0.0,,,21.0,True,True,255.0,4.1,5.0,0.0,,,31.0,True,True,2,100-yr and up
+3316,Slawson Road,residential,8bb9e112-2157-4f37-80c5-37e7b57bf526,-72.76809,43.35124,737.0,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0.0,0.0,0.0,0.0,,67.0,67.0,False,False,0,
+2711,"(service road, unnamed)",service,5a364ae2-1467-476d-8fe7-d5e890ac4128,-72.70284,43.39705,740.0,64.0,2.6,3.0,0.0,,3.0,20.0,True,True,64.0,6.7,5.0,0.0,,27.0,51.0,True,True,0,100-yr and up
+1391,Town Farm Road,unclassified,e81c9cbe-d46a-4ea9-989f-17abb2f920f6,-72.62029,43.42055,3315.0,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0.0,0.0,0.0,0.0,,50.0,50.0,False,False,0,
+2029,Hedgehog Hill Road South,residential,ccd4f505-8069-48bf-95e4-1c098c7e82af,-72.80304,43.39855,6596.0,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0.0,0.0,0.0,0.0,,53.0,53.0,False,False,0,
+3525,Wymans Falls Road,residential,dec642ba-2b2c-4850-b8fc-6476c2113cbe,-72.62178,43.33951,81.0,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0.0,0.0,0.0,0.0,,50.0,50.0,False,False,0,
+480,Reggies Road,residential,8dc1c893-0bc3-422c-8c05-a1969e937131,-72.7387,43.49718,4054.0,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0.0,0.0,0.0,0.0,,36.0,36.0,False,False,0,
+1486,100 / Vermont Route 100 North,primary,6b4fec6a-3797-46f2-a932-e93ec1079d9c,-72.69887,43.43806,139.0,139.0,2.6,3.0,0.0,,,20.0,True,True,139.0,6.2,4.0,0.0,,,47.0,True,True,1,100-yr and up
+992,"(service road, unnamed)",service,05ad06d9-1bb5-4b95-8884-1eed64518998,-72.66012,43.38821,636.0,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0,
+2464,"(service road, unnamed)",service,0928b067-08fe-4541-b33f-1eaa1853faa0,-72.68503,43.39497,221.0,158.0,2.5,3.0,0.0,,,19.0,True,True,158.0,4.6,4.0,0.0,,,35.0,True,True,1,100-yr and up
+727,"(track road, unnamed)",track,f6fdaa2d-6d87-4e66-8a89-7fad1a0ffc45,-72.65689,43.4626,543.0,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0.0,0.0,0.0,0.0,,40.0,40.0,False,False,0,
+2507,Pleasant Street,residential,8da2fe66-b050-4fc5-bd29-c96f74c3dae3,-72.6915,43.3945,1289.0,32.0,1.5,2.0,97.0,93.0,,19.0,True,True,32.0,4.3,4.0,129.0,139.0,,33.0,True,True,8,100-yr and up
+2463,"(service road, unnamed)",service,369ab815-f1ab-4d19-a674-d9018f168b9b,-72.68538,43.395,208.0,208.0,2.5,3.0,0.0,,,19.0,True,True,208.0,4.6,4.0,0.0,,,35.0,True,True,1,100-yr and up
+1935,Teer Road,residential,8a37705f-6ac0-45c1-9983-b559d8b8167a,-72.81061,43.43009,772.0,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0.0,0.0,0.0,0.0,,72.0,72.0,False,False,0,
+3843,"(unknown road, unnamed)",unknown,de20eca4-9e84-4c2b-89b3-6bb9ae20447a,-72.64529,43.37981,1788.0,130.0,2.5,3.0,0.0,,,19.0,True,True,130.0,5.4,4.0,0.0,,,41.0,True,True,3,100-yr and up
+1915,Belmont Road,residential,69947d0a-35d5-418c-b633-98bfe5f94b32,-72.82117,43.41584,971.0,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0.0,0.0,0.0,0.0,,34.0,34.0,False,False,0,
+335,Hortonville Road,residential,bb786c70-1ed4-4464-9e6c-fb6e88998100,-72.80694,43.46797,1488.0,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0.0,0.0,0.0,0.0,,45.0,45.0,False,False,0,
+665,Tyson Road,tertiary,170399d4-c2d2-4ca5-acea-8d8832d49baa,-72.58583,43.47209,140.0,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0.0,0.0,0.0,0.0,,74.0,74.0,False,False,0,
+1897,Branch Brook Road,residential,13dfa425-448e-43dc-beeb-c6581b03da0d,-72.77476,43.41503,2415.0,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0.0,0.0,0.0,0.0,,43.0,43.0,False,False,0,
+988,"(service road, unnamed)",service,218c1583-b9f5-4fda-a1ff-0ab36f854b72,-72.66299,43.38887,261.0,33.0,0.1,1.0,65.0,86.0,,18.0,False,False,65.0,0.5,1.0,65.0,94.0,,20.0,False,False,0,
+1115,Bixby Road Extension,residential,ef5fea05-bd11-46e4-af0b-61bb02c11e32,-72.66493,43.40293,1778.0,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0,
+3763,103 / Vermont Route 103,trunk,4d9fdb3f-2908-4c48-af70-823e17858a55,-72.64875,43.38449,1955.0,358.0,2.3,3.0,391.0,46.0,0.0,18.0,True,True,1205.0,5.1,4.0,391.0,55.0,4.0,39.0,True,True,1,100-yr and up
+121,"(service road, unnamed)",service,a6f20250-caf8-4145-836b-ad97b076ae10,-72.76411,43.44049,98.0,0.0,0.0,0.0,33.0,86.0,,18.0,False,False,0.0,0.0,0.0,33.0,94.0,,20.0,False,False,0,
+281,Spaulding Road,residential,ce9d5ac4-e115-433b-b67d-97628240bb07,-72.70642,43.4638,33.0,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0.0,0.0,0.0,0.0,,115.0,115.0,True,False,6,500-yr only
+262,100 / Calvin Coolidge Memorial Highway,primary,84658162-79c9-4e0b-8f4d-f3b8eb0cdaca,-72.70642,43.4638,142.0,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0.0,0.0,0.0,0.0,,115.0,115.0,True,False,1,500-yr only
+3268,155 / Vermont Route 155,secondary,8dc7b0b2-e48d-4dfe-b47f-b75b234492d5,-72.78991,43.34565,1637.0,0.0,0.0,0.0,229.0,85.0,0.0,18.0,False,False,0.0,0.0,0.0,229.0,127.0,12.0,26.0,False,False,0,
+2450,"(service road, unnamed)",service,31cbccfb-aa26-48e0-a30d-57dd6fd7e58b,-72.68652,43.39658,761.0,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+1426,Twenty Mile Stream Road,tertiary,4b2f185e-eeb4-4511-af6d-32ff72e27e32,-72.65333,43.42868,792.0,507.0,2.2,3.0,190.0,13.0,,17.0,True,True,602.0,3.2,3.0,190.0,18.0,,25.0,True,True,0,100-yr and up
+1049,103 / Vermont Route 103 South,trunk,db03ca34-74d1-4a0e-af1e-303ea428f2b1,-72.67736,43.39218,1523.0,259.0,2.3,3.0,292.0,41.0,,17.0,True,True,389.0,5.4,4.0,292.0,55.0,,41.0,True,True,1,100-yr and up
+1593,East Lake Road,residential,177d321e-90ae-463b-8945-d6d5265055a0,-72.69726,43.42964,234.0,58.0,2.3,3.0,0.0,,,17.0,True,True,88.0,5.9,4.0,0.0,,,45.0,True,True,0,100-yr and up
+56,"(service road, unnamed)",service,1457951b-de74-4454-8710-1080fa11ffee,-72.83599,43.44057,464.0,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0.0,0.0,0.0,0.0,,47.0,47.0,False,False,0,
+85,103 / Vermont Route 103 South,trunk,00ac6be1-ae01-4be5-83dd-1bd6e56f8448,-72.80911,43.45248,2369.0,0.0,0.0,0.0,162.0,80.0,0.0,17.0,False,False,0.0,0.0,0.0,162.0,87.0,9.0,18.0,False,False,0,
+2494,103 / Vermont Route 103 South,trunk,049cc3da-5a74-4a82-9e5a-089694b282c2,-72.67829,43.39276,204.0,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0.0,0.0,0.0,0.0,,113.0,113.0,True,False,0,500-yr only
+1427,Twenty Mile Stream Road,tertiary,4b2f185e-eeb4-4511-af6d-32ff72e27e32,-72.65329,43.42955,687.0,164.0,2.1,3.0,0.0,,14.0,16.0,True,True,196.0,3.1,3.0,0.0,,47.0,47.0,True,True,0,100-yr and up
+113,103 / Vermont Route 103 South,trunk,277fb285-ba33-4785-98ee-8186576bd295,-72.76604,43.44149,3407.0,0.0,0.0,0.0,98.0,79.0,,16.0,False,False,0.0,0.0,0.0,98.0,93.0,,19.0,False,False,0,
+3880,131 / Main Street,secondary,89d4b5fb-0791-4b07-a19a-0c18191d4a94,-72.61667,43.38392,1142.0,0.0,0.0,0.0,0.0,,16.0,16.0,False,False,0.0,0.0,0.0,0.0,,49.0,49.0,False,False,0,
+1552,103 / Vermont Route 103 South,trunk,cdcfb6ca-6fd2-4d5c-a1b5-fddb8d83a081,-72.73854,43.43619,689.0,0.0,0.0,0.0,219.0,76.0,,16.0,False,False,0.0,0.0,0.0,251.0,83.0,,17.0,False,False,0,
+3285,"(service road, unnamed)",service,efc21e63-58c1-415c-b1fd-e8c8d19c6cc8,-72.76961,43.35054,281.0,0.0,0.0,0.0,0.0,,16.0,16.0,False,False,0.0,0.0,0.0,0.0,,58.0,58.0,False,False,0,
+2921,"(service road, unnamed)",service,ef639f59-55b0-44f7-a093-cedacd56465d,-72.67996,43.39187,73.0,0.0,0.0,0.0,0.0,,16.0,16.0,False,False,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0,
+2243,100 / 103 / Calvin Coolidge Memorial Highway,trunk,db55657e-6c9a-4e54-b7bc-bc1a39db33e0,-72.70719,43.40212,107.0,80.0,2.1,3.0,0.0,,,16.0,True,True,107.0,5.9,4.0,0.0,,,45.0,True,True,0,100-yr and up
+119,103 / Vermont Route 103 South,trunk,a9ce22d7-1294-4116-824d-130e131d0c5c,-72.76496,43.44076,334.0,0.0,0.0,0.0,182.0,79.0,,16.0,False,False,0.0,0.0,0.0,182.0,93.0,,19.0,False,False,0,
+1553,103 / Vermont Route 103 South,trunk,cdcfb6ca-6fd2-4d5c-a1b5-fddb8d83a081,-72.73603,43.43542,1169.0,0.0,0.0,0.0,32.0,76.0,0.0,16.0,False,False,0.0,0.0,0.0,32.0,83.0,15.0,17.0,False,False,0,
+303,103 / Vermont Route 103 South,trunk,a8b44b34-8ad8-4233-b25d-26a829f20aae,-72.79445,43.45593,3200.0,0.0,0.0,0.0,163.0,76.0,0.0,16.0,False,False,0.0,0.0,0.0,163.0,112.0,21.0,23.0,False,False,0,
+607,"(service road, unnamed)",service,6ff25d0a-ec89-443f-9569-23ba7fe60453,-72.65448,43.47766,150.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,54.0,54.0,False,False,0,
+1498,"(service road, unnamed)",service,52b344f8-f861-470f-a467-e23d9c9a8db9,-72.69919,43.43552,341.0,186.0,2.0,3.0,31.0,50.0,,15.0,True,True,186.0,5.6,4.0,31.0,83.0,,43.0,True,True,1,100-yr and up
+1137,"(service road, unnamed)",service,e3dab120-6ca5-4e73-9bb6-5666dfc535de,-72.63353,43.40023,1785.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0,
+3530,"(service road, unnamed)",service,989d7091-a233-4cc8-bd2d-c7e65426232c,-72.62162,43.34282,1089.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0,
+1440,"(service road, unnamed)",service,b3abb83f-7a80-4569-9b6e-1a858fb8ff4a,-72.66383,43.43062,699.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,48.0,48.0,False,False,0,
+331,Shunpike Road,residential,e98e7654-2151-4b05-9026-28f3f21c79f1,-72.80619,43.47051,1989.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,65.0,65.0,False,False,0,
+3649,"(service road, unnamed)",service,2bdfc8d9-8a2e-4a55-9f80-54d0488063e2,-72.60124,43.36933,234.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,56.0,56.0,False,False,0,
+3641,Perley Brown Road,residential,5270fc85-f2c1-46a3-a542-72727e6f9768,-72.61549,43.36477,2812.0,0.0,0.0,0.0,65.0,54.0,15.0,15.0,False,False,0.0,0.0,0.0,65.0,58.0,34.0,34.0,False,False,0,
+993,103 / Calvin Coolidge Memorial Highway,trunk,96a8d114-7ca4-4462-9f79-ed20eb55eee2,-72.65455,43.38813,1788.0,65.0,0.8,1.0,163.0,74.0,0.0,15.0,False,False,358.0,4.5,4.0,163.0,98.0,20.0,34.0,True,True,4,500-yr only
+931,High Street,unclassified,1011249b-e45f-4827-9f81-b67742a6ba91,-72.60613,43.38601,632.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0,
+1988,Greendale Road,residential,d49266b5-7785-4e3c-ae0e-1699e5a0822a,-72.82881,43.38967,868.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0,
+1228,Bixby Road,residential,34456847-5c6a-4002-98d1-bd5971bb5721,-72.66656,43.40348,176.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,42.0,42.0,False,False,0,
+1379,Old County Road,residential,7837515c-216e-4a87-b857-7c0e2bb285f8,-72.58229,43.4205,544.0,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0.0,0.0,0.0,0.0,,55.0,55.0,False,False,0,
+1636,"(service road, unnamed)",service,35d2ae90-b452-495e-b18a-3c7a8ed36c4e,-72.71944,43.42429,344.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0,
+723,"(track road, unnamed)",track,1a738a12-2879-47d2-9cc0-712e29b92f33,-72.65761,43.46131,1088.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,44.0,44.0,False,False,0,
+810,Chapman Road,residential,1efead57-0981-4b80-9f4c-1eae5701ed06,-72.66516,43.45251,1989.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,69.0,69.0,False,False,0,
+1667,"(service road, unnamed)",service,5596cb77-9cd7-45eb-b07c-0dc917f3587e,-72.70856,43.42323,187.0,156.0,0.8,1.0,31.0,29.0,,14.0,False,False,156.0,0.8,1.0,31.0,36.0,,14.0,False,False,0,
+491,Tabor Road,track,28776243-6615-45ab-ab70-380875ec35d2,-72.783,43.48954,5818.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,58.0,58.0,False,False,0,
+2911,Blue Ridge Road,residential,7407a9d9-e2dd-429a-ade7-08a969c4e719,-72.68047,43.39152,215.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+2714,Smith Street,residential,13ec5fc4-66aa-4843-9b1b-e169a28961d5,-72.70066,43.39703,905.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+3286,"(service road, unnamed)",service,855c998d-b388-4016-be26-83b8c420c447,-72.7706,43.35012,268.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,51.0,51.0,False,False,0,
+629,"(service road, unnamed)",service,e67ffd3b-eae6-49c1-81eb-95fb64f570e1,-72.66521,43.47348,261.0,33.0,1.9,3.0,0.0,,,14.0,True,True,98.0,2.6,3.0,0.0,,,20.0,True,True,0,100-yr and up
+1720,100 / Vermont Route 100 North,primary,96c6a9a1-04e3-42c1-9ae6-2bd37b8fb254,-72.70666,43.42019,223.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0,
+1662,"(service road, unnamed)",service,4215d831-2ab3-4633-96aa-45a680473939,-72.71643,43.42367,94.0,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0.0,0.0,0.0,0.0,,31.0,31.0,False,False,0,
+1,Moses Pond Road,unclassified,ccb15ef3-2f2f-41f0-a33f-eedafe40ecd1,-72.83448,43.33542,10252.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,44.0,44.0,False,False,0,
+525,Billings Road,residential,71dd33d6-f02f-4321-a0cd-8cc161834512,-72.71374,43.4997,591.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,31.0,31.0,False,False,0,
+485,Mount Holly Road,residential,de652b12-0306-4e2a-9f41-0971ac633da1,-72.80603,43.49152,894.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+3274,Greendale Road,residential,c8c772e8-491a-4a67-a516-39178b138865,-72.8211,43.35089,281.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,34.0,34.0,False,False,0,
+3246,Kile Road,residential,77c9dc9e-b507-4d5e-abfc-5237e00494c0,-72.77938,43.33159,1772.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0,
+788,Town Farm Road,residential,2601f2d5-711f-4498-b886-41d914a7362e,-72.58309,43.46251,601.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,35.0,35.0,False,False,0,
+2579,Bridge Street,unclassified,a3911dd2-fa14-4478-9765-275c15d31ca8,-72.70424,43.39356,108.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0,
+1524,103 / Vermont Route 103 South,trunk,9007cbd2-e8fe-4401-9e8d-84af033fbe29,-72.75336,43.4376,612.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+2451,"(service road, unnamed)",service,2aca8766-ef82-479f-b651-ec770b0b34fb,-72.68744,43.39667,571.0,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+2538,"(unknown road, unnamed)",unknown,29bfce94-823e-4add-85ad-a78ef9ddeca8,-72.70324,43.3955,162.0,65.0,0.8,1.0,0.0,,,13.0,False,False,65.0,2.2,4.0,0.0,,,26.0,True,True,3,500-yr only
+3652,Cavendish Gulf Road,unclassified,705cbe64-6173-4e79-963a-753458210971,-72.60089,43.37042,765.0,0.0,0.0,0.0,32.0,62.0,,13.0,False,False,0.0,0.0,0.0,64.0,61.0,,13.0,False,False,0,
+3651,Cavendish Gulf Road,unclassified,705cbe64-6173-4e79-963a-753458210971,-72.59976,43.37137,1608.0,0.0,0.0,0.0,96.0,62.0,,13.0,False,False,0.0,0.0,0.0,96.0,61.0,,13.0,False,False,0,
+3841,Greven Road,residential,8f7165c6-38fc-4358-83f4-0a2e755a83af,-72.64521,43.37994,82.0,82.0,1.7,3.0,0.0,,,13.0,True,True,82.0,4.6,4.0,0.0,,,35.0,True,True,6,100-yr and up
+3837,Greven Road,residential,8f7165c6-38fc-4358-83f4-0a2e755a83af,-72.64285,43.37891,251.0,220.0,1.7,3.0,157.0,28.0,,13.0,True,True,220.0,4.6,4.0,157.0,40.0,,35.0,True,True,16,100-yr and up
+3654,Cavendish Gulf Road,unclassified,705cbe64-6173-4e79-963a-753458210971,-72.60349,43.36376,1660.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,39.0,39.0,False,False,0,
+1829,Liftline Road,residential,099fa8fd-0c8f-450c-b852-2f79f3818948,-72.71798,43.41655,5093.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+1123,Heald Road,unclassified,3a0e2f10-ae51-4698-8179-282dd185e713,-72.6387,43.40268,245.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,25.0,25.0,False,False,0,
+3839,Greven Road,residential,8f7165c6-38fc-4358-83f4-0a2e755a83af,-72.64393,43.37929,100.0,100.0,1.6,2.0,75.0,28.0,,12.0,True,True,100.0,4.5,4.0,75.0,40.0,,34.0,True,True,13,100-yr and up
+2023,Yale Road North,residential,f028ed1d-4974-499c-a4c6-7773797858c7,-72.79617,43.40708,1467.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+2989,100 / Vermont Route 100 South,primary,d18ff02c-266e-46ab-9b1f-6c2f500f10f4,-72.7132,43.37957,920.0,0.0,0.0,0.0,32.0,56.0,,12.0,False,False,0.0,0.0,0.0,32.0,102.0,,21.0,False,False,0,
+2697,"(service road, unnamed)",service,0223571a-4b27-4b24-9588-1674b4556192,-72.704,43.39669,71.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0,
+2791,Trailside Road,residential,89783da9-3a94-411f-b7c3-3a331e8e7310,-72.73116,43.39198,314.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0,
+2367,Deeplawn Court,residential,338e02e5-348c-49ec-bc06-e55552bb30db,-72.68951,43.39784,274.0,122.0,0.6,1.0,0.0,,,12.0,False,False,152.0,0.7,1.0,0.0,,,14.0,False,False,0,
+841,"(service road, unnamed)",service,bf727832-f39c-4149-9772-adf7d8bc0648,-72.65274,43.44277,256.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+851,Twenty Mile Stream Road,tertiary,91a0ce39-0189-48ca-93c4-7f8bc439ce06,-72.65274,43.44278,795.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+1439,"(service road, unnamed)",service,a7a4d29e-8e0c-404e-8b09-d5bed423ea10,-72.66438,43.43105,750.0,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0.0,0.0,0.0,0.0,,39.0,39.0,False,False,0,
+1315,Barker Road,residential,9e5a4896-40c1-401f-a361-67b27c9d7d1e,-72.66161,43.42761,468.0,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0.0,0.0,0.0,0.0,,47.0,47.0,False,False,0,
+3548,"(service road, unnamed)",service,82f038b0-2dfc-4729-acdd-80903f4d1797,-72.58782,43.3322,1271.0,196.0,0.6,1.0,0.0,,5.0,11.0,False,False,196.0,0.8,1.0,0.0,,13.0,13.0,False,False,0,
+3836,Greven Road,residential,8f7165c6-38fc-4358-83f4-0a2e755a83af,-72.64002,43.37848,840.0,65.0,0.5,1.0,129.0,55.0,,11.0,False,False,162.0,1.1,2.0,129.0,62.0,,17.0,True,True,23,500-yr only
+2242,100 / 103 / Calvin Coolidge Memorial Highway,trunk,db55657e-6c9a-4e54-b7bc-bc1a39db33e0,-72.70717,43.40197,31.0,31.0,1.4,2.0,0.0,,,11.0,True,True,31.0,5.2,4.0,0.0,,,40.0,True,True,0,100-yr and up
+2066,"(track road, unnamed)",track,037d767d-8974-493c-834f-579b50e64e4d,-72.75445,43.41782,12825.0,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0,
+3966,131 / Main Street,secondary,0a29dc03-53fc-4c57-8cce-7fb4a2b74859,-72.60876,43.38213,279.0,155.0,1.5,2.0,0.0,,,11.0,True,True,217.0,3.9,3.0,0.0,,,30.0,True,True,3,100-yr and up
+277,Kingdom Road,tertiary,487f1443-c819-42b0-a2c4-57f8c99652fc,-72.70339,43.46515,414.0,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0,
+394,"(service road, unnamed)",service,b660ebee-5646-4531-8fa4-ef997f8bab38,-72.69832,43.47462,948.0,425.0,1.4,2.0,0.0,,,11.0,True,True,948.0,5.2,4.0,0.0,,,40.0,True,True,2,100-yr and up
+3653,Cavendish Gulf Road,unclassified,705cbe64-6173-4e79-963a-753458210971,-72.60107,43.36916,882.0,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0.0,0.0,0.0,0.0,,43.0,43.0,False,False,0,
+3659,"(track road, unnamed)",track,74ace99f-9d0c-499d-93cc-a8747c349f45,-72.62309,43.36914,2712.0,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0.0,0.0,0.0,0.0,,43.0,43.0,False,False,0,
+225,Benson Point,residential,d36e4710-6ceb-4abf-a49c-fa9c3968dc3a,-72.70535,43.45617,363.0,61.0,1.5,2.0,0.0,,,11.0,True,True,61.0,5.1,4.0,0.0,,,39.0,True,True,5,100-yr and up
+1995,Maple Hill Road,residential,efea2808-3cef-4d02-8cb6-a70712981092,-72.82246,43.40547,2419.0,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0,
+1622,Cottage Mills Lane,residential,550ecc99-81dc-426a-8f1a-b0b27666937a,-72.70195,43.42482,438.0,0.0,0.0,0.0,31.0,44.0,11.0,11.0,False,False,0.0,0.0,0.0,31.0,79.0,24.0,24.0,False,False,0,
+196,"(service road, unnamed)",service,0b8e41b6-3bc3-4b95-9050-cb5321ac1992,-72.69522,43.44801,306.0,92.0,1.3,2.0,0.0,,,10.0,True,True,183.0,4.9,4.0,0.0,,,37.0,True,True,5,100-yr and up
+3598,"(service road, unnamed)",service,b62ddc55-9013-420e-8baf-f0d0d4c3ebb2,-72.64029,43.3458,375.0,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+3189,Old Weston Mountain Road,residential,8c26f32f-d9fc-4b43-9137-586c84ca43a3,-72.73914,43.36501,3088.0,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0.0,0.0,0.0,0.0,,23.0,23.0,False,False,0,
+2726,High Street,residential,dcfb4890-0440-40b1-b2e5-90e35fc47129,-72.69954,43.39799,862.0,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+3514,Smokeshire Road,unclassified,d7d1c407-a321-4c2a-bc85-065d8b95c8b0,-72.64072,43.34594,60.0,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+1972,155 / Vermont Route 155,secondary,845af130-c01a-4e6e-a211-8648f08343d2,-72.80452,43.38797,3231.0,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0.0,0.0,0.0,0.0,,65.0,65.0,False,False,0,
+2369,"(service road, unnamed)",service,4f6f3de7-474a-4098-8dfa-d70a542f23d9,-72.68799,43.39729,216.0,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0.0,0.0,0.0,0.0,,25.0,25.0,False,False,0,
+152,Spruce Lane,residential,c65ed8c4-0846-48e5-87fb-e834b27da851,-72.69576,43.44284,1311.0,33.0,0.3,1.0,131.0,27.0,,9.0,False,False,33.0,0.3,1.0,131.0,49.0,,10.0,False,False,0,
+93,Stewart Road North,residential,8537b75f-3d23-4364-9c4c-c8a8a7af0a33,-72.79879,43.45126,2066.0,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0.0,0.0,0.0,0.0,,31.0,31.0,False,False,0,
+3762,103 / Vermont Route 103,trunk,4d9fdb3f-2908-4c48-af70-823e17858a55,-72.64778,43.38348,310.0,31.0,1.2,2.0,0.0,,,9.0,True,True,186.0,4.0,4.0,0.0,,,31.0,True,True,0,100-yr and up
+1928,Tiffany Road,residential,ee720ef6-9e47-4b9e-a8a1-f38362c6cb18,-72.82948,43.42035,5412.0,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+1634,"(service road, unnamed)",service,ec8a4cfa-3466-4c41-bc5d-943cca0f2d2e,-72.71531,43.42399,602.0,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+3547,Prusak Mountain Road,residential,52ad35dc-88ca-4353-aa1e-e42d5aed7aff,-72.58777,43.33235,272.0,30.0,0.5,1.0,0.0,,,9.0,False,False,91.0,0.7,1.0,0.0,,,12.0,False,False,0,
+463,100 / Vermont Route 100,primary,59c288e6-be7f-4329-83f9-eb9140594086,-72.70786,43.48854,1689.0,130.0,1.2,2.0,0.0,,,9.0,True,True,487.0,4.8,4.0,0.0,,,36.0,True,True,5,100-yr and up
+52,Dean Brook Road,unclassified,07313878-d564-4c1f-ae14-402f656f957e,-72.58669,43.33232,1630.0,98.0,1.2,2.0,0.0,,,9.0,True,True,98.0,2.9,3.0,0.0,,,22.0,True,True,0,100-yr and up
+479,"(track road, unnamed)",track,54d9777c-f6e4-49c7-a9c9-c5b52251f881,-72.72937,43.49162,3693.0,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+1828,Ranta Road,residential,67f2252a-7948-4e5d-8c42-30682fd333e8,-72.71138,43.42045,1521.0,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+3646,Densmore Road,unclassified,f97e2cea-fc1f-4366-8049-99263b76f57e,-72.61049,43.37195,1700.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0,
+101,Markwell Lane,residential,af7fd05f-83ea-4e59-a244-e6109b6fc671,-72.78219,43.45103,1122.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0,
+95,Old Turnpike Road,unclassified,81ff4ce9-f297-4360-9e94-97e6373c8561,-72.81666,43.45378,3336.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0,
+3529,103 / Vermont Route 103 North,trunk,504bb0c7-d4a6-47e4-a19a-4c8963996f09,-72.6222,43.34377,1054.0,0.0,0.0,0.0,32.0,37.0,0.0,8.0,False,False,0.0,0.0,0.0,32.0,36.0,0.0,8.0,False,False,0,
+3244,"(service road, unnamed)",service,1ec26262-0696-4dfa-8b36-e5033fec030b,-72.77982,43.33135,222.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,16.0,16.0,False,False,0,
+1396,"(service road, unnamed)",service,2b107635-2966-448c-beaa-fa3dd884037c,-72.61064,43.41415,320.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0,
+1653,Jackson Gore Road,residential,b9bcee9b-3fbc-4c87-8470-41d54e414079,-72.71578,43.42376,399.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+2427,Meadow Street,residential,fc36128d-7f56-4943-9406-64ccddb69a84,-72.69201,43.39589,1009.0,195.0,0.5,1.0,98.0,12.0,,8.0,False,False,390.0,1.8,3.0,98.0,12.0,,14.0,True,True,19,500-yr only
+1182,Hoey Road,unclassified,81b324aa-e847-4fc0-bf3e-c7300710d5f6,-72.60433,43.40676,369.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,23.0,23.0,False,False,0,
+975,Farrugia Drive,residential,f5940d86-1834-43ba-892e-e523ea1605b1,-72.63015,43.38593,147.0,0.0,0.0,0.0,29.0,37.0,,8.0,False,False,29.0,0.1,1.0,29.0,38.0,,8.0,False,False,0,
+759,"(track road, unnamed)",track,426886b9-3fd6-4aa7-9331-af8244bdcc5f,-72.66457,43.45875,439.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,45.0,45.0,False,False,0,
+510,Russellville Road,residential,8ae1bb93-a553-4d1a-8430-3f23a3a7d26b,-72.82705,43.49865,4150.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+1546,Healdville Road,residential,b5693265-4c1b-4db4-9904-90ea33e2e581,-72.76342,43.43795,817.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+2259,Spaulding Farm Road,residential,e7318e37-ee8d-4da6-b669-43715aa18a6a,-72.71389,43.40352,133.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0,
+1806,"(track road, unnamed)",track,8a6e3c8b-3e59-4648-844a-fce948217a73,-72.69964,43.41458,1108.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+1808,Spring Brook Drive,residential,8cc0c2fb-d1e2-48e4-9f49-bb49aae697fe,-72.72147,43.41554,468.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0,
+1000,Winery Road,residential,b11def0d-aed8-420f-b027-454fc95f2760,-72.65397,43.38688,653.0,33.0,1.0,2.0,0.0,,,8.0,True,True,98.0,3.5,3.0,0.0,,,27.0,True,True,8,100-yr and up
+1681,"(service road, unnamed)",service,8aafc135-0ab2-4c89-8daa-7acfcd8f73ec,-72.70854,43.42295,678.0,97.0,0.3,1.0,32.0,29.0,0.0,8.0,False,False,97.0,0.3,1.0,32.0,36.0,10.0,10.0,False,False,0,
+3819,Pratt Hill,residential,96394b93-6ca6-4fea-acdd-8d0098d9aa34,-72.63435,43.38113,171.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,25.0,25.0,False,False,0,
+1201,Center Road,unclassified,441af309-35ac-4511-9bcd-faf55a136d1d,-72.60581,43.41193,1147.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+3822,Depot Street,residential,265e0e98-f246-4e1b-8af0-ac65ebd7b9b9,-72.63614,43.38101,364.0,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,91.0,2.7,3.0,0.0,,11.0,21.0,True,True,6,500-yr only
+236,Pettiner Hill Road,residential,e0dbba3c-5b66-46c4-a918-e40e2e12e649,-72.69189,43.4575,1984.0,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+379,100 / Vermont Route 100,primary,06bb0314-ffcc-406c-9f37-c29ea4e6ee20,-72.70294,43.47254,1005.0,97.0,0.9,1.0,0.0,,,7.0,False,False,324.0,4.7,4.0,0.0,,,36.0,True,True,1,500-yr only
+422,"(service road, unnamed)",service,2b1c54cf-2245-43c3-bf56-adae0cb4446d,-72.69636,43.47742,209.0,209.0,0.9,1.0,0.0,,,7.0,False,False,209.0,4.7,4.0,0.0,,,36.0,True,True,0,500-yr only
+3255,155 / Vermont Route 155,secondary,be0d6c8b-415b-42dc-ad5f-25f69b3c822e,-72.78623,43.33735,1026.0,0.0,0.0,0.0,321.0,34.0,,7.0,False,False,32.0,0.9,1.0,321.0,37.0,,10.0,False,False,0,
+680,Davis Farm Road,residential,2141d401-8883-42db-97d0-fe10462686a7,-72.58096,43.47823,1342.0,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0.0,0.0,0.0,0.0,,38.0,38.0,False,False,0,
+1005,"(service road, unnamed)",service,11cc16c3-2905-4081-83ff-f99cc11c34f9,-72.66845,43.38777,84.0,84.0,0.9,1.0,0.0,,,7.0,False,False,84.0,3.2,3.0,0.0,,,24.0,True,True,3,500-yr only
+1705,"(service road, unnamed)",service,e392dd26-3ceb-4f23-8c5a-a3e131bcd3a1,-72.71344,43.42236,153.0,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0,
+1704,"(service road, unnamed)",service,af6d1108-c3aa-4378-bcf1-1a0f781207df,-72.71334,43.42215,215.0,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0.0,0.0,0.0,0.0,,32.0,32.0,False,False,0,
+3410,Flatow Road,residential,f25d23c3-7033-4e58-9bf7-fb4ecb990646,-72.69624,43.35374,708.0,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+3228,155 / Vermont Route 155,secondary,33abaeb3-022f-4bf9-a206-afd89bcf4327,-72.78728,43.37156,4612.0,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0.0,0.0,0.0,0.0,,57.0,57.0,False,False,0,
+2449,Black River Mobile Home Court,residential,b2348567-3f9a-4eea-9136-db1b052a8667,-72.68839,43.39597,391.0,130.0,0.7,1.0,98.0,25.0,,7.0,False,False,130.0,2.5,3.0,98.0,19.0,,19.0,True,True,11,500-yr only
+2609,West Hill Road,residential,cea58c38-87d1-40b6-a30b-2c20572f0d71,-72.71478,43.39339,475.0,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+2509,Mill Street,residential,bddbefb6-8922-4ee9-9ea9-29129e38ddfa,-72.69184,43.39515,351.0,191.0,0.9,1.0,0.0,,,7.0,False,False,191.0,3.7,4.0,0.0,,,28.0,True,True,4,500-yr only
+3838,Greven Road,residential,8f7165c6-38fc-4358-83f4-0a2e755a83af,-72.64359,43.37912,143.0,57.0,0.8,1.0,143.0,28.0,,6.0,False,False,143.0,3.7,3.0,143.0,40.0,,28.0,True,True,14,500-yr only
+1590,Rod and Gun Club Road,unclassified,0ea579a4-e4ae-4168-a6a5-b952ba429538,-72.70757,43.43108,1735.0,0.0,0.0,0.0,33.0,27.0,0.0,6.0,False,False,0.0,0.0,0.0,33.0,45.0,5.0,9.0,False,False,0,
+2071,Mountain Road,service,e235c9c0-cc47-45ec-9560-96eb7c1e56b6,-72.73296,43.4139,4248.0,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+984,"(service road, unnamed)",service,9676e14d-f87e-4663-bd0f-21ca7fc517c1,-72.63625,43.38689,595.0,0.0,0.0,0.0,125.0,31.0,,6.0,False,False,0.0,0.0,0.0,125.0,42.0,,9.0,False,False,0,
+1910,Healdville Road,residential,6b7a9efb-5070-43c0-9725-9a18041ad557,-72.80935,43.41517,2004.0,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0.0,0.0,0.0,0.0,,29.0,29.0,False,False,0,
+300,Bussino Lane,residential,7f164207-6321-43e0-af5a-08bca2168765,-72.78979,43.45499,888.0,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0.0,0.0,0.0,32.0,21.0,21.0,21.0,False,False,0,
+999,Winery Road,residential,b11def0d-aed8-420f-b027-454fc95f2760,-72.65369,43.38732,254.0,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0,
+1589,Rod and Gun Club Road,unclassified,0ea579a4-e4ae-4168-a6a5-b952ba429538,-72.70672,43.43114,731.0,0.0,0.0,0.0,95.0,27.0,0.0,6.0,False,False,0.0,0.0,0.0,95.0,45.0,0.0,9.0,False,False,0,
+424,"(service road, unnamed)",service,a291dd01-efac-4d38-8b15-57397c5cf4f7,-72.69739,43.47714,302.0,212.0,0.8,1.0,0.0,,,6.0,False,False,302.0,4.6,4.0,0.0,,,35.0,True,True,0,500-yr only
+2859,Bear Ridge Road,residential,fc7f20a4-bb38-4fdf-a5bf-41736226db7a,-72.702,43.3875,1233.0,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+1666,"(service road, unnamed)",service,5596cb77-9cd7-45eb-b07c-0dc917f3587e,-72.70865,43.42273,277.0,0.0,0.0,0.0,92.0,29.0,,6.0,False,False,0.0,0.0,0.0,92.0,36.0,,8.0,False,False,0,
+2446,Black River Mobile Home Court,residential,94581c3c-ef6b-4556-8428-f3da48d9f479,-72.68826,43.39612,141.0,56.0,0.6,1.0,0.0,,,6.0,False,False,141.0,2.4,3.0,0.0,,,18.0,True,True,13,500-yr only
+1520,Alpine Drive,residential,58fb3950-ed33-4f0d-a1a9-23a10c0d2239,-72.76486,43.43827,747.0,0.0,0.0,0.0,65.0,31.0,,6.0,False,False,0.0,0.0,0.0,65.0,28.0,,6.0,False,False,0,
+691,Tattle Street,unclassified,110b553e-d2bc-4479-8083-811f4b5d611d,-72.62135,43.46811,899.0,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+3845,"(service road, unnamed)",service,e5c38bf4-ff5e-4409-aefd-3beefbeaca54,-72.64396,43.37908,80.0,80.0,0.7,1.0,0.0,,,6.0,False,False,80.0,3.6,3.0,0.0,,,28.0,True,True,1,500-yr only
+2210,Kettlebrook Road,residential,6d5b2c8e-1c17-4558-a11e-3ce5f024876c,-72.71691,43.40565,155.0,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+1978,155 / Vermont Route 155,secondary,fb9cd921-5eb4-4762-a22d-6efd8b272e30,-72.8091,43.39146,1098.0,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0.0,0.0,0.0,0.0,,63.0,63.0,False,False,0,
+441,"(service road, unnamed)",service,6876e796-6f77-4f98-aeaa-c2fb6495610f,-72.76033,43.4748,149.0,30.0,0.8,1.0,0.0,,,6.0,False,False,30.0,1.3,2.0,0.0,,,10.0,True,True,0,500-yr only
+2145,100 / 103 / Vermont Route 103 North,trunk,a1f21033-eb57-4e14-92ec-4417595307a5,-72.70624,43.4118,3070.0,0.0,0.0,0.0,229.0,25.0,0.0,5.0,False,False,0.0,0.0,0.0,229.0,31.0,43.0,43.0,False,False,0,
+1973,"(track road, unnamed)",track,e77aa7c0-9488-415c-8ccd-387389e22f43,-72.77209,43.38374,8937.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+3846,"(service road, unnamed)",service,fd12241d-1c65-4c7b-a987-b254c45d04ad,-72.64348,43.37887,134.0,134.0,0.6,1.0,0.0,,,5.0,False,False,134.0,3.5,3.0,0.0,,,27.0,True,True,1,500-yr only
+2900,"(service road, unnamed)",service,b75b2c29-5686-4d44-a806-6005a9bb2329,-72.708,43.38896,287.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+3016,O'Connor Hill Road,residential,8d6b8035-b026-4ead-81b0-bd14247d7897,-72.72315,43.37477,250.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+1082,Quarry Road,residential,df98cedf-9890-4631-975c-becac630113d,-72.64073,43.39488,672.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+2241,100 / 103 / Calvin Coolidge Memorial Highway,trunk,db55657e-6c9a-4e54-b7bc-bc1a39db33e0,-72.70716,43.40188,95.0,32.0,0.7,1.0,0.0,,,5.0,False,False,63.0,4.5,4.0,0.0,,,34.0,True,True,0,500-yr only
+1728,Commonwealth Avenue,residential,1495cbba-8b7e-4f6a-ac70-56df10d6d65b,-72.67896,43.42339,2282.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0,
+3470,Schmidt Road,residential,608ac867-5fd9-4b0d-aed6-5621257387c6,-72.72855,43.33189,1054.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+3815,Mt View Avenue,residential,357c3a69-8113-412f-a3b7-b3d457a1b6e7,-72.6348,43.3822,324.0,32.0,0.6,1.0,0.0,,,5.0,False,False,291.0,3.6,3.0,0.0,,,27.0,True,True,9,500-yr only
+3994,131 / Main Street,secondary,bf6c1ec5-8765-45f8-8609-bea7af9601e7,-72.6083,43.38212,141.0,28.0,0.6,1.0,0.0,,,5.0,False,False,28.0,3.0,3.0,0.0,,,23.0,True,True,1,500-yr only
+294,Dark Meadows Road,residential,4525e645-b0bd-465d-9ae9-74e159eb170d,-72.76962,43.46059,1167.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0,
+3835,"(service road, unnamed)",service,679212ab-6c35-4edf-ab9a-f9d40823eed3,-72.64547,43.38003,387.0,32.0,0.6,1.0,0.0,,,5.0,False,False,161.0,3.5,3.0,0.0,,,27.0,True,True,2,500-yr only
+3400,South Hill Road,unclassified,a8001044-29ab-477d-be34-7f5e02b9d5e3,-72.69666,43.3541,271.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,40.0,40.0,False,False,0,
+7,Greendale Road,residential,94127124-17b8-47c1-a8e4-b0be9991f317,-72.80652,43.33693,8640.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+596,Rist Hill Road,residential,02e511dd-6cd8-4ee4-ad36-fd49ee0a46c2,-72.64969,43.47868,4248.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+1799,"(service road, unnamed)",service,06e35c3c-3488-45cc-a8b2-85691e0aebb7,-72.70012,43.41459,139.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+1418,South Reading Road,unclassified,0d9ae0c2-7839-40a9-8e66-5988c02acc46,-72.6218,43.4246,449.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+2021,Hedgehog Hill Road North,residential,8be23d3e-bd05-4d4f-b808-ae9390259060,-72.79574,43.40952,3277.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+2447,"(service road, unnamed)",service,c72d8254-a4f1-4991-a01d-1ff2d9d93f3c,-72.68778,43.39592,337.0,92.0,0.5,1.0,0.0,,,5.0,False,False,275.0,2.3,3.0,0.0,,,17.0,True,True,4,500-yr only
+2448,Black River Mobile Home Court,residential,88a404fc-81e9-4529-9b5d-b023b6f5048e,-72.68838,43.39612,35.0,35.0,0.5,1.0,0.0,,,5.0,False,False,35.0,2.3,3.0,0.0,,,17.0,True,True,0,500-yr only
+2703,"(service road, unnamed)",service,a0ca5397-d751-4077-b509-233966c3b324,-72.70357,43.39633,59.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+2704,"(service road, unnamed)",service,6e00f6af-c3b6-4025-b2a7-7bd06c3c605f,-72.70376,43.39639,133.0,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+4014,Cavendish Gulf Road,unclassified,ec843b38-c20c-4f6a-807e-feb90f976109,-72.60657,43.37883,1561.0,33.0,0.1,1.0,0.0,,,4.0,False,False,98.0,0.3,1.0,0.0,,,10.0,False,False,0,
+353,Scott Terrace,residential,0f6ee514-3664-4ee4-b72d-a38794eac3d2,-72.69938,43.46934,632.0,95.0,0.5,1.0,0.0,,,4.0,False,False,221.0,4.3,4.0,0.0,,,33.0,True,True,21,500-yr only
+4013,"(track road, unnamed)",track,143c5f71-908b-40e7-a48b-05ff06bd7667,-72.60068,43.37948,882.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+2227,Spaulding Farm Road,residential,665e50d5-8350-4e3f-9189-1da3e08da26f,-72.7151,43.40369,625.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,37.0,37.0,False,False,0,
+1004,"(service road, unnamed)",service,11cc16c3-2905-4081-83ff-f99cc11c34f9,-72.66838,43.38791,105.0,26.0,0.5,1.0,0.0,,,4.0,False,False,105.0,2.8,3.0,0.0,,,21.0,True,True,1,500-yr only
+1861,Liftline Road,residential,cffaa39f-e00b-4c71-9a9f-b42abb437f77,-72.72404,43.41534,1126.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,31.0,31.0,False,False,0,
+1858,Liftline Road,residential,7d4c7f51-17e3-4e53-a992-03a3262a7b06,-72.72388,43.41549,137.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0,
+2245,100 / 103 / Calvin Coolidge Memorial Highway,trunk,db55657e-6c9a-4e54-b7bc-bc1a39db33e0,-72.70772,43.40396,1018.0,95.0,0.6,1.0,0.0,,,4.0,False,False,477.0,4.2,4.0,0.0,,,32.0,True,True,2,500-yr only
+2179,"(service road, unnamed)",service,ebbe5d56-c320-4259-a883-3870daff5514,-72.69035,43.40814,671.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0,
+1475,North Hill Cross Road,residential,4048fc44-5696-46a4-b928-2d4aeede17f8,-72.67817,43.44026,2208.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+4031,Perley Brown Road,residential,d8333f1a-604d-4719-8f4c-858060b59659,-72.6138,43.37274,1555.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+1110,Bixby Road,residential,d6c262b2-d1eb-4bc4-860d-02a51a3c2e68,-72.66666,43.40284,367.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0,
+3220,Doctor Carey Camp Road,residential,8f869a95-1203-4ed3-9790-ccb5947ee560,-72.73089,43.36563,1367.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0,
+2620,Upper Crossroad,residential,ff1e88de-d110-49a6-a39d-68764bf787b7,-72.71793,43.39532,609.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+685,Grasshopper Lane,unclassified,82660e60-a5a0-458a-a3b0-8314419ce036,-72.59681,43.46568,4399.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+690,Tattle Street,unclassified,110b553e-d2bc-4479-8083-811f4b5d611d,-72.62169,43.46242,5314.0,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0.0,0.0,0.0,0.0,,29.0,29.0,False,False,0,
+3602,Old Bailey Hill Road,track,5c94ec47-5d2c-47d9-b1fb-64895ff0130b,-72.65506,43.34465,2247.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+293,Indian Brook Road,residential,5367962c-6a99-4558-9096-807c64b466d9,-72.77259,43.46243,416.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0,
+0,"(track road, unnamed)",track,705b38a5-f230-4deb-8544-d508cfa2be33,-72.83593,43.33393,9977.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+1976,Howland Farm Road,residential,864a7388-840c-4aeb-ba0b-9e002969ee75,-72.80282,43.3916,622.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,51.0,51.0,False,False,0,
+2045,Trailside Road,residential,1da4df9f-d053-4f04-ad6f-8e5be61d0980,-72.73012,43.39965,540.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0,
+1914,Tiffany Road,residential,e58e0787-193a-4c51-a5b7-4537c207dd1a,-72.82805,43.41994,2041.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,29.0,29.0,False,False,0,
+960,North Star Hill,residential,1530c65a-dff1-470d-b6ca-945c08d84947,-72.64261,43.39249,1412.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0,
+3657,"(service road, unnamed)",service,b1fa6b75-bb49-4a4d-9227-e940a50bae0e,-72.60859,43.37039,347.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+2431,103 / Main Street,trunk,a44f76ee-b79c-4523-8e63-963013bd8e5c,-72.69745,43.39613,342.0,31.0,0.3,1.0,0.0,,,3.0,False,False,280.0,2.9,3.0,0.0,,,22.0,True,True,6,500-yr only
+2471,103 / Calvin Coolidge Memorial Highway,trunk,44654477-8973-4321-ac8f-8ab7450be6aa,-72.68485,43.39541,145.0,116.0,0.3,1.0,0.0,,,3.0,False,False,116.0,2.4,3.0,0.0,,,18.0,True,True,0,500-yr only
+2939,Mac Ginnis Road,residential,9a1a3f2b-b713-4ae9-8fe2-47da2e429ae5,-72.68118,43.39087,20.0,0.0,0.0,0.0,20.0,14.0,,3.0,False,False,0.0,0.0,0.0,20.0,13.0,,3.0,False,False,0,
+2917,Pleasant Street,residential,22ff5782-4f6c-4183-a930-606ab5d972b1,-72.68114,43.39092,217.0,0.0,0.0,0.0,31.0,14.0,,3.0,False,False,0.0,0.0,0.0,31.0,13.0,,3.0,False,False,0,
+673,"(service road, unnamed)",service,8b3143ba-9e6f-4532-b254-df7a732246dc,-72.58395,43.47096,440.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+785,Grasshopper Lane,unclassified,81165fc1-202b-4441-9215-cf39dc8dffe1,-72.61011,43.45898,3951.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,36.0,36.0,False,False,0,
+2913,Pleasant Street,residential,323db335-4435-4a96-874c-6ad987358a1c,-72.67956,43.39233,242.0,0.0,0.0,0.0,30.0,14.0,,3.0,False,False,0.0,0.0,0.0,30.0,13.0,,3.0,False,False,0,
+927,Duttonsville School Drive,service,9bc97a0a-78d6-49df-876e-044cf6d6295c,-72.60454,43.38544,240.0,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0,
+2907,Pleasant Street,residential,f0731a8f-e5d1-476b-81fd-3e314f16ae6d,-72.68254,43.39191,278.0,0.0,0.0,0.0,31.0,14.0,,3.0,False,False,0.0,0.0,0.0,31.0,13.0,,3.0,False,False,0,
+2906,Pleasant Street,residential,f0731a8f-e5d1-476b-81fd-3e314f16ae6d,-72.68122,43.39092,318.0,0.0,0.0,0.0,32.0,14.0,0.0,3.0,False,False,0.0,0.0,0.0,32.0,13.0,15.0,15.0,False,False,0,
+288,Hortonville Road,residential,e9effd35-f1ee-463d-bd40-2323f5378dcc,-72.81019,43.46647,659.0,63.0,0.4,1.0,63.0,14.0,,3.0,False,False,63.0,1.1,2.0,63.0,17.0,,8.0,True,True,3,500-yr only
+2069,Mountain Road,service,e235c9c0-cc47-45ec-9560-96eb7c1e56b6,-72.7496,43.41307,9078.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,33.0,33.0,False,False,0,
+3844,Short Road,service,76892754-7cc1-4f03-9493-3bb60d005379,-72.64421,43.37927,340.0,62.0,0.3,1.0,0.0,,,2.0,False,False,155.0,3.2,3.0,0.0,,,24.0,True,True,3,500-yr only
+272,Buswell Road,residential,84d8e5e1-ef75-48db-916d-50f76d29787e,-72.69449,43.46584,1996.0,0.0,0.0,0.0,98.0,8.0,,2.0,False,False,0.0,0.0,0.0,98.0,10.0,,2.0,False,False,0,
+784,Grasshopper Lane,unclassified,81165fc1-202b-4441-9215-cf39dc8dffe1,-72.61749,43.45438,356.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+1006,"(service road, unnamed)",service,b5934177-52eb-46bf-9ed5-42fd8c7d0493,-72.66834,43.38787,143.0,86.0,0.3,1.0,0.0,,,2.0,False,False,86.0,2.6,3.0,0.0,,,19.0,True,True,1,500-yr only
+2745,Ghia Farm Road,residential,3a941322-5b88-4c23-bad9-66b546cdff0b,-72.72111,43.39916,305.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+2863,Creaser Court,residential,b61a91c9-ae28-4766-86d0-8656284ad5a6,-72.70903,43.38837,248.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0,
+1856,Morning Star Drive,residential,e43208fa-e3d1-4784-815a-8053241ad88b,-72.72364,43.41542,773.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,16.0,16.0,False,False,0,
+2924,"(service road, unnamed)",service,ef639f59-55b0-44f7-a093-cedacd56465d,-72.67879,43.39048,598.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,63.0,0.6,1.0,0.0,,8.0,11.0,False,False,0,
+164,East Lake Road,residential,d6854e82-c9e2-4a40-a91c-ed231eb50eac,-72.69378,43.44527,833.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0,
+527,Billings Road,residential,d0c2b59f-551b-4028-a611-0b8309700e57,-72.70923,43.49932,2075.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+3377,"(service road, unnamed)",service,05668341-1432-4124-a97f-76214ac3a5cd,-72.7383,43.3515,848.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+290,Stanley Lane,residential,8632ebad-759e-4832-a277-7c46efac7276,-72.79818,43.46229,1658.0,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+2923,"(service road, unnamed)",service,ef639f59-55b0-44f7-a093-cedacd56465d,-72.67785,43.39009,705.0,32.0,0.0,1.0,0.0,,0.0,1.0,False,False,128.0,1.0,2.0,0.0,,3.0,14.0,True,True,1,500-yr only
+1998,155 / Vermont Route 155,secondary,7d93136d-0a9a-46f7-acfc-481f84c5742b,-72.82981,43.39907,487.0,0.0,0.0,0.0,0.0,,1.0,1.0,False,False,0.0,0.0,0.0,0.0,,1.0,1.0,False,False,0,
+1970,Dana Lane,residential,28ddde40-f804-4cc5-996f-8ba9e2d5bcaf,-72.81645,43.38992,2178.0,0.0,0.0,0.0,0.0,,1.0,1.0,False,False,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0,
+223,Tinney Road,residential,8888471f-db87-4fea-94b5-999b9cc994aa,-72.74603,43.46094,3686.0,0.0,0.0,0.0,0.0,,1.0,1.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+671,"(service road, unnamed)",service,49f9d3eb-37a4-4c8d-aad9-45d8b080e063,-72.58418,43.47123,406.0,0.0,0.0,0.0,0.0,,1.0,1.0,False,False,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0,
+2515,"(service road, unnamed)",service,e840c575-d20f-4787-8149-d675c74d9642,-72.69617,43.39548,264.0,29.0,0.0,1.0,0.0,,,1.0,False,False,235.0,2.6,3.0,0.0,,,20.0,True,True,2,500-yr only
+2472,103 / Calvin Coolidge Memorial Highway,trunk,44654477-8973-4321-ac8f-8ab7450be6aa,-72.68516,43.39551,468.0,31.0,0.1,1.0,0.0,,,1.0,False,False,31.0,2.2,3.0,0.0,,,17.0,True,True,4,500-yr only
+3531,"(service road, unnamed)",service,83cde949-5a26-4455-9021-a58ce3287bfd,-72.61136,43.34346,505.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,44.0,44.0,False,False,0,
+190,Raymond Road,residential,5501f160-2b7f-46fa-8646-a23d167dd008,-72.70662,43.44879,991.0,0.0,0.0,0.0,0.0,,,0.0,False,False,0.0,0.0,0.0,160.0,44.0,,9.0,False,False,0,
+3757,"(unknown road, unnamed)",unknown,2f29d5a8-50ac-42a7-a9f1-fb27414f7543,-72.64698,43.38334,335.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,30.0,0.0,1.0,0.0,,11.0,11.0,False,False,0,
+3535,Town Highway 21,track,b88e0ac7-90a6-4303-b509-edce3126fe32,-72.59846,43.34209,2520.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,23.0,23.0,False,False,0,
+1429,"(service road, unnamed)",service,85525d8c-e8e2-41f8-8c0f-a77f0b12d4b7,-72.6533,43.42732,241.0,0.0,0.0,0.0,0.0,,,0.0,False,False,0.0,0.0,0.0,30.0,191.0,,40.0,False,False,0,
+3876,131 / Main Street,secondary,552f6d2b-02f2-4ad0-a054-6dc5fd0478be,-72.62826,43.38519,516.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+3879,131 / Main Street,secondary,552f6d2b-02f2-4ad0-a054-6dc5fd0478be,-72.6268,43.38502,2072.0,0.0,0.0,0.0,0.0,,,0.0,False,False,227.0,1.8,3.0,0.0,,,14.0,True,True,6,500-yr only
+320,Shunpike Road,residential,b87fa953-e1c5-427f-9ecd-2eb49b048eb1,-72.83174,43.47462,2122.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+322,Shunpike Road,residential,537979b7-7b35-4fe2-8b4a-526a8ce7ff37,-72.83847,43.47636,5358.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+340,Lake Ninevah Road,residential,2319d4f4-88f0-4141-a376-305bfdfc5438,-72.76186,43.47469,1840.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+354,Scott Terrace,residential,0f6ee514-3664-4ee4-b72d-a38794eac3d2,-72.69932,43.46977,288.0,0.0,0.0,0.0,0.0,,,0.0,False,False,160.0,1.8,3.0,0.0,,,14.0,True,True,8,500-yr only
+3356,"(service road, unnamed)",service,d0839c2a-2d1a-4101-8294-71a563c48bac,-72.72563,43.35491,305.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0,
+2037,Okemo Trailside Extension,residential,570deafa-4fe5-467d-a679-0b0439d53f98,-72.73196,43.39996,776.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+275,Kingdom Road,tertiary,b1e1b8e0-5e7d-4c8e-b8d8-0599a09b9f90,-72.70214,43.46509,1629.0,0.0,0.0,0.0,0.0,,,0.0,False,False,98.0,3.5,3.0,0.0,,,26.0,True,True,8,500-yr only
+173,Farm Ridge Road,residential,0ef84fd3-0d01-4073-8b86-91ce2dc789f6,-72.70834,43.44546,1807.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,29.0,29.0,False,False,0,
+179,Black Diamond Road,residential,5f88cad3-ef3a-49ea-a891-2d508e0e2fd8,-72.71007,43.44417,1068.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+325,Shrewsbury Road,residential,a7b7cb1b-8873-43b2-b97a-753ed8a3b457,-72.79987,43.47389,1379.0,0.0,0.0,0.0,0.0,,,0.0,False,False,64.0,0.0,1.0,0.0,,,1.0,False,False,0,
+297,Shunpike Road,residential,7021c3c7-1bda-4f50-9974-9a7d78e9aa87,-72.78875,43.46159,1998.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+3408,"(service road, unnamed)",service,b53e51f9-64d3-416e-888e-2c5eb5396a43,-72.69737,43.35366,237.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+3456,Andover Road,tertiary,00185266-74cb-4490-8171-2b74ef369ff0,-72.72562,43.34667,531.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+3413,Flatow Road,residential,f25d23c3-7033-4e58-9bf7-fb4ecb990646,-72.69195,43.35318,478.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0,
+3478,"(track road, unnamed)",track,4d543db2-6bfe-4358-8453-438e265a4232,-72.69455,43.33341,1763.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0,
+512,Eastham Road,residential,3dcb12ed-1a05-482e-878c-6a3bef4bafd1,-72.8058,43.49288,4901.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,23.0,23.0,False,False,0,
+524,"(service road, unnamed)",service,aca5eeb2-9d77-4108-b33b-36ec56ebaf4c,-72.71407,43.5002,286.0,0.0,0.0,0.0,0.0,,,0.0,False,False,32.0,0.3,1.0,0.0,,,6.0,False,False,0,
+3467,Schmidt Road,residential,b1791845-c0b9-4a30-b5f2-55c9288535f8,-72.73046,43.33362,977.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+3359,Wright Road,residential,8743dd51-74aa-4fdc-9392-151d4b06d1d7,-72.72569,43.35495,255.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,41.0,41.0,False,False,0,
+3380,Andover Road,tertiary,d2efdf25-31e1-4436-bb67-24646666cf10,-72.7255,43.35289,63.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,23.0,23.0,False,False,0,
+4005,Power Plant Road,service,85f6e44c-d6c1-4980-9c03-92eee435c7b3,-72.60042,43.38557,3238.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+3814,Mt View Avenue,residential,357c3a69-8113-412f-a3b7-b3d457a1b6e7,-72.63481,43.38115,383.0,0.0,0.0,0.0,0.0,,,0.0,False,False,96.0,2.4,3.0,0.0,,,18.0,True,True,13,500-yr only
+218,Sawyer Hill Road,residential,6a0aea40-aa67-4b5a-9f49-12ae6a32650d,-72.75012,43.45373,2942.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+364,"(service road, unnamed)",service,1be057a8-9391-43e9-bd36-db4cefd9bab1,-72.69926,43.46973,163.0,0.0,0.0,0.0,0.0,,,0.0,False,False,65.0,1.8,3.0,0.0,,,14.0,True,True,2,500-yr only
+3748,Greven Road,residential,e32598a9-1255-44ec-b382-b7b439f32e9a,-72.64835,43.38187,684.0,0.0,0.0,0.0,0.0,,,0.0,False,False,456.0,1.7,3.0,0.0,,,13.0,True,True,2,500-yr only
+543,"(track road, unnamed)",track,4c03f874-301a-47ff-89ab-18e669ecacd6,-72.62541,43.49912,2380.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0,
+82,103 / Vermont Route 103 South,trunk,00ac6be1-ae01-4be5-83dd-1bd6e56f8448,-72.82052,43.44825,1231.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0,
+1900,Branch Brook Road,residential,13dfa425-448e-43dc-beeb-c6581b03da0d,-72.77265,43.42017,470.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0,
+1904,"(service road, unnamed)",service,d29de099-0943-49d2-8f0f-87a400826e47,-72.80807,43.41491,1687.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0,
+165,East Lake Road,residential,d6854e82-c9e2-4a40-a91c-ed231eb50eac,-72.69352,43.44678,763.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0,
+144,Denardis Road,residential,2bb52c17-3f49-4084-ab1d-155787566030,-72.69901,43.44158,256.0,0.0,0.0,0.0,0.0,,,0.0,False,False,96.0,1.8,3.0,0.0,,,14.0,True,True,5,500-yr only
+1999,155 / Vermont Route 155,secondary,7d93136d-0a9a-46f7-acfc-481f84c5742b,-72.83413,43.40231,1883.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,61.0,61.0,False,False,0,
+2017,155 / Vermont Route 155,secondary,eed17c28-c5bd-4829-b27e-1ac230113d4e,-72.83819,43.40599,2084.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+1351,"(service road, unnamed)",service,fb1c287c-7d99-47b7-9eab-2e31cfaa0fba,-72.62279,43.4252,982.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,1.0,1.0,False,False,0,
+1368,"(service road, unnamed)",service,4f712be6-97db-435a-a6f1-1f00dae1600e,-72.58297,43.42611,436.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+1385,"(service road, unnamed)",service,591eda45-5999-44e4-8525-da3288f9311f,-72.61323,43.41524,523.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0,
+1387,Town Farm Road,unclassified,e81c9cbe-d46a-4ea9-989f-17abb2f920f6,-72.60899,43.41222,1344.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0,
+1405,Old County Road,residential,2a086414-bebb-4aca-9a8a-1d500291bdab,-72.58293,43.42483,1073.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+1409,Moriglioni Road,residential,3d9826a6-ef76-407c-86c4-b7c5604fff39,-72.59884,43.43322,3553.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0,
+1977,"(residential road, unnamed)",residential,c4792e87-3b2e-41d6-81fa-568348c44682,-72.80077,43.39028,546.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+1267,Twenty Mile Stream Road,tertiary,1880c25b-70b9-4320-b76d-6d2f5d3e2d87,-72.64554,43.40903,323.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,34.0,34.0,False,False,0,
+3752,Castle Hill Drive,residential,cc63e2d1-f667-416f-b55c-2c22f130e2a3,-72.64711,43.38321,122.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0,
+1282,Bixby Road,residential,fed74ce5-3c54-45df-90d7-49ebd3d52383,-72.66853,43.41561,531.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+1307,"(service road, unnamed)",service,ed4d90c9-26b7-434b-ade1-fd66bb345754,-72.67017,43.42434,351.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,16.0,16.0,False,False,0,
+1336,Saunders Road,residential,733ea997-89bf-4284-9601-fed172375a81,-72.62126,43.42123,526.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,49.0,49.0,False,False,0,
+1311,Barker Road,residential,9e5a4896-40c1-401f-a361-67b27c9d7d1e,-72.66973,43.42417,1340.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,36.0,36.0,False,False,0,
+2255,"(service road, unnamed)",service,5aea10d8-5f73-4d6a-8b02-7ad04a10357c,-72.70761,43.4024,200.0,0.0,0.0,0.0,0.0,,,0.0,False,False,57.0,3.6,3.0,0.0,,,27.0,True,True,3,500-yr only
+2329,Commonwealth Avenue,tertiary,b3f27361-a2e7-4cf0-bc0f-dc1798673a59,-72.69405,43.39724,142.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,37.0,37.0,False,False,0,
+2380,"(service road, unnamed)",service,847dab10-b0f8-4cdc-84df-e61497031579,-72.6895,43.39712,248.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+2246,"(unknown road, unnamed)",unknown,48f9c9d3-dfb5-4d88-ae5d-3676a79fa4df,-72.70765,43.40326,222.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+2205,"(service road, unnamed)",service,101133e0-e276-46ef-9f86-c60e52a6d013,-72.71636,43.40564,278.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0,
+1859,Alpine Way,residential,ae48734f-1a23-4685-a86e-1d3ebedeb766,-72.72562,43.41393,217.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0,
+1775,Fox Lane,service,1d205c2d-cacd-4b71-9f69-a8c0a6b4bbf0,-72.70344,43.41482,739.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0,
+1789,Locust Hill Road,residential,648c40f5-4b23-49c0-8cc5-ce9297ede11b,-72.70568,43.41438,289.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0,
+1797,"(service road, unnamed)",service,aa43dab6-2e37-4846-a7eb-0871b7a353b2,-72.70183,43.41481,196.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+1821,Locust Hill Road,residential,17365f2c-8ad9-43cf-a8b2-09060cfb6f01,-72.70712,43.41887,436.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0,
+1671,100 / Vermont Route 100 North,primary,e89274f1-afd5-4e1b-bf28-ccc569236031,-72.70378,43.42288,605.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,63.0,63.0,False,False,0,
+2194,Commonwealth Avenue,tertiary,fb2da7db-6d9e-43c7-9817-bbc4c13a0865,-72.69356,43.40431,518.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+1721,103 / Vermont Route 103 North,trunk,01cd298a-21e5-4779-9063-a22a1bba554b,-72.70955,43.42202,1030.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,68.0,68.0,False,False,0,
+1722,103 / Vermont Route 103 North,trunk,9bd12b4c-8496-48f4-bcc9-be3d1ca379a4,-72.70954,43.42202,1027.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,68.0,68.0,False,False,0,
+2909,Stryhas Trail,residential,4bc0c597-e7c1-4359-bcf9-b187a669023b,-72.68311,43.39214,661.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0,
+2919,"(service road, unnamed)",service,0b8dfd0b-447f-4683-8453-ee9b88a521a5,-72.68062,43.39133,74.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0,
+2925,"(service road, unnamed)",service,416ad16b-09f7-4ff2-918a-7b0196327823,-72.67847,43.39062,698.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0,
+2857,"(service road, unnamed)",service,646f7168-62a3-4251-b6e5-c847222b2f20,-72.70929,43.38731,124.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0,
+2861,Town Farm Road,unclassified,636564f3-510b-4a08-a1fa-8074629ede71,-72.70143,43.38783,459.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0,
+2893,"(service road, unnamed)",service,bb13be76-ac6f-4b02-b9ee-b128e5715332,-72.70066,43.39038,291.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,2.0,2.0,False,False,0,
+2905,"(service road, unnamed)",service,de2e6eb7-57ac-439b-b871-ce5ba16748c8,-72.68211,43.39146,136.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+2756,Rimrock Road,residential,accbd8b5-4a57-47d7-bd23-559817a0b75a,-72.73087,43.39958,716.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0,
+355,Kingdom Road,tertiary,494e0d5d-3e00-4045-ab5f-69ac295de6ce,-72.69546,43.46943,1527.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,46.0,46.0,False,False,0,
+360,Kingdom Road,tertiary,931e2ec2-7197-4bd3-b717-d347c30b832e,-72.6773,43.47,1078.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0,
+3603,Old Bailey Hill Road,track,5c94ec47-5d2c-47d9-b1fb-64895ff0130b,-72.65145,43.35595,3676.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,34.0,34.0,False,False,0,
+3604,"(track road, unnamed)",track,3a71e382-67c2-4433-ae8e-c45a191ecd5b,-72.65271,43.34738,1674.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+3610,Bailey Hill Trail,track,986a6ca3-422d-4326-9105-771515d28387,-72.63755,43.34956,3898.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+183,"(service road, unnamed)",service,0cbcd141-77e1-4986-ae0c-0603585cdb16,-72.71253,43.44527,323.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+2670,100 / 103 / Main Street,trunk,4b0509a2-4ade-4ede-ad9f-e7e111c8c9af,-72.70435,43.39599,132.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0,
+2855,100 / 43rd Infantry Division Memorial Highway,primary,3ca6678c-b69c-4394-b840-a46a186b36d6,-72.70939,43.38716,748.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,7.0,7.0,False,False,0,
+2852,Town Farm Road,unclassified,f4aebf0a-40a0-43ba-a49e-85e51fed136f,-72.70241,43.38653,748.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+2831,West Hill Road,residential,a1492f1f-7ef7-4aa1-afdc-2fb69c9475f1,-72.72313,43.38885,1292.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,40.0,40.0,False,False,0,
+2825,"(track road, unnamed)",track,a7b5a6f1-52e8-4430-8d36-ae3eb22f1153,-72.72835,43.38477,3249.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+2780,"(unknown road, unnamed)",unknown,734fc816-d316-461b-9e53-381d21c23b09,-72.73018,43.39403,584.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+896,"(service road, unnamed)",service,c80cfe81-91c7-4bc4-990e-cbf88f348dcb,-72.59324,43.39159,155.0,0.0,0.0,0.0,0.0,,,0.0,False,False,62.0,1.9,3.0,0.0,,,16.0,True,True,2,500-yr only
+900,Carlton Road,residential,34f9a441-3cac-4115-98f5-6ff1e33ed122,-72.59318,43.39161,143.0,0.0,0.0,0.0,0.0,,,0.0,False,False,29.0,0.7,1.0,0.0,,,8.0,False,False,0,
+938,131 / Vermont Route 131,secondary,d8ee106f-5bdd-4dda-8aee-b6d113840e08,-72.60423,43.38537,812.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0,
+911,"(service road, unnamed)",service,003eabaa-37be-4d75-abd8-52ba68e04b10,-72.59808,43.39106,230.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+2473,103 / Calvin Coolidge Memorial Highway,trunk,44654477-8973-4321-ac8f-8ab7450be6aa,-72.68677,43.39603,195.0,0.0,0.0,0.0,0.0,,,0.0,False,False,65.0,1.7,3.0,0.0,,,13.0,True,True,3,500-yr only
+944,131 / Vermont Route 131,secondary,d8ee106f-5bdd-4dda-8aee-b6d113840e08,-72.59626,43.39016,694.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0,
+2512,Elm Street,residential,4be03f65-36c8-489f-817e-cdb16555b149,-72.69679,43.39612,272.0,0.0,0.0,0.0,0.0,,,0.0,False,False,121.0,1.4,2.0,0.0,,,11.0,True,True,3,500-yr only
+2527,Pleasant Street,residential,e7f6d91c-20db-4256-92e5-b4fd2f78a8e5,-72.7016,43.39504,381.0,0.0,0.0,0.0,0.0,,,0.0,False,False,127.0,1.0,1.0,0.0,,,15.0,False,False,0,
+883,Tierney Road,residential,b194ce39-1363-42e2-9563-2f1ae14c6efa,-72.61062,43.39614,1609.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0,
+2675,100 / 103 / Main Street,trunk,cb068cdf-19cd-49e5-ab18-7a9f2f7ed854,-72.70267,43.39589,152.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,81.0,81.0,False,False,0,
+2432,103 / Main Street,trunk,a44f76ee-b79c-4523-8e63-963013bd8e5c,-72.69827,43.39612,120.0,0.0,0.0,0.0,0.0,,,0.0,False,False,30.0,0.3,1.0,0.0,,,3.0,False,False,0,
+2436,"(service road, unnamed)",service,1b82714b-dd19-429a-a718-1d83d21a27a1,-72.69821,43.39608,27.0,0.0,0.0,0.0,0.0,,,0.0,False,False,27.0,0.3,1.0,0.0,,,3.0,False,False,0,
+2575,100 / Andover Street,primary,44788551-a50f-4940-8bd2-ad970029733b,-72.70444,43.39385,110.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0,
+1013,103 / Vermont Route 103 South,trunk,73e1517a-200f-4c8c-b9dd-90508acef03a,-72.66785,43.38813,134.0,0.0,0.0,0.0,0.0,,,0.0,False,False,27.0,0.5,1.0,0.0,,,4.0,False,False,0,
+2661,"(service road, unnamed)",service,55eaa54b-41f1-48c8-b924-83884cf7c224,-72.70708,43.39564,300.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+2664,West Hill Road,residential,0db9a9ff-86e5-4787-bb37-90a7a80b2a11,-72.70685,43.39564,293.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0,
+2668,Pond Street,unclassified,c73b43b6-14d1-4774-a9b6-f482c5ae3e78,-72.70456,43.39586,62.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0,
+2707,"(service road, unnamed)",service,5a48df02-4e21-4cfb-8810-c72b1101b80d,-72.70418,43.39603,59.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,20.0,20.0,False,False,0,
+2998,"(service road, unnamed)",service,d79f3417-a373-4c1e-8a71-8b2d16c2069e,-72.71113,43.38237,197.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0,
+2999,"(service road, unnamed)",service,9fe49c05-fb9e-476c-8891-1de5f591060a,-72.71045,43.38282,371.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+3007,Smokerise Road,residential,1c0069e6-1188-4be1-a0f4-49b70e8630e1,-72.72065,43.38342,867.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+3011,West Hill Road,residential,e880e074-fc0e-4968-9f81-89d06ab4a8ef,-72.72383,43.38403,228.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+3030,Beverly Lane,residential,63a0cb7f-61f4-4868-99b1-b6b7b1bd55f7,-72.71816,43.37304,213.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,54.0,54.0,False,False,0,
+3032,Brooks Road,residential,88e11256-1f7f-4fde-9a5c-5f2a2c559afc,-72.71872,43.37302,282.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,150.0,150.0,False,False,0,
+2386,103 / Main Street,trunk,0c109ee7-cdc6-4b47-87fe-95b22712d212,-72.69378,43.39693,434.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,36.0,36.0,False,False,0,
+2686,North Depot Street,residential,fa2147aa-6f86-4a6b-86b5-997c5a96644b,-72.70104,43.39669,303.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,36.0,36.0,False,False,0,
+842,"(service road, unnamed)",service,54be3694-7dff-47b6-8284-cc4fec1959b5,-72.67498,43.44227,335.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+845,Twenty Mile Stream Road,tertiary,91a0ce39-0189-48ca-93c4-7f8bc439ce06,-72.65314,43.43408,101.0,0.0,0.0,0.0,0.0,,,0.0,False,False,76.0,1.9,3.0,0.0,,,14.0,True,True,0,500-yr only
+2994,"(service road, unnamed)",service,086b0773-9150-49c2-bd0d-1f1e5deb478a,-72.71225,43.3815,275.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+2978,"(service road, unnamed)",service,571f1484-abad-4745-bc05-60b4298afda2,-72.71393,43.37977,734.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0,
+720,"(service road, unnamed)",service,a86bfb8a-2238-446b-b918-d0b562dac8d1,-72.66523,43.46079,716.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0,
+795,Twenty Mile Stream Road,tertiary,2e090c83-88e9-4fe8-bc32-1ff6fecb9c2f,-72.65084,43.44934,1516.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,45.0,45.0,False,False,0,
+830,Newton Road,residential,bf7f10ec-a448-4a3f-a999-dd3fe6b2f2f5,-72.64949,43.44715,567.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0,
+2995,"(service road, unnamed)",service,45bea8de-9fb5-41a3-a987-84b827f99eb2,-72.71173,43.38187,93.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0,
+2940,Van Guilder Lane,residential,32b584b6-f0e7-4758-92f7-f847f86923f6,-72.68278,43.38768,652.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0,
+2950,Mac Ginnis Road,residential,849fa5a0-5273-47ad-aae9-7859205dedc2,-72.68153,43.38799,1779.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,16.0,16.0,False,False,0,
+2969,South Hill Road,unclassified,d9accfd8-a5cb-4ba8-9bad-8337f248a54a,-72.69249,43.38232,782.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0,
+3292,100 / Vermont Route 100,primary,3da5e20a-8faf-439b-a093-32bed3e7d54e,-72.77104,43.34975,2208.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,80.0,80.0,False,False,0,
+469,Scout Camp Road,residential,dbd30428-40d8-4033-9b35-1a3323121092,-72.70833,43.49018,275.0,0.0,0.0,0.0,0.0,,,0.0,False,False,61.0,1.7,3.0,0.0,,,13.0,True,True,0,500-yr only
+481,Crown Point Road,residential,291df644-fd4f-4b9e-9131-63c397dac6e1,-72.72918,43.48947,2778.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,44.0,44.0,False,False,0,
+486,Eastham Road,residential,a0d32902-7461-4eb1-8057-87314db0ee5e,-72.80431,43.49269,775.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+837,North Hill Pent Road,residential,eb73f4fe-e98c-45e4-b26c-32bcd1dc5eb4,-72.6761,43.44518,1566.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0,
+488,Sanderson Road,residential,93aacc65-b730-4861-84c0-3f172b4e9f34,-72.80963,43.49131,1189.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0,
+3231,155 / Vermont Route 155,secondary,33abaeb3-022f-4bf9-a206-afd89bcf4327,-72.79282,43.38027,265.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+3256,100 / Vermont Route 100,primary,97ec7931-25dd-492f-82a9-b6ed71c5dae2,-72.78574,43.33699,1308.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,93.0,93.0,False,False,0,
+3235,"(track road, unnamed)",track,1ca29041-9060-4aff-89bb-3c84c565be9a,-72.79253,43.38031,373.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,23.0,23.0,False,False,0,
+3269,"(track road, unnamed)",track,da75c978-4e15-4197-8532-a16a9fed1a14,-72.80179,43.3437,2067.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,25.0,25.0,False,False,0,
+3283,"(track road, unnamed)",track,dfe8c4ac-157e-4f0e-968e-a92370b734a7,-72.79911,43.34946,5120.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0,
+594,Rist Hill Road,residential,02e511dd-6cd8-4ee4-ad36-fd49ee0a46c2,-72.65002,43.48047,500.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,28.0,28.0,False,False,0,
+3258,"(service road, unnamed)",service,f1aab1d0-3abe-4d5b-a70b-34aa75ef156d,-72.78821,43.34222,125.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+599,Tyson Road,tertiary,aa48028c-8bff-4e74-9287-0db60d04b380,-72.65144,43.47996,460.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+617,"(service road, unnamed)",service,2086fedc-7a37-4b1a-ad82-6977b44e477c,-72.65762,43.47577,488.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+621,Tyson Road,tertiary,e1af13d9-26fe-44cc-af0c-bc9d89c928f8,-72.65502,43.47692,786.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,45.0,45.0,False,False,0,
+627,Tyson Road,tertiary,e1af13d9-26fe-44cc-af0c-bc9d89c928f8,-72.6675,43.47301,1280.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+3129,South Hill Road,unclassified,e57e1823-8b1b-4bfb-9d68-c80aae15767e,-72.69085,43.36342,155.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+3184,Turtle Hill Road,residential,87296c66-1e01-4318-bcdf-8b217f84a082,-72.71047,43.36039,2204.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+3055,O'Connor Hill Road,residential,b3a6047c-4bf2-41c0-9b11-b40c47aaa14c,-72.72056,43.37287,1089.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,19.0,19.0,False,False,0,
+895,"(service road, unnamed)",service,72c09ec9-191a-434f-bb45-485be212b8ac,-72.59335,43.39118,75.0,0.0,0.0,0.0,0.0,,,0.0,False,False,50.0,2.0,3.0,0.0,,,16.0,True,True,0,500-yr only
+3217,"(service road, unnamed)",service,27a2b453-2864-4f63-85fe-21a0a4f7bb09,-72.74372,43.36567,507.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,10.0,10.0,False,False,0,
+3215,Forest South Road,residential,f79c263b-02fe-4632-8a02-883002741bed,-72.74137,43.36499,224.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,17.0,17.0,False,False,0,
+411,"(service road, unnamed)",service,5133a754-1647-4073-82c0-74286283a8f9,-72.6956,43.47666,421.0,0.0,0.0,0.0,0.0,,,0.0,False,False,65.0,0.6,1.0,0.0,,,5.0,False,False,0,
+563,Tyson Road,tertiary,059b1ed6-0726-4b4f-a01b-d9335b5ea0a5,-72.63889,43.48593,5112.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,38.0,38.0,False,False,0,
+430,Amherst Road,residential,2cbcbc7a-fca9-4574-9df9-da1babc30a09,-72.70381,43.47973,551.0,0.0,0.0,0.0,0.0,,,0.0,False,False,65.0,1.5,2.0,0.0,,,11.0,True,True,2,500-yr only
+452,Unknown Soldier Road,residential,69452aef-9740-45cc-8024-a798ff6b6df5,-72.75665,43.49342,1050.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,38.0,38.0,False,False,0,
+389,Manton Boulevard,residential,4d313c1f-4242-4e2f-a595-66c5a8d6e6a1,-72.71724,43.47804,452.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0,
+567,Mann Road,residential,1cf1ab26-46c9-4e1b-a010-1170ab364765,-72.60141,43.48414,726.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,6.0,6.0,False,False,0,
+391,"(service road, unnamed)",service,cabf4b99-40dc-431b-bf02-807601a56630,-72.70306,43.47516,294.0,0.0,0.0,0.0,0.0,,,0.0,False,False,98.0,3.3,3.0,0.0,,,25.0,True,True,2,500-yr only
+1945,"(service road, unnamed)",service,502c69f7-d9fc-47a8-90ab-b3e8478d7fc7,-72.77364,43.42691,130.0,0.0,0.0,0.0,0.0,,,0.0,False,False,32.0,0.2,1.0,0.0,,,7.0,False,False,0,
+3698,103 / Vermont Route 103,trunk,1e8ba2f1-bd45-4acb-b2ff-f85d774be384,-72.63478,43.37227,1272.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+3703,103 / Vermont Route 103,trunk,08dc6912-de4f-4851-a3f6-03a438624937,-72.63536,43.37652,451.0,0.0,0.0,0.0,0.0,,,0.0,False,False,0.0,0.0,0.0,64.0,218.0,,45.0,False,False,0,
+3727,East Hill Road,unclassified,60f183c1-3b76-48e7-a5b1-7c30bcecd5b1,-72.66813,43.38657,650.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,65.0,2.1,3.0,0.0,,0.0,16.0,True,True,2,500-yr only
+2220,Okemo Ridge Road,residential,1455676a-025d-4d2a-93f0-56d32f6928cf,-72.71529,43.40489,459.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,13.0,13.0,False,False,0,
+3761,"(unknown road, unnamed)",unknown,2ce5a32c-9413-4c37-8be9-078a68490698,-72.64788,43.38395,427.0,0.0,0.0,0.0,0.0,,,0.0,False,False,244.0,2.5,3.0,0.0,,,19.0,True,True,2,500-yr only
+423,"(service road, unnamed)",service,a291dd01-efac-4d38-8b15-57397c5cf4f7,-72.69613,43.47699,70.0,0.0,0.0,0.0,0.0,,,0.0,False,False,70.0,3.4,3.0,0.0,,,26.0,True,True,0,500-yr only
+1130,Twenty Mile Stream Road,tertiary,ec04ad20-cc22-467f-9d26-88d206bc1bc2,-72.63901,43.40188,273.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,8.0,8.0,False,False,0,
+1146,131 / Vermont Route 131,secondary,3330b4c2-b96f-4bbd-9ed9-848bacecbdc7,-72.58846,43.40295,549.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,129.0,0.9,1.0,0.0,,0.0,8.0,False,False,0,
+1155,Hardscrabble Road,residential,943b0666-44a6-405a-afe6-bf5b66d7daaa,-72.62799,43.4015,632.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+2075,"(service road, unnamed)",service,a77b7fdf-7245-4e7e-afa2-58e20b526830,-72.72535,43.41204,875.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,9.0,9.0,False,False,0,
+2076,"(service road, unnamed)",service,7e0d77a0-ca1e-4b57-8290-679989cea26a,-72.72789,43.41111,1149.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+2078,Okemo Ridge Road,residential,3602ef6e-a565-4615-a9e9-3a760c76f6f2,-72.72459,43.41225,192.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+1048,103 / Vermont Route 103 South,trunk,db03ca34-74d1-4a0e-af1e-303ea428f2b1,-72.67238,43.38992,404.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,73.0,73.0,False,False,0,
+1051,"(service road, unnamed)",service,56cb44f9-622e-4c8d-be98-56e185d0e624,-72.6717,43.39195,261.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+1099,Bixby Road,residential,b63929e1-3d1c-4f2e-97e9-57cd32fb30b9,-72.6678,43.4,1396.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,3.0,3.0,False,False,0,
+994,103 / Calvin Coolidge Memorial Highway,trunk,96a8d114-7ca4-4462-9f79-ed20eb55eee2,-72.66027,43.38851,857.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,27.0,27.0,False,False,0,
+1508,103 / Vermont Route 103 South,trunk,3138ccf9-672c-4ebd-ad81-09af084e3c45,-72.76359,43.43985,86.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,58.0,58.0,False,False,0,
+1455,Chapman Road,residential,587fdc44-3cee-4c58-ab29-e62985d66c0c,-72.65334,43.43393,82.0,0.0,0.0,0.0,0.0,,,0.0,False,False,27.0,0.2,1.0,0.0,,,3.0,False,False,0,
+1496,Lake Pauline Drive,residential,3d6bc336-9fd1-49ae-86b5-bd82505605e2,-72.69648,43.43332,1381.0,0.0,0.0,0.0,0.0,,,0.0,False,False,289.0,2.5,3.0,0.0,,,19.0,True,True,18,500-yr only
+456,Dublin Road,residential,b9ce37f5-d10b-4e41-971a-0267158a0cd5,-72.72949,43.48924,624.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,30.0,30.0,False,False,0,
+1563,"(service road, unnamed)",service,bdc2d0cc-6033-43ed-adcb-387645fe987e,-72.76237,43.43236,524.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,15.0,15.0,False,False,0,
+2240,100 / 103 / Calvin Coolidge Memorial Highway,trunk,db55657e-6c9a-4e54-b7bc-bc1a39db33e0,-72.70706,43.4013,369.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,22.0,22.0,False,False,0,
+1572,Rod and Gun Club Road,unclassified,a67cb59e-b7fb-4f96-a366-1e08643ff3d0,-72.70033,43.42836,1470.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0,
+1573,103 / Vermont Route 103 North,trunk,ed1b7e0b-2103-459a-89b4-08abd2cbda7a,-72.72528,43.43325,6308.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,12.0,12.0,False,False,0,
+1603,North Hill Cross Road,residential,eb6788f6-7b40-4434-8169-a119c83b6330,-72.67803,43.43152,1167.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,4.0,4.0,False,False,0,
+1594,East Lake Road,residential,177d321e-90ae-463b-8945-d6d5265055a0,-72.69711,43.42976,1407.0,0.0,0.0,0.0,0.0,,,0.0,False,False,131.0,3.1,3.0,0.0,,,23.0,True,True,12,500-yr only
+3863,Depot Street,residential,4ec1102e-7ee3-48bb-8030-bfcb50cc447d,-72.63549,43.37911,660.0,0.0,0.0,0.0,0.0,,,0.0,False,False,31.0,0.1,1.0,0.0,,,1.0,False,False,0,
+1534,Station Road,residential,ec5f998b-8af0-4dfc-a0d6-814b24a48130,-72.76279,43.43316,165.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,36.0,36.0,False,False,0,
+1547,"(service road, unnamed)",service,3a3fe743-7c25-4f46-b8d8-4983a94dd52e,-72.7621,43.43383,104.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,45.0,45.0,False,False,0,
+1604,"(service road, unnamed)",service,d2df9b94-47b7-4024-a734-db03c4cf8bed,-72.6971,43.42971,217.0,0.0,0.0,0.0,0.0,,,0.0,False,False,31.0,3.0,3.0,0.0,,,23.0,True,True,1,500-yr only
+1550,103 / Vermont Route 103 South,trunk,cdcfb6ca-6fd2-4d5c-a1b5-fddb8d83a081,-72.75053,43.43722,3018.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,66.0,0.1,1.0,0.0,,27.0,27.0,False,False,0,
+1561,"(service road, unnamed)",service,0da97495-8085-4937-a904-95c73ca95fb6,-72.7628,43.43305,253.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,36.0,36.0,False,False,0,
+3760,"(unknown road, unnamed)",unknown,067ad974-f2bd-4824-84ae-b64944cd83e5,-72.64791,43.38389,68.0,0.0,0.0,0.0,0.0,,,0.0,False,False,68.0,1.8,3.0,0.0,,,14.0,True,True,0,500-yr only
+2038,Okemo Trailside Extension,residential,570deafa-4fe5-467d-a679-0b0439d53f98,-72.73246,43.4002,286.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+2044,"(unknown road, unnamed)",unknown,2037f188-a2c6-47c0-a06d-21e55a58adc9,-72.73216,43.40011,233.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+2073,"(service road, unnamed)",service,5fbd6025-8b76-4b95-ab58-b8338d2c29e0,-72.73495,43.41358,498.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,14.0,14.0,False,False,0,
+1423,"(service road, unnamed)",service,f6f00d01-b16f-4bd8-a2e9-a21340dc7861,-72.65334,43.42951,173.0,0.0,0.0,0.0,0.0,,,0.0,False,False,58.0,0.9,1.0,0.0,,,7.0,False,False,0,
+1549,103 / Vermont Route 103 South,trunk,cdcfb6ca-6fd2-4d5c-a1b5-fddb8d83a081,-72.75258,43.43749,367.0,0.0,0.0,0.0,0.0,,,0.0,False,False,122.0,0.3,1.0,0.0,,,4.0,False,False,0,
+1996,"(service road, unnamed)",service,064c5ad9-d881-4ed8-bc21-d4845c917a65,-72.8209,43.40109,337.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,26.0,26.0,False,False,0,
+392,"(service road, unnamed)",service,cabf4b99-40dc-431b-bf02-807601a56630,-72.70311,43.47585,54.0,27.0,0.1,1.0,0.0,,,0.0,False,False,54.0,3.9,3.0,0.0,,,29.0,True,True,0,500-yr only
+406,"(service road, unnamed)",service,300e4c74-8ae1-4fd4-bbda-c508d58fd30e,-72.69616,43.47744,190.0,0.0,0.0,0.0,0.0,,,0.0,False,False,190.0,3.5,3.0,0.0,,,26.0,True,True,0,500-yr only
+396,"(service road, unnamed)",service,cfd7b9c5-09e3-43d8-ba0e-cd54313215d2,-72.6971,43.47494,52.0,0.0,0.0,0.0,0.0,,,0.0,False,False,52.0,0.8,1.0,0.0,,,6.0,False,False,0,
+126,East View Lane,residential,28aec0ed-1d68-4678-8707-aeae203808da,-72.75625,43.44352,1016.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,5.0,5.0,False,False,0,
+3522,Cavendish Road,unclassified,d68b31af-4ff7-425e-ad58-0b4d88d0b88d,-72.61235,43.34211,944.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,24.0,24.0,False,False,0,
+106,Summit Road,residential,00e77eb6-47cc-4e71-921c-66dcbeedc275,-72.7814,43.44702,4155.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,16.0,16.0,False,False,0,
+407,"(service road, unnamed)",service,300e4c74-8ae1-4fd4-bbda-c508d58fd30e,-72.69609,43.47692,120.0,0.0,0.0,0.0,0.0,,,0.0,False,False,60.0,2.4,3.0,0.0,,,18.0,True,True,0,500-yr only
+3666,Cutoff Road,residential,e8dbbae7-f1b1-4ced-98d0-3f337c332ee1,-72.63698,43.36634,1154.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,21.0,21.0,False,False,0,
+102,103 / Vermont Route 103 South,trunk,ae0623a1-303b-4468-b2ae-57d9a2e85e3e,-72.79074,43.45469,2907.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,229.0,21.0,34.0,34.0,False,False,0,
+233,100 / Vermont Route 100 North,primary,93fde353-ab7c-4601-9612-b5f7ee3dd6ea,-72.70675,43.45356,1374.0,0.0,0.0,0.0,0.0,,,0.0,False,False,33.0,0.9,1.0,0.0,,,7.0,False,False,0,
+211,100 / Vermont Route 100 North,primary,a4ba7c56-dff0-4312-870e-952f26c7c116,-72.7068,43.45058,1157.0,0.0,0.0,0.0,0.0,,,0.0,False,False,354.0,3.0,3.0,0.0,,,23.0,True,True,5,500-yr only
+251,100 / Vermont Route 100 North,primary,f1b95ecb-7700-4937-b6d0-ce1ae595cea0,-72.7086,43.46023,1249.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+270,"(service road, unnamed)",service,ebadad0c-8396-40be-b473-d99a1b72b961,-72.71014,43.46122,745.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,11.0,11.0,False,False,0,
+203,Pettiner Hill Road,residential,df36d084-fffe-443f-aa0e-b1b2b0ae91d2,-72.68738,43.45332,1679.0,0.0,0.0,0.0,0.0,,0.0,0.0,False,False,0.0,0.0,0.0,0.0,,18.0,18.0,False,False,0,
+380,100 / Vermont Route 100,primary,06bb0314-ffcc-406c-9f37-c29ea4e6ee20,-72.70313,43.4752,278.0,0.0,0.0,0.0,0.0,,,0.0,False,False,62.0,2.1,3.0,0.0,,,16.0,True,True,0,500-yr only

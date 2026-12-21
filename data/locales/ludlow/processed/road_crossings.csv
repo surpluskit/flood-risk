@@ -1,0 +1,773 @@
+lon,lat,road,road_class,structure,structure_id,stream,reach_rank,catchment_acres,assessed,peak_cfs_100,stream_power_wm2_100,over_road_depth_ft_100,over_road_estimated_100,bridge_squeeze_100,washout_index_100,closed_100,peak_cfs_500,stream_power_wm2_500,over_road_depth_ft_500,over_road_estimated_500,bridge_squeeze_500,washout_index_500,closed_500,road_stream_angle
+-72.59094,43.47487,Grasshopper Lane,unclassified,Culvert (size assumed),X00010,Alder Meadow Brook,152,1941.0,True,769.0,1183.0,1.74,True,,174.0,True,1193.0,1183.0,2.6,True,,260.0,True,72.0
+-72.65046,43.45503,"(service road, unnamed)",service,Culvert (size assumed),X00019,Twentymile Stream,684,1479.0,True,520.0,813.0,1.71,True,,171.0,True,826.0,743.0,2.87,True,,287.0,True,88.0
+-72.60303,43.41206,Brook Road,unclassified,Culvert (size assumed),X00496,,1762,51.0,True,14.0,195.0,1.51,True,,151.0,True,22.0,306.0,2.6,True,,260.0,True,50.0
+-72.80345,43.46977,Shunpike Road,residential,Culvert (size assumed),X00017,,678,1614.0,True,521.0,454.0,1.47,True,,147.0,True,812.0,314.0,2.14,True,,214.0,True,68.0
+-72.60556,43.47104,South Puckerbrush Road,unclassified,Culvert (size assumed),X00014,Alder Meadow Brook,2295,1814.0,True,725.0,54.0,1.46,True,,146.0,True,1125.0,71.0,2.04,True,,204.0,True,77.0
+-72.72174,43.36968,Brooks Road,residential,Culvert (size assumed),X00027,Grant Brook,297,1298.0,True,424.0,1070.0,1.43,True,,143.0,True,668.0,1686.0,2.28,True,,228.0,True,63.0
+-72.82958,43.41388,"(residential road, unnamed)",residential,Culvert (size assumed),X00047,,899,897.0,True,358.0,756.0,1.37,True,,137.0,True,530.0,798.0,2.4,True,,240.0,True,81.0
+-72.69186,43.37166,South Hill Road,unclassified,Culvert (size assumed),X00049,,468,873.0,True,405.0,1132.0,1.29,True,,129.0,True,603.0,1353.0,2.03,True,,203.0,True,80.0
+-72.59823,43.41096,Brook Road,unclassified,Culvert (size assumed),X00033,Elm Brook,317,1081.0,True,406.0,916.0,1.28,True,,128.0,True,628.0,923.0,2.23,True,,223.0,True,81.0
+-72.72474,43.35781,Trailview Road,residential,Culvert (size assumed),X00034,Jewell Brook,2624,996.0,True,366.0,75.0,1.26,True,,126.0,True,564.0,115.0,1.92,True,,192.0,True,89.0
+-72.83568,43.40967,Chadburn Road,residential,Culvert (size assumed),X00037,,102,985.0,True,388.0,1069.0,1.25,True,,125.0,True,575.0,1043.0,1.95,True,,195.0,True,84.0
+-72.64232,43.36817,"(service road, unnamed)",service,Culvert (size assumed),X00667,,364,27.0,True,15.0,974.0,1.21,True,,121.0,True,23.0,1493.0,1.8,True,,180.0,True,72.0
+-72.8318,43.41226,Doty Lane,residential,Culvert (size assumed),X00038,,119,959.0,True,381.0,1269.0,1.21,True,,121.0,True,564.0,1793.0,1.88,True,,188.0,True,73.0
+-72.63505,43.37589,Bailey Hill Road,residential,Culvert (size assumed),X00043,,1710,929.0,True,381.0,139.0,1.19,True,,119.0,True,597.0,218.0,1.94,True,,194.0,True,66.0
+-72.82334,43.49841,Eastham Road,residential,Culvert (size assumed),X00020,Freeman Brook,2372,1477.0,True,538.0,18.0,1.19,True,,119.0,True,836.0,22.0,2.5,True,,250.0,True,87.0
+-72.82557,43.44667,Belmont Road,residential,Culvert (size assumed),X00002,,1025,2409.0,True,772.0,152.0,1.19,True,,119.0,True,1182.0,189.0,2.05,True,,205.0,True,81.0
+-72.59814,43.48078,Bartley Road,residential,Culvert (size assumed),X00636,Darby Brook,2153,33.0,True,12.0,166.0,1.19,True,,119.0,True,18.0,248.0,2.16,True,,216.0,True,63.0
+-72.59977,43.48252,North Puckerbrush Road,residential,Culvert (size assumed),X00015,Darby Brook,232,1774.0,True,653.0,1307.0,1.14,True,,114.0,True,1025.0,1397.0,1.96,True,,196.0,True,64.0
+-72.78962,43.34634,Ettinger Road,residential,Culvert (size assumed),X00007,West River,1015,2163.0,True,826.0,205.0,1.14,True,,114.0,True,1292.0,243.0,2.1,True,,210.0,True,46.0
+-72.79149,43.34953,155 / Vermont Route 155,secondary,Culvert (size assumed),X00248,,1909,128.0,True,47.0,260.0,1.12,True,,112.0,True,74.0,410.0,2.0,True,,200.0,True,86.0
+-72.82402,43.47889,Frank Lord Road,residential,Culvert (size assumed),X00028,Russell Brook,696,1286.0,True,470.0,484.0,1.1,True,,110.0,True,725.0,486.0,1.74,True,,174.0,True,70.0
+-72.60585,43.41386,Brook Road,unclassified,Culvert (size assumed),X00009,Tracer Brook,342,1984.0,True,723.0,887.0,1.09,True,,109.0,True,1124.0,840.0,1.64,True,,164.0,True,45.0
+-72.60992,43.35074,Cavendish Gulf Road,unclassified,Culvert (size assumed),X00161,,82,237.0,True,104.0,1564.0,1.05,True,,105.0,True,165.0,2482.0,2.05,True,,205.0,True,52.0
+-72.82129,43.44761,"(service road, unnamed)",service,Culvert (size assumed),X00005,,1195,2375.0,True,760.0,264.0,1.05,True,,105.0,True,1163.0,282.0,1.82,True,,182.0,True,81.0
+-72.83323,43.34079,Moses Pond Road,unclassified,Culvert (size assumed),X00040,Jenny Coolidge Brook,407,946.0,True,342.0,390.0,1.01,True,,101.0,False,526.0,367.0,1.73,True,,173.0,True,73.0
+-72.6107,43.34712,Cavendish Road,unclassified,Culvert (size assumed),X00011,Great Brook,2268,1940.0,True,826.0,27.0,0.99,True,,99.0,False,1294.0,38.0,1.46,True,,146.0,True,75.0
+-72.72182,43.36604,Brooks Road,residential,Culvert (size assumed),X00022,Jewell Brook,14,1383.0,True,457.0,2505.0,0.99,True,,99.0,False,709.0,3883.0,1.75,True,,175.0,True,74.0
+-72.65624,43.49458,Reading Pond Road,track,Culvert (size assumed),X00056,Reading Pond Brook,758,748.0,True,259.0,680.0,0.99,True,,99.0,False,416.0,865.0,1.6,True,,160.0,True,67.0
+-72.6393,43.37835,Greven Road,residential,Culvert (size assumed),X00042,,1710,929.0,True,381.0,139.0,0.97,True,,97.0,False,597.0,218.0,1.54,True,,154.0,True,81.0
+-72.71895,43.42225,"(service road, unnamed)",service,Culvert (size assumed),X00083,Coleman Brook,209,535.0,True,218.0,1293.0,0.95,True,,95.0,False,340.0,1624.0,2.03,True,,203.0,True,61.0
+-72.63963,43.36888,Cutoff Road,residential,Culvert (size assumed),X00068,,539,629.0,True,275.0,1026.0,0.95,True,,95.0,False,430.0,1604.0,1.42,True,,142.0,True,65.0
+-72.71706,43.43043,Rod and Gun Club Road,unclassified,NBI bridge,101410001214101,Branch Brook,422,8867.0,True,3280.0,455.0,,False,2.4,95.0,False,5019.0,486.0,,False,3.5,101.0,False,74.0
+-72.6394,43.37828,Greven Road,residential,Culvert (size assumed),X00526,,2341,46.0,True,18.0,140.0,0.92,True,,92.0,False,29.0,226.0,1.45,True,,145.0,True,40.0
+-72.71856,43.47713,Davis Road,residential,Culvert (size assumed),X00125,,1664,361.0,True,115.0,240.0,0.91,True,,91.0,False,178.0,278.0,1.53,True,,153.0,True,88.0
+-72.74854,43.47592,Townsend Barn Road,residential,Culvert (size assumed),X00008,Patch Brook,220,2081.0,True,357.0,658.0,0.9,True,,90.0,False,561.0,1033.0,1.57,True,,157.0,True,76.0
+-72.83356,43.39454,Greendale Road,residential,Culvert (size assumed),X00055,,536,753.0,True,357.0,913.0,0.9,True,,90.0,False,543.0,798.0,1.46,True,,146.0,True,59.0
+-72.69678,43.33106,Lovejoy Brook Road,unclassified,Culvert (size assumed),X00061,Lovejoy Brook,226,684.0,True,231.0,1089.0,0.89,True,,89.0,False,362.0,1707.0,1.42,True,,142.0,True,36.0
+-72.60921,43.48779,Brown Schoolhouse Road,residential,Culvert (size assumed),X00053,,873,778.0,True,291.0,615.0,0.88,True,,88.0,False,457.0,679.0,1.28,True,,128.0,True,62.0
+-72.58362,43.41247,East Road,unclassified,Culvert (size assumed),X00075,,351,593.0,True,215.0,1008.0,0.88,True,,88.0,False,335.0,1570.0,1.41,True,,141.0,True,84.0
+-72.65585,43.45734,"(track road, unnamed)",track,Culvert (size assumed),X00069,,1678,625.0,True,151.0,219.0,0.86,True,,86.0,False,245.0,207.0,1.31,True,,131.0,True,77.0
+-72.66862,43.38558,"(service road, unnamed)",service,Culvert (size assumed),X00123,,334,365.0,True,138.0,996.0,0.86,True,,86.0,False,215.0,1208.0,1.44,True,,144.0,True,83.0
+-72.725,43.35703,"(service road, unnamed)",service,Culvert (size assumed),X00036,Jewell Brook,1004,993.0,True,367.0,233.0,0.85,True,,85.0,False,565.0,259.0,1.31,True,,131.0,True,86.0
+-72.68459,43.36495,East Hill Road,unclassified,Culvert (size assumed),X00048,,1215,893.0,True,411.0,191.0,0.85,True,,85.0,False,620.0,221.0,1.34,True,,134.0,True,46.0
+-72.70437,43.39431,Pond Street,unclassified,NBI bridge,101410005414101,Jewell Brook,456,5996.0,True,1897.0,406.0,,False,2.1,85.0,False,2970.0,388.0,,False,3.4,81.0,False,74.0
+-72.6394,43.37814,Parker Avenue,residential,Culvert (size assumed),X00524,,2341,46.0,True,18.0,140.0,0.85,True,,85.0,False,29.0,226.0,1.46,True,,146.0,True,53.0
+-72.6538,43.43916,"(service road, unnamed)",service,Pipe or ford (no data),,Twentymile Stream,1218,3406.0,True,1131.0,122.0,0.84,True,,84.0,False,1787.0,170.0,1.44,True,,144.0,True,34.0
+-72.71454,43.47449,Tatro Road,residential,Pipe or ford (no data),,Patch Brook,155,3310.0,True,774.0,962.0,0.84,True,,84.0,False,1210.0,862.0,1.44,True,,144.0,True,89.0
+-72.65312,43.44179,"(service road, unnamed)",service,Pipe or ford (no data),,Twentymile Stream,1218,3406.0,True,1131.0,122.0,0.84,True,,84.0,False,1787.0,170.0,1.44,True,,144.0,True,37.0
+-72.65311,43.43489,Twenty Mile Stream Road,tertiary,Pipe or ford (no data),,,2172,3480.0,True,1166.0,23.0,0.84,True,,84.0,False,1839.0,33.0,1.44,True,,144.0,True,68.0
+-72.59276,43.40703,Brook Road,unclassified,Pipe or ford (no data),,Elm Brook,221,3277.0,True,1194.0,1092.0,0.84,True,,84.0,False,1856.0,1266.0,1.44,True,,144.0,True,57.0
+-72.77198,43.4276,Branch Brook Road,residential,Pipe or ford (no data),,Branch Brook,62,3935.0,True,1539.0,1145.0,0.84,True,,84.0,False,2341.0,1284.0,1.44,True,,144.0,True,85.0
+-72.75122,43.43803,"(service road, unnamed)",service,Pipe or ford (no data),,Branch Brook,1663,7038.0,True,2668.0,104.0,0.84,True,,84.0,False,4063.0,129.0,1.44,True,,144.0,True,73.0
+-72.65606,43.4755,"(track road, unnamed)",track,Culvert (size assumed),X00401,,2330,66.0,True,27.0,144.0,0.84,True,,84.0,False,42.0,198.0,1.28,True,,128.0,True,43.0
+-72.83966,43.40914,Tarbelville Road,residential,Pipe or ford (no data),,Mill River,488,5627.0,True,2316.0,472.0,0.84,True,,84.0,False,3511.0,563.0,1.44,True,,144.0,True,50.0
+-72.81145,43.46579,Hortonville Road,residential,Culvert (size assumed),X00006,,2234,2234.0,True,722.0,26.0,0.84,True,,84.0,False,1124.0,34.0,1.12,True,,112.0,True,70.0
+-72.70584,43.46583,Dublin Road,residential,Pipe or ford (no data),,Patch Brook,191,3579.0,True,826.0,544.0,0.84,True,,84.0,False,1294.0,570.0,1.44,True,,144.0,True,47.0
+-72.70512,43.46493,Library Road,residential,Pipe or ford (no data),,Patch Brook,191,3579.0,True,826.0,544.0,0.84,True,,84.0,False,1294.0,570.0,1.44,True,,144.0,True,55.0
+-72.81574,43.46496,Lord Road,residential,Pipe or ford (no data),,,1675,2531.0,True,831.0,73.0,0.84,True,,84.0,False,1289.0,95.0,1.44,True,,144.0,True,79.0
+-72.71669,43.47554,Dublin Road,residential,Pipe or ford (no data),,Patch Brook,65,2721.0,True,597.0,1082.0,0.84,True,,84.0,False,931.0,1439.0,1.44,True,,144.0,True,47.0
+-72.6528,43.44817,Meadowbrook Farm Road,residential,Pipe or ford (no data),,Twentymile Stream,1582,3108.0,True,1026.0,64.0,0.84,True,,84.0,False,1625.0,90.0,1.44,True,,144.0,True,70.0
+-72.83204,43.45782,Old Turnpike Road,unclassified,Pipe or ford (no data),,,1126,3202.0,True,1019.0,180.0,0.84,True,,84.0,False,1587.0,222.0,1.44,True,,144.0,True,85.0
+-72.61838,43.49261,Weld Cemetery Road,residential,Culvert (size assumed),X00078,,583,577.0,True,220.0,855.0,0.82,True,,82.0,False,350.0,1254.0,1.29,True,,129.0,True,85.0
+-72.83201,43.41171,Tarbelville Road,residential,Culvert (size assumed),X00039,,119,959.0,True,381.0,1269.0,0.81,True,,81.0,False,564.0,1793.0,1.42,True,,142.0,True,51.0
+-72.78151,43.42707,Healdville Road,residential,Culvert (size assumed),X00082,,1777,540.0,True,272.0,170.0,0.81,True,,81.0,False,406.0,176.0,1.2,True,,120.0,True,55.0
+-72.58805,43.47503,Malagash Road,residential,Culvert (size assumed),X00097,,1372,450.0,True,191.0,356.0,0.81,True,,81.0,False,295.0,313.0,1.27,True,,127.0,True,72.0
+-72.78985,43.47529,Perry Road,residential,Culvert (size assumed),X00026,,2438,1300.0,True,410.0,18.0,0.8,True,,80.0,False,643.0,26.0,1.04,True,,104.0,True,75.0
+-72.63666,43.37724,Parker Avenue,residential,Culvert (size assumed),X00044,,1710,929.0,True,381.0,139.0,0.79,True,,79.0,False,597.0,218.0,1.25,True,,125.0,True,86.0
+-72.76349,43.43894,Tarbelville-Healdville Road,residential,Culvert (size assumed),X00023,,1365,1365.0,True,504.0,208.0,0.78,True,,78.0,False,768.0,238.0,1.22,True,,122.0,True,55.0
+-72.66698,43.3414,"(service road, unnamed)",service,Culvert (size assumed),X00122,,401,365.0,True,109.0,736.0,0.77,True,,77.0,False,176.0,1188.0,1.28,True,,128.0,True,78.0
+-72.65446,43.45058,Meadowbrook Farm Road,residential,Culvert (size assumed),X00088,,1587,501.0,True,187.0,318.0,0.76,True,,76.0,False,293.0,312.0,1.26,True,,126.0,True,77.0
+-72.82364,43.43872,Frost Hill Road,residential,Culvert (size assumed),X00074,,753,609.0,True,242.0,751.0,0.76,True,,76.0,False,367.0,980.0,1.32,True,,132.0,True,55.0
+-72.61006,43.34954,Cavendish Gulf Road,unclassified,Culvert (size assumed),X00013,Great Brook,2513,1879.0,True,799.0,21.0,0.76,True,,76.0,False,1251.0,29.0,1.05,True,,105.0,True,53.0
+-72.72582,43.35565,Jewell Brook Farm Road,residential,Culvert (size assumed),X00035,Jewell Brook,1004,993.0,True,367.0,233.0,0.75,True,,75.0,False,565.0,259.0,1.2,True,,120.0,True,76.0
+-72.62606,43.35042,"(service road, unnamed)",service,Culvert (size assumed),X00098,,2465,443.0,True,270.0,13.0,0.75,True,,75.0,False,417.0,16.0,1.2,True,,120.0,True,88.0
+-72.60605,43.36073,Cavendish Gulf Road,unclassified,Culvert (size assumed),X00052,,2367,787.0,True,309.0,48.0,0.74,True,,74.0,False,484.0,59.0,1.04,True,,104.0,True,58.0
+-72.75972,43.44287,"(residential road, unnamed)",residential,Culvert (size assumed),X00072,,485,616.0,True,225.0,901.0,0.74,True,,74.0,False,342.0,1312.0,1.32,True,,132.0,True,64.0
+-72.64787,43.3816,Greven Road,residential,Culvert (size assumed),X00118,,991,375.0,True,140.0,342.0,0.74,True,,74.0,False,221.0,409.0,1.09,True,,109.0,True,79.0
+-72.64899,43.45788,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00021,Twentymile Stream,1243,1446.0,True,506.0,489.0,0.73,True,,73.0,False,803.0,431.0,1.13,True,,113.0,True,66.0
+-72.65371,43.49237,Reading Pond Trail,track,Culvert (size assumed),X00144,Barker Brook,1522,272.0,True,105.0,340.0,0.72,True,,72.0,False,161.0,384.0,1.26,True,,126.0,True,69.0
+-72.76131,43.44048,Sawyer Hill Road,residential,Culvert (size assumed),X00063,,1352,665.0,True,243.0,70.0,0.71,True,,71.0,False,369.0,99.0,1.08,True,,108.0,True,72.0
+-72.82235,43.38295,"(track road, unnamed)",track,Culvert (size assumed),X00112,,451,410.0,True,198.0,1121.0,0.71,True,,71.0,False,303.0,1526.0,1.08,True,,108.0,True,75.0
+-72.82438,43.35483,"(track road, unnamed)",track,Culvert (size assumed),X00079,,1086,575.0,True,239.0,77.0,0.71,True,,71.0,False,369.0,100.0,1.12,True,,112.0,True,53.0
+-72.70725,43.3924,Parker Avenue,residential,Culvert (size assumed),X00041,,43,930.0,True,313.0,1702.0,0.7,True,,70.0,False,487.0,2649.0,1.12,True,,112.0,True,52.0
+-72.62511,43.34913,"(service road, unnamed)",service,Culvert (size assumed),X00086,,2685,520.0,True,306.0,10.0,0.69,True,,69.0,False,474.0,13.0,1.08,True,,108.0,True,81.0
+-72.71267,43.39937,Okemo Mountain Road,unclassified,Culvert (size assumed),X00070,,335,624.0,True,255.0,967.0,0.69,True,,69.0,False,387.0,1262.0,1.25,True,,125.0,True,51.0
+-72.6045,43.36365,"(service road, unnamed)",service,Culvert (size assumed),X00095,,1986,451.0,True,154.0,269.0,0.68,True,,68.0,False,245.0,428.0,1.25,True,,125.0,True,74.0
+-72.6933,43.46947,Scout Camp Road,residential,Culvert (size assumed),X00087,Kingdom Brook,85,510.0,True,216.0,1680.0,0.67,True,,67.0,False,336.0,2614.0,1.28,True,,128.0,True,79.0
+-72.75602,43.43551,"(service road, unnamed)",service,Culvert (size assumed),X00090,,2019,494.0,True,192.0,105.0,0.66,True,,66.0,False,298.0,96.0,1.01,True,,101.0,False,89.0
+-72.60791,43.41747,Brook Road,unclassified,Culvert (size assumed),X00128,Tracer Brook,933,346.0,True,130.0,600.0,0.66,True,,66.0,False,198.0,784.0,0.95,True,,95.0,False,56.0
+-72.65753,43.33824,Smokeshire Road,unclassified,NBI bridge,101407007014071,Williams River,543,6489.0,True,2333.0,315.0,,False,2.1,66.0,False,3645.0,361.0,,False,2.9,75.0,False,47.0
+-72.66972,43.38357,East Hill Road,unclassified,Culvert (size assumed),X00130,,256,337.0,True,126.0,1053.0,0.65,True,,65.0,False,198.0,1655.0,1.21,True,,121.0,True,49.0
+-72.58723,43.47331,Tyson Road,tertiary,Culvert (size assumed),X00096,,1372,450.0,True,191.0,356.0,0.64,True,,64.0,False,295.0,313.0,1.38,True,,138.0,True,76.0
+-72.68445,43.3652,"(service road, unnamed)",service,Culvert (size assumed),X00110,,835,416.0,True,208.0,800.0,0.64,True,,64.0,False,311.0,1011.0,1.12,True,,112.0,True,86.0
+-72.72995,43.3642,Site 1 Road,residential,Culvert (size assumed),X00080,,603,555.0,True,209.0,628.0,0.64,True,,64.0,False,325.0,752.0,1.01,True,,101.0,False,67.0
+-72.71242,43.42118,Ranta Road,residential,Culvert (size assumed),X00073,Coleman Brook,1253,610.0,True,256.0,423.0,0.64,True,,64.0,False,396.0,413.0,0.99,True,,99.0,False,59.0
+-72.76482,43.43385,Healdville Road,residential,Culvert (size assumed),X00051,Branch Brook,1551,791.0,True,339.0,259.0,0.63,True,,63.0,False,513.0,206.0,1.1,True,,110.0,True,78.0
+-72.72169,43.3814,"(track road, unnamed)",track,Culvert (size assumed),X00031,Sanders Brook,7,1160.0,True,382.0,2775.0,0.63,True,,63.0,False,600.0,4185.0,1.07,True,,107.0,True,74.0
+-72.61026,43.34553,Dean Brook Road,unclassified,Culvert (size assumed),X00012,Great Brook,2268,1940.0,True,826.0,27.0,0.62,True,,62.0,False,1294.0,38.0,0.93,True,,93.0,False,68.0
+-72.79508,43.47458,Perry Road,residential,Culvert (size assumed),X00018,,2462,1532.0,True,494.0,16.0,0.61,True,,61.0,False,770.0,20.0,0.9,True,,90.0,False,77.0
+-72.61928,43.4784,Tattle Street,unclassified,Culvert (size assumed),X00092,Alder Meadow Brook,530,469.0,True,192.0,926.0,0.61,True,,61.0,False,302.0,1432.0,1.03,True,,103.0,False,65.0
+-72.61524,43.33492,Cavendish Road,unclassified,NBI bridge,101407005114071,Williams River,683,10887.0,True,3923.0,287.0,,False,3.1,60.0,False,6133.0,351.0,,False,3.9,73.0,False,86.0
+-72.7511,43.47723,Lake Ninevah Road,residential,Culvert (size assumed),X00093,Patch Brook,2453,466.0,True,174.0,31.0,0.6,True,,60.0,False,269.0,32.0,0.87,True,,87.0,False,62.0
+-72.68376,43.4716,Weaver Hill Road,residential,Culvert (size assumed),X00282,Kingdom Brook,1541,114.0,True,49.0,396.0,0.6,True,,60.0,False,77.0,622.0,1.17,True,,117.0,True,86.0
+-72.81931,43.49919,Hinckley Road,residential,Culvert (size assumed),X00024,Freeman Brook,2508,1308.0,True,476.0,15.0,0.6,True,,60.0,False,742.0,22.0,0.84,True,,84.0,False,85.0
+-72.65539,43.49267,Reading Pond Road,track,Culvert (size assumed),X00124,Barker Brook,505,364.0,True,143.0,874.0,0.59,True,,59.0,False,221.0,1351.0,1.0,True,,100.0,False,85.0
+-72.67097,43.39185,Squirrel Hill Extended,residential,Culvert (size assumed),X00077,,1003,587.0,True,208.0,516.0,0.59,True,,59.0,False,320.0,439.0,1.26,True,,126.0,True,89.0
+-72.7867,43.4798,Perry Road,residential,Culvert (size assumed),X00062,,1667,669.0,True,212.0,190.0,0.59,True,,59.0,False,333.0,152.0,0.96,True,,96.0,False,86.0
+-72.58243,43.4759,Malagash Road,residential,Culvert (size assumed),X00224,,1398,163.0,True,92.0,602.0,0.58,True,,58.0,False,140.0,916.0,1.03,True,,103.0,False,55.0
+-72.75396,43.43607,"(service road, unnamed)",service,Culvert (size assumed),X00076,,2239,589.0,True,222.0,67.0,0.57,True,,57.0,False,345.0,71.0,0.94,True,,94.0,False,62.0
+-72.76009,43.44196,Sawyer Hill Road,residential,Culvert (size assumed),X00071,,485,616.0,True,225.0,901.0,0.56,True,,56.0,False,342.0,1312.0,1.08,True,,108.0,True,39.0
+-72.61663,43.42675,"(service road, unnamed)",service,Culvert (size assumed),X00171,,1139,227.0,True,93.0,542.0,0.55,True,,55.0,False,143.0,833.0,0.96,True,,96.0,False,80.0
+-72.80783,43.4909,Shrewsbury Road,residential,Culvert (size assumed),X00089,Russell Brook,1790,495.0,True,195.0,152.0,0.55,True,,55.0,False,302.0,164.0,1.01,True,,101.0,False,48.0
+-72.69427,43.45102,"(service road, unnamed)",service,Culvert (size assumed),X00113,,383,410.0,True,131.0,815.0,0.55,True,,55.0,False,206.0,1282.0,1.02,True,,102.0,False,75.0
+-72.72514,43.33084,"(service road, unnamed)",service,Culvert (size assumed),X00164,,599,233.0,True,91.0,755.0,0.55,True,,55.0,False,139.0,1153.0,0.97,True,,97.0,False,88.0
+-72.61904,43.47506,Tattle Street,unclassified,Culvert (size assumed),X00103,,574,433.0,True,176.0,879.0,0.54,True,,54.0,False,274.0,1368.0,0.97,True,,97.0,False,73.0
+-72.68342,43.47134,Pollard Road,residential,Culvert (size assumed),X00147,,1109,266.0,True,113.0,583.0,0.53,True,,53.0,False,174.0,898.0,1.28,True,,128.0,True,70.0
+-72.65318,43.47917,"(service road, unnamed)",service,Culvert (size assumed),X00173,Twentymile Stream,767,225.0,True,91.0,684.0,0.52,True,,52.0,False,140.0,1052.0,0.99,True,,99.0,False,49.0
+-72.72468,43.3621,Site 1 Road,residential,Culvert (size assumed),X00228,,2812,159.0,True,34.0,0.0,0.52,True,,52.0,False,56.0,0.0,0.86,True,,86.0,False,32.0
+-72.80113,43.49225,Tabor Road,residential,Culvert (size assumed),X00189,,2022,202.0,True,90.0,207.0,0.51,True,,51.0,False,139.0,193.0,0.85,True,,85.0,False,84.0
+-72.80479,43.45287,Summit Road,residential,Culvert (size assumed),X00029,,2576,1195.0,True,344.0,6.0,0.5,True,,50.0,False,533.0,8.0,0.76,True,,76.0,False,70.0
+-72.74956,43.47358,Loop Road,residential,Culvert (size assumed),X00032,,1518,1128.0,True,88.0,102.0,0.49,True,,49.0,False,141.0,144.0,0.91,True,,91.0,False,58.0
+-72.70666,43.4147,"(track road, unnamed)",track,Culvert (size assumed),X00084,,649,535.0,True,174.0,683.0,0.48,True,,48.0,False,269.0,906.0,0.97,True,,97.0,False,55.0
+-72.58289,43.41487,"(service road, unnamed)",service,Culvert (size assumed),X00102,,315,436.0,True,157.0,989.0,0.48,True,,48.0,False,244.0,1537.0,1.1,True,,110.0,True,79.0
+-72.82943,43.43426,South Gates Road,residential,Culvert (size assumed),X00199,,1975,192.0,True,92.0,294.0,0.45,True,,45.0,False,138.0,349.0,0.79,True,,79.0,False,81.0
+-72.74823,43.47605,Lake Ninevah Road,residential,Culvert (size assumed),X00331,,1481,89.0,True,34.0,337.0,0.45,True,,45.0,False,50.0,467.0,0.87,True,,87.0,False,63.0
+-72.61119,43.49374,Brown Schoolhouse Road,residential,Culvert (size assumed),X00131,Darby Brook,907,335.0,True,124.0,603.0,0.44,True,,44.0,False,197.0,886.0,0.85,True,,85.0,False,43.0
+-72.65108,43.41555,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00046,Whitney Brook,893,900.0,True,290.0,533.0,0.44,True,,44.0,False,442.0,545.0,0.92,True,,92.0,False,88.0
+-72.78258,43.45787,Shunpike Road,residential,Culvert (size assumed),X00204,,2407,188.0,True,90.0,145.0,0.43,True,,43.0,False,137.0,100.0,0.67,True,,67.0,False,87.0
+-72.72078,43.39376,West Hill Road,residential,Culvert (size assumed),X00114,,22,401.0,True,152.0,2123.0,0.42,True,,42.0,False,237.0,3310.0,0.97,True,,97.0,False,72.0
+-72.66539,43.33794,Smokeshire Road,unclassified,Culvert (size assumed),X00116,,214,390.0,True,117.0,903.0,0.42,True,,42.0,False,189.0,1459.0,0.84,True,,84.0,False,85.0
+-72.70521,43.36211,Town Farm Road,residential,Culvert (size assumed),X00203,,852,188.0,True,87.0,723.0,0.41,True,,41.0,False,130.0,1080.0,0.72,True,,72.0,False,61.0
+-72.71882,43.47704,Davis Road,residential,Culvert (size assumed),X00324,,2254,93.0,True,27.0,113.0,0.4,True,,40.0,False,44.0,103.0,0.75,True,,75.0,False,57.0
+-72.60685,43.35903,Cavendish Gulf Road,unclassified,Culvert (size assumed),X00085,Great Brook,765,526.0,True,254.0,288.0,0.4,True,,40.0,False,393.0,385.0,0.72,True,,72.0,False,82.0
+-72.66488,43.46941,"(track road, unnamed)",track,Culvert (size assumed),X00129,,1062,342.0,True,83.0,288.0,0.4,True,,40.0,False,134.0,334.0,0.86,True,,86.0,False,78.0
+-72.82218,43.39849,Maple Hill Road,residential,Culvert (size assumed),X00132,,1409,332.0,True,158.0,221.0,0.39,True,,39.0,False,237.0,259.0,0.95,True,,95.0,False,82.0
+-72.83508,43.41008,Tarbelville Road,residential,Pipe or ford (no data),,,102,985.0,True,388.0,1069.0,0.39,True,,39.0,False,575.0,1043.0,0.86,True,,86.0,False,30.0
+-72.63253,43.38554,"(service road, unnamed)",service,Culvert (size assumed),X00100,,2157,441.0,True,145.0,46.0,0.39,True,,39.0,False,227.0,56.0,0.68,True,,68.0,False,79.0
+-72.6948,43.44978,East Lake Road,residential,Pipe or ford (no data),,,383,410.0,True,131.0,815.0,0.39,True,,39.0,False,206.0,1282.0,0.86,True,,86.0,False,37.0
+-72.60668,43.41492,Brook Road,unclassified,Culvert (size assumed),X00312,,1076,99.0,True,35.0,429.0,0.38,True,,38.0,False,55.0,674.0,0.65,True,,65.0,False,66.0
+-72.66438,43.46691,Colby Pond Road,unclassified,Culvert (size assumed),X00120,,686,366.0,True,87.0,460.0,0.38,True,,38.0,False,139.0,735.0,0.83,True,,83.0,False,39.0
+-72.78704,43.4241,Healdville Road,residential,Culvert (size assumed),X00151,,1070,263.0,True,132.0,693.0,0.37,True,,37.0,False,197.0,892.0,0.64,True,,64.0,False,69.0
+-72.82955,43.39906,Spruce Lane,residential,NBI bridge,200133000711122,,1945,408.0,True,187.0,177.0,,False,3.2,37.0,False,280.0,238.0,,False,3.8,50.0,False,75.0
+-72.65508,43.42374,Quent Phelan Road,residential,Culvert (size assumed),X00108,,1623,420.0,True,120.0,302.0,0.37,True,,37.0,False,184.0,297.0,0.6,True,,60.0,False,69.0
+-72.80268,43.49916,Bailey Road,residential,Culvert (size assumed),X00137,,251,283.0,True,88.0,853.0,0.37,True,,37.0,False,137.0,1329.0,0.78,True,,78.0,False,87.0
+-72.77306,43.41909,Branch Brook Road,residential,Culvert (size assumed),X00157,,421,251.0,True,85.0,773.0,0.37,True,,37.0,False,130.0,1182.0,0.73,True,,73.0,False,50.0
+-72.69421,43.45299,"(service road, unnamed)",service,Culvert (size assumed),X00149,,1227,266.0,True,84.0,405.0,0.37,True,,37.0,False,132.0,636.0,0.71,True,,71.0,False,62.0
+-72.69453,43.46743,Echo View Drive,residential,Culvert (size assumed),X00141,,582,278.0,True,81.0,587.0,0.36,True,,36.0,False,129.0,935.0,0.78,True,,78.0,False,69.0
+-72.74674,43.46243,Sawyer Hill Road,residential,Culvert (size assumed),X00179,,2405,218.0,True,87.0,157.0,0.35,True,,35.0,False,130.0,144.0,0.61,True,,61.0,False,62.0
+-72.60046,43.37912,"(track road, unnamed)",track,Culvert (size assumed),X00214,,794,172.0,True,60.0,556.0,0.34,True,,34.0,False,97.0,899.0,0.64,True,,64.0,False,88.0
+-72.75154,43.39012,"(track road, unnamed)",track,Culvert (size assumed),X00222,,810,168.0,True,61.0,573.0,0.33,True,,33.0,False,95.0,893.0,0.65,True,,65.0,False,66.0
+-72.7507,43.35738,Old Weston Mountain Road,residential,Culvert (size assumed),X00211,,1309,173.0,True,62.0,262.0,0.33,True,,33.0,False,96.0,279.0,0.57,True,,57.0,False,66.0
+-72.71811,43.39901,Upper Crossroad,residential,Culvert (size assumed),X00197,,118,193.0,True,76.0,1236.0,0.33,True,,33.0,False,116.0,1887.0,0.88,True,,88.0,False,89.0
+-72.72892,43.48587,Dublin Road,residential,Culvert (size assumed),X00174,,1707,225.0,True,70.0,96.0,0.33,True,,33.0,False,105.0,75.0,0.55,True,,55.0,False,83.0
+-72.71652,43.3988,"(service road, unnamed)",service,Culvert (size assumed),X00165,,450,232.0,True,91.0,864.0,0.33,True,,33.0,False,140.0,1329.0,0.71,True,,71.0,False,30.0
+-72.76365,43.44012,"(service road, unnamed)",service,Culvert (size assumed),X00067,,2084,634.0,True,241.0,86.0,0.32,True,,32.0,False,368.0,94.0,0.56,True,,56.0,False,38.0
+-72.76357,43.44001,Sawyer Hill Road,residential,Culvert (size assumed),X00067,,2084,634.0,True,241.0,86.0,0.32,True,,32.0,False,368.0,94.0,0.56,True,,56.0,False,85.0
+-72.76332,43.44004,Sawyer Hill Road,residential,Culvert (size assumed),X00067,,1352,665.0,True,243.0,70.0,0.32,True,,32.0,False,369.0,99.0,0.56,True,,56.0,False,58.0
+-72.82548,43.44568,Belmont Road,residential,Culvert (size assumed),X00050,,942,837.0,True,342.0,330.0,0.32,True,,32.0,False,518.0,337.0,0.49,True,,49.0,False,79.0
+-72.62272,43.4474,South Reading Road,unclassified,Culvert (size assumed),X00200,,1028,191.0,True,84.0,604.0,0.32,True,,32.0,False,130.0,934.0,0.61,True,,61.0,False,67.0
+-72.63884,43.38951,"(service road, unnamed)",service,Culvert (size assumed),X00187,,2278,207.0,True,66.0,108.0,0.32,True,,32.0,False,107.0,125.0,0.5,True,,50.0,False,62.0
+-72.61268,43.42342,"(service road, unnamed)",service,Culvert (size assumed),X00142,,762,273.0,True,105.0,537.0,0.32,True,,32.0,False,164.0,738.0,0.98,True,,98.0,False,82.0
+-72.74221,43.36573,"(service road, unnamed)",service,Culvert (size assumed),X00143,Grant Brook,483,273.0,True,101.0,811.0,0.31,True,,31.0,False,158.0,1269.0,0.98,True,,98.0,False,65.0
+-72.60007,43.37836,Ina Butler Road,residential,Culvert (size assumed),X00216,,794,172.0,True,60.0,556.0,0.31,True,,31.0,False,97.0,899.0,0.58,True,,58.0,False,47.0
+-72.63978,43.39178,North Star Hill,residential,Culvert (size assumed),X00212,,1482,173.0,True,54.0,317.0,0.31,True,,31.0,False,87.0,511.0,0.67,True,,67.0,False,46.0
+-72.73595,43.39886,Village IV,residential,Culvert (size assumed),X00207,,33,177.0,True,85.0,2086.0,0.31,True,,31.0,False,131.0,3215.0,0.81,True,,81.0,False,72.0
+-72.73158,43.39699,Trailside Road,residential,Culvert (size assumed),X00193,,61,198.0,True,97.0,1822.0,0.3,True,,30.0,False,148.0,2780.0,0.53,True,,53.0,False,58.0
+-72.62994,43.33993,Sugarbush Road,residential,Culvert (size assumed),X00183,,1913,211.0,True,98.0,310.0,0.3,True,,30.0,False,151.0,336.0,0.56,True,,56.0,False,48.0
+-72.8138,43.39665,Straight Road,residential,Culvert (size assumed),X00257,,600,123.0,True,54.0,769.0,0.3,True,,30.0,False,82.0,1168.0,0.67,True,,67.0,False,81.0
+-72.59273,43.48886,North Puckerbrush Road,residential,Culvert (size assumed),X00258,,2325,123.0,True,56.0,193.0,0.29,True,,29.0,False,85.0,293.0,0.71,True,,71.0,False,69.0
+-72.70203,43.39016,Partridge Road,residential,Culvert (size assumed),X00266,,360,120.0,True,54.0,978.0,0.28,True,,28.0,False,81.0,1466.0,0.67,True,,67.0,False,83.0
+-72.63565,43.38713,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00107,,2466,426.0,True,140.0,31.0,0.28,True,,28.0,False,221.0,42.0,0.73,True,,73.0,False,63.0
+-72.68053,43.3942,"(service road, unnamed)",service,Culvert (size assumed),X00178,Black River,2680,222.0,True,80.0,9.0,0.28,True,,28.0,False,124.0,10.0,0.52,True,,52.0,False,38.0
+-72.70214,43.39043,Lacava Lane,residential,Culvert (size assumed),X00265,,360,120.0,True,54.0,978.0,0.28,True,,28.0,False,81.0,1466.0,0.73,True,,73.0,False,56.0
+-72.68059,43.39399,"(service road, unnamed)",service,Culvert (size assumed),X00178,Black River,2680,222.0,True,80.0,9.0,0.28,True,,28.0,False,124.0,10.0,0.52,True,,52.0,False,83.0
+-72.6806,43.39415,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00178,Black River,2680,222.0,True,80.0,9.0,0.28,True,,28.0,False,124.0,10.0,0.52,True,,52.0,False,80.0
+-72.6234,43.48118,Tyson Road,tertiary,Culvert (size assumed),X00126,Alder Meadow Brook,1877,352.0,True,144.0,336.0,0.27,True,,27.0,False,229.0,334.0,0.74,True,,74.0,False,67.0
+-72.75815,43.48017,Unknown Soldier Road,residential,Culvert (size assumed),X00152,,1589,261.0,True,73.0,209.0,0.27,True,,27.0,False,117.0,229.0,0.7,True,,70.0,False,77.0
+-72.71674,43.40083,"(service road, unnamed)",service,Culvert (size assumed),X00150,,380,265.0,True,116.0,930.0,0.27,True,,27.0,False,176.0,1263.0,0.69,True,,69.0,False,66.0
+-72.65176,43.46848,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00105,Twentymile Stream,1118,428.0,True,168.0,571.0,0.26,True,,26.0,False,261.0,773.0,0.75,True,,75.0,False,56.0
+-72.69426,43.39739,"(service road, unnamed)",service,Culvert (size assumed),X00168,,1655,230.0,True,81.0,332.0,0.26,True,,26.0,False,129.0,529.0,0.51,True,,51.0,False,45.0
+-72.78663,43.37289,"(service road, unnamed)",service,Culvert (size assumed),X00153,West River,554,253.0,True,106.0,847.0,0.26,True,,26.0,False,164.0,1006.0,0.63,True,,63.0,False,85.0
+-72.6329,43.38508,131 / Main Street,secondary,Culvert (size assumed),X00101,,2157,441.0,True,145.0,46.0,0.26,True,,26.0,False,227.0,56.0,0.59,True,,59.0,False,61.0
+-72.61897,43.37028,"(service road, unnamed)",service,Culvert (size assumed),X00185,Great Brook,1493,210.0,True,110.0,542.0,0.26,True,,26.0,False,168.0,362.0,0.88,True,,88.0,False,39.0
+-72.66704,43.40424,"(service road, unnamed)",service,Culvert (size assumed),X00213,,1699,173.0,True,73.0,374.0,0.26,True,,26.0,False,110.0,564.0,0.78,True,,78.0,False,48.0
+-72.64464,43.44597,Frog Pond Road,residential,Culvert (size assumed),X00229,,983,159.0,True,62.0,535.0,0.25,True,,25.0,False,96.0,828.0,0.5,True,,50.0,False,51.0
+-72.71209,43.49985,Billings Road,residential,NBI bridge,101412004014121,Black River,570,11402.0,True,3565.0,122.0,,False,9.3,25.0,False,5635.0,155.0,,False,11.6,32.0,False,82.0
+-72.72672,43.39243,Timber Creek Road,residential,Culvert (size assumed),X00237,,312,145.0,True,41.0,661.0,0.25,True,,25.0,False,66.0,1063.0,0.43,True,,43.0,False,76.0
+-72.78229,43.3684,"(service road, unnamed)",service,Culvert (size assumed),X00186,,1006,208.0,True,84.0,433.0,0.25,True,,25.0,False,131.0,550.0,0.52,True,,52.0,False,39.0
+-72.59196,43.3962,131 / Vermont Route 131,secondary,Culvert (size assumed),X00134,,1069,309.0,True,94.0,437.0,0.24,True,,24.0,False,150.0,697.0,0.61,True,,61.0,False,83.0
+-72.71386,43.43055,Rod and Gun Club Road,unclassified,Culvert (size assumed),X00127,,2072,351.0,True,73.0,144.0,0.24,True,,24.0,False,120.0,237.0,0.54,True,,54.0,False,45.0
+-72.75583,43.48099,Unknown Soldier Road,residential,Culvert (size assumed),X00326,,2138,91.0,True,21.0,122.0,0.24,True,,24.0,False,35.0,193.0,0.49,True,,49.0,False,47.0
+-72.66594,43.45587,Chapman Road,residential,Culvert (size assumed),X00267,,1327,120.0,True,41.0,362.0,0.24,True,,24.0,False,66.0,583.0,0.49,True,,49.0,False,42.0
+-72.62127,43.37007,"(service road, unnamed)",service,Culvert (size assumed),X00367,Great Brook,1043,75.0,True,40.0,631.0,0.23,True,,23.0,False,61.0,962.0,0.46,True,,46.0,False,74.0
+-72.6035,43.33253,Clemens Road,residential,Culvert (size assumed),X00246,,2467,134.0,True,54.0,126.0,0.23,True,,23.0,False,87.0,134.0,0.57,True,,57.0,False,65.0
+-72.61014,43.42063,Brook Road,unclassified,Culvert (size assumed),X00136,,1087,285.0,True,106.0,525.0,0.23,True,,23.0,False,166.0,763.0,0.61,True,,61.0,False,47.0
+-72.66737,43.3423,"(service road, unnamed)",service,Culvert (size assumed),X00121,,401,365.0,True,109.0,736.0,0.22,True,,22.0,False,176.0,1188.0,0.42,True,,42.0,False,31.0
+-72.79428,43.35373,155 / Vermont Route 155,secondary,Culvert (size assumed),X00030,West River,1351,1170.0,True,428.0,173.0,0.22,True,,22.0,False,674.0,171.0,0.74,True,,74.0,False,74.0
+-72.63618,43.40596,Heald Road,unclassified,NBI bridge,101406004614061,Twentymile Stream,1203,8312.0,True,2714.0,107.0,,False,7.5,22.0,False,4261.0,143.0,,False,8.8,30.0,False,44.0
+-72.70648,43.49513,Scout Camp Road,residential,NBI bridge,101412004614121,Black River,2007,11929.0,True,3601.0,100.0,,False,2.7,21.0,False,5707.0,139.0,,False,3.0,29.0,False,66.0
+-72.69045,43.33639,Smokeshire Road,unclassified,Culvert (size assumed),X00233,,1124,151.0,True,58.0,393.0,0.21,True,,21.0,False,90.0,498.0,0.46,True,,46.0,False,55.0
+-72.78953,43.42086,Healdville Road,residential,Culvert (size assumed),X00220,,1944,170.0,True,79.0,259.0,0.21,True,,21.0,False,119.0,293.0,0.5,True,,50.0,False,41.0
+-72.62029,43.42055,Town Farm Road,unclassified,Culvert (size assumed),X00250,,1985,128.0,True,53.0,272.0,0.2,True,,20.0,False,78.0,400.0,0.5,True,,50.0,False,75.0
+-72.76809,43.35124,Slawson Road,residential,Culvert (size assumed),X00205,,1531,182.0,True,83.0,416.0,0.2,True,,20.0,False,126.0,594.0,0.67,True,,67.0,False,69.0
+-72.62178,43.33951,Wymans Falls Road,residential,Culvert (size assumed),X00537,,533,45.0,True,36.0,1273.0,0.2,True,,20.0,False,53.0,1873.0,0.5,True,,50.0,False,73.0
+-72.80304,43.39855,Hedgehog Hill Road South,residential,Culvert (size assumed),X00227,Mill River,1607,160.0,True,76.0,439.0,0.2,True,,20.0,False,116.0,542.0,0.53,True,,53.0,False,68.0
+-72.7387,43.49718,Reggies Road,residential,Culvert (size assumed),X00304,,2092,101.0,True,30.0,150.0,0.2,True,,20.0,False,45.0,152.0,0.36,True,,36.0,False,86.0
+-72.82117,43.41584,Belmont Road,residential,Culvert (size assumed),X00057,,1117,735.0,True,289.0,300.0,0.19,True,,19.0,False,428.0,287.0,0.34,True,,34.0,False,46.0
+-72.81061,43.43009,Teer Road,residential,Culvert (size assumed),X00155,,2198,252.0,True,116.0,176.0,0.19,True,,19.0,False,175.0,147.0,0.72,True,,72.0,False,75.0
+-72.66012,43.38821,"(service road, unnamed)",service,Culvert (size assumed),X00182,,2376,212.0,True,74.0,35.0,0.19,True,,19.0,False,116.0,35.0,0.41,True,,41.0,False,52.0
+-72.79958,43.46779,Shunpike Road,residential,Culvert (size assumed),X00275,,2192,118.0,True,49.0,66.0,0.19,True,,19.0,False,75.0,56.0,0.47,True,,47.0,False,81.0
+-72.65689,43.4626,"(track road, unnamed)",track,Culvert (size assumed),X00323,,1578,94.0,True,26.0,241.0,0.19,True,,19.0,False,41.0,380.0,0.4,True,,40.0,False,50.0
+-72.66493,43.40293,Bixby Road Extension,residential,Culvert (size assumed),X00319,,1719,95.0,True,32.0,267.0,0.18,True,,18.0,False,49.0,409.0,0.37,True,,37.0,False,49.0
+-72.77476,43.41503,Branch Brook Road,residential,Culvert (size assumed),X00296,,1370,103.0,True,37.0,366.0,0.18,True,,18.0,False,58.0,573.0,0.43,True,,43.0,False,74.0
+-72.58583,43.47209,Tyson Road,tertiary,Culvert (size assumed),X00218,,880,171.0,True,94.0,827.0,0.18,True,,18.0,False,143.0,1259.0,0.74,True,,74.0,False,66.0
+-72.70642,43.4638,100 / Calvin Coolidge Memorial Highway,primary,Culvert (size assumed),X00045,,597,913.0,True,247.0,530.0,0.18,True,,18.0,False,399.0,435.0,1.15,True,,115.0,True,63.0
+-72.70642,43.4638,Spaulding Road,residential,Culvert (size assumed),X00045,,597,913.0,True,247.0,530.0,0.18,True,,18.0,False,399.0,435.0,1.15,True,,115.0,True,52.0
+-72.80694,43.46797,Hortonville Road,residential,Culvert (size assumed),X00160,,2594,239.0,True,77.0,14.0,0.18,True,,18.0,False,119.0,17.0,0.45,True,,45.0,False,54.0
+-72.61341,43.402,Davis Road,residential,Culvert (size assumed),X00194,,1180,198.0,True,54.0,306.0,0.17,True,,17.0,False,87.0,383.0,0.44,True,,44.0,False,54.0
+-72.83599,43.44057,"(service road, unnamed)",service,Culvert (size assumed),X00245,,1622,136.0,True,49.0,322.0,0.17,True,,17.0,False,76.0,500.0,0.47,True,,47.0,False,90.0
+-72.68652,43.39658,"(service road, unnamed)",service,Culvert (size assumed),X00308,,2484,99.0,True,32.0,31.0,0.17,True,,17.0,False,51.0,26.0,0.3,True,,30.0,False,82.0
+-72.63963,43.38982,"(service road, unnamed)",service,Culvert (size assumed),X00201,,2306,191.0,True,68.0,108.0,0.17,True,,17.0,False,104.0,117.0,0.36,True,,36.0,False,51.0
+-72.67829,43.39276,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00081,,769,542.0,True,195.0,667.0,0.17,True,,17.0,False,301.0,753.0,1.13,True,,113.0,True,88.0
+-72.61667,43.38392,131 / Main Street,secondary,Culvert (size assumed),X00162,,1271,237.0,True,96.0,496.0,0.16,True,,16.0,False,147.0,760.0,0.49,True,,49.0,False,85.0
+-72.76961,43.35054,"(service road, unnamed)",service,Culvert (size assumed),X00175,,419,225.0,True,101.0,1008.0,0.16,True,,16.0,False,154.0,1537.0,0.58,True,,58.0,False,69.0
+-72.67996,43.39187,"(service road, unnamed)",service,Culvert (size assumed),X00409,,2693,65.0,True,16.0,14.0,0.16,True,,16.0,False,25.0,13.0,0.32,True,,32.0,False,90.0
+-72.63744,43.44053,"(track road, unnamed)",track,Culvert (size assumed),X00261,,1488,122.0,True,47.0,369.0,0.16,True,,16.0,False,74.0,582.0,0.55,True,,55.0,False,86.0
+-72.65924,43.36289,"(service road, unnamed)",service,Culvert (size assumed),X00241,,755,141.0,True,55.0,627.0,0.16,True,,16.0,False,86.0,980.0,0.65,True,,65.0,False,54.0
+-72.62162,43.34282,"(service road, unnamed)",service,Culvert (size assumed),X00511,,2612,48.0,True,20.0,37.0,0.15,True,,15.0,False,31.0,36.0,0.41,True,,41.0,False,76.0
+-72.61549,43.36477,Perley Brown Road,residential,Culvert (size assumed),X00392,,932,68.0,True,39.0,724.0,0.15,True,,15.0,False,60.0,1114.0,0.33,True,,33.0,False,35.0
+-72.66656,43.40348,Bixby Road,residential,Culvert (size assumed),X00285,,1879,109.0,True,41.0,267.0,0.15,True,,15.0,False,64.0,417.0,0.42,True,,42.0,False,41.0
+-72.60613,43.38601,High Street,unclassified,Culvert (size assumed),X00286,,1304,109.0,True,31.0,302.0,0.15,True,,15.0,False,48.0,467.0,0.41,True,,41.0,False,64.0
+-72.66383,43.43062,"(service road, unnamed)",service,Culvert (size assumed),X00268,,1776,120.0,True,39.0,258.0,0.15,True,,15.0,False,58.0,384.0,0.48,True,,48.0,False,74.0
+-72.80619,43.47051,Shunpike Road,residential,Culvert (size assumed),X00172,,1979,226.0,True,72.0,204.0,0.15,True,,15.0,False,112.0,285.0,0.65,True,,65.0,False,74.0
+-72.60124,43.36933,"(service road, unnamed)",service,Culvert (size assumed),X00208,,2338,177.0,True,51.0,62.0,0.15,True,,15.0,False,83.0,61.0,0.56,True,,56.0,False,87.0
+-72.65448,43.47766,"(service road, unnamed)",service,Culvert (size assumed),X00138,Twentymile Stream,620,281.0,True,112.0,775.0,0.15,True,,15.0,False,174.0,1204.0,0.54,True,,54.0,False,63.0
+-72.58229,43.4205,Old County Road,residential,Culvert (size assumed),X00156,,1275,251.0,True,103.0,505.0,0.15,True,,15.0,False,159.0,779.0,0.55,True,,55.0,False,35.0
+-72.63353,43.40023,"(service road, unnamed)",service,Culvert (size assumed),X00486,,2356,53.0,True,19.0,124.0,0.15,True,,15.0,False,31.0,176.0,0.28,True,,28.0,False,67.0
+-72.82881,43.38967,Greendale Road,residential,Culvert (size assumed),X00360,,1278,78.0,True,31.0,413.0,0.15,True,,15.0,False,47.0,626.0,0.41,True,,41.0,False,87.0
+-72.71643,43.42367,"(service road, unnamed)",service,Culvert (size assumed),X00311,,1938,99.0,True,18.0,120.0,0.14,True,,14.0,False,30.0,175.0,0.31,True,,31.0,False,64.0
+-72.70666,43.42019,100 / Vermont Route 100 North,primary,NBI bridge,200013009914102,Branch Brook,1660,9880.0,True,3550.0,69.0,,False,3.3,14.0,False,5441.0,96.0,,False,3.6,20.0,False,85.0
+-72.71944,43.42429,"(service road, unnamed)",service,Culvert (size assumed),X00309,,1938,99.0,True,18.0,120.0,0.14,True,,14.0,False,30.0,175.0,0.28,True,,28.0,False,83.0
+-72.65761,43.46131,"(track road, unnamed)",track,Culvert (size assumed),X00094,,831,464.0,True,107.0,416.0,0.14,True,,14.0,False,172.0,664.0,0.44,True,,44.0,False,72.0
+-72.7706,43.35012,"(service road, unnamed)",service,Culvert (size assumed),X00177,,419,225.0,True,101.0,1008.0,0.14,True,,14.0,False,154.0,1537.0,0.51,True,,51.0,False,70.0
+-72.70066,43.39703,Smith Street,residential,Culvert (size assumed),X00365,,2005,75.0,True,11.0,86.0,0.14,True,,14.0,False,19.0,149.0,0.3,True,,30.0,False,81.0
+-72.68047,43.39152,Blue Ridge Road,residential,Culvert (size assumed),X00410,,2693,65.0,True,16.0,14.0,0.14,True,,14.0,False,25.0,13.0,0.3,True,,30.0,False,82.0
+-72.66516,43.45251,Chapman Road,residential,Culvert (size assumed),X00221,,864,170.0,True,54.0,484.0,0.14,True,,14.0,False,86.0,770.0,0.69,True,,69.0,False,87.0
+-72.65326,43.43035,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00054,,2290,754.0,True,248.0,15.0,0.14,True,,14.0,False,386.0,18.0,0.47,True,,47.0,False,87.0
+-72.783,43.48954,Tabor Road,track,Culvert (size assumed),X00223,,526,165.0,True,72.0,852.0,0.14,True,,14.0,False,111.0,1314.0,0.58,True,,58.0,False,59.0
+-72.8211,43.35089,Greendale Road,residential,Culvert (size assumed),X00522,Greendale Brook,2322,46.0,True,14.0,111.0,0.13,True,,13.0,False,22.0,174.0,0.34,True,,34.0,False,35.0
+-72.77938,43.33159,Kile Road,residential,Culvert (size assumed),X00279,West River,2231,116.0,True,34.0,89.0,0.13,True,,13.0,False,55.0,71.0,0.32,True,,32.0,False,37.0
+-72.75336,43.4376,103 / Vermont Route 103 South,trunk,NBI bridge,200025003311122,Branch Brook,1936,6792.0,True,2594.0,61.0,,False,2.6,13.0,False,3948.0,71.0,,False,3.4,15.0,False,64.0
+-72.70424,43.39356,Bridge Street,unclassified,Culvert (size assumed),X00192,,1110,200.0,True,90.0,593.0,0.13,True,,13.0,False,134.0,882.0,0.24,True,,24.0,False,30.0
+-72.71374,43.4997,Billings Road,residential,Culvert (size assumed),X00446,,2658,59.0,True,15.0,17.0,0.13,True,,13.0,False,26.0,12.0,0.31,True,,31.0,False,63.0
+-72.58309,43.46251,Town Farm Road,residential,Culvert (size assumed),X00504,,1242,50.0,True,33.0,605.0,0.13,True,,13.0,False,50.0,860.0,0.35,True,,35.0,False,70.0
+-72.83448,43.33542,Moses Pond Road,unclassified,Culvert (size assumed),X00195,,1529,197.0,True,100.0,510.0,0.13,True,,13.0,False,152.0,716.0,0.44,True,,44.0,False,77.0
+-72.80603,43.49152,Mount Holly Road,residential,Culvert (size assumed),X00310,Russell Brook,2115,99.0,True,33.0,184.0,0.13,True,,13.0,False,51.0,284.0,0.3,True,,30.0,False,75.0
+-72.68744,43.39667,"(service road, unnamed)",service,Culvert (size assumed),X00307,,2484,99.0,True,32.0,31.0,0.13,True,,13.0,False,51.0,26.0,0.21,True,,21.0,False,85.0
+-72.6387,43.40268,Heald Road,unclassified,Culvert (size assumed),X00554,,2565,43.0,True,15.0,64.0,0.12,True,,12.0,False,24.0,82.0,0.25,True,,25.0,False,87.0
+-72.79617,43.40708,Yale Road North,residential,Culvert (size assumed),X00372,,2219,74.0,True,37.0,154.0,0.12,True,,12.0,False,56.0,168.0,0.27,True,,27.0,False,90.0
+-72.61792,43.36969,Perley Brown Road,residential,Culvert (size assumed),X00184,Great Brook,1493,210.0,True,110.0,542.0,0.12,True,,12.0,False,168.0,362.0,0.34,True,,34.0,False,52.0
+-72.71798,43.41655,Liftline Road,residential,Culvert (size assumed),X00339,,223,85.0,True,33.0,917.0,0.12,True,,12.0,False,52.0,1446.0,0.3,True,,30.0,False,51.0
+-72.65274,43.44277,"(service road, unnamed)",service,Culvert (size assumed),X00664,Twentymile Stream,2455,27.0,True,10.0,94.0,0.12,True,,12.0,False,16.0,151.0,0.3,True,,30.0,False,73.0
+-72.704,43.39669,"(service road, unnamed)",service,Culvert (size assumed),X00380,,2617,72.0,True,15.0,33.0,0.12,True,,12.0,False,23.0,29.0,0.24,True,,24.0,False,80.0
+-72.65398,43.42414,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00109,,1623,420.0,True,120.0,302.0,0.12,True,,12.0,False,184.0,297.0,0.61,True,,61.0,False,80.0
+-72.60349,43.36376,Cavendish Gulf Road,unclassified,Culvert (size assumed),X00444,,77,60.0,True,28.0,1380.0,0.12,True,,12.0,False,43.0,2120.0,0.39,True,,39.0,False,83.0
+-72.73116,43.39198,Trailside Road,residential,Culvert (size assumed),X00262,,292,121.0,True,34.0,653.0,0.12,True,,12.0,False,55.0,1056.0,0.32,True,,32.0,False,56.0
+-72.69237,43.45378,"(service road, unnamed)",service,Culvert (size assumed),X00290,,1335,108.0,True,34.0,328.0,0.12,True,,12.0,False,53.0,512.0,0.31,True,,31.0,False,38.0
+-72.65274,43.44278,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00664,Twentymile Stream,2455,27.0,True,10.0,94.0,0.12,True,,12.0,False,16.0,151.0,0.3,True,,30.0,False,45.0
+-72.66438,43.43105,"(service road, unnamed)",service,Culvert (size assumed),X00269,,1776,120.0,True,39.0,258.0,0.12,True,,12.0,False,58.0,384.0,0.39,True,,39.0,False,77.0
+-72.60107,43.36916,Cavendish Gulf Road,unclassified,Culvert (size assumed),X00649,,200,31.0,True,11.0,704.0,0.11,True,,11.0,False,17.0,1087.0,0.43,True,,43.0,False,87.0
+-72.70339,43.46515,Kingdom Road,tertiary,NBI bridge,101412003914121,Black River,1994,17309.0,True,3517.0,53.0,,False,3.8,11.0,False,5843.0,63.0,,False,5.3,13.0,False,87.0
+-72.82246,43.40547,Maple Hill Road,residential,Culvert (size assumed),X00217,,650,172.0,True,74.0,764.0,0.11,True,,11.0,False,111.0,1146.0,0.41,True,,41.0,False,51.0
+-72.66161,43.42761,Barker Road,residential,Culvert (size assumed),X00135,,1467,289.0,True,73.0,279.0,0.11,True,,11.0,False,112.0,427.0,0.47,True,,47.0,False,79.0
+-72.62309,43.36914,"(track road, unnamed)",track,Culvert (size assumed),X00456,,1683,57.0,True,29.0,386.0,0.11,True,,11.0,False,45.0,600.0,0.43,True,,43.0,False,58.0
+-72.70195,43.42482,Cottage Mills Lane,residential,Culvert (size assumed),X00247,,2101,133.0,True,10.0,44.0,0.11,True,,11.0,False,18.0,79.0,0.24,True,,24.0,False,47.0
+-72.82012,43.35055,Greendale Road,residential,Culvert (size assumed),X00236,,439,146.0,True,47.0,667.0,0.11,True,,11.0,False,73.0,1035.0,0.33,True,,33.0,False,66.0
+-72.75445,43.41782,"(track road, unnamed)",track,Culvert (size assumed),X00385,,100,71.0,True,35.0,1382.0,0.11,True,,11.0,False,53.0,2093.0,0.25,True,,25.0,False,86.0
+-72.69954,43.39799,High Street,residential,Culvert (size assumed),X00364,,2005,75.0,True,11.0,86.0,0.1,True,,10.0,False,19.0,149.0,0.21,True,,21.0,False,84.0
+-72.68799,43.39729,"(service road, unnamed)",service,Culvert (size assumed),X00328,,1510,91.0,True,29.0,227.0,0.1,True,,10.0,False,46.0,191.0,0.25,True,,25.0,False,83.0
+-72.64072,43.34594,Smokeshire Road,unclassified,Culvert (size assumed),X00623,Williams River,341,9083.0,True,3249.0,614.0,0.1,True,,10.0,False,5093.0,793.0,0.27,True,,27.0,False,59.0
+-72.80452,43.38797,155 / Vermont Route 155,secondary,Culvert (size assumed),X00170,,2249,228.0,True,98.0,113.0,0.1,True,,10.0,False,149.0,114.0,0.65,True,,65.0,False,77.0
+-72.73914,43.36501,Old Weston Mountain Road,residential,Culvert (size assumed),X00106,Grant Brook,132,428.0,True,160.0,1289.0,0.1,True,,10.0,False,249.0,2006.0,0.23,True,,23.0,False,38.0
+-72.78537,43.33542,100 / Vermont Route 100,primary,Culvert (size assumed),X00001,West River,1740,2457.0,True,938.0,149.0,0.1,True,,10.0,False,1465.0,210.0,1.39,True,,139.0,True,39.0
+-72.64029,43.3458,"(service road, unnamed)",service,Culvert (size assumed),X00623,Williams River,2515,35.0,True,10.0,63.0,0.1,True,,10.0,False,17.0,90.0,0.27,True,,27.0,False,72.0
+-72.68757,43.33686,Smokeshire Road,unclassified,Culvert (size assumed),X00419,Williams River,1705,63.0,True,15.0,182.0,0.1,True,,10.0,False,24.0,291.0,0.3,True,,30.0,False,40.0
+-72.66353,43.40279,Bixby Road Extension,residential,Culvert (size assumed),X00338,,1468,85.0,True,28.0,301.0,0.09,True,,9.0,False,44.0,474.0,0.41,True,,41.0,False,76.0
+-72.71138,43.42045,Ranta Road,residential,Culvert (size assumed),X00362,,2578,76.0,True,15.0,42.0,0.09,True,,9.0,False,24.0,67.0,0.27,True,,27.0,False,47.0
+-72.79879,43.45126,Stewart Road North,residential,Culvert (size assumed),X00390,,1303,69.0,True,29.0,419.0,0.09,True,,9.0,False,44.0,636.0,0.31,True,,31.0,False,70.0
+-72.71531,43.42399,"(service road, unnamed)",service,Culvert (size assumed),X00274,,1810,119.0,True,23.0,149.0,0.09,True,,9.0,False,39.0,216.0,0.21,True,,21.0,False,83.0
+-72.75913,43.42744,"(track road, unnamed)",track,Culvert (size assumed),X00627,,1112,35.0,True,16.0,468.0,0.09,True,,9.0,False,25.0,732.0,0.29,True,,29.0,False,87.0
+-72.72937,43.49162,"(track road, unnamed)",track,Culvert (size assumed),X00607,,1671,37.0,True,16.0,313.0,0.09,True,,9.0,False,25.0,489.0,0.3,True,,30.0,False,76.0
+-72.82948,43.42035,Tiffany Road,residential,Culvert (size assumed),X00626,,2190,35.0,True,14.0,177.0,0.09,True,,9.0,False,22.0,278.0,0.22,True,,22.0,False,69.0
+-72.82354,43.36569,"(track road, unnamed)",track,Culvert (size assumed),X00272,,1586,119.0,True,55.0,414.0,0.09,True,,9.0,False,85.0,625.0,0.34,True,,34.0,False,34.0
+-72.7858,43.33636,100 / Vermont Route 100,primary,Culvert (size assumed),X00003,West River,2091,2380.0,True,906.0,96.0,0.08,True,,8.0,False,1416.0,149.0,1.44,True,,144.0,True,37.0
+-72.83167,43.34153,Moses Pond Road,unclassified,Culvert (size assumed),X00602,,2046,37.0,True,11.0,153.0,0.08,True,,8.0,False,17.0,236.0,0.2,True,,20.0,False,83.0
+-72.81284,43.34369,Greendale Road,residential,Culvert (size assumed),X00609,Greendale Brook,2581,36.0,True,13.0,59.0,0.08,True,,8.0,False,20.0,68.0,0.22,True,,22.0,False,70.0
+-72.60433,43.40676,Hoey Road,unclassified,Culvert (size assumed),X00371,,2284,74.0,True,20.0,114.0,0.08,True,,8.0,False,33.0,167.0,0.23,True,,23.0,False,71.0
+-72.63614,43.38101,Depot Street,residential,NBI bridge,101406005814061,Black River,2177,51658.0,True,8948.0,38.0,,False,3.9,8.0,False,13998.0,52.0,,False,4.3,11.0,False,71.0
+-72.7426,43.36628,"(service road, unnamed)",service,Culvert (size assumed),X00384,Grant Brook,742,71.0,True,29.0,596.0,0.08,True,,8.0,False,45.0,925.0,0.19,True,,19.0,False,63.0
+-72.82705,43.49865,Russellville Road,residential,Culvert (size assumed),X00399,,2628,66.0,True,25.0,14.0,0.08,True,,8.0,False,38.0,11.0,0.19,True,,19.0,False,62.0
+-72.77982,43.33135,"(service road, unnamed)",service,Culvert (size assumed),X00278,West River,2231,116.0,True,34.0,89.0,0.08,True,,8.0,False,55.0,71.0,0.16,True,,16.0,False,90.0
+-72.78219,43.45103,Markwell Lane,residential,Culvert (size assumed),X00425,,1794,62.0,True,22.0,252.0,0.08,True,,8.0,False,34.0,390.0,0.32,True,,32.0,False,89.0
+-72.66457,43.45875,"(track road, unnamed)",track,Culvert (size assumed),X00413,,1665,64.0,True,29.0,351.0,0.08,True,,8.0,False,45.0,544.0,0.45,True,,45.0,False,71.0
+-72.63435,43.38113,Pratt Hill,residential,Culvert (size assumed),X00260,,2559,123.0,True,28.0,34.0,0.08,True,,8.0,False,47.0,33.0,0.25,True,,25.0,False,85.0
+-72.71578,43.42376,Jackson Gore Road,residential,Culvert (size assumed),X00273,,1810,119.0,True,23.0,149.0,0.08,True,,8.0,False,39.0,216.0,0.22,True,,22.0,False,79.0
+-72.64271,43.34076,Smokeshire Road,unclassified,Culvert (size assumed),X00651,,540,31.0,True,15.0,726.0,0.08,True,,8.0,False,24.0,1161.0,0.19,True,,19.0,False,85.0
+-72.72147,43.41554,Spring Brook Drive,residential,Culvert (size assumed),X00351,,586,80.0,True,32.0,667.0,0.08,True,,8.0,False,49.0,1021.0,0.28,True,,28.0,False,76.0
+-72.61064,43.41415,"(service road, unnamed)",service,Culvert (size assumed),X00355,,1492,80.0,True,30.0,336.0,0.08,True,,8.0,False,47.0,526.0,0.26,True,,26.0,False,82.0
+-72.76342,43.43795,Healdville Road,residential,Culvert (size assumed),X00534,,2625,45.0,True,16.0,31.0,0.08,True,,8.0,False,24.0,28.0,0.19,True,,19.0,False,83.0
+-72.80247,43.47904,Shrewsbury Road,residential,Culvert (size assumed),X00665,,2715,27.0,True,8.0,12.0,0.08,True,,8.0,False,13.0,10.0,0.21,True,,21.0,False,76.0
+-72.69964,43.41458,"(track road, unnamed)",track,Culvert (size assumed),X00464,,2093,56.0,True,23.0,144.0,0.08,True,,8.0,False,36.0,125.0,0.19,True,,19.0,False,54.0
+-72.78009,43.48809,Tabor Road,track,Culvert (size assumed),X00489,,987,53.0,True,21.0,460.0,0.08,True,,8.0,False,33.0,722.0,0.18,True,,18.0,False,87.0
+-72.61049,43.37195,Densmore Road,unclassified,Culvert (size assumed),X00382,,1465,72.0,True,31.0,388.0,0.08,True,,8.0,False,49.0,614.0,0.26,True,,26.0,False,40.0
+-72.60581,43.41193,Center Road,unclassified,Culvert (size assumed),X00497,,1762,51.0,True,14.0,195.0,0.08,True,,8.0,False,22.0,306.0,0.18,True,,18.0,False,78.0
+-72.81666,43.45378,Old Turnpike Road,unclassified,Culvert (size assumed),X00458,,2259,56.0,True,31.0,234.0,0.08,True,,8.0,False,45.0,340.0,0.24,True,,24.0,False,68.0
+-72.71389,43.40352,Spaulding Farm Road,residential,Culvert (size assumed),X00420,,1504,63.0,True,28.0,385.0,0.08,True,,8.0,False,43.0,591.0,0.32,True,,32.0,False,40.0
+-72.58096,43.47823,Davis Farm Road,residential,Culvert (size assumed),X00284,,1301,109.0,True,67.0,495.0,0.07,True,,7.0,False,102.0,492.0,0.38,True,,38.0,False,43.0
+-72.78728,43.37156,155 / Vermont Route 155,secondary,Culvert (size assumed),X00633,West River,1856,33.0,True,13.0,240.0,0.07,True,,7.0,False,20.0,369.0,0.23,True,,23.0,False,44.0
+-72.82932,43.34173,Jenny Coolidge Road,unclassified,Culvert (size assumed),X00567,,2098,42.0,True,11.0,130.0,0.07,True,,7.0,False,17.0,202.0,0.16,True,,16.0,False,53.0
+-72.71334,43.42215,"(service road, unnamed)",service,Culvert (size assumed),X00251,,1965,128.0,True,25.0,130.0,0.07,True,,7.0,False,42.0,219.0,0.32,True,,32.0,False,77.0
+-72.71344,43.42236,"(service road, unnamed)",service,Culvert (size assumed),X00251,,1965,128.0,True,25.0,130.0,0.07,True,,7.0,False,42.0,219.0,0.32,True,,32.0,False,83.0
+-72.65868,43.48857,Reading Pond Road,track,Culvert (size assumed),X00566,,1517,42.0,True,20.0,386.0,0.07,True,,7.0,False,31.0,598.0,0.18,True,,18.0,False,39.0
+-72.69624,43.35374,Flatow Road,residential,Culvert (size assumed),X00671,,1639,26.0,True,12.0,318.0,0.07,True,,7.0,False,18.0,477.0,0.17,True,,17.0,False,69.0
+-72.72507,43.43427,Buttermilk Falls Road,residential,Culvert (size assumed),X00239,,54,143.0,True,44.0,1123.0,0.07,True,,7.0,False,72.0,1838.0,0.35,True,,35.0,False,89.0
+-72.69189,43.4575,Pettiner Hill Road,residential,Culvert (size assumed),X00485,,2514,54.0,True,14.0,62.0,0.07,True,,7.0,False,23.0,102.0,0.22,True,,22.0,False,49.0
+-72.71478,43.39339,West Hill Road,residential,Culvert (size assumed),X00447,,2622,59.0,True,25.0,17.0,0.07,True,,7.0,False,37.0,14.0,0.22,True,,22.0,False,41.0
+-72.83658,43.43926,South Gates Road,residential,Culvert (size assumed),X00264,,2371,121.0,True,46.0,149.0,0.06,True,,6.0,False,70.0,226.0,0.22,True,,22.0,False,56.0
+-72.62135,43.46811,Tattle Street,unclassified,Culvert (size assumed),X00597,,1843,37.0,True,16.0,271.0,0.06,True,,6.0,False,25.0,423.0,0.18,True,,18.0,False,59.0
+-72.71691,43.40565,Kettlebrook Road,residential,Culvert (size assumed),X00555,,1343,43.0,True,23.0,486.0,0.06,True,,6.0,False,34.0,719.0,0.19,True,,19.0,False,35.0
+-72.702,43.3875,Bear Ridge Road,residential,Culvert (size assumed),X00547,,1450,44.0,True,19.0,369.0,0.06,True,,6.0,False,29.0,562.0,0.19,True,,19.0,False,65.0
+-72.73296,43.4139,Mountain Road,service,Culvert (size assumed),X00501,,216,50.0,True,25.0,1104.0,0.06,True,,6.0,False,37.0,1634.0,0.17,True,,17.0,False,46.0
+-72.8091,43.39146,155 / Vermont Route 155,secondary,Culvert (size assumed),X00158,Mill River,1078,244.0,True,126.0,715.0,0.06,True,,6.0,False,190.0,1078.0,0.63,True,,63.0,False,80.0
+-72.76331,43.39357,"(track road, unnamed)",track,Culvert (size assumed),X00366,,1656,75.0,True,29.0,309.0,0.06,True,,6.0,False,45.0,480.0,0.32,True,,32.0,False,59.0
+-72.78979,43.45499,Bussino Lane,residential,Culvert (size assumed),X00509,,2687,49.0,True,9.0,20.0,0.06,True,,6.0,False,14.0,21.0,0.21,True,,21.0,False,85.0
+-72.67461,43.42193,Bixby Road,residential,Culvert (size assumed),X00242,,1876,139.0,True,45.0,240.0,0.06,True,,6.0,False,69.0,369.0,0.3,True,,30.0,False,46.0
+-72.67055,43.36582,"(service road, unnamed)",service,Culvert (size assumed),X00301,,685,102.0,True,93.0,1203.0,0.06,True,,6.0,False,131.0,1219.0,0.15,True,,15.0,False,42.0
+-72.65369,43.38732,Winery Road,residential,NBI bridge,101406003514061,Black River,2095,49806.0,True,8533.0,31.0,,False,5.5,6.0,False,13352.0,44.0,,False,5.9,9.0,False,82.0
+-72.80935,43.41517,Healdville Road,residential,Culvert (size assumed),X00298,,1567,103.0,True,54.0,430.0,0.06,True,,6.0,False,80.0,591.0,0.29,True,,29.0,False,63.0
+-72.69666,43.3541,South Hill Road,unclassified,Culvert (size assumed),X00244,,2094,138.0,True,57.0,67.0,0.05,True,,5.0,False,89.0,56.0,0.4,True,,40.0,False,75.0
+-72.64073,43.39488,Quarry Road,residential,Culvert (size assumed),X00543,,2039,44.0,True,16.0,192.0,0.05,True,,5.0,False,26.0,313.0,0.17,True,,17.0,False,72.0
+-72.72315,43.37477,O'Connor Hill Road,residential,Culvert (size assumed),X00440,,1092,60.0,True,24.0,447.0,0.05,True,,5.0,False,36.0,670.0,0.17,True,,17.0,False,53.0
+-72.6218,43.4246,South Reading Road,unclassified,Culvert (size assumed),X00442,,2023,60.0,True,31.0,257.0,0.05,True,,5.0,False,47.0,341.0,0.3,True,,30.0,False,72.0
+-72.67896,43.42339,Commonwealth Avenue,residential,Culvert (size assumed),X00321,,1903,95.0,True,31.0,223.0,0.05,True,,5.0,False,48.0,345.0,0.24,True,,24.0,False,48.0
+-72.70376,43.39639,"(service road, unnamed)",service,Culvert (size assumed),X00379,,2617,72.0,True,15.0,33.0,0.05,True,,5.0,False,23.0,29.0,0.11,True,,11.0,False,64.0
+-72.78721,43.37257,155 / Vermont Route 155,secondary,Culvert (size assumed),X00154,West River,554,253.0,True,106.0,847.0,0.05,True,,5.0,False,164.0,1006.0,0.57,True,,57.0,False,56.0
+-72.5941,43.3375,Dean Brook Road,unclassified,Culvert (size assumed),X00668,Great Brook,2012,26.0,True,9.0,171.0,0.05,True,,5.0,False,14.0,266.0,0.12,True,,12.0,False,82.0
+-72.708,43.38896,"(service road, unnamed)",service,Culvert (size assumed),X00381,Jewell Brook,2418,72.0,True,18.0,83.0,0.05,True,,5.0,False,28.0,81.0,0.11,True,,11.0,False,80.0
+-72.70012,43.41459,"(service road, unnamed)",service,Culvert (size assumed),X00462,,2093,56.0,True,23.0,144.0,0.05,True,,5.0,False,36.0,125.0,0.11,True,,11.0,False,75.0
+-72.70357,43.39633,"(service road, unnamed)",service,Culvert (size assumed),X00379,,2617,72.0,True,15.0,33.0,0.05,True,,5.0,False,23.0,29.0,0.11,True,,11.0,False,50.0
+-72.80652,43.33693,Greendale Road,residential,Culvert (size assumed),X00670,Greendale Brook,2512,26.0,True,9.0,73.0,0.05,True,,5.0,False,15.0,122.0,0.17,True,,17.0,False,71.0
+-72.77209,43.38374,"(track road, unnamed)",track,Culvert (size assumed),X00488,,842,53.0,True,25.0,612.0,0.05,True,,5.0,False,39.0,955.0,0.17,True,,17.0,False,72.0
+-72.58761,43.33137,"(service road, unnamed)",service,Culvert (size assumed),X00558,,2663,43.0,True,14.0,24.0,0.05,True,,5.0,False,23.0,22.0,0.13,True,,13.0,False,87.0
+-72.64969,43.47868,Rist Hill Road,residential,Culvert (size assumed),X00347,,1558,81.0,True,24.0,254.0,0.05,True,,5.0,False,39.0,413.0,0.11,True,,11.0,False,75.0
+-72.72855,43.33189,Schmidt Road,residential,Culvert (size assumed),X00202,,713,188.0,True,76.0,699.0,0.05,True,,5.0,False,115.0,1057.0,0.15,True,,15.0,False,49.0
+-72.68427,43.47066,Kingdom Road,tertiary,Culvert (size assumed),X00104,Kingdom Brook,844,431.0,True,188.0,663.0,0.05,True,,5.0,False,289.0,1020.0,0.19,True,,19.0,False,38.0
+-72.79574,43.40952,Hedgehog Hill Road North,residential,Culvert (size assumed),X00592,,2391,38.0,True,22.0,127.0,0.05,True,,5.0,False,33.0,139.0,0.22,True,,22.0,False,70.0
+-72.76962,43.46059,Dark Meadows Road,residential,Culvert (size assumed),X00586,,1882,39.0,True,15.0,234.0,0.05,True,,5.0,False,23.0,359.0,0.28,True,,28.0,False,86.0
+-72.69297,43.39446,Pleasant Street,residential,Culvert (size assumed),X00508,,435,49.0,True,23.0,759.0,0.04,True,,4.0,False,34.0,1002.0,0.16,True,,16.0,False,83.0
+-72.69035,43.40814,"(service road, unnamed)",service,Culvert (size assumed),X00333,,939,88.0,True,28.0,413.0,0.04,True,,4.0,False,45.0,663.0,0.28,True,,28.0,False,64.0
+-72.66666,43.40284,Bixby Road,residential,Culvert (size assumed),X00320,,1719,95.0,True,32.0,267.0,0.04,True,,4.0,False,49.0,409.0,0.09,True,,9.0,False,52.0
+-72.72404,43.41534,Liftline Road,residential,Culvert (size assumed),X00582,,1145,40.0,True,16.0,413.0,0.04,True,,4.0,False,24.0,619.0,0.2,True,,20.0,False,47.0
+-72.73089,43.36563,Doctor Carey Camp Road,residential,Culvert (size assumed),X00606,,1715,37.0,True,11.0,208.0,0.04,True,,4.0,False,17.0,322.0,0.13,True,,13.0,False,36.0
+-72.60111,43.3688,Cavendish Gulf Road,unclassified,Culvert (size assumed),X00616,,445,36.0,True,13.0,612.0,0.04,True,,4.0,False,21.0,988.0,0.13,True,,13.0,False,48.0
+-72.71793,43.39532,Upper Crossroad,residential,Culvert (size assumed),X00614,,1712,36.0,True,17.0,309.0,0.04,True,,4.0,False,26.0,410.0,0.3,True,,30.0,False,88.0
+-72.6138,43.37274,Perley Brown Road,residential,Culvert (size assumed),X00405,,1525,65.0,True,28.0,367.0,0.04,True,,4.0,False,45.0,591.0,0.17,True,,17.0,False,90.0
+-72.67817,43.44026,North Hill Cross Road,residential,Culvert (size assumed),X00404,,2069,65.0,True,22.0,182.0,0.04,True,,4.0,False,34.0,281.0,0.17,True,,17.0,False,75.0
+-72.60068,43.37948,"(track road, unnamed)",track,Culvert (size assumed),X00215,,794,172.0,True,60.0,556.0,0.04,True,,4.0,False,97.0,899.0,0.17,True,,17.0,False,81.0
+-72.73815,43.38807,"(track road, unnamed)",track,Culvert (size assumed),X00484,,745,54.0,True,21.0,549.0,0.04,True,,4.0,False,33.0,862.0,0.3,True,,30.0,False,67.0
+-72.7151,43.40369,Spaulding Farm Road,residential,Culvert (size assumed),X00421,,1504,63.0,True,28.0,385.0,0.04,True,,4.0,False,43.0,591.0,0.37,True,,37.0,False,76.0
+-72.62169,43.46242,Tattle Street,unclassified,Culvert (size assumed),X00316,,1319,97.0,True,48.0,511.0,0.04,True,,4.0,False,74.0,788.0,0.29,True,,29.0,False,66.0
+-72.72388,43.41549,Liftline Road,residential,Culvert (size assumed),X00582,,1254,33.0,True,14.0,385.0,0.04,True,,4.0,False,21.0,521.0,0.2,True,,20.0,False,86.0
+-72.59681,43.46568,Grasshopper Lane,unclassified,Culvert (size assumed),X00327,,1570,91.0,True,40.0,193.0,0.04,True,,4.0,False,60.0,180.0,0.3,True,,30.0,False,80.0
+-72.72108,43.39294,West Hill Road,residential,Culvert (size assumed),X00225,,314,161.0,True,45.0,663.0,0.03,True,,3.0,False,72.0,1062.0,0.32,True,,32.0,False,51.0
+-72.80282,43.3916,Howland Farm Road,residential,Culvert (size assumed),X00226,,1391,160.0,True,72.0,282.0,0.03,True,,3.0,False,109.0,313.0,0.51,True,,51.0,False,64.0
+-72.60859,43.37039,"(service road, unnamed)",service,Culvert (size assumed),X00383,,1465,72.0,True,31.0,388.0,0.03,True,,3.0,False,49.0,614.0,0.08,True,,8.0,False,53.0
+-72.61011,43.45898,Grasshopper Lane,unclassified,Culvert (size assumed),X00294,,2335,104.0,True,36.0,77.0,0.03,True,,3.0,False,55.0,73.0,0.36,True,,36.0,False,84.0
+-72.82805,43.41994,Tiffany Road,residential,Culvert (size assumed),X00300,,2024,102.0,True,45.0,270.0,0.03,True,,3.0,False,69.0,414.0,0.29,True,,29.0,False,50.0
+-72.60454,43.38544,Duttonsville School Drive,service,Culvert (size assumed),X00287,,1304,109.0,True,31.0,302.0,0.03,True,,3.0,False,48.0,467.0,0.1,True,,10.0,False,39.0
+-72.65506,43.34465,Old Bailey Hill Road,track,Pipe or ford (no data),,,692,192.0,True,64.0,583.0,0.03,True,,3.0,False,103.0,938.0,0.27,True,,27.0,False,85.0
+-72.64261,43.39249,North Star Hill,residential,Culvert (size assumed),X00502,,813,50.0,True,27.0,708.0,0.03,True,,3.0,False,42.0,1102.0,0.24,True,,24.0,False,60.0
+-72.58395,43.47096,"(service road, unnamed)",service,Culvert (size assumed),X00436,North Branch Black River,1927,61.0,True,15.0,154.0,0.03,True,,3.0,False,24.0,246.0,0.21,True,,21.0,False,80.0
+-72.62595,43.4015,Davis Road,residential,Culvert (size assumed),X00335,Twentymile Stream,1099,86.0,True,27.0,366.0,0.03,True,,3.0,False,44.0,596.0,0.16,True,,16.0,False,63.0
+-72.7633,43.43681,Healdville Road,residential,Culvert (size assumed),X00594,,2642,37.0,True,9.0,35.0,0.03,True,,3.0,False,14.0,55.0,0.11,True,,11.0,False,61.0
+-72.70334,43.39737,"(service road, unnamed)",service,Pipe or ford (no data),,,2617,72.0,True,15.0,33.0,0.03,True,,3.0,False,23.0,29.0,0.27,True,,27.0,False,47.0
+-72.73012,43.39965,Trailside Road,residential,Culvert (size assumed),X00620,,865,35.0,True,12.0,412.0,0.03,True,,3.0,False,20.0,687.0,0.07,True,,7.0,False,58.0
+-72.83593,43.33393,"(track road, unnamed)",track,Pipe or ford (no data),,,2016,95.0,True,57.0,364.0,0.03,True,,3.0,False,86.0,514.0,0.27,True,,27.0,False,49.0
+-72.77259,43.46243,Indian Brook Road,residential,Culvert (size assumed),X00374,,1981,73.0,True,31.0,209.0,0.03,True,,3.0,False,48.0,248.0,0.09,True,,9.0,False,34.0
+-72.71067,43.42355,Buttermilk Falls Road,residential,Culvert (size assumed),X00348,Branch Brook,2692,81.0,True,10.0,14.0,0.03,True,,3.0,False,17.0,11.0,0.09,True,,9.0,False,87.0
+-72.62265,43.48091,Tyson Road,tertiary,Culvert (size assumed),X00640,,1946,32.0,True,10.0,174.0,0.03,True,,3.0,False,16.0,279.0,0.63,True,,63.0,False,81.0
+-72.72056,43.4158,Liftline Road,residential,Culvert (size assumed),X00352,,586,80.0,True,32.0,667.0,0.03,True,,3.0,False,49.0,1021.0,0.09,True,,9.0,False,55.0
+-72.70227,43.46431,Dillon Lane,residential,Culvert (size assumed),X00529,,1765,46.0,True,9.0,137.0,0.02,True,,2.0,False,17.0,213.0,0.06,True,,6.0,False,74.0
+-72.7496,43.41307,Mountain Road,service,Culvert (size assumed),X00600,,837,37.0,True,27.0,905.0,0.02,True,,2.0,False,41.0,1375.0,0.2,True,,20.0,False,76.0
+-72.79818,43.46229,Stanley Lane,residential,Culvert (size assumed),X00603,,2653,37.0,True,9.0,34.0,0.02,True,,2.0,False,14.0,34.0,0.08,True,,8.0,False,66.0
+-72.67879,43.39048,"(service road, unnamed)",service,Culvert (size assumed),X00604,,2701,37.0,True,11.0,14.0,0.02,True,,2.0,False,17.0,13.0,0.08,True,,8.0,False,63.0
+-72.78751,43.46087,Shunpike Road,residential,Culvert (size assumed),X00467,,2140,56.0,True,16.0,141.0,0.02,True,,2.0,False,25.0,220.0,0.14,True,,14.0,False,56.0
+-72.72111,43.39916,Ghia Farm Road,residential,Culvert (size assumed),X00198,,118,193.0,True,76.0,1236.0,0.02,True,,2.0,False,116.0,1887.0,0.15,True,,15.0,False,63.0
+-72.67863,43.34052,Smokeshire Road,unclassified,Culvert (size assumed),X00256,Williams River,2353,125.0,True,46.0,122.0,0.02,True,,2.0,False,72.0,160.0,0.09,True,,9.0,False,58.0
+-72.70923,43.49932,Billings Road,residential,Culvert (size assumed),X00589,Black River,2677,39.0,True,9.0,24.0,0.02,True,,2.0,False,16.0,15.0,0.12,True,,12.0,False,49.0
+-72.72364,43.41542,Morning Star Drive,residential,Culvert (size assumed),X00634,,1254,33.0,True,14.0,385.0,0.02,True,,2.0,False,21.0,521.0,0.16,True,,16.0,False,41.0
+-72.7383,43.3515,"(service road, unnamed)",service,Culvert (size assumed),X00562,,867,42.0,True,19.0,556.0,0.02,True,,2.0,False,29.0,849.0,0.15,True,,15.0,False,76.0
+-72.61749,43.45438,Grasshopper Lane,unclassified,Culvert (size assumed),X00453,Tracer Brook,1651,57.0,True,27.0,365.0,0.02,True,,2.0,False,43.0,582.0,0.15,True,,15.0,False,45.0
+-72.69378,43.44527,East Lake Road,residential,Culvert (size assumed),X00438,,150,61.0,True,12.0,494.0,0.02,True,,2.0,False,20.0,823.0,0.05,True,,5.0,False,39.0
+-72.70903,43.38837,Creaser Court,residential,Culvert (size assumed),X00624,,1364,35.0,True,9.0,224.0,0.02,True,,2.0,False,15.0,373.0,0.13,True,,13.0,False,50.0
+-72.83538,43.39785,Greendale Road,residential,Culvert (size assumed),X00305,,1516,100.0,True,48.0,440.0,0.01,True,,1.0,False,72.0,661.0,0.26,True,,26.0,False,58.0
+-72.64011,43.39477,Quarry Road,residential,Culvert (size assumed),X00617,,2382,35.0,True,10.0,89.0,0.01,True,,1.0,False,17.0,152.0,0.04,True,,4.0,False,78.0
+-72.58418,43.47123,"(service road, unnamed)",service,Culvert (size assumed),X00435,North Branch Black River,1927,61.0,True,15.0,154.0,0.01,True,,1.0,False,24.0,246.0,0.04,True,,4.0,False,64.0
+-72.80757,43.33801,Greendale Road,residential,Culvert (size assumed),X00656,Greendale Brook,2155,29.0,True,9.0,135.0,0.01,True,,1.0,False,15.0,225.0,0.12,True,,12.0,False,73.0
+-72.82981,43.39907,155 / Vermont Route 155,secondary,NBI bridge,200133000711122,Mill River,2772,3421.0,True,1410.0,4.0,,False,3.2,1.0,False,2160.0,5.0,,False,3.8,1.0,False,37.0
+-72.81645,43.38992,Dana Lane,residential,Culvert (size assumed),X00584,,2469,39.0,True,15.0,73.0,0.01,True,,1.0,False,22.0,61.0,0.2,True,,20.0,False,87.0
+-72.74603,43.46094,Tinney Road,residential,Culvert (size assumed),X00655,,2437,29.0,True,10.0,94.0,0.01,True,,1.0,False,15.0,124.0,0.11,True,,11.0,False,39.0
+-72.76166,43.41041,"(track road, unnamed)",track,Culvert (size assumed),X00621,,506,35.0,True,11.0,494.0,0.01,True,,1.0,False,19.0,853.0,0.12,True,,12.0,False,50.0
+-72.74618,43.46106,Sawyer Hill Road,residential,Culvert (size assumed),X00655,,2437,29.0,True,10.0,94.0,0.01,True,,1.0,False,15.0,124.0,0.11,True,,11.0,False,47.0
+-72.65084,43.44934,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00540,,2029,44.0,True,14.0,170.0,0.0,True,,0.0,False,22.0,256.0,0.01,True,,1.0,False,85.0
+-72.70418,43.39603,"(service road, unnamed)",service,Culvert (size assumed),X00532,,1620,45.0,True,11.0,184.0,0.0,True,,0.0,False,18.0,225.0,0.2,True,,20.0,False,80.0
+-72.70456,43.39586,Pond Street,unclassified,Culvert (size assumed),X00530,,1620,45.0,True,11.0,184.0,0.0,True,,0.0,False,18.0,225.0,0.1,True,,10.0,False,75.0
+-72.70685,43.39564,West Hill Road,residential,Culvert (size assumed),X00531,,1620,45.0,True,11.0,184.0,0.0,True,,0.0,False,18.0,225.0,0.09,True,,9.0,False,34.0
+-72.68153,43.38799,Mac Ginnis Road,residential,Culvert (size assumed),X00483,,1226,54.0,True,21.0,375.0,0.0,True,,0.0,False,32.0,492.0,0.16,True,,16.0,False,85.0
+-72.80083,43.4029,Hedgehog Hill Road South,residential,Culvert (size assumed),X00480,,2369,54.0,True,25.0,136.0,0.0,True,,0.0,False,39.0,172.0,0.05,True,,5.0,False,66.0
+-72.69085,43.36342,South Hill Road,unclassified,Culvert (size assumed),X00539,,1514,44.0,True,16.0,293.0,0.0,True,,0.0,False,25.0,457.0,0.11,True,,11.0,False,45.0
+-72.63951,43.40303,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00542,,2459,44.0,True,19.0,117.0,0.0,True,,0.0,False,30.0,185.0,0.0,True,,0.0,False,65.0
+-72.82494,43.3406,Jenny Coolidge Road,unclassified,Culvert (size assumed),X00541,,2061,44.0,True,14.0,165.0,0.0,True,,0.0,False,21.0,247.0,0.18,True,,18.0,False,58.0
+-72.72835,43.38477,"(track road, unnamed)",track,Culvert (size assumed),X00538,Sanders Brook,1060,45.0,True,19.0,461.0,0.0,True,,0.0,False,29.0,704.0,0.11,True,,11.0,False,45.0
+-72.71564,43.37823,100 / Vermont Route 100 South,primary,Bridge (no inspection data),,Sanders Brook,147,1174.0,True,384.0,1197.0,,False,,0.0,False,603.0,1632.0,,False,,0.0,False,81.0
+-72.76359,43.43985,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00025,,665,1301.0,True,484.0,883.0,0.0,True,,0.0,False,737.0,1344.0,0.58,True,,58.0,False,87.0
+-72.77989,43.34308,Cider Mill Road,residential,Bridge (no inspection data),,,402,1486.0,True,609.0,755.0,,False,,0.0,False,935.0,732.0,,False,,0.0,False,72.0
+-72.65298,43.33229,Chase Brook Road,residential,Bridge (no inspection data),,Chase Brook,219,1621.0,True,593.0,1100.0,,False,,0.0,False,942.0,1001.0,,False,,0.0,False,39.0
+-72.65134,43.33497,Smokeshire Road,unclassified,NBI bridge,101407005714071,Chase Brook,284,1662.0,True,608.0,1021.0,,False,0.7,0.0,False,965.0,957.0,,False,1.2,0.0,False,52.0
+-72.70241,43.38653,Town Farm Road,unclassified,Culvert (size assumed),X00544,,1450,44.0,True,19.0,369.0,0.0,True,,0.0,False,29.0,562.0,0.08,True,,8.0,False,32.0
+-72.81033,43.33991,Greendale Road,residential,Bridge (no inspection data),,Jenny Coolidge Brook,98,1914.0,True,722.0,1312.0,,False,,0.0,False,1110.0,1176.0,,False,,0.0,False,85.0
+-72.80214,43.3847,155 / Vermont Route 155,secondary,Culvert (size assumed),X00548,,1379,44.0,True,21.0,427.0,0.0,True,,0.0,False,32.0,650.0,0.0,True,,0.0,False,80.0
+-72.75061,43.38998,"(track road, unnamed)",track,Culvert (size assumed),X00550,,1501,43.0,True,11.0,206.0,0.0,True,,0.0,False,18.0,338.0,0.21,True,,21.0,False,78.0
+-72.58978,43.47467,Tyson Road,tertiary,NBI bridge,101414000214141,Darby Brook,230,1965.0,True,711.0,798.0,,False,1.1,0.0,False,1113.0,827.0,,False,1.7,0.0,False,53.0
+-72.70435,43.39599,100 / 103 / Main Street,trunk,Culvert (size assumed),X00532,,1620,45.0,True,11.0,184.0,0.0,True,,0.0,False,18.0,225.0,0.2,True,,20.0,False,62.0
+-72.62135,43.34279,103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00512,,2612,48.0,True,20.0,37.0,0.0,True,,0.0,False,31.0,36.0,0.05,True,,5.0,False,67.0
+-72.79074,43.45469,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00510,,2687,49.0,True,9.0,20.0,0.0,True,,0.0,False,14.0,21.0,0.0,True,,0.0,False,44.0
+-72.73398,43.43487,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00507,,176,49.0,True,32.0,1518.0,0.0,True,,0.0,False,48.0,2278.0,0.03,True,,3.0,False,49.0
+-72.65145,43.35595,Old Bailey Hill Road,track,Culvert (size assumed),X00455,,839,57.0,True,28.0,652.0,0.0,True,,0.0,False,43.0,1001.0,0.34,True,,34.0,False,88.0
+-72.71253,43.44527,"(service road, unnamed)",service,Culvert (size assumed),X00454,,428,57.0,True,17.0,542.0,0.0,True,,0.0,False,27.0,861.0,0.18,True,,18.0,False,85.0
+-72.61764,43.45462,Tattle Street,unclassified,Culvert (size assumed),X00452,Tracer Brook,1651,57.0,True,27.0,365.0,0.0,True,,0.0,False,43.0,582.0,0.27,True,,27.0,False,51.0
+-72.83455,43.33857,Moses Pond Road,unclassified,Culvert (size assumed),X00451,,1486,57.0,True,19.0,285.0,0.0,True,,0.0,False,30.0,450.0,0.08,True,,8.0,False,55.0
+-72.71254,43.49597,100 / Vermont Route 100,primary,Culvert (size assumed),X00450,,1921,58.0,True,15.0,161.0,0.0,True,,0.0,False,25.0,125.0,0.09,True,,9.0,False,55.0
+-72.70444,43.4308,Sears Farm Road,residential,Culvert (size assumed),X00448,,2479,58.0,True,6.0,27.0,0.0,True,,0.0,False,10.0,45.0,0.0,True,,0.0,False,75.0
+-72.70587,43.43104,Rod and Gun Club Road,unclassified,Culvert (size assumed),X00449,,2479,58.0,True,6.0,27.0,0.0,True,,0.0,False,10.0,45.0,0.0,True,,0.0,False,42.0
+-72.70708,43.39564,"(service road, unnamed)",service,Culvert (size assumed),X00533,,1620,45.0,True,11.0,184.0,0.0,True,,0.0,False,18.0,225.0,0.15,True,,15.0,False,80.0
+-72.72459,43.41225,Okemo Ridge Road,residential,Culvert (size assumed),X00466,,527,56.0,True,26.0,767.0,0.0,True,,0.0,False,39.0,1151.0,0.12,True,,12.0,False,42.0
+-72.62182,43.42965,South Reading Road,unclassified,Culvert (size assumed),X00463,,1933,56.0,True,25.0,272.0,0.0,True,,0.0,False,38.0,414.0,0.04,True,,4.0,False,72.0
+-72.59846,43.34209,Town Highway 21,track,Culvert (size assumed),X00459,,2361,56.0,True,24.0,129.0,0.0,True,,0.0,False,36.0,156.0,0.23,True,,23.0,False,43.0
+-72.70183,43.41481,"(service road, unnamed)",service,Culvert (size assumed),X00457,,2093,56.0,True,23.0,144.0,0.0,True,,0.0,False,36.0,125.0,0.18,True,,18.0,False,63.0
+-72.59625,43.34109,Dean Brook Road,unclassified,Culvert (size assumed),X00461,,2361,56.0,True,24.0,129.0,0.0,True,,0.0,False,36.0,156.0,0.26,True,,26.0,False,65.0
+-72.70378,43.42288,100 / Vermont Route 100 North,primary,Culvert (size assumed),X00091,,1396,489.0,True,86.0,221.0,0.0,True,,0.0,False,142.0,364.0,0.63,True,,63.0,False,89.0
+-72.71327,43.42139,Liftline Road,residential,Bridge (no inspection data),,Coleman Brook,1253,610.0,True,256.0,423.0,,False,,0.0,False,396.0,413.0,,False,,0.0,False,44.0
+-72.7065,43.41109,100 / 103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00066,,2307,639.0,True,188.0,25.0,0.0,True,,0.0,False,292.0,31.0,0.43,True,,43.0,False,52.0
+-72.67238,43.38992,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00065,,1446,639.0,True,222.0,132.0,0.0,True,,0.0,False,343.0,99.0,0.73,True,,73.0,False,58.0
+-72.70706,43.4013,100 / 103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00064,,154,656.0,True,259.0,1400.0,0.0,True,,0.0,False,394.0,1669.0,0.22,True,,22.0,False,66.0
+-72.59808,43.39106,"(service road, unnamed)",service,Culvert (size assumed),X00472,,1934,55.0,True,8.0,89.0,0.0,True,,0.0,False,13.0,144.0,0.17,True,,17.0,False,65.0
+-72.70675,43.4072,Rublee Road,residential,Culvert (size assumed),X00469,,1016,56.0,True,14.0,290.0,0.0,True,,0.0,False,20.0,371.0,0.0,True,,0.0,False,67.0
+-72.64791,43.48446,Reading Pond Trail,track,Culvert (size assumed),X00481,,2704,54.0,True,27.0,6.0,0.0,True,,0.0,False,42.0,5.0,0.05,True,,5.0,False,87.0
+-72.72114,43.3632,100 / Vermont Route 100 South,primary,Culvert (size assumed),X00479,,1310,54.0,True,16.0,281.0,0.0,True,,0.0,False,25.0,439.0,0.0,True,,0.0,False,53.0
+-72.64669,43.38266,131 / Main Street,secondary,NBI bridge,200025021A14062,Black River,2691,54.0,True,21.0,17.0,,False,0.2,0.0,False,33.0,17.0,,False,0.3,0.0,False,64.0
+-72.64711,43.38321,Castle Hill Drive,residential,Culvert (size assumed),X00477,Black River,2691,54.0,True,21.0,17.0,0.0,True,,0.0,False,33.0,17.0,0.1,True,,10.0,False,57.0
+-72.64698,43.38334,"(unknown road, unnamed)",unknown,Culvert (size assumed),X00478,Black River,2691,54.0,True,21.0,17.0,0.0,True,,0.0,False,33.0,17.0,0.11,True,,11.0,False,86.0
+-72.63698,43.36634,Cutoff Road,residential,Culvert (size assumed),X00475,,2247,55.0,True,30.0,172.0,0.0,True,,0.0,False,46.0,200.0,0.21,True,,21.0,False,63.0
+-72.81873,43.39147,Dana Lane,residential,Culvert (size assumed),X00493,,2422,52.0,True,18.0,101.0,0.0,True,,0.0,False,27.0,127.0,0.02,True,,2.0,False,51.0
+-72.80545,43.49179,Mount Holly Road,residential,Culvert (size assumed),X00492,,2059,52.0,True,23.0,234.0,0.0,True,,0.0,False,36.0,366.0,0.16,True,,16.0,False,60.0
+-72.80179,43.3437,"(track road, unnamed)",track,Culvert (size assumed),X00490,,1420,52.0,True,18.0,305.0,0.0,True,,0.0,False,27.0,458.0,0.25,True,,25.0,False,71.0
+-72.80431,43.49269,Eastham Road,residential,Culvert (size assumed),X00491,,2059,52.0,True,23.0,234.0,0.0,True,,0.0,False,36.0,366.0,0.12,True,,12.0,False,48.0
+-72.73046,43.33362,Schmidt Road,residential,Culvert (size assumed),X00513,,1102,48.0,True,18.0,400.0,0.0,True,,0.0,False,28.0,622.0,0.21,True,,21.0,False,88.0
+-72.78875,43.46159,Shunpike Road,residential,Culvert (size assumed),X00482,,2463,54.0,True,21.0,108.0,0.0,True,,0.0,False,33.0,169.0,0.21,True,,21.0,False,62.0
+-72.83727,43.33315,"(track road, unnamed)",track,Culvert (size assumed),X00506,,862,50.0,True,32.0,818.0,0.0,True,,0.0,False,48.0,1227.0,0.09,True,,9.0,False,76.0
+-72.66853,43.41561,Bixby Road,residential,Culvert (size assumed),X00505,,1838,50.0,True,12.0,159.0,0.0,True,,0.0,False,19.0,237.0,0.11,True,,11.0,False,71.0
+-72.79908,43.45004,Stewart Road North,residential,Culvert (size assumed),X00503,,2243,50.0,True,16.0,137.0,0.0,True,,0.0,False,25.0,214.0,0.26,True,,26.0,False,84.0
+-72.75625,43.44352,East View Lane,residential,Culvert (size assumed),X00500,,1886,50.0,True,21.0,262.0,0.0,True,,0.0,False,32.0,399.0,0.05,True,,5.0,False,82.0
+-72.63889,43.48593,Tyson Road,tertiary,Culvert (size assumed),X00499,Alder Meadow Brook,2505,50.0,True,22.0,44.0,0.0,True,,0.0,False,35.0,39.0,0.05,True,,5.0,False,87.0
+-72.69737,43.35366,"(service road, unnamed)",service,Culvert (size assumed),X00498,,2044,51.0,True,23.0,164.0,0.0,True,,0.0,False,35.0,154.0,0.22,True,,22.0,False,62.0
+-72.78112,43.48922,Tabor Road,track,Culvert (size assumed),X00494,,1071,52.0,True,22.0,465.0,0.0,True,,0.0,False,34.0,719.0,0.08,True,,8.0,False,87.0
+-72.77265,43.42017,Branch Brook Road,residential,Culvert (size assumed),X00516,,1147,48.0,True,13.0,284.0,0.0,True,,0.0,False,20.0,437.0,0.03,True,,3.0,False,81.0
+-72.82267,43.45249,Hortonville Road,residential,Culvert (size assumed),X00515,,1601,48.0,True,21.0,339.0,0.0,True,,0.0,False,31.0,500.0,0.0,True,,0.0,False,63.0
+-72.71393,43.37977,"(service road, unnamed)",service,Culvert (size assumed),X00514,,2210,48.0,True,6.0,56.0,0.0,True,,0.0,False,11.0,102.0,0.03,True,,3.0,False,53.0
+-72.69352,43.44678,East Lake Road,residential,Culvert (size assumed),X00487,,208,53.0,True,19.0,809.0,0.0,True,,0.0,False,30.0,1277.0,0.03,True,,3.0,False,87.0
+-72.78574,43.33699,100 / Vermont Route 100,primary,Culvert (size assumed),X00004,West River,2091,2380.0,True,906.0,96.0,0.0,True,,0.0,False,1416.0,149.0,0.93,True,,93.0,False,48.0
+-72.71014,43.3846,Clark Drive,residential,Bridge (no inspection data),,Jewell Brook,151,4664.0,True,1465.0,674.0,,False,,0.0,False,2296.0,765.0,,False,,0.0,False,87.0
+-72.62541,43.49912,"(track road, unnamed)",track,Culvert (size assumed),X00653,,1438,30.0,True,14.0,381.0,0.0,True,,0.0,False,23.0,626.0,0.2,True,,20.0,False,64.0
+-72.66523,43.46079,"(service road, unnamed)",service,Culvert (size assumed),X00654,,1780,30.0,True,12.0,262.0,0.0,True,,0.0,False,19.0,414.0,0.1,True,,10.0,False,55.0
+-72.6658,43.45829,Chapman Road,residential,Culvert (size assumed),X00652,,1806,30.0,True,15.0,314.0,0.0,True,,0.0,False,22.0,461.0,0.19,True,,19.0,False,69.0
+-72.61235,43.34211,Cavendish Road,unclassified,Culvert (size assumed),X00650,,1332,31.0,True,18.0,242.0,0.0,True,,0.0,False,28.0,199.0,0.24,True,,24.0,False,89.0
+-72.73216,43.40011,"(unknown road, unnamed)",unknown,Culvert (size assumed),X00646,,833,31.0,True,14.0,541.0,0.0,True,,0.0,False,21.0,811.0,0.18,True,,18.0,False,76.0
+-72.73196,43.39996,Okemo Trailside Extension,residential,Culvert (size assumed),X00647,,833,31.0,True,14.0,541.0,0.0,True,,0.0,False,21.0,811.0,0.12,True,,12.0,False,43.0
+-72.81281,43.34292,Greendale Road,residential,Culvert (size assumed),X00663,Greendale Brook,2613,27.0,True,11.0,66.0,0.0,True,,0.0,False,17.0,102.0,0.19,True,,19.0,False,79.0
+-72.73018,43.39403,"(unknown road, unnamed)",unknown,Culvert (size assumed),X00662,,1024,28.0,True,9.0,335.0,0.0,True,,0.0,False,13.0,485.0,0.08,True,,8.0,False,79.0
+-72.72498,43.35413,100 / Vermont Route 100 South,primary,Culvert (size assumed),X00587,,2323,39.0,True,14.0,128.0,0.0,True,,0.0,False,23.0,118.0,0.0,True,,0.0,False,59.0
+-72.71047,43.36039,Turtle Hill Road,residential,Culvert (size assumed),X00660,,1188,28.0,True,12.0,399.0,0.0,True,,0.0,False,19.0,632.0,0.08,True,,8.0,False,72.0
+-72.6588,43.33772,Smokeshire Road,unclassified,Culvert (size assumed),X00659,,871,28.0,True,7.0,287.0,0.0,True,,0.0,False,12.0,491.0,0.09,True,,9.0,False,72.0
+-72.68738,43.45332,Pettiner Hill Road,residential,Culvert (size assumed),X00658,,1553,29.0,True,10.0,260.0,0.0,True,,0.0,False,16.0,415.0,0.09,True,,9.0,False,45.0
+-72.6917,43.33347,"(track road, unnamed)",track,Culvert (size assumed),X00657,,330,29.0,True,11.0,689.0,0.0,True,,0.0,False,17.0,1065.0,0.13,True,,13.0,False,78.0
+-72.81739,43.36665,"(track road, unnamed)",track,Bridge (no inspection data),,,1255,120.0,True,50.0,464.0,,False,,0.0,False,77.0,714.0,,False,,0.0,False,71.0
+-72.80812,43.48374,Shrewsbury Road,residential,Culvert (size assumed),X00263,Russell Brook,2554,121.0,True,43.0,30.0,0.0,True,,0.0,False,67.0,31.0,0.3,True,,30.0,False,54.0
+-72.76237,43.43236,"(service road, unnamed)",service,Culvert (size assumed),X00255,,964,125.0,True,38.0,406.0,0.0,True,,0.0,False,58.0,619.0,0.15,True,,15.0,False,55.0
+-72.61872,43.40185,Davis Road,residential,Culvert (size assumed),X00254,,285,126.0,True,40.0,748.0,0.0,True,,0.0,False,64.0,1197.0,0.51,True,,51.0,False,76.0
+-72.72949,43.48924,Dublin Road,residential,Culvert (size assumed),X00253,,1576,127.0,True,38.0,198.0,0.0,True,,0.0,False,60.0,168.0,0.3,True,,30.0,False,44.0
+-72.71063,43.42293,103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00252,,1965,128.0,True,25.0,130.0,0.0,True,,0.0,False,42.0,219.0,0.0,True,,0.0,False,59.0
+-72.83847,43.47636,Shunpike Road,residential,Culvert (size assumed),X00661,Russell Brook,1413,28.0,True,12.0,346.0,0.0,True,,0.0,False,19.0,547.0,0.08,True,,8.0,False,74.0
+-72.74372,43.36567,"(service road, unnamed)",service,Culvert (size assumed),X00593,,1358,38.0,True,12.0,281.0,0.0,True,,0.0,False,19.0,445.0,0.1,True,,10.0,False,60.0
+-72.68919,43.39664,103 / Main Street,trunk,Culvert (size assumed),X00591,,2604,38.0,True,16.0,25.0,0.0,True,,0.0,False,24.0,19.0,0.0,True,,0.0,False,62.0
+-72.6895,43.39712,"(service road, unnamed)",service,Culvert (size assumed),X00590,,2604,38.0,True,16.0,25.0,0.0,True,,0.0,False,24.0,19.0,0.15,True,,15.0,False,52.0
+-72.68925,43.39669,"(service road, unnamed)",service,Culvert (size assumed),X00591,,2604,38.0,True,16.0,25.0,0.0,True,,0.0,False,24.0,19.0,0.0,True,,0.0,False,36.0
+-72.70827,43.42235,"(service road, unnamed)",service,Culvert (size assumed),X00588,Branch Brook,2629,39.0,True,7.0,29.0,0.0,True,,0.0,False,11.0,36.0,0.1,True,,10.0,False,89.0
+-72.69474,43.33372,Lovejoy Brook Road,unclassified,NBI bridge,101410002514101,Williams River,447,3774.0,True,1400.0,437.0,,False,0.3,0.0,False,2173.0,504.0,,False,0.4,0.0,False,89.0
+-72.67847,43.39062,"(service road, unnamed)",service,Culvert (size assumed),X00599,,2701,37.0,True,11.0,14.0,0.0,True,,0.0,False,17.0,13.0,0.03,True,,3.0,False,61.0
+-72.76241,43.40736,"(track road, unnamed)",track,Culvert (size assumed),X00601,,436,37.0,True,9.0,412.0,0.0,True,,0.0,False,16.0,732.0,0.21,True,,21.0,False,78.0
+-72.8207,43.48016,Hen Farm Road,residential,Culvert (size assumed),X00596,,2398,37.0,True,19.0,160.0,0.0,True,,0.0,False,28.0,235.0,0.0,True,,0.0,False,70.0
+-72.60338,43.38946,High Street,unclassified,Culvert (size assumed),X00598,,2271,37.0,True,7.0,74.0,0.0,True,,0.0,False,11.0,116.0,0.0,True,,0.0,False,37.0
+-72.60507,43.34517,Dean Brook Road,unclassified,Bridge (no inspection data),,Great Brook,2186,2105.0,True,900.0,98.0,,False,,0.0,False,1410.0,118.0,,False,,0.0,False,56.0
+-72.71872,43.37302,Brooks Road,residential,NBI bridge,200013098F14102,Jewell Brook,366,2726.0,True,887.0,655.0,,False,1.5,0.0,False,1386.0,721.0,,False,2.1,150.0,False,49.0
+-72.71856,43.37487,100 / Vermont Route 100 South,primary,Pipe or ford (no data),,Jewell Brook,67,2814.0,True,914.0,1119.0,,False,,0.0,False,1428.0,1629.0,,False,,0.0,False,61.0
+-72.58846,43.40295,131 / Vermont Route 131,secondary,Bridge (no inspection data),,Elm Brook,93,3359.0,True,1228.0,1276.0,,False,,0.0,False,1908.0,1265.0,,False,,0.0,False,81.0
+-72.83964,43.45399,Cole Road,residential,NBI bridge,101112006111121,,207,3531.0,True,1124.0,666.0,,False,1.6,0.0,False,1751.0,843.0,,False,1.9,0.0,False,89.0
+-72.69494,43.47555,Scout Camp Road,residential,Bridge (no inspection data),,Buffalo Brook,1252,3550.0,True,1293.0,110.0,,False,,0.0,False,2054.0,154.0,,False,,0.0,False,65.0
+-72.70449,43.46463,100 / Vermont Route 100,primary,NBI bridge,200013010314122,Patch Brook,191,3579.0,True,826.0,544.0,,False,1.0,0.0,False,1294.0,570.0,,False,1.4,0.0,False,59.0
+-72.7063,43.39047,100 / Andover Street,primary,Bridge (no inspection data),,Jewell Brook,74,4825.0,True,1502.0,1189.0,,False,,0.0,False,2357.0,1165.0,,False,,0.0,False,65.0
+-72.82797,43.49678,Russellville Road,residential,Culvert (size assumed),X00605,,2702,37.0,True,20.0,7.0,0.0,True,,0.0,False,29.0,6.0,0.0,True,,0.0,False,86.0
+-72.67825,43.39086,"(service road, unnamed)",service,Culvert (size assumed),X00599,,2701,37.0,True,11.0,14.0,0.0,True,,0.0,False,17.0,13.0,0.03,True,,3.0,False,70.0
+-72.59009,43.47514,Park Circle,residential,NBI bridge,101414001914141,Darby Brook,230,1965.0,True,711.0,798.0,,False,1.1,0.0,False,1113.0,827.0,,False,1.7,0.0,False,88.0
+-72.81667,43.34674,Greendale Road,residential,Bridge (no inspection data),,,946,2080.0,True,810.0,225.0,,False,,0.0,False,1257.0,253.0,,False,,0.0,False,57.0
+-72.82776,43.39409,Scampsville Road,residential,Bridge (no inspection data),,Mill River,2002,2592.0,True,1038.0,111.0,,False,,0.0,False,1596.0,147.0,,False,,0.0,False,64.0
+-72.82532,43.33136,Moses Pond Road,unclassified,Culvert (size assumed),X00575,,778,40.0,True,20.0,648.0,0.0,True,,0.0,False,30.0,972.0,0.11,True,,11.0,False,65.0
+-72.72945,43.4105,Mountain Road,service,Culvert (size assumed),X00576,,274,40.0,True,19.0,947.0,0.0,True,,0.0,False,29.0,1446.0,0.06,True,,6.0,False,82.0
+-72.61062,43.39614,Tierney Road,residential,Culvert (size assumed),X00577,,1318,40.0,True,16.0,355.0,0.0,True,,0.0,False,25.0,515.0,0.13,True,,13.0,False,82.0
+-72.65682,43.42597,Quent Phelan Road,residential,Culvert (size assumed),X00574,,2311,41.0,True,17.0,155.0,0.0,True,,0.0,False,25.0,228.0,0.0,True,,0.0,False,69.0
+-72.83174,43.47462,Shunpike Road,residential,Culvert (size assumed),X00573,,1980,41.0,True,21.0,285.0,0.0,True,,0.0,False,32.0,434.0,0.12,True,,12.0,False,43.0
+-72.68278,43.38768,Van Guilder Lane,residential,Culvert (size assumed),X00571,,962,41.0,True,20.0,550.0,0.0,True,,0.0,False,29.0,797.0,0.06,True,,6.0,False,61.0
+-72.83819,43.40599,155 / Vermont Route 155,secondary,Culvert (size assumed),X00569,,2109,41.0,True,19.0,223.0,0.0,True,,0.0,False,29.0,340.0,0.08,True,,8.0,False,70.0
+-72.75012,43.45373,Sawyer Hill Road,residential,Culvert (size assumed),X00470,,1103,55.0,True,24.0,477.0,0.0,True,,0.0,False,36.0,715.0,0.21,True,,21.0,False,80.0
+-72.71724,43.47804,Manton Boulevard,residential,Culvert (size assumed),X00583,,2060,40.0,True,16.0,206.0,0.0,True,,0.0,False,25.0,321.0,0.14,True,,14.0,False,42.0
+-72.80963,43.49131,Sanderson Road,residential,Culvert (size assumed),X00581,Russell Brook,2366,40.0,True,19.0,130.0,0.0,True,,0.0,False,29.0,143.0,0.05,True,,5.0,False,45.0
+-72.62126,43.42123,Saunders Road,residential,Culvert (size assumed),X00249,,1985,128.0,True,53.0,272.0,0.0,True,,0.0,False,78.0,400.0,0.49,True,,49.0,False,78.0
+-72.701,43.39065,Lacava Lane,residential,Culvert (size assumed),X00579,,1132,40.0,True,20.0,516.0,0.0,True,,0.0,False,30.0,774.0,0.02,True,,2.0,False,48.0
+-72.6678,43.4,Bixby Road,residential,Culvert (size assumed),X00528,,1197,46.0,True,18.0,398.0,0.0,True,,0.0,False,28.0,620.0,0.03,True,,3.0,False,59.0
+-72.72789,43.41111,"(service road, unnamed)",service,Culvert (size assumed),X00525,,288,46.0,True,21.0,924.0,0.0,True,,0.0,False,31.0,1365.0,0.15,True,,15.0,False,84.0
+-72.72535,43.41204,"(service road, unnamed)",service,Culvert (size assumed),X00527,,288,46.0,True,21.0,924.0,0.0,True,,0.0,False,31.0,1365.0,0.09,True,,9.0,False,39.0
+-72.69195,43.35318,Flatow Road,residential,Culvert (size assumed),X00523,,1320,46.0,True,27.0,541.0,0.0,True,,0.0,False,40.0,801.0,0.06,True,,6.0,False,88.0
+-72.72395,43.38394,"(track road, unnamed)",track,Culvert (size assumed),X00520,,2097,47.0,True,17.0,181.0,0.0,True,,0.0,False,26.0,276.0,0.03,True,,3.0,False,35.0
+-72.72383,43.38403,West Hill Road,residential,Culvert (size assumed),X00519,,2097,47.0,True,17.0,181.0,0.0,True,,0.0,False,26.0,276.0,0.12,True,,12.0,False,83.0
+-72.77901,43.48735,Tabor Road,track,Culvert (size assumed),X00518,,1225,47.0,True,17.0,357.0,0.0,True,,0.0,False,27.0,567.0,0.08,True,,8.0,False,83.0
+-72.73315,43.47668,Lake Ninevah Road,residential,Culvert (size assumed),X00517,,623,47.0,True,19.0,598.0,0.0,True,,0.0,False,30.0,944.0,0.08,True,,8.0,False,86.0
+-72.65009,43.45441,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00536,,1535,45.0,True,15.0,266.0,0.0,True,,0.0,False,24.0,425.0,0.0,True,,0.0,False,81.0
+-72.8058,43.49288,Eastham Road,residential,Culvert (size assumed),X00535,,2535,45.0,True,12.0,58.0,0.0,True,,0.0,False,20.0,97.0,0.23,True,,23.0,False,87.0
+-72.70066,43.39038,"(service road, unnamed)",service,Culvert (size assumed),X00580,,1132,40.0,True,20.0,516.0,0.0,True,,0.0,False,30.0,774.0,0.02,True,,2.0,False,70.0
+-72.67334,43.3394,"(service road, unnamed)",service,Bridge (no inspection data),,Williams River,568,5664.0,True,2064.0,490.0,,False,,0.0,False,3213.0,594.0,,False,,0.0,False,68.0
+-72.6773,43.47,Kingdom Road,tertiary,Culvert (size assumed),X00280,,2013,115.0,True,51.0,279.0,0.0,True,,0.0,False,78.0,427.0,0.14,True,,14.0,False,44.0
+-72.74482,43.41474,Mountain Road,service,Culvert (size assumed),X00277,Coleman Brook,774,116.0,True,38.0,487.0,0.0,True,,0.0,False,62.0,749.0,0.33,True,,33.0,False,86.0
+-72.7351,43.43515,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00276,Branch Brook,989,117.0,True,67.0,743.0,0.0,True,,0.0,False,100.0,1025.0,0.15,True,,15.0,False,65.0
+-72.71816,43.37304,Beverly Lane,residential,NBI bridge,200013098F14102,Jewell Brook,1869,118.0,True,36.0,204.0,,False,1.5,0.0,False,56.0,259.0,,False,2.1,54.0,False,79.0
+-72.78821,43.34222,"(service road, unnamed)",service,Culvert (size assumed),X00271,,2583,119.0,True,49.0,42.0,0.0,True,,0.0,False,74.0,42.0,0.12,True,,12.0,False,77.0
+-72.78841,43.34227,155 / Vermont Route 155,secondary,Culvert (size assumed),X00271,,2583,119.0,True,49.0,42.0,0.0,True,,0.0,False,74.0,42.0,0.12,True,,12.0,False,54.0
+-72.59398,43.37792,Ina Butler Road,residential,Culvert (size assumed),X00270,,126,120.0,True,42.0,1017.0,0.0,True,,0.0,False,68.0,1647.0,0.3,True,,30.0,False,48.0
+-72.65942,43.37205,"(service road, unnamed)",service,Culvert (size assumed),X00560,,1135,43.0,True,19.0,462.0,0.0,True,,0.0,False,29.0,705.0,0.11,True,,11.0,False,82.0
+-72.71529,43.40489,Okemo Ridge Road,residential,Culvert (size assumed),X00556,,1343,43.0,True,23.0,486.0,0.0,True,,0.0,False,34.0,719.0,0.13,True,,13.0,False,65.0
+-72.80807,43.41491,"(service road, unnamed)",service,Culvert (size assumed),X00578,,1955,40.0,True,19.0,271.0,0.0,True,,0.0,False,29.0,414.0,0.07,True,,7.0,False,69.0
+-72.63901,43.40188,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00553,,2565,43.0,True,15.0,64.0,0.0,True,,0.0,False,24.0,82.0,0.08,True,,8.0,False,51.0
+-72.81212,43.41518,Healdville Road,residential,Culvert (size assumed),X00549,,1847,43.0,True,17.0,251.0,0.0,True,,0.0,False,26.0,384.0,0.0,True,,0.0,False,89.0
+-72.73252,43.35129,100 / Vermont Route 100 South,primary,Culvert (size assumed),X00552,,1030,43.0,True,17.0,431.0,0.0,True,,0.0,False,26.0,660.0,0.0,True,,0.0,False,58.0
+-72.6717,43.39195,"(service road, unnamed)",service,Culvert (size assumed),X00551,,1084,43.0,True,13.0,320.0,0.0,True,,0.0,False,21.0,516.0,0.11,True,,11.0,False,53.0
+-72.67498,43.44227,"(service road, unnamed)",service,Culvert (size assumed),X00568,,1017,42.0,True,15.0,398.0,0.0,True,,0.0,False,24.0,637.0,0.08,True,,8.0,False,34.0
+-72.67495,43.44226,Nelson Road,residential,Culvert (size assumed),X00568,,1017,42.0,True,15.0,398.0,0.0,True,,0.0,False,24.0,637.0,0.08,True,,8.0,False,66.0
+-72.71014,43.46122,"(service road, unnamed)",service,Culvert (size assumed),X00565,,231,42.0,True,13.0,654.0,0.0,True,,0.0,False,20.0,1005.0,0.11,True,,11.0,False,79.0
+-72.79487,43.38122,155 / Vermont Route 155,secondary,Culvert (size assumed),X00564,,1616,42.0,True,16.0,288.0,0.0,True,,0.0,False,25.0,450.0,0.0,True,,0.0,False,48.0
+-72.76166,43.42985,"(track road, unnamed)",track,Culvert (size assumed),X00563,,1172,42.0,True,20.0,478.0,0.0,True,,0.0,False,30.0,716.0,0.05,True,,5.0,False,73.0
+-72.70421,43.36875,Town Farm Road,residential,Culvert (size assumed),X00561,,1925,42.0,True,18.0,253.0,0.0,True,,0.0,False,27.0,379.0,0.0,True,,0.0,False,77.0
+-72.69249,43.38232,South Hill Road,unclassified,Culvert (size assumed),X00559,,2286,43.0,True,25.0,230.0,0.0,True,,0.0,False,37.0,340.0,0.06,True,,6.0,False,61.0
+-72.71636,43.40564,"(service road, unnamed)",service,Culvert (size assumed),X00557,,1343,43.0,True,23.0,486.0,0.0,True,,0.0,False,34.0,719.0,0.2,True,,20.0,False,55.0
+-72.72569,43.35495,Wright Road,residential,Culvert (size assumed),X00281,Jewell Brook,1534,114.0,True,38.0,308.0,0.0,True,,0.0,False,60.0,486.0,0.41,True,,41.0,False,41.0
+-72.69766,43.42916,"(service road, unnamed)",service,NBI bridge,101410000614101,,125,169.0,True,59.0,1068.0,,False,0.1,0.0,False,93.0,1683.0,,False,0.1,0.0,False,86.0
+-72.80759,43.39077,155 / Vermont Route 155,secondary,Culvert (size assumed),X00219,,521,171.0,True,76.0,877.0,0.0,True,,0.0,False,114.0,1315.0,0.25,True,,25.0,False,41.0
+-72.71241,43.47156,Dublin Road,residential,Culvert (size assumed),X00306,Patch Brook,2163,100.0,True,22.0,116.0,0.0,True,,0.0,False,36.0,185.0,0.16,True,,16.0,False,58.0
+-72.70033,43.42836,Rod and Gun Club Road,unclassified,Culvert (size assumed),X00297,,2315,103.0,True,10.0,41.0,0.0,True,,0.0,False,17.0,70.0,0.24,True,,24.0,False,50.0
+-72.63406,43.36283,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00295,,1881,103.0,True,60.0,170.0,0.0,True,,0.0,False,92.0,176.0,0.07,True,,7.0,False,58.0
+-72.76359,43.35222,"(service road, unnamed)",service,Bridge (no inspection data),,,1556,146.0,True,71.0,456.0,,False,,0.0,False,107.0,688.0,,False,,0.0,False,85.0
+-72.75665,43.49342,Unknown Soldier Road,residential,Culvert (size assumed),X00235,Patch Brook,625,146.0,True,50.0,602.0,0.0,True,,0.0,False,80.0,963.0,0.38,True,,38.0,False,62.0
+-72.76279,43.43316,Station Road,residential,Culvert (size assumed),X00231,,2211,151.0,True,46.0,128.0,0.0,True,,0.0,False,71.0,153.0,0.36,True,,36.0,False,45.0
+-72.7628,43.43305,"(service road, unnamed)",service,Culvert (size assumed),X00231,,2211,151.0,True,46.0,128.0,0.0,True,,0.0,False,71.0,153.0,0.36,True,,36.0,False,69.0
+-72.78374,43.45049,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00424,,1794,62.0,True,22.0,252.0,0.0,True,,0.0,False,34.0,390.0,0.0,True,,0.0,False,61.0
+-72.63374,43.362,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00230,,1912,157.0,True,95.0,442.0,0.0,True,,0.0,False,146.0,599.0,0.11,True,,11.0,False,41.0
+-72.7086,43.46023,100 / Vermont Route 100 North,primary,Culvert (size assumed),X00315,,700,97.0,True,30.0,409.0,0.0,True,,0.0,False,48.0,381.0,0.18,True,,18.0,False,60.0
+-72.81012,43.47139,Shunpike Road,residential,Culvert (size assumed),X00314,,1848,98.0,True,37.0,272.0,0.0,True,,0.0,False,57.0,419.0,0.21,True,,21.0,False,86.0
+-72.81427,43.4502,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00313,,2221,99.0,True,47.0,166.0,0.0,True,,0.0,False,69.0,192.0,0.09,True,,9.0,False,73.0
+-72.69356,43.40431,Commonwealth Avenue,tertiary,Culvert (size assumed),X00243,,523,139.0,True,43.0,591.0,0.0,True,,0.0,False,69.0,948.0,0.22,True,,22.0,False,35.0
+-72.72528,43.43325,103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00238,,54,143.0,True,44.0,1123.0,0.0,True,,0.0,False,72.0,1838.0,0.12,True,,12.0,False,60.0
+-72.72918,43.48947,Crown Point Road,residential,Culvert (size assumed),X00240,,855,143.0,True,46.0,482.0,0.0,True,,0.0,False,71.0,743.0,0.44,True,,44.0,False,71.0
+-72.5853,43.47093,Town Farm Road,residential,NBI bridge,101414002814141,North Branch Black River,477,5396.0,True,2039.0,646.0,,False,1.4,0.0,False,3172.0,741.0,,False,1.9,0.0,False,56.0
+-72.60899,43.41222,Town Farm Road,unclassified,Culvert (size assumed),X00612,,1835,36.0,True,10.0,175.0,0.0,True,,0.0,False,16.0,280.0,0.09,True,,9.0,False,66.0
+-72.69563,43.35356,Flatow Road,residential,Culvert (size assumed),X00613,,2241,36.0,True,19.0,216.0,0.0,True,,0.0,False,28.0,318.0,0.07,True,,7.0,False,34.0
+-72.7621,43.43383,"(service road, unnamed)",service,Culvert (size assumed),X00232,,2211,151.0,True,46.0,128.0,0.0,True,,0.0,False,71.0,153.0,0.45,True,,45.0,False,77.0
+-72.81075,43.45176,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00317,,2424,97.0,True,41.0,80.0,0.0,True,,0.0,False,59.0,87.0,0.0,True,,0.0,False,73.0
+-72.62799,43.4015,Hardscrabble Road,residential,Culvert (size assumed),X00336,Twentymile Stream,1099,86.0,True,27.0,366.0,0.0,True,,0.0,False,44.0,596.0,0.18,True,,18.0,False,89.0
+-72.68804,43.36966,East Hill Road,unclassified,Culvert (size assumed),X00334,,1191,87.0,True,42.0,535.0,0.0,True,,0.0,False,62.0,790.0,0.37,True,,37.0,False,62.0
+-72.62151,43.43134,South Reading Road,unclassified,Culvert (size assumed),X00332,,2053,88.0,True,45.0,295.0,0.0,True,,0.0,False,67.0,439.0,0.23,True,,23.0,False,39.0
+-72.72313,43.38885,West Hill Road,residential,Culvert (size assumed),X00330,,1257,90.0,True,29.0,345.0,0.0,True,,0.0,False,44.0,524.0,0.4,True,,40.0,False,70.0
+-72.75603,43.47915,Lake Ninevah Road,residential,Culvert (size assumed),X00329,,2138,91.0,True,21.0,122.0,0.0,True,,0.0,False,35.0,193.0,0.17,True,,17.0,False,59.0
+-72.65394,43.38791,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00196,Black River,2086,195.0,True,83.0,34.0,0.0,True,,0.0,False,128.0,29.0,0.2,True,,20.0,False,88.0
+-72.70273,43.39299,Bridge Street,unclassified,Culvert (size assumed),X00191,,1110,200.0,True,90.0,593.0,0.0,True,,0.0,False,134.0,882.0,0.52,True,,52.0,False,68.0
+-72.70444,43.39385,100 / Andover Street,primary,Culvert (size assumed),X00190,,1110,200.0,True,90.0,593.0,0.0,True,,0.0,False,134.0,882.0,0.2,True,,20.0,False,59.0
+-72.83413,43.40231,155 / Vermont Route 155,secondary,Culvert (size assumed),X00188,,2159,206.0,True,103.0,294.0,0.0,True,,0.0,False,152.0,434.0,0.61,True,,61.0,False,57.0
+-72.64554,43.40903,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00283,,879,110.0,True,38.0,489.0,0.0,True,,0.0,False,60.0,772.0,0.34,True,,34.0,False,59.0
+-72.72471,43.41463,Liftline Road,residential,Culvert (size assumed),X00341,,448,85.0,True,39.0,871.0,0.0,True,,0.0,False,60.0,1340.0,0.31,True,,31.0,False,67.0
+-72.76186,43.47469,Lake Ninevah Road,residential,Culvert (size assumed),X00346,,828,82.0,True,30.0,408.0,0.0,True,,0.0,False,47.0,429.0,0.08,True,,8.0,False,63.0
+-72.72902,43.36335,Site 1 Road,residential,Culvert (size assumed),X00344,,1123,84.0,True,23.0,316.0,0.0,True,,0.0,False,37.0,509.0,0.31,True,,31.0,False,77.0
+-72.60042,43.38557,Power Plant Road,service,Culvert (size assumed),X00210,,1942,174.0,True,41.0,165.0,0.0,True,,0.0,False,65.0,233.0,0.27,True,,27.0,False,69.0
+-72.63331,43.48303,Tyson Road,tertiary,Culvert (size assumed),X00209,Alder Meadow Brook,772,177.0,True,77.0,710.0,0.0,True,,0.0,False,121.0,1115.0,0.38,True,,38.0,False,38.0
+-72.70959,43.49279,100 / Vermont Route 100,primary,Culvert (size assumed),X00206,,382,180.0,True,53.0,665.0,0.0,True,,0.0,False,86.0,1079.0,0.44,True,,44.0,False,89.0
+-72.736,43.35195,100 / Vermont Route 100 South,primary,Culvert (size assumed),X00293,Jewell Brook,609,104.0,True,42.0,682.0,0.0,True,,0.0,False,64.0,1039.0,0.0,True,,0.0,False,58.0
+-72.81991,43.40767,Straight Road,residential,Culvert (size assumed),X00292,,854,105.0,True,43.0,587.0,0.0,True,,0.0,False,65.0,887.0,0.32,True,,32.0,False,55.0
+-72.62826,43.38519,131 / Main Street,secondary,Culvert (size assumed),X00291,,2569,105.0,True,36.0,37.0,0.0,True,,0.0,False,59.0,38.0,0.19,True,,19.0,False,65.0
+-72.82052,43.44825,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00289,,2205,108.0,True,57.0,268.0,0.0,True,,0.0,False,83.0,390.0,0.06,True,,6.0,False,76.0
+-72.60423,43.38537,131 / Vermont Route 131,secondary,Culvert (size assumed),X00288,,1304,109.0,True,31.0,302.0,0.0,True,,0.0,False,48.0,467.0,0.03,True,,3.0,False,88.0
+-72.72056,43.37287,O'Connor Hill Road,residential,Culvert (size assumed),X00342,,1356,85.0,True,28.0,317.0,0.0,True,,0.0,False,43.0,435.0,0.19,True,,19.0,False,64.0
+-72.70957,43.42243,"(service road, unnamed)",service,Bridge (no inspection data),,Branch Brook,768,9124.0,True,3315.0,436.0,,False,,0.0,False,5076.0,464.0,,False,,0.0,False,85.0
+-72.60029,43.39399,Center Road,unclassified,Bridge (no inspection data),,Twentymile Stream,124,9492.0,True,3030.0,695.0,,False,,0.0,False,4772.0,885.0,,False,,0.0,False,56.0
+-72.59433,43.39225,131 / Vermont Route 131,secondary,NBI bridge,200146000114062,Twentymile Stream,365,9558.0,True,3039.0,384.0,,False,0.9,0.0,False,4788.0,471.0,,False,1.1,0.0,False,42.0
+-72.62304,43.34494,103 / Vermont Route 103 North,trunk,NBI bridge,200025001614072,Williams River,378,9714.0,True,3470.0,579.0,,False,1.0,0.0,False,5440.0,741.0,,False,1.2,0.0,False,30.0
+-72.615,43.3322,103 / Vermont Route 103 North,trunk,Bridge (no inspection data),,Williams River,1194,11018.0,True,3963.0,158.0,,False,,0.0,False,6198.0,203.0,,False,,0.0,False,48.0
+-72.70344,43.41482,Fox Lane,service,NBI bridge,101410001414101,Black River,1686,35439.0,True,4503.0,82.0,,False,1.9,0.0,False,7578.0,127.0,,False,2.1,26.0,False,88.0
+-72.7076,43.40611,Dug Road,residential,Bridge (no inspection data),,Black River,2660,36445.0,True,4569.0,9.0,,False,,0.0,False,7695.0,13.0,,False,,0.0,False,77.0
+-72.70104,43.39669,North Depot Street,residential,NBI bridge,101410005614101,Black River,1368,43346.0,True,6515.0,154.0,,False,1.4,0.0,False,10287.0,173.0,,False,2.0,36.0,False,89.0
+-72.59615,43.39262,Whitesville Road,unclassified,Culvert (size assumed),X00673,Twentymile Stream,2632,26.0,True,5.0,29.0,0.0,True,,0.0,False,8.0,46.0,0.01,True,,1.0,False,56.0
+-72.65139,43.44737,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00610,,1992,36.0,True,17.0,253.0,0.0,True,,0.0,False,26.0,388.0,0.0,True,,0.0,False,90.0
+-72.64899,43.41296,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00608,,1612,36.0,True,17.0,346.0,0.0,True,,0.0,False,26.0,529.0,0.0,True,,0.0,False,77.0
+-72.72563,43.35491,"(service road, unnamed)",service,Culvert (size assumed),X00281,Jewell Brook,1534,114.0,True,38.0,308.0,0.0,True,,0.0,False,60.0,486.0,0.41,True,,41.0,False,88.0
+-72.73246,43.4002,Okemo Trailside Extension,residential,Culvert (size assumed),X00646,,833,31.0,True,14.0,541.0,0.0,True,,0.0,False,21.0,811.0,0.18,True,,18.0,False,38.0
+-72.73087,43.39958,Rimrock Road,residential,Culvert (size assumed),X00648,,833,31.0,True,14.0,541.0,0.0,True,,0.0,False,21.0,811.0,0.04,True,,4.0,False,84.0
+-72.72479,43.41395,Liftline Road,residential,Culvert (size assumed),X00645,,921,32.0,True,14.0,502.0,0.0,True,,0.0,False,22.0,788.0,0.06,True,,6.0,False,77.0
+-72.72562,43.41393,Alpine Way,residential,Culvert (size assumed),X00644,,921,32.0,True,14.0,502.0,0.0,True,,0.0,False,22.0,788.0,0.14,True,,14.0,False,72.0
+-72.6139,43.40192,Davis Road,residential,Culvert (size assumed),X00643,Twentymile Stream,1297,32.0,True,6.0,169.0,0.0,True,,0.0,False,9.0,254.0,0.03,True,,3.0,False,79.0
+-72.80077,43.39028,"(residential road, unnamed)",residential,Culvert (size assumed),X00642,,2334,32.0,True,13.0,140.0,0.0,True,,0.0,False,20.0,216.0,0.17,True,,17.0,False,84.0
+-72.67434,43.42168,Bixby Road,residential,Culvert (size assumed),X00639,,2087,32.0,True,14.0,210.0,0.0,True,,0.0,False,22.0,331.0,0.14,True,,14.0,False,66.0
+-72.63755,43.34956,Bailey Hill Trail,track,Culvert (size assumed),X00641,,943,32.0,True,22.0,768.0,0.0,True,,0.0,False,34.0,1187.0,0.15,True,,15.0,False,70.0
+-72.67803,43.43152,North Hill Cross Road,residential,Culvert (size assumed),X00638,,2310,32.0,True,8.0,89.0,0.0,True,,0.0,False,12.0,134.0,0.04,True,,4.0,False,71.0
+-72.63605,43.37236,"(service road, unnamed)",service,Culvert (size assumed),X00635,,2665,33.0,True,13.0,50.0,0.0,True,,0.0,False,20.0,78.0,0.0,True,,0.0,False,75.0
+-72.69356,43.35935,South Hill Road,unclassified,Culvert (size assumed),X00619,,1961,35.0,True,17.0,266.0,0.0,True,,0.0,False,26.0,407.0,0.0,True,,0.0,False,87.0
+-72.64949,43.44715,Newton Road,residential,Culvert (size assumed),X00611,,1992,36.0,True,17.0,253.0,0.0,True,,0.0,False,26.0,388.0,0.1,True,,10.0,False,43.0
+-72.74978,43.40941,Mountain Road,service,Culvert (size assumed),X00628,,1783,35.0,True,27.0,513.0,0.0,True,,0.0,False,39.0,742.0,0.21,True,,21.0,False,81.0
+-72.70929,43.38731,"(service road, unnamed)",service,Culvert (size assumed),X00625,,1364,35.0,True,9.0,224.0,0.0,True,,0.0,False,15.0,373.0,0.07,True,,7.0,False,87.0
+-72.70939,43.38716,100 / 43rd Infantry Division Memorial Highway,primary,Culvert (size assumed),X00625,,1364,35.0,True,9.0,224.0,0.0,True,,0.0,False,15.0,373.0,0.07,True,,7.0,False,45.0
+-72.77722,43.41364,Branch Brook Road,residential,Culvert (size assumed),X00622,,2360,35.0,True,13.0,124.0,0.0,True,,0.0,False,20.0,159.0,0.08,True,,8.0,False,60.0
+-72.69333,43.35906,"(service road, unnamed)",service,Culvert (size assumed),X00618,,1961,35.0,True,17.0,266.0,0.0,True,,0.0,False,26.0,407.0,0.0,True,,0.0,False,52.0
+-72.66813,43.38657,East Hill Road,unclassified,Bridge (no inspection data),,Black River,1854,49154.0,True,8374.0,35.0,,False,,0.0,False,13101.0,43.0,,False,,0.0,False,80.0
+-72.6966,43.39632,103 / Main Street,trunk,Bridge (no inspection data),,Black River,1260,43498.0,True,6545.0,98.0,,False,,0.0,False,10332.0,98.0,,False,,0.0,False,58.0
+-72.76777,43.43029,Healdville Road,residential,Culvert (size assumed),X00631,Branch Brook,546,33.0,True,17.0,772.0,0.0,True,,0.0,False,26.0,1180.0,0.0,True,,0.0,False,78.0
+-72.62514,43.40185,Davis Road,residential,Culvert (size assumed),X00632,,701,33.0,True,12.0,483.0,0.0,True,,0.0,False,19.0,765.0,0.06,True,,6.0,False,66.0
+-72.64288,43.34257,Smokeshire Road,unclassified,Bridge (no inspection data),,Williams River,801,8603.0,True,3086.0,399.0,,False,,0.0,False,4831.0,443.0,,False,,0.0,False,50.0
+-72.73495,43.41358,"(service road, unnamed)",service,Culvert (size assumed),X00629,,511,34.0,True,17.0,776.0,0.0,True,,0.0,False,25.0,1141.0,0.14,True,,14.0,False,75.0
+-72.76494,43.43187,Station Road,service,NBI bridge,101112006811121,Branch Brook,28,4490.0,True,1735.0,1102.0,,False,1.4,0.0,False,2641.0,1493.0,,False,1.6,0.0,False,70.0
+-72.65249,43.38717,103 / Vermont Route 103,trunk,Culvert (size assumed),X00672,Black River,2555,26.0,True,15.0,112.0,0.0,True,,0.0,False,23.0,171.0,0.04,True,,4.0,False,89.0
+-72.60866,43.38066,Mill Street,unclassified,Bridge (no inspection data),,Black River,2792,53122.0,True,9199.0,22.0,,False,,0.0,False,14422.0,35.0,,False,,0.0,False,84.0
+-72.71294,43.43054,Rod and Gun Club Road,unclassified,Culvert (size assumed),X00669,,1831,26.0,True,6.0,137.0,0.0,True,,0.0,False,10.0,228.0,0.05,True,,5.0,False,41.0
+-72.70143,43.38783,Town Farm Road,unclassified,Culvert (size assumed),X00666,,1690,27.0,True,12.0,302.0,0.0,True,,0.0,False,18.0,453.0,0.06,True,,6.0,False,66.0
+-72.64194,43.37956,103 / Vermont Route 103,trunk,Bridge (no inspection data),,Black River,1190,51522.0,True,8934.0,89.0,,False,,0.0,False,13974.0,124.0,,False,,0.0,False,87.0
+-72.70267,43.39589,100 / 103 / Main Street,trunk,NBI bridge,200025002614102,Jewell Brook,456,5996.0,True,1897.0,406.0,,False,1.6,0.0,False,2970.0,388.0,,False,2.6,81.0,False,67.0
+-72.65977,43.33731,"(track road, unnamed)",track,Bridge (no inspection data),,Williams River,466,6441.0,True,2318.0,344.0,,False,,0.0,False,3620.0,425.0,,False,,0.0,False,78.0
+-72.64739,43.33554,Smokeshire Road,unclassified,NBI bridge,101407007314071,Williams River,354,8313.0,True,2969.0,455.0,,False,0.1,0.0,False,4650.0,522.0,,False,0.2,0.0,False,47.0
+-72.63448,43.40316,Davis Road,residential,Bridge (no inspection data),,Twentymile Stream,1583,8338.0,True,2721.0,113.0,,False,,0.0,False,4272.0,149.0,,False,,0.0,False,78.0
+-72.7083,43.49868,Billings Road,residential,Culvert (size assumed),X00630,,542,34.0,True,10.0,445.0,0.0,True,,0.0,False,17.0,585.0,0.04,True,,4.0,False,89.0
+-72.83622,43.40376,155 / Vermont Route 155,secondary,Culvert (size assumed),X00637,,2409,33.0,True,17.0,156.0,0.0,True,,0.0,False,26.0,238.0,0.0,True,,0.0,False,52.0
+-72.63704,43.34681,Smokeshire Road,unclassified,NBI bridge,101407006614071,,651,398.0,True,180.0,829.0,,False,0.2,0.0,False,282.0,970.0,,False,0.3,0.0,False,75.0
+-72.62743,43.35138,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00099,,2465,443.0,True,270.0,13.0,0.0,True,,0.0,False,417.0,16.0,0.5,True,,50.0,False,39.0
+-72.71173,43.38187,"(service road, unnamed)",service,Culvert (size assumed),X00437,,2285,61.0,True,7.0,47.0,0.0,True,,0.0,False,12.0,81.0,0.13,True,,13.0,False,78.0
+-72.71113,43.38237,"(service road, unnamed)",service,Culvert (size assumed),X00431,,2285,61.0,True,7.0,47.0,0.0,True,,0.0,False,12.0,81.0,0.1,True,,10.0,False,68.0
+-72.71045,43.38282,"(service road, unnamed)",service,Culvert (size assumed),X00433,,2285,61.0,True,7.0,47.0,0.0,True,,0.0,False,12.0,81.0,0.12,True,,12.0,False,59.0
+-72.71565,43.49939,100 / Vermont Route 100,primary,Culvert (size assumed),X00445,,2658,59.0,True,15.0,17.0,0.0,True,,0.0,False,26.0,12.0,0.0,True,,0.0,False,65.0
+-72.62279,43.4252,"(service road, unnamed)",service,Culvert (size assumed),X00441,,2023,60.0,True,31.0,257.0,0.0,True,,0.0,False,47.0,341.0,0.01,True,,1.0,False,62.0
+-72.60018,43.36185,"(service road, unnamed)",service,Culvert (size assumed),X00443,,77,60.0,True,28.0,1380.0,0.0,True,,0.0,False,43.0,2120.0,0.19,True,,19.0,False,39.0
+-72.83561,43.44842,103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00439,,2252,61.0,True,22.0,118.0,0.0,True,,0.0,False,33.0,91.0,0.0,True,,0.0,False,60.0
+-72.71771,43.37668,100 / Vermont Route 100 South,primary,Culvert (size assumed),X00318,,241,97.0,True,26.0,633.0,0.0,True,,0.0,False,39.0,950.0,0.0,True,,0.0,False,39.0
+-72.72065,43.38342,Smokerise Road,residential,Culvert (size assumed),X00389,,1341,69.0,True,26.0,365.0,0.0,True,,0.0,False,40.0,562.0,0.18,True,,18.0,False,56.0
+-72.78222,43.34196,100 / Vermont Route 100,primary,Culvert (size assumed),X00388,,2355,70.0,True,23.0,123.0,0.0,True,,0.0,False,36.0,192.0,0.0,True,,0.0,False,40.0
+-72.60144,43.48411,Brown Schoolhouse Road,residential,Culvert (size assumed),X00387,,1238,70.0,True,20.0,299.0,0.0,True,,0.0,False,32.0,478.0,0.06,True,,6.0,False,81.0
+-72.60141,43.48414,Mann Road,residential,Culvert (size assumed),X00387,,1238,70.0,True,20.0,299.0,0.0,True,,0.0,False,32.0,478.0,0.06,True,,6.0,False,53.0
+-72.59304,43.33604,Dean Brook Road,unclassified,Culvert (size assumed),X00386,,2432,71.0,True,35.0,143.0,0.0,True,,0.0,False,53.0,200.0,0.27,True,,27.0,False,70.0
+-72.65762,43.47577,"(service road, unnamed)",service,Culvert (size assumed),X00400,,2330,66.0,True,27.0,144.0,0.0,True,,0.0,False,42.0,198.0,0.19,True,,19.0,False,49.0
+-72.72562,43.34667,Andover Road,tertiary,Culvert (size assumed),X00398,,1224,67.0,True,29.0,456.0,0.0,True,,0.0,False,45.0,707.0,0.18,True,,18.0,False,89.0
+-72.7254,43.35334,100 / Vermont Route 100 South,primary,Culvert (size assumed),X00396,,1650,67.0,True,23.0,271.0,0.0,True,,0.0,False,36.0,424.0,0.0,True,,0.0,False,33.0
+-72.7255,43.35289,Andover Road,tertiary,Culvert (size assumed),X00395,,1650,67.0,True,23.0,271.0,0.0,True,,0.0,False,36.0,424.0,0.23,True,,23.0,False,90.0
+-72.68757,43.45347,Pettiner Hill Road,residential,Culvert (size assumed),X00397,,1085,67.0,True,20.0,340.0,0.0,True,,0.0,False,31.0,527.0,0.18,True,,18.0,False,78.0
+-72.63093,43.35352,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00119,,2404,372.0,True,228.0,72.0,0.0,True,,0.0,False,352.0,83.0,0.61,True,,61.0,False,33.0
+-72.70473,43.40667,"(service road, unnamed)",service,Culvert (size assumed),X00468,,1016,56.0,True,14.0,290.0,0.0,True,,0.0,False,20.0,371.0,0.04,True,,4.0,False,59.0
+-72.79911,43.34946,"(track road, unnamed)",track,Culvert (size assumed),X00474,,1345,55.0,True,19.0,326.0,0.0,True,,0.0,False,29.0,498.0,0.06,True,,6.0,False,72.0
+-72.79042,43.49069,Tabor Road,track,Culvert (size assumed),X00473,,1732,55.0,True,23.0,305.0,0.0,True,,0.0,False,35.0,465.0,0.05,True,,5.0,False,81.0
+-72.59626,43.39016,131 / Vermont Route 131,secondary,Culvert (size assumed),X00471,,1934,55.0,True,8.0,89.0,0.0,True,,0.0,False,13.0,144.0,0.1,True,,10.0,False,75.0
+-72.7726,43.34889,100 / Vermont Route 100,primary,Culvert (size assumed),X00060,,495,693.0,True,257.0,193.0,0.0,True,,0.0,False,400.0,295.0,0.8,True,,80.0,False,77.0
+-72.70955,43.42202,103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00059,Coleman Brook,890,696.0,True,266.0,459.0,0.0,True,,0.0,False,412.0,584.0,0.68,True,,68.0,False,88.0
+-72.70954,43.42202,103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00059,Coleman Brook,890,696.0,True,266.0,459.0,0.0,True,,0.0,False,412.0,584.0,0.68,True,,68.0,False,71.0
+-72.75053,43.43722,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00058,Branch Brook,1696,720.0,True,274.0,131.0,0.0,True,,0.0,False,424.0,118.0,0.27,True,,27.0,False,59.0
+-72.69455,43.33341,"(track road, unnamed)",track,NBI bridge,101410002514101,Lovejoy Brook,272,730.0,True,252.0,1029.0,,False,0.3,0.0,False,394.0,1387.0,,False,0.4,0.0,False,73.0
+-72.8209,43.40109,"(service road, unnamed)",service,Culvert (size assumed),X00423,,2380,62.0,True,32.0,124.0,0.0,True,,0.0,False,48.0,145.0,0.26,True,,26.0,False,70.0
+-72.63478,43.37227,103 / Vermont Route 103,trunk,Culvert (size assumed),X00426,,559,62.0,True,26.0,637.0,0.0,True,,0.0,False,41.0,869.0,0.08,True,,8.0,False,75.0
+-72.65144,43.47996,Tyson Road,tertiary,Culvert (size assumed),X00418,Twentymile Stream,1924,63.0,True,28.0,280.0,0.0,True,,0.0,False,42.0,420.0,0.27,True,,27.0,False,41.0
+-72.74137,43.36499,Forest South Road,residential,Culvert (size assumed),X00415,,937,64.0,True,24.0,466.0,0.0,True,,0.0,False,37.0,719.0,0.17,True,,17.0,False,40.0
+-72.69678,43.39498,Pleasant Street,residential,Culvert (size assumed),X00416,,2679,64.0,True,28.0,13.0,0.0,True,,0.0,False,42.0,13.0,0.02,True,,2.0,False,36.0
+-72.70679,43.41029,100 / 103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00414,,2608,64.0,True,15.0,32.0,0.0,True,,0.0,False,25.0,24.0,0.0,True,,0.0,False,72.0
+-72.68062,43.39133,"(service road, unnamed)",service,Culvert (size assumed),X00411,,2693,65.0,True,16.0,14.0,0.0,True,,0.0,False,25.0,13.0,0.02,True,,2.0,False,86.0
+-72.71225,43.3815,"(service road, unnamed)",service,Culvert (size assumed),X00434,,2285,61.0,True,7.0,47.0,0.0,True,,0.0,False,12.0,81.0,0.12,True,,12.0,False,78.0
+-72.58375,43.47066,Tyson Road,tertiary,Culvert (size assumed),X00432,North Branch Black River,1927,61.0,True,15.0,154.0,0.0,True,,0.0,False,24.0,246.0,0.0,True,,0.0,False,36.0
+-72.63612,43.37373,Peaceful Valley Road,residential,Culvert (size assumed),X00430,,2820,61.0,True,19.0,0.0,0.0,True,,0.0,False,29.0,0.0,0.0,True,,0.0,False,49.0
+-72.59884,43.43322,Moriglioni Road,residential,Culvert (size assumed),X00428,,1361,62.0,True,25.0,384.0,0.0,True,,0.0,False,39.0,599.0,0.26,True,,26.0,False,74.0
+-72.61453,43.41554,Town Farm Road,unclassified,Culvert (size assumed),X00429,,1564,62.0,True,22.0,294.0,0.0,True,,0.0,False,34.0,454.0,0.13,True,,13.0,False,38.0
+-72.80876,43.45362,Old Turnpike Road,unclassified,Culvert (size assumed),X00427,,2229,62.0,True,24.0,130.0,0.0,True,,0.0,False,35.0,120.0,0.26,True,,26.0,False,57.0
+-72.65002,43.48047,Rist Hill Road,residential,Culvert (size assumed),X00417,Twentymile Stream,1924,63.0,True,28.0,280.0,0.0,True,,0.0,False,42.0,420.0,0.28,True,,28.0,False,74.0
+-72.58297,43.42611,"(service road, unnamed)",service,Culvert (size assumed),X00370,,2034,75.0,True,38.0,188.0,0.0,True,,0.0,False,59.0,206.0,0.17,True,,17.0,False,60.0
+-72.65271,43.34738,"(track road, unnamed)",track,Culvert (size assumed),X00368,,426,75.0,True,27.0,679.0,0.0,True,,0.0,False,44.0,1107.0,0.3,True,,30.0,False,59.0
+-72.61679,43.36861,Perley Brown Road,residential,Culvert (size assumed),X00363,,490,76.0,True,32.0,757.0,0.0,True,,0.0,False,51.0,1207.0,0.22,True,,22.0,False,86.0
+-72.70568,43.41438,Locust Hill Road,residential,Culvert (size assumed),X00361,,2766,78.0,True,8.0,2.0,0.0,True,,0.0,False,13.0,2.0,0.13,True,,13.0,False,80.0
+-72.6761,43.44518,North Hill Pent Road,residential,Culvert (size assumed),X00358,,1549,78.0,True,30.0,330.0,0.0,True,,0.0,False,46.0,506.0,0.06,True,,6.0,False,42.0
+-72.8114,43.41517,Healdville Road,residential,Culvert (size assumed),X00359,,1709,78.0,True,30.0,299.0,0.0,True,,0.0,False,45.0,449.0,0.11,True,,11.0,False,55.0
+-72.78959,43.45408,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00169,,877,229.0,True,100.0,166.0,0.0,True,,0.0,False,154.0,149.0,0.34,True,,34.0,False,76.0
+-72.69378,43.39693,103 / Main Street,trunk,Culvert (size assumed),X00166,,1655,230.0,True,81.0,332.0,0.0,True,,0.0,False,129.0,529.0,0.36,True,,36.0,False,41.0
+-72.69405,43.39724,Commonwealth Avenue,tertiary,Culvert (size assumed),X00167,,1655,230.0,True,81.0,332.0,0.0,True,,0.0,False,129.0,529.0,0.37,True,,37.0,False,46.0
+-72.63382,43.35813,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00163,,1207,234.0,True,131.0,716.0,0.0,True,,0.0,False,204.0,1115.0,0.36,True,,36.0,False,51.0
+-72.71007,43.44417,Black Diamond Road,residential,Culvert (size assumed),X00393,,1107,67.0,True,26.0,434.0,0.0,True,,0.0,False,41.0,685.0,0.12,True,,12.0,False,66.0
+-72.80762,43.45314,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00376,,2037,73.0,True,26.0,121.0,0.0,True,,0.0,False,40.0,82.0,0.05,True,,5.0,False,72.0
+-72.77195,43.4619,Dark Meadows Road,residential,Culvert (size assumed),X00375,,1981,73.0,True,31.0,209.0,0.0,True,,0.0,False,48.0,248.0,0.2,True,,20.0,False,32.0
+-72.71858,43.37538,100 / Vermont Route 100 South,primary,Culvert (size assumed),X00378,Jewell Brook,948,72.0,True,26.0,447.0,0.0,True,,0.0,False,40.0,688.0,0.0,True,,0.0,False,48.0
+-72.80786,43.45351,Old Turnpike Road,unclassified,Culvert (size assumed),X00377,,2037,73.0,True,26.0,121.0,0.0,True,,0.0,False,40.0,82.0,0.02,True,,2.0,False,41.0
+-72.66027,43.38851,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00181,,2376,212.0,True,74.0,35.0,0.0,True,,0.0,False,116.0,35.0,0.27,True,,27.0,False,62.0
+-72.66973,43.42417,Barker Road,residential,Culvert (size assumed),X00180,Whitney Brook,1239,215.0,True,57.0,327.0,0.0,True,,0.0,False,88.0,505.0,0.36,True,,36.0,False,78.0
+-72.67896,43.39284,Pleasant Street,residential,Bridge (no inspection data),,Black River,2680,222.0,True,80.0,9.0,,False,,0.0,False,124.0,10.0,,False,,0.0,False,41.0
+-72.77104,43.34975,100 / Vermont Route 100,primary,Culvert (size assumed),X00176,,419,225.0,True,101.0,1008.0,0.0,True,,0.0,False,154.0,1537.0,0.34,True,,34.0,False,32.0
+-72.70765,43.40326,"(unknown road, unnamed)",unknown,Culvert (size assumed),X00325,,222,92.0,True,29.0,754.0,0.0,True,,0.0,False,46.0,1196.0,0.19,True,,19.0,False,73.0
+-72.70749,43.4033,100 / 103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00325,,222,92.0,True,29.0,754.0,0.0,True,,0.0,False,46.0,1196.0,0.19,True,,19.0,False,73.0
+-72.72435,43.37937,"(track road, unnamed)",track,Culvert (size assumed),X00322,Sanders Brook,2260,94.0,True,27.0,77.0,0.0,True,,0.0,False,42.0,42.0,0.16,True,,16.0,False,89.0
+-72.65085,43.4488,Twenty Mile Stream Road,tertiary,Culvert (size assumed),X00159,,516,243.0,True,104.0,808.0,0.0,True,,0.0,False,161.0,1219.0,0.45,True,,45.0,False,85.0
+-72.70834,43.44546,Farm Ridge Road,residential,Culvert (size assumed),X00394,,1107,67.0,True,26.0,434.0,0.0,True,,0.0,False,41.0,685.0,0.29,True,,29.0,False,82.0
+-72.82975,43.33426,Moses Pond Road,unclassified,Culvert (size assumed),X00391,,1552,68.0,True,32.0,394.0,0.0,True,,0.0,False,48.0,591.0,0.25,True,,25.0,False,54.0
+-72.79593,43.45616,103 / Vermont Route 103 South,trunk,Culvert (size assumed),X00145,,1928,271.0,True,67.0,124.0,0.0,True,,0.0,False,105.0,123.0,0.21,True,,21.0,False,76.0
+-72.69546,43.46943,Kingdom Road,tertiary,Culvert (size assumed),X00140,,582,278.0,True,81.0,587.0,0.0,True,,0.0,False,129.0,935.0,0.46,True,,46.0,False,45.0
+-72.65502,43.47692,Tyson Road,tertiary,Culvert (size assumed),X00139,Twentymile Stream,620,281.0,True,112.0,775.0,0.0,True,,0.0,False,174.0,1204.0,0.45,True,,45.0,False,43.0
+-72.63247,43.35561,103 / Calvin Coolidge Memorial Highway,trunk,Culvert (size assumed),X00133,,2148,318.0,True,193.0,250.0,0.0,True,,0.0,False,298.0,280.0,0.55,True,,55.0,False,60.0
+-72.78227,43.33047,100 / Vermont Route 100,primary,Culvert (size assumed),X00403,,2644,65.0,True,23.0,18.0,0.0,True,,0.0,False,36.0,16.0,0.0,True,,0.0,False,68.0
+-72.70712,43.41887,Locust Hill Road,residential,Culvert (size assumed),X00402,,2590,66.0,True,7.0,21.0,0.0,True,,0.0,False,12.0,37.0,0.04,True,,4.0,False,76.0
+-72.68211,43.39146,"(service road, unnamed)",service,Culvert (size assumed),X00408,,2693,65.0,True,16.0,14.0,0.0,True,,0.0,False,25.0,13.0,0.15,True,,15.0,False,88.0
+-72.68311,43.39214,Stryhas Trail,residential,Culvert (size assumed),X00412,,2693,65.0,True,16.0,14.0,0.0,True,,0.0,False,25.0,13.0,0.04,True,,4.0,False,82.0
+-72.58293,43.42483,Old County Road,residential,Culvert (size assumed),X00369,,2034,75.0,True,38.0,188.0,0.0,True,,0.0,False,59.0,206.0,0.21,True,,21.0,False,45.0
+-72.7814,43.44702,Summit Road,residential,Culvert (size assumed),X00406,,2383,65.0,True,19.0,97.0,0.0,True,,0.0,False,31.0,111.0,0.16,True,,16.0,False,83.0
+-72.71312,43.42507,103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00407,,2373,65.0,True,8.0,43.0,0.0,True,,0.0,False,13.0,71.0,0.01,True,,1.0,False,49.0
+-72.68215,43.47091,Kingdom Road,tertiary,Culvert (size assumed),X00148,,1109,266.0,True,113.0,583.0,0.0,True,,0.0,False,174.0,898.0,0.46,True,,46.0,False,40.0
+-72.62041,43.34177,103 / Vermont Route 103 North,trunk,Culvert (size assumed),X00146,,44,266.0,True,124.0,1951.0,0.0,True,,0.0,False,190.0,2989.0,0.36,True,,36.0,False,80.0
+-72.61136,43.34346,"(service road, unnamed)",service,Culvert (size assumed),X00357,,2571,79.0,True,45.0,70.0,0.0,True,,0.0,False,70.0,67.0,0.44,True,,44.0,False,68.0
+-72.67017,43.42434,"(service road, unnamed)",service,Culvert (size assumed),X00356,Whitney Brook,2054,79.0,True,19.0,137.0,0.0,True,,0.0,False,30.0,183.0,0.16,True,,16.0,False,82.0
+-72.61323,43.41524,"(service road, unnamed)",service,Culvert (size assumed),X00353,,1492,80.0,True,30.0,336.0,0.0,True,,0.0,False,47.0,526.0,0.24,True,,24.0,False,85.0
+-72.72667,43.3584,Trailview Road,residential,Culvert (size assumed),X00354,,2266,80.0,True,18.0,99.0,0.0,True,,0.0,False,29.0,103.0,0.21,True,,21.0,False,59.0
+-72.79253,43.38031,"(track road, unnamed)",track,Culvert (size assumed),X00350,,1344,81.0,True,31.0,216.0,0.0,True,,0.0,False,48.0,175.0,0.23,True,,23.0,False,53.0
+-72.79282,43.38027,155 / Vermont Route 155,secondary,Culvert (size assumed),X00349,,1344,81.0,True,31.0,216.0,0.0,True,,0.0,False,48.0,175.0,0.15,True,,15.0,False,59.0
+-72.6675,43.47301,Tyson Road,tertiary,Culvert (size assumed),X00373,,2170,74.0,True,28.0,187.0,0.0,True,,0.0,False,44.0,294.0,0.22,True,,22.0,False,88.0
+-72.68181,43.39135,Pleasant Street,residential,Culvert (size assumed),X00408,,2693,65.0,True,16.0,14.0,0.0,True,,0.0,False,25.0,13.0,0.15,True,,15.0,False,30.0
+-72.59353,43.3918,Carlton Road,residential,Bridge (no inspection data),,Black River,140,54322.0,False,9323.0,381.0,,False,,,False,14651.0,434.0,,False,,,False,82.0
+-72.69521,43.44952,Ellison's Lake Road,residential,Culvert (size assumed),X00111,,1283,415.0,False,132.0,420.0,0.78,True,,,False,207.0,518.0,1.4,True,,,False,79.0
+-72.70536,43.44666,100 / Vermont Route 100 North,primary,Culvert (size assumed),X00117,,1964,381.0,False,100.0,122.0,0.0,True,,,False,160.0,136.0,0.42,True,,,False,44.0
+-72.70641,43.45301,100 / Vermont Route 100 North,primary,Culvert (size assumed),X00302,,2070,102.0,False,29.0,144.0,0.0,True,,,False,47.0,114.0,0.09,True,,,False,80.0
+-72.70846,43.45247,Sumner Road,residential,Culvert (size assumed),X00299,,2070,102.0,False,29.0,144.0,0.05,True,,,False,47.0,114.0,0.26,True,,,False,53.0
+-72.6949,43.44877,East Lake Road,residential,Culvert (size assumed),X00303,,1461,101.0,False,31.0,207.0,0.09,True,,,False,48.0,147.0,0.37,True,,,False,79.0
+-72.69489,43.44878,"(service road, unnamed)",service,Culvert (size assumed),X00303,,1461,101.0,False,31.0,207.0,0.09,True,,,False,48.0,147.0,0.37,True,,,False,54.0
+-72.69707,43.44019,Thompson Drive,residential,Culvert (size assumed),X00337,,2496,86.0,False,14.0,43.0,0.05,True,,,False,25.0,39.0,0.14,True,,,False,70.0
+-72.69823,43.43481,100 / Vermont Route 100 North,primary,Culvert (size assumed),X00340,Black River,2400,85.0,False,12.0,50.0,0.0,True,,,False,20.0,83.0,0.0,True,,,False,72.0
+-72.66435,43.47423,Tyson Road,tertiary,Culvert (size assumed),X00343,,2666,85.0,False,38.0,41.0,0.0,True,,,False,58.0,47.0,0.4,True,,,False,47.0
+-72.70809,43.48912,100 / Vermont Route 100,primary,Culvert (size assumed),X00345,,1581,84.0,False,16.0,163.0,0.0,True,,,False,27.0,177.0,0.0,True,,,False,89.0
+-72.70437,43.3656,Town Farm Road,residential,Culvert (size assumed),X00422,,795,62.0,False,31.0,327.0,0.02,True,,,False,47.0,292.0,0.09,True,,,False,88.0
+-72.70672,43.4535,100 / Vermont Route 100 North,primary,Culvert (size assumed),X00460,,1136,56.0,False,16.0,306.0,0.0,True,,,False,26.0,497.0,0.16,True,,,False,82.0
+-72.69659,43.43676,Lake Pauline Drive,residential,Culvert (size assumed),X00476,,1904,55.0,False,12.0,138.0,0.0,True,,,False,21.0,159.0,0.06,True,,,False,70.0
+-72.70615,43.48517,100 / Vermont Route 100,primary,Culvert (size assumed),X00521,,111,46.0,False,17.0,944.0,0.0,True,,,False,27.0,1500.0,0.0,True,,,False,88.0
+-72.7006,43.44361,100 / Vermont Route 100 North,primary,Culvert (size assumed),X00545,,1400,44.0,False,19.0,232.0,0.0,True,,,False,29.0,172.0,0.03,True,,,False,88.0
+-72.70225,43.44299,"(service road, unnamed)",service,Culvert (size assumed),X00546,,1400,44.0,False,19.0,232.0,0.05,True,,,False,29.0,172.0,0.16,True,,,False,32.0
+-72.70291,43.48974,Scout Camp Road,residential,Culvert (size assumed),X00572,,979,41.0,False,17.0,454.0,0.08,True,,,False,27.0,671.0,0.17,True,,,False,44.0
+-72.69703,43.43941,Thompson Drive,residential,Culvert (size assumed),X00585,,2468,39.0,False,11.0,72.0,0.05,True,,,False,18.0,54.0,0.13,True,,,False,68.0
+-72.58893,43.40231,131 / Vermont Route 131,secondary,NBI bridge,200146000314062,Black River,626,33.0,False,15.0,643.0,,False,,,False,22.0,943.0,,False,,,False,81.0

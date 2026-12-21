@@ -50,7 +50,7 @@ data and saves it as `data/locales/<name>/processed/locale_settings.json`:
 | `history_bbox`, `history_below_dam` | The gauges used to check the model (Stage 8), and those whose floods USGS mostly flags as changed by dams |
 | `enso_flow_gauges` | The 3 longest natural stream-gauge records with daily flows (El Niño and La Niña, Stage 5) |
 | `history_events` | Up to 3 of the biggest rain floods (May to November, 1950 on) felt at most gauges, one per year, with the days of rain that made each |
-| check gauge | A gauge whose whole catchment is in the model, with 15 or more years of floods and a rain gauge within 10 km (step 26; `check_gauge.json`) |
+| check gauge | A gauge whose whole catchment is in the model, with 15 or more years of floods and a rain gauge within 15 km (step 26; `check_gauge.json`) |
 
 Any of these can be fixed by hand in a `[derived]` table in the locale file (see
 `wallenpaupack.toml`). The file can also take `main_lake`, `main_lake_operator`, a

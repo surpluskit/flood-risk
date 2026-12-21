@@ -1,0 +1,146 @@
+{
+  "notes": [
+    "Flows are calibrated to the region's gauged rain floods (step 30) for 0.82-700 sq mi, the gauges' range, and extrapolated below 0.82 sq mi. Read classes and the washout index as a ranking of places to look at, not as predictions.",
+    "Water levels are carried across the valley on 10 m terrain, which smooths road fills and small banks and has errors of a foot or more: any one building or road can be wrong.",
+    "Lake Rescue spills over its outlet, taken as a spillway as wide as the stream below it (Stage 4); lakeside buildings are reported apart.",
+    "Screening tool only: not an engineering study; not for safety, insurance or construction decisions on its own."
+  ],
+  "overture_release": "2026-11-18.0",
+  "assumptions": {
+    "hazard_curves": "AIDR (2017) Guideline 7-3 combined flood hazard curves, H1-H6",
+    "screening_choices": {
+      "edge_margin_ft": 1.0,
+      "bank_zone_ft_beyond_bank": 49,
+      "bank_zone_max_ft_above_flood": 3.3,
+      "building_fail_wm2": 700,
+      "road_fill_fail_wm2": 480,
+      "below_breach_ft": 3281,
+      "min_building_sqft": 538
+    },
+    "local_crossings": "township and private pipes: median depth over the road of the National Bridge Inventory pipes with the same catchment size band, themselves sized by a design rule",
+    "washout_index": "100 = failure threshold: H6 flood (4 m, 4 m/s or 4 m2/s), or bank stream power 700 W/m2 (buildings) / 480 W/m2 (roads), or 1 ft of water over a road crossing. Ranking only."
+  },
+  "buildings": 6348,
+  "buildings_by_main_lake_band": {
+    "under 2 ft": 25,
+    "2 to 5 ft": 31,
+    "5 to 10 ft": 40,
+    "10 to 15 ft": 36
+  },
+  "road_miles_checked": 462.0,
+  "road_miles_not_judged_stream_line_along_road": 10.2,
+  "road_miles_on_bridges": 0.8,
+  "crossings": 772,
+  "crossings_dropped_road_beside_stream": 78,
+  "crossings_by_structure": {
+    "Culvert (size assumed)": 689,
+    "NBI bridge": 35,
+    "Bridge (no inspection data)": 28,
+    "Pipe or ford (no data)": 20
+  },
+  "typical_over_road_ft_by_catchment": {
+    "100": {
+      "under 50 acres": 0.0,
+      "50 to 200 acres": 0.03,
+      "200 to 1,000 acres": 0.39,
+      "over 1,000 acres": 0.84
+    },
+    "500": {
+      "under 50 acres": 0.12,
+      "50 to 200 acres": 0.27,
+      "200 to 1,000 acres": 0.86,
+      "over 1,000 acres": 1.44
+    }
+  },
+  "storms": {
+    "100yr": {
+      "buildings_by_class_streams": {
+        "Not reached": 5653,
+        "At the flood's edge": 146,
+        "Flooded": 189,
+        "High: structural damage possible": 103,
+        "Severe: could be destroyed or undermined": 9
+      },
+      "buildings_by_class_main_lake": {
+        "Not reached": 153,
+        "At the flood's edge": 11,
+        "Flooded": 57,
+        "High: structural damage possible": 27,
+        "Severe: could be destroyed or undermined": 0
+      },
+      "buildings_by_hazard_streams": {
+        "H1 generally safe": 135,
+        "H2 unsafe for small cars": 37,
+        "H3 unsafe for all vehicles": 36,
+        "H4 unsafe for vehicles and people": 29,
+        "H5 buildings can be damaged": 12,
+        "H6 any building can fail": 3
+      },
+      "buildings_at_overpowered_bank": 364,
+      "buildings_below_road_breach": 14,
+      "buildings_cut_off": 459,
+      "buildings_cut_off_firm_closures_only": 380,
+      "buildings_whose_own_road_closes_firm": 313,
+      "buildings_whose_own_road_closes": 379,
+      "road_miles_flooded": 6.7,
+      "road_miles_hazard_h2_plus": 4.2,
+      "road_miles_at_overpowered_bank": 6.0,
+      "road_miles_at_bank_over_480": 2.2,
+      "stretches_closed": 156,
+      "stretches_that_alone_cut_off_buildings": 110,
+      "buildings_any_one_closure_would_cut_off": 416,
+      "crossings_closed_by_structure": {
+        "Culvert (size assumed)": 24
+      },
+      "crossings_index_100_plus_by_structure": {
+        "Culvert (size assumed)": 25
+      }
+    },
+    "500yr": {
+      "buildings_by_class_streams": {
+        "Not reached": 5553,
+        "At the flood's edge": 138,
+        "Flooded": 193,
+        "High: structural damage possible": 196,
+        "Severe: could be destroyed or undermined": 20
+      },
+      "buildings_by_class_main_lake": {
+        "Not reached": 131,
+        "At the flood's edge": 5,
+        "Flooded": 47,
+        "High: structural damage possible": 65,
+        "Severe: could be destroyed or undermined": 0
+      },
+      "buildings_by_hazard_streams": {
+        "H1 generally safe": 149,
+        "H5 buildings can be damaged": 62,
+        "H2 unsafe for small cars": 46,
+        "H3 unsafe for all vehicles": 46,
+        "H4 unsafe for vehicles and people": 45,
+        "H6 any building can fail": 6
+      },
+      "buildings_at_overpowered_bank": 387,
+      "buildings_below_road_breach": 66,
+      "buildings_cut_off": 1535,
+      "buildings_cut_off_firm_closures_only": 951,
+      "buildings_whose_own_road_closes_firm": 600,
+      "buildings_whose_own_road_closes": 828,
+      "road_miles_flooded": 11.5,
+      "road_miles_hazard_h2_plus": 8.8,
+      "road_miles_at_overpowered_bank": 7.1,
+      "road_miles_at_bank_over_480": 3.4,
+      "stretches_closed": 298,
+      "stretches_that_alone_cut_off_buildings": 212,
+      "buildings_any_one_closure_would_cut_off": 983,
+      "crossings_closed_by_structure": {
+        "Culvert (size assumed)": 86,
+        "Pipe or ford (no data)": 14
+      },
+      "crossings_index_100_plus_by_structure": {
+        "Culvert (size assumed)": 93,
+        "Pipe or ford (no data)": 14,
+        "NBI bridge": 2
+      }
+    }
+  }
+}

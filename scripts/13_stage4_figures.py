@@ -105,7 +105,8 @@ def lake_chart():
         bottom.fill_between(H.hour, rise * s["lake_rise_ft_low"] / s["lake_rise_ft_best"],
                             rise * s["lake_rise_ft_high"] / s["lake_rise_ft_best"], color=colour, alpha=0.22, lw=0)
         bottom.plot(H.hour, rise, color=colour, lw=2.4)
-        bottom.annotate(f"{year}-year storm: {s['lake_rise_ft_best']} ft " + ("after four days" if MAIN_LAKE_HOLDS else "at its highest"), (37, rise.iloc[-1]), xytext=(0, 9),
+        bottom.annotate(f"{year}-year storm: {s['lake_rise_ft_best']} ft " + ("after four days" if MAIN_LAKE_HOLDS else "at its highest"),
+                        (37, rise.iloc[-1]) if MAIN_LAKE_HOLDS else (H.hour[rise.idxmax()] + 3, rise.max()), xytext=(0, 9),
                         textcoords="offset points", color=DARK if year == "500" else "#3f7fb5", weight="bold")
     bottom.set_ylabel("Rise in lake level (feet)\n" + ("if the dam released nothing" if MAIN_LAKE_HOLDS else "spilling over its outlet"))
     bottom.set_xlabel("Hours since the storm began (heaviest rain at hour 12)")

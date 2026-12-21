@@ -1,0 +1,445 @@
+{
+  "rain_1973": {
+    "storm": "June 1973, 6.9 in of rain over 4 days near Ludlow",
+    "days": "1973-06-28 to 1973-07-01",
+    "gauges_used": [
+      "USC00431243",
+      "USC00434747",
+      "USC00436335",
+      "USC00437617"
+    ],
+    "area_rain_in": 6.95,
+    "wettest_day_in": 4.95,
+    "return_period_storm_total_yr": 29.0,
+    "return_period_wettest_day_yr": 38.0,
+    "gauges_natural_peak": [
+      {
+        "name": "MINK BROOK NEAR ETNA, NH",
+        "usgs_sq_mi": 4.6,
+        "measured_peak_cfs": 535.0,
+        "return_period_yr": 9.0
+      },
+      {
+        "name": "WHITE RIVER AT WEST HARTFORD, VT",
+        "usgs_sq_mi": 690.0,
+        "measured_peak_cfs": 42300.0,
+        "return_period_yr": 19.0
+      },
+      {
+        "name": "KENT BROOK NEAR KILLINGTON, VT",
+        "usgs_sq_mi": 3.31,
+        "measured_peak_cfs": 600.0,
+        "return_period_yr": 9.0
+      },
+      {
+        "name": "OTTAUQUECHEE RIVER TRIBUTARY NEAR QUECHEE, VT",
+        "usgs_sq_mi": 0.82,
+        "measured_peak_cfs": 93.0,
+        "return_period_yr": 53.0
+      },
+      {
+        "name": "BLACK R AT COVERED BRIDGE, AT WEATHERSFIELD, VT",
+        "usgs_sq_mi": 114.0,
+        "measured_peak_cfs": 15100.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "NORTH BRANCH BLACK RIVER AT FELCHVILLE, VT",
+        "usgs_sq_mi": 17.7,
+        "measured_peak_cfs": 5760.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "GREAT BROOK AT MAIN ST, @ NORTH SPRINGFIELD, VT",
+        "usgs_sq_mi": 11.0,
+        "measured_peak_cfs": 880.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "WILLIAMS RIVER AT CHESTER, VT",
+        "usgs_sq_mi": 28.6,
+        "measured_peak_cfs": 3560.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "Middle Branch Williams River Tr at Chester, VT",
+        "usgs_sq_mi": 3.16,
+        "measured_peak_cfs": 260.0,
+        "return_period_yr": 6.0
+      },
+      {
+        "name": "WILLIAMS RIVER AT BROCKWAYS MILLS, VT",
+        "usgs_sq_mi": 103.0,
+        "measured_peak_cfs": 8760.0,
+        "return_period_yr": 19.0
+      },
+      {
+        "name": "BULL CREEK TRIBUTARY NEAR ATHENS, VT",
+        "usgs_sq_mi": 0.6,
+        "measured_peak_cfs": 136.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "SAXTONS RIVER AT SAXTONS RIVER, VT",
+        "usgs_sq_mi": 72.2,
+        "measured_peak_cfs": 7510.0,
+        "return_period_yr": 17.0
+      },
+      {
+        "name": "SACKETS BROOK NEAR PUTNEY, VT",
+        "usgs_sq_mi": 10.0,
+        "measured_peak_cfs": 903.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "FLOOD BROOK NEAR LONDONDERRY, VT",
+        "usgs_sq_mi": 9.25,
+        "measured_peak_cfs": 1800.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "TRIB TO WEST RIVER TRIB @ RT 30, NR JAMAICA, VT",
+        "usgs_sq_mi": 0.9,
+        "measured_peak_cfs": 320.0,
+        "return_period_yr": 35.0
+      },
+      {
+        "name": "BATTEN KILL AT ARLINGTON, VT",
+        "usgs_sq_mi": 152.0,
+        "measured_peak_cfs": 5880.0,
+        "return_period_yr": 11.0
+      },
+      {
+        "name": "METTAWEE RIVER TRIBUTARY NO. 2 AT EAST RUPPERT, VT",
+        "usgs_sq_mi": 1.86,
+        "measured_peak_cfs": 40.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "MOON BROOK AT RUTLAND, VT",
+        "usgs_sq_mi": 2.12,
+        "measured_peak_cfs": 98.0,
+        "return_period_yr": 4.0
+      }
+    ]
+  },
+  "rain_2011": {
+    "storm": "August 2011, 5.8 in of rain over 2 days near Ludlow",
+    "days": "2011-08-28 to 2011-08-29",
+    "gauges_used": [
+      "US1VTWR0003",
+      "US1VTWR0006",
+      "USC00431243",
+      "USC00431705",
+      "USC00435982",
+      "USW00054740"
+    ],
+    "area_rain_in": 5.8,
+    "wettest_day_in": 4.15,
+    "return_period_storm_total_yr": 24.0,
+    "return_period_wettest_day_yr": 14.0,
+    "gauges_natural_peak": [
+      {
+        "name": "MINK BROOK NEAR ETNA, NH",
+        "usgs_sq_mi": 4.6,
+        "measured_peak_cfs": 581.0,
+        "return_period_yr": 11.0
+      },
+      {
+        "name": "WHITE RIVER AT WEST HARTFORD, VT",
+        "usgs_sq_mi": 690.0,
+        "measured_peak_cfs": 90100.0,
+        "return_period_yr": 222.0
+      },
+      {
+        "name": "KENT BROOK NEAR KILLINGTON, VT",
+        "usgs_sq_mi": 3.31,
+        "measured_peak_cfs": 2840.0,
+        "return_period_yr": 188.0
+      },
+      {
+        "name": "OTTAUQUECHEE RIVER NEAR WEST BRIDGEWATER, VT",
+        "usgs_sq_mi": 23.4,
+        "measured_peak_cfs": 9070.0,
+        "return_period_yr": 507.0
+      },
+      {
+        "name": "OTTAUQUECHEE RIVER TRIBUTARY NEAR QUECHEE, VT",
+        "usgs_sq_mi": 0.82,
+        "measured_peak_cfs": 59.0,
+        "return_period_yr": 14.0
+      },
+      {
+        "name": "Middle Branch Williams River Tr at Chester, VT",
+        "usgs_sq_mi": 3.16,
+        "measured_peak_cfs": 602.0,
+        "return_period_yr": 45.0
+      },
+      {
+        "name": "WILLIAMS RIVER NEAR ROCKINGHAM VT",
+        "usgs_sq_mi": 112.0,
+        "measured_peak_cfs": 21300.0,
+        "return_period_yr": 130.0
+      },
+      {
+        "name": "BULL CREEK TRIBUTARY NEAR ATHENS, VT",
+        "usgs_sq_mi": 0.6,
+        "measured_peak_cfs": 250.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "SAXTONS RIVER AT SAXTONS RIVER, VT",
+        "usgs_sq_mi": 72.2,
+        "measured_peak_cfs": 21600.0,
+        "return_period_yr": 292.0
+      },
+      {
+        "name": "COLD RIVER AT HIGH STREET, AT ALSTEAD, NH",
+        "usgs_sq_mi": 74.6,
+        "measured_peak_cfs": 3030.0,
+        "return_period_yr": 2.0
+      },
+      {
+        "name": "FLOOD BROOK NEAR LONDONDERRY, VT",
+        "usgs_sq_mi": 9.25,
+        "measured_peak_cfs": 1680.0,
+        "return_period_yr": NaN
+      },
+      {
+        "name": "TRIB TO WEST RIVER TRIB @ RT 30, NR JAMAICA, VT",
+        "usgs_sq_mi": 0.9,
+        "measured_peak_cfs": 239.0,
+        "return_period_yr": 19.0
+      },
+      {
+        "name": "BATTEN KILL AT ARLINGTON, VT",
+        "usgs_sq_mi": 152.0,
+        "measured_peak_cfs": 7640.0,
+        "return_period_yr": 32.0
+      },
+      {
+        "name": "POULTNEY RIVER TRIBUTARY AT EAST POULTNEY, VT",
+        "usgs_sq_mi": 1.13,
+        "measured_peak_cfs": 122.0,
+        "return_period_yr": 32.0
+      },
+      {
+        "name": "Mettawee R Tr No. 3 @ VT 30 @ East Rupert, VT",
+        "usgs_sq_mi": 2.59,
+        "measured_peak_cfs": 220.0,
+        "return_period_yr": 53.0
+      },
+      {
+        "name": "MOON BROOK BELOW MUSSEY BROOK AT RUTLAND, VT",
+        "usgs_sq_mi": 8.29,
+        "measured_peak_cfs": 560.0,
+        "return_period_yr": NaN
+      }
+    ]
+  },
+  "rain_2023": {
+    "storm": "July 2023, 4.1 in of rain over 2 days near Ludlow",
+    "days": "2023-07-10 to 2023-07-11",
+    "gauges_used": [
+      "US1NHSL0015",
+      "US1VTBN0003",
+      "US1VTRT0025",
+      "US1VTRT0028",
+      "US1VTWH0017",
+      "US1VTWR0006",
+      "US1VTWR0010",
+      "US1VTWR0013",
+      "US1VTWR0030",
+      "USC00435982",
+      "USC00436335",
+      "USW00054740",
+      "USW00094737"
+    ],
+    "area_rain_in": 4.1,
+    "wettest_day_in": 2.22,
+    "return_period_storm_total_yr": 4.0,
+    "return_period_wettest_day_yr": 1.0,
+    "gauges_natural_peak": [
+      {
+        "name": "WHITE RIVER AT WEST HARTFORD, VT",
+        "usgs_sq_mi": 690.0,
+        "measured_peak_cfs": 40000.0,
+        "return_period_yr": 16.0
+      },
+      {
+        "name": "OTTAUQUECHEE RIVER NEAR WEST BRIDGEWATER, VT",
+        "usgs_sq_mi": 23.4,
+        "measured_peak_cfs": 2150.0,
+        "return_period_yr": 11.0
+      },
+      {
+        "name": "Middle Branch Williams River Tr at Chester, VT",
+        "usgs_sq_mi": 3.16,
+        "measured_peak_cfs": 659.0,
+        "return_period_yr": 57.0
+      },
+      {
+        "name": "WILLIAMS RIVER NEAR ROCKINGHAM VT",
+        "usgs_sq_mi": 112.0,
+        "measured_peak_cfs": 18200.0,
+        "return_period_yr": 73.0
+      },
+      {
+        "name": "COLD RIVER AT HIGH STREET, AT ALSTEAD, NH",
+        "usgs_sq_mi": 74.6,
+        "measured_peak_cfs": 10300.0,
+        "return_period_yr": 23.0
+      },
+      {
+        "name": "TRIB TO WEST RIVER TRIB @ RT 30, NR JAMAICA, VT",
+        "usgs_sq_mi": 0.9,
+        "measured_peak_cfs": 387.0,
+        "return_period_yr": 53.0
+      },
+      {
+        "name": "POULTNEY RIVER TRIBUTARY AT EAST POULTNEY, VT",
+        "usgs_sq_mi": 1.13,
+        "measured_peak_cfs": 84.0,
+        "return_period_yr": 6.0
+      }
+    ]
+  },
+  "regional_skew": 0.71,
+  "gauges_with_frequency_curve": 19,
+  "m_br_williams_river_tr": {
+    "catchment_sq_mi": 3.27,
+    "years": 38,
+    "largest_measured_cfs": 659.0,
+    "largest_date": "2023-07-10",
+    "gauge_q10": 330.0,
+    "gauge_q100": 810.0,
+    "gauge_q100_range": [
+      480.0,
+      1170.0
+    ],
+    "gauge_q500": 1420.0,
+    "model_q10": 347.0,
+    "model_q100": 754.0,
+    "model_q500": 1190.0,
+    "rain_floods_rerun": 14,
+    "median_model_over_measured_rain_floods": 0.92,
+    "all_floods_rerun": 28,
+    "median_model_over_measured_all": 0.36
+  },
+  "regional_comparison": [
+    {
+      "area_band_sq_mi": "0.1-0.82",
+      "reaches": 1202,
+      "within_gauged_range": false,
+      "median_ratio_10": 1.03,
+      "ratio_10_p25": 0.86,
+      "ratio_10_p75": 1.2,
+      "median_ratio_100": 0.91,
+      "ratio_100_p25": 0.76,
+      "ratio_100_p75": 1.04,
+      "median_ratio_500": 0.85,
+      "ratio_500_p25": 0.72,
+      "ratio_500_p75": 0.96
+    },
+    {
+      "area_band_sq_mi": "0.82-1",
+      "reaches": 81,
+      "within_gauged_range": true,
+      "median_ratio_10": 1.16,
+      "ratio_10_p25": 1.09,
+      "ratio_10_p75": 1.27,
+      "median_ratio_100": 1.04,
+      "ratio_100_p25": 0.97,
+      "ratio_100_p75": 1.13,
+      "median_ratio_500": 0.97,
+      "ratio_500_p25": 0.92,
+      "ratio_500_p75": 1.07
+    },
+    {
+      "area_band_sq_mi": "1-30",
+      "reaches": 525,
+      "within_gauged_range": true,
+      "median_ratio_10": 1.24,
+      "ratio_10_p25": 1.15,
+      "ratio_10_p75": 1.37,
+      "median_ratio_100": 1.16,
+      "ratio_100_p25": 1.06,
+      "ratio_100_p75": 1.28,
+      "median_ratio_500": 1.1,
+      "ratio_500_p25": 1.01,
+      "ratio_500_p75": 1.22
+    },
+    {
+      "area_band_sq_mi": "30-700",
+      "reaches": 80,
+      "within_gauged_range": true,
+      "median_ratio_10": 0.79,
+      "ratio_10_p25": 0.68,
+      "ratio_10_p75": 0.81,
+      "median_ratio_100": 0.77,
+      "ratio_100_p25": 0.67,
+      "ratio_100_p75": 0.78,
+      "median_ratio_500": 0.77,
+      "ratio_500_p25": 0.67,
+      "ratio_500_p75": 0.78
+    }
+  ],
+  "runoff_volume": {
+    "gauge_floods": 11,
+    "median_measured_share": 0.52,
+    "median_model_share": 0.38,
+    "median_model_over_measured": 0.74
+  },
+  "sensitivity_m_br_williams_river_tr": [
+    {
+      "setting": "as built",
+      "model_10yr_cfs": 380,
+      "gauge_10yr_cfs": 330.0,
+      "ratio_10yr": 1.15,
+      "model_100yr_cfs": 811,
+      "gauge_100yr_cfs": 810.0,
+      "ratio_100yr": 1.0,
+      "median_ratio_rain_floods": 0.92
+    },
+    {
+      "setting": "response 2x slower",
+      "model_10yr_cfs": 245,
+      "gauge_10yr_cfs": 330.0,
+      "ratio_10yr": 0.74,
+      "model_100yr_cfs": 514,
+      "gauge_100yr_cfs": 810.0,
+      "ratio_100yr": 0.63,
+      "median_ratio_rain_floods": 0.62
+    },
+    {
+      "setting": "response 4x slower",
+      "model_10yr_cfs": 155,
+      "gauge_10yr_cfs": 330.0,
+      "ratio_10yr": 0.47,
+      "model_100yr_cfs": 321,
+      "gauge_100yr_cfs": 810.0,
+      "ratio_100yr": 0.4,
+      "median_ratio_rain_floods": 0.41
+    },
+    {
+      "setting": "half the runoff",
+      "model_10yr_cfs": 189,
+      "gauge_10yr_cfs": 330.0,
+      "ratio_10yr": 0.57,
+      "model_100yr_cfs": 405,
+      "gauge_100yr_cfs": 810.0,
+      "ratio_100yr": 0.5,
+      "median_ratio_rain_floods": 0.46
+    },
+    {
+      "setting": "half the runoff, response 2x slower",
+      "model_10yr_cfs": 122,
+      "gauge_10yr_cfs": 330.0,
+      "ratio_10yr": 0.37,
+      "model_100yr_cfs": 257,
+      "gauge_100yr_cfs": 810.0,
+      "ratio_100yr": 0.32,
+      "median_ratio_rain_floods": 0.31
+    }
+  ]
+}

@@ -61,7 +61,7 @@ ATLAS14 = f"atlas14_{REF_SLUG}"                          # NOAA Atlas 14 files: 
 # State data used in place of national data where a state publishes more (only "penndot" so far)
 STATE_DATA = LOCALE.get("state_data", {}).get("source")
 SIZE_ASSUMED = STATE_DATA is None      # no culvert records: every pipe is sized by a design rule
-INSPECTORS = "PennDOT's" if STATE_DATA == "penndot" else "the NBI"   # whose bridge ratings, in figure text
+INSPECTORS = "PennDOT's" if STATE_DATA == "penndot" else "the NBI's"   # whose bridge ratings, in figure text
 # How the structures are labelled in tables, maps and the report
 # and the names of two columns: the structure's id in its source, and "the inspectors flag it"
 if STATE_DATA == "penndot":

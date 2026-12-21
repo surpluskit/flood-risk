@@ -1,0 +1,33 @@
+{
+  "method": "Each yearly flood typed by snow on the ground (NOAA GHCN-Daily SNWD) at the nearest stations; log-Pearson III per type; joined as a weighted mixture",
+  "snow_min_in": 1.0,
+  "lookback_days": 3,
+  "station_km": 25,
+  "snow_stations": 198,
+  "yearly_floods": 820,
+  "rain_floods": 531,
+  "snow_floods": 289,
+  "typed_by_month": 66,
+  "snow_share_by_month": {
+    "1": 0.87,
+    "2": 0.66,
+    "3": 0.61,
+    "4": 0.3,
+    "5": 0.02,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0,
+    "10": 0.0,
+    "11": 0.05,
+    "12": 0.79
+  },
+  "median_rain_q100_over_all_q100": 0.98,
+  "median_rain_q10_over_all_q10": 0.92,
+  "median_rain_q2_over_all_q2": 0.77,
+  "median_rain_share_of_100yr_chance": 0.97,
+  "largest_flood_by_type": {
+    "rain": 25,
+    "snow": 7
+  }
+}

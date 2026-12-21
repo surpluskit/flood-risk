@@ -1,0 +1,49 @@
+{
+  "lake_surface_acres": 189,
+  "catchment_sq_mi": 37.0,
+  "catchment_curve_number": 70.6,
+  "storms": {
+    "10yr": {
+      "rain_in": 4.38,
+      "rain_in_range": [
+        3.56,
+        5.36
+      ],
+      "inflow_acft_best": 2710,
+      "lake_rise_ft_best": 14.3,
+      "inflow_acft_low": 1785,
+      "lake_rise_ft_low": 9.4,
+      "inflow_acft_high": 3945,
+      "lake_rise_ft_high": 20.8,
+      "runoff_in": 1.37
+    },
+    "100yr": {
+      "rain_in": 6.5,
+      "rain_in_range": [
+        4.79,
+        8.74
+      ],
+      "inflow_acft_best": 5513,
+      "lake_rise_ft_best": 29.1,
+      "inflow_acft_low": 3212,
+      "lake_rise_ft_low": 17.0,
+      "inflow_acft_high": 8869,
+      "lake_rise_ft_high": 46.8,
+      "runoff_in": 2.8
+    },
+    "500yr": {
+      "rain_in": 8.33,
+      "rain_in_range": [
+        5.51,
+        11.8
+      ],
+      "inflow_acft_best": 8233,
+      "lake_rise_ft_best": 43.5,
+      "inflow_acft_low": 4144,
+      "lake_rise_ft_low": 21.9,
+      "inflow_acft_high": 13815,
+      "lake_rise_ft_high": 72.9,
+      "runoff_in": 4.17
+    }
+  }
+}

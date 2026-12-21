@@ -1,0 +1,115 @@
+{
+  "states": [
+    "VT"
+  ],
+  "terrain_bbox": [
+    -73.02,
+    43.18,
+    -72.35,
+    43.61
+  ],
+  "utm": "EPSG:26918",
+  "watershed_huc12_units": 10,
+  "terrain_bbox_capped": false,
+  "main_lake": "Lake Rescue",
+  "rain_stations": [
+    {
+      "id": "USC00431243",
+      "name": "Cavendish",
+      "lon": -72.5989,
+      "lat": 43.3847
+    },
+    {
+      "id": "USC00436335",
+      "name": "Peru",
+      "lon": -72.9056,
+      "lat": 43.2628
+    },
+    {
+      "id": "USC00271552",
+      "name": "Claremont Junction",
+      "lon": -72.3833,
+      "lat": 43.3667
+    }
+  ],
+  "history_bbox": [
+    -73.22,
+    42.98,
+    -72.15,
+    43.81
+  ],
+  "history_below_dam": [
+    "01141500",
+    "01144500",
+    "01150500",
+    "01151500",
+    "01152500",
+    "01153000",
+    "01154500",
+    "01155500",
+    "01155910",
+    "01157000",
+    "01158000",
+    "04281500",
+    "04282000"
+  ],
+  "enso_flow_gauges": [
+    {
+      "site": "01144000",
+      "name": "White River at West Hartford (690 sq mi)",
+      "short": "White River at West Hartford"
+    },
+    {
+      "site": "01156000",
+      "name": "West River at Newfane (308 sq mi)",
+      "short": "West River at Newfane"
+    },
+    {
+      "site": "01154000",
+      "name": "Saxtons River at Saxtons River (72 sq mi)",
+      "short": "Saxtons River at Saxtons River"
+    }
+  ],
+  "history_events": [
+    {
+      "id": "1973",
+      "window": [
+        "1973-06-22",
+        "1973-07-13"
+      ],
+      "story": "The flood of June 30, 1973 (a 5-year flood or bigger at 9 gauges)",
+      "storm": [
+        "1973-06-28",
+        "1973-07-01"
+      ],
+      "storm_story": "June 1973, 6.9 in of rain over 4 days near Ludlow"
+    },
+    {
+      "id": "2011",
+      "window": [
+        "2011-08-22",
+        "2011-09-10"
+      ],
+      "story": "The flood of August 28, 2011 (a 5-year flood or bigger at 12 gauges)",
+      "storm": [
+        "2011-08-28",
+        "2011-08-29"
+      ],
+      "storm_story": "August 2011, 5.8 in of rain over 2 days near Ludlow"
+    },
+    {
+      "id": "2023",
+      "window": [
+        "2023-07-04",
+        "2023-07-23"
+      ],
+      "story": "The flood of July 10, 2023 (a 5-year flood or bigger at 7 gauges)",
+      "storm": [
+        "2023-07-10",
+        "2023-07-11"
+      ],
+      "storm_story": "July 2023, 4.1 in of rain over 2 days near Ludlow"
+    }
+  ],
+  "nbi_year": 2023
+}

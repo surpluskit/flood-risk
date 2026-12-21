@@ -35,8 +35,9 @@ import shapely
 import shapely.geometry
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (ATLAS14, BBOX, ID_COL, INSPECTORS, MAIN_LAKE, MAIN_LAKE_HOLDS, MAP_DIR, PLACE, PROCESSED,
-                              RAW, SIZE_ASSUMED)
+from floodrisk.config import (ATLAS14, BBOX, CALIBRATED, ID_COL, INSPECTORS, MAIN_LAKE, MAIN_LAKE_HOLDS, MAP_DIR,
+                              PILOT, PLACE, PROCESSED, RAW, REPORT, SIZE_ASSUMED)
+from floodrisk.history import gauged_bands
 from floodrisk.credits import SOURCES, STRUCTURES
 
 RAW, DATA, OUT = RAW, PROCESSED, MAP_DIR
@@ -269,6 +270,16 @@ def local_wording():
              '"Lake Wallenpaupack rise if the dam releases nothing"':
                  f'"{MAIN_LAKE} rise ' + ('if the dam releases nothing"' if MAIN_LAKE_HOLDS else 'spilling over its outlet"'),
              "High: PennDOT's ratings": f"High: {INSPECTORS} ratings"}
+    if not PILOT:
+        words |= {
+             "The written summary is in <b>docs/REPORT.md</b>.":
+                 f"The written summary is in <b>{Path(REPORT).as_posix()}</b>.",
+             "Flows are calibrated to the region's stream gauges but stretched\n    below 5 sq mi,":
+                 (f"Flows are calibrated to the region's stream gauges but stretched\n    below "
+                  f"{gauged_bands(PROCESSED)[1][0][0]:g} sq mi," if CALIBRATED else
+                  "Flows use textbook runoff settings, not yet checked\n    against stream gauges,"),
+             "Not assessed (lake or below the dam)": ("Not assessed (lake or below the dam)" if MAIN_LAKE_HOLDS
+                                                      else "Not assessed (in a lake)")}
     if SIZE_ASSUMED:
         words |= {
             '["PennDOT: waterway"': '["NBI: waterway"', '["PennDOT: scour"': '["NBI: scour"',

@@ -18,7 +18,7 @@ from matplotlib.colors import LightSource
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk.credits import save_figure
 from floodrisk.config import (ATLAS14, BBOX, FIGURES, FT_PER_M, PLACE, PROCESSED, RAIN_STATIONS, RAW, REF_NAME,
-                              REF_POINT, REF_STATE)
+                              REF_POINT, REF_STATE, SIZE_ASSUMED)
 
 DATA = PROCESSED
 FIGS = FIGURES
@@ -85,7 +85,8 @@ def terrain_map():
     if culverts:
         xy = np.array([f["geometry"]["coordinates"] for f in culverts if f.get("geometry")])
         ax.scatter(xy[:, 0], xy[:, 1], s=5, color=INK, lw=0,
-                   label=f"Culverts and pipes, state roads ({len(xy)})")
+                   label=(f"Stream crossings, pipes assumed ({len(xy)})" if SIZE_ASSUMED
+                          else f"Culverts and pipes, state roads ({len(xy)})"))
     bridges = load_geojson("bridges_state.geojson") + load_geojson("bridges_local.geojson")
     if bridges:
         xy = np.array([f["geometry"]["coordinates"] for f in bridges if f.get("geometry")])

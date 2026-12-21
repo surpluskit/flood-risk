@@ -30,7 +30,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                      "axes.titleweight": "bold", "axes.titlelocation": "left"})
 LAT0 = np.radians((BBOX[1] + BBOX[3]) / 2)
 C = pd.read_csv(DATA / "culvert_capacity.csv")
-B = pd.read_csv(DATA / "bridge_check.csv")
+B = pd.read_csv(DATA / "bridge_check.csv", dtype={"waterway_adequacy": str})   # rating codes: text
 S = json.load(open(DATA / "structures_summary.json"))
 CLASS_COLOURS = ["#4f8a3a", "#b9c7d3", "#e9b53b", "#d4601f", "#7a0f0f"]
 SHORT = ["Carries the flood", "Ponds against the fill", "Over road < 6 in", "Over road 6 in-1 ft", "Over road > 1 ft"]
@@ -90,7 +90,7 @@ def crossing_map():
     handles += [Line2D([], [], ls="", marker="s", ms=7, color=c, mec=INK, label=f"Bridge, concern {n.split(':')[0].lower()}")
                 for n, c in CONCERN.items()]
     fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=9,
-               title="Culverts: depth of water over the road at the flood peak, in screening bands ({ROADS_NOTE}).\n"
+               title=f"Culverts: depth of water over the road at the flood peak, in screening bands ({ROADS_NOTE}).\n"
                      "Bridges: high = flagged both by the model (flood 2x wider than the bridge, over 480 W/m²) "
                      f"and by {INSPECTORS} inspection ratings.",
                title_fontsize=9.5, bbox_to_anchor=(0.5, -0.01))

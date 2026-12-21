@@ -70,13 +70,14 @@ ax2.vlines(x, 0, pk.peak_cfs / 1000, color=[PHASE_COLOURS[p] for p in ph], lw=2.
 for _, r in pd.DataFrame(S[f"biggest_floods_{ENSO_MAIN_SLUG}"]).head(6).iterrows():
     dd = pd.to_datetime(r.date.replace("-00", "-01"))
     ax2.text(dd.year + dd.dayofyear / 366, r.peak_cfs / 1000 + 1.2, f"{dd:%b %Y}", fontsize=7.5, ha="center")
-ax2.set_ylim(-3.5, 58)
+top = pk.peak_cfs.max() / 1000
+ax2.set_ylim(-3.5, 58 if top < 55 else top * 1.12)       # room for the labels over the biggest floods
 ax2.set_ylabel(f"Yearly flood peak,\n{ENSO_MAIN_CHART}\n(1,000 cfs)")
 ax2.set_xlim(1869, 2028)
 ax2.set_xlabel("Bars: each year's flood peak. Colour strip along the bottom: phase of each June-May year.",
                fontsize=8.5, color=GREY)
 handles = [Line2D([], [], color=PHASE_COLOURS[p], lw=6, label=p) for p in enso.PHASE_NAMES]
-ax2.legend(handles=handles, loc="upper right", ncol=1, frameon=False, fontsize=8.5)
+ax2.legend(handles=handles, loc="upper right" if top < 55 else "upper left", ncol=1, frameon=False, fontsize=8.5)
 fig.tight_layout()
 save_figure(fig, FIGS / "15_enso_timeline.png", dpi=150)
 plt.close(fig)

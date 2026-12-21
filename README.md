@@ -39,7 +39,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges. Result: textbook flows too high, 1.5x on large streams, 3-4x on small ones
 - [x] **Calibration.** Gauge floods typed as rain or snowmelt; rain-flood curves joined with snowmelt ones (rain makes nearly all of the 100-year flood); runoff and response speed tuned to the gauges' rain floods; Stages 3-8 rerun
 - [x] **Stage 9: Planner's map and report.** An interactive map ([`docs/map/index.html`](docs/map/index.html)) and a plain-English summary ([`docs/REPORT.md`](docs/REPORT.md)), with a seasonal note on snowmelt floods and the El Niño / La Niña outlook
-- [ ] **Stage 10: Any locale.** Run the same steps for another area from a single settings file, using national datasets only
+- [x] **Stage 10: Any locale.** Run the same steps for another area from a single settings file, using national datasets only. Second area: Ludlow, Vermont ([map](docs/locales/ludlow/map/index.html), [report](docs/locales/ludlow/REPORT.md))
 
 ## Stage 1 results
 
@@ -1385,6 +1385,69 @@ behaviour are in `floodrisk/map_template.html`.
 - **A planner reading one building or crossing on the map is reading a screening result.**
   Both the map and the report say so on their first screen.
 
+## Stage 10: any locale
+
+The whole model now runs for any area in the United States from one settings file in
+[`locales/`](locales/README.md). Only the area's name, a box and a reference point are written by
+hand; step 00 (`scripts/00_setup_locale.py`) works out the rest from national data: the watershed
+the terrain must cover (USGS Watershed Boundary Dataset), the map projection, the main lake, the
+rain gauges, the stream gauges for the checks, and the area's three biggest historic rain floods.
+`scripts/run_locale.py <name>` then runs all 34 steps: a first pass with textbook runoff, the
+calibration against the region's gauges (step 30), and a second pass with the fitted settings.
+The pilot's settings are pinned in `locales/wallenpaupack.toml`, and its results come out
+unchanged.
+
+**National data only.** Outside Pennsylvania there are no PennDOT records, so two things change:
+
+- **Bridges** come from the FHWA National Bridge Inventory (via the US DOT's National
+  Transportation Atlas Database), with the same three inspection ratings.
+- **Culverts.** No national dataset records the pipes under roads. One is placed wherever a road
+  crosses a modelled stream draining up to about 4 sq mi, sized the way an engineer would design
+  it for that road (10- to 100-year flood, by road class). Every culvert result is marked as
+  resting on an assumed size, and only roads that flood themselves count as firm closures.
+
+The main lake is no longer assumed to hold the whole flood behind a dam (true of Lake
+Wallenpaupack's operator, not in general): elsewhere it spills over an outlet as wide as the stream
+below it, and passes the flood on downstream.
+
+### The second area: Ludlow, Vermont
+
+Ludlow sits where steep Green Mountain streams meet the Black River, below a chain of lakes
+(Lake Rescue is the largest). Tropical Storm Irene (August 2011) and the July 2023 storm both
+flooded it. Step 00 picked those two, plus June 1973, as the area's three biggest rain floods
+since 1950 (5.8, 4.1 and 6.9 inches over the storm near Ludlow).
+
+- **Results:** [`docs/locales/ludlow/map/index.html`](docs/locales/ludlow/map/index.html),
+  [`docs/locales/ludlow/REPORT.md`](docs/locales/ludlow/REPORT.md), 29 figures in
+  `docs/locales/ludlow/figures/`, data in `data/locales/ludlow/processed/`.
+- **Catchments** match USGS at the Black and Williams River gauges within 0 to 7%.
+- **Calibration.** As in the pilot, textbook runoff made floods too big: 1.5x on large streams,
+  4 to 6x on small ones. The fit (soil storage x1.15, response x12) brings the 10- and 100-year
+  floods to 0.8 to 1.3 times the gauges' rain-flood line at every size. The check gauge (Middle
+  Branch Williams River Tributary at Chester, 3.16 sq mi) comes out at 1.05x its 10-year flood and
+  0.88x its 100-year. The response factor sits at the top of the range allowed (x12); several
+  settings fit almost equally well (`calibration_summary.json`).
+- **A 100-year storm** (6.5 in in 24 hours) reaches 252 of 6,348 buildings, 112 of them at High or
+  Severe risk; closes 24 road crossings; and cuts 313 to 379 buildings off from their own road.
+  110 road stretches would each, alone, leave people with no road out. Lake Rescue rises
+  about 8.7 ft, spilling up to 3,440 cfs to the river below.
+- **Bridges:** 53 over water. The NBI's ratings flag 11. The model flags none: no bridge has both
+  a 100-year flood more than twice its length and over 480 W/m² of stream power.
+
+### Read these with care
+
+- **Every culvert size in Ludlow is assumed.** The culvert table ranks where a flood exceeds what
+  roads are usually built for. It does not describe real pipes.
+- **The lake outlet is assumed** (a spillway as wide as the stream below). The real outlet sets
+  the lake's rise.
+- **Small streams below the smallest gauge (0.82 sq mi) are on the low side** after calibration
+  (about 0.8x the extended gauge line at 100 years), the opposite of the pilot.
+- **Step 00's choices are automatic.** Rain gauges, stream gauges and storms are picked by rule;
+  check them in `locale_settings.json` and pin any by hand in the locale file's `[derived]`
+  table.
+- **NOAA Atlas 14 does not cover five north-western states** (ID, MT, OR, WA, WY); the model
+  stops there.
+
 ## Where the data comes from
 
 All sources are public and need no account.
@@ -1485,17 +1548,27 @@ python scripts/33_planner_report.py    # Stage 9: docs/REPORT.md
 python scripts/25_add_figure_credits.py  # checks every figure carries its data credits
 ```
 
+**Another area (Stage 10).** Write `locales/<name>.toml` (see [`locales/README.md`](locales/README.md)), then:
+
+```bash
+python scripts/run_locale.py <name>          # all steps, calibration included (about 1.5 hours)
+python scripts/run_locale.py <name> --from 23 --pass second   # carry on after a failure
+FLOODRISK_LOCALE=<name> python scripts/33_planner_report.py   # or run any one step for that area
+```
+
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
 | `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), flood depth, speed and hazard at buildings and roads (`exposure.py`), flood-frequency curves and historic-storm reruns (`history.py`; rain and snowmelt floods in step 29), data credits printed under each figure (`credits.py`) |
-| `scripts/` | Numbered steps, run in order |
+| `scripts/` | Numbered steps, run in order; `00_setup_locale.py` and `run_locale.py` for other areas |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce, each with its data credits |
 | `docs/map/` | The planner's interactive map (Stage 9): one self-contained web page; its template is `floodrisk/map_template.html` |
 | `docs/REPORT.md` | The planner's report (Stage 9): the results in plain English |
 | `docs/DATA_SOURCES.md` | Every data source, its terms, and whether it may be copied here |
+| `locales/` | One settings file per study area (Stage 10): `wallenpaupack.toml` (the pilot), `ludlow.toml` |
+| `data/locales/<name>/`, `docs/locales/<name>/` | Another area's data, figures, map and report (Stage 10) |
 
 ## Known limits
 

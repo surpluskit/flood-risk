@@ -1,0 +1,127 @@
+{
+  "lake": "Lake Rescue",
+  "placements_tried": 399,
+  "spacing_km": 2.5,
+  "types": {
+    "one_valley": {
+      "label": "One-valley storm (a single thunderstorm cell)",
+      "hours": 3,
+      "half_radius_km": 5,
+      "storms": {
+        "100yr": {
+          "rain_at_centre_in": 3.0,
+          "worst_for_lake": {
+            "storm_type": "one_valley",
+            "storm": "100yr",
+            "centre_lon": -72.7116,
+            "centre_lat": 43.4916,
+            "rain_at_centre_in": 3.0,
+            "avg_rain_over_lake_catchment_in": 1.7,
+            "lake_inflow_acft": 383,
+            "lake_rise_ft": 1.0,
+            "streams_peak_cfs": 300.0
+          },
+          "region_wide_inflow_acft": 5297,
+          "share_of_region_wide_volume_pct": 7
+        },
+        "500yr": {
+          "rain_at_centre_in": 3.99,
+          "worst_for_lake": {
+            "storm_type": "one_valley",
+            "storm": "500yr",
+            "centre_lon": -72.7116,
+            "centre_lat": 43.4916,
+            "rain_at_centre_in": 3.99,
+            "avg_rain_over_lake_catchment_in": 2.27,
+            "lake_inflow_acft": 787,
+            "lake_rise_ft": 1.93,
+            "streams_peak_cfs": 680.0
+          },
+          "region_wide_inflow_acft": 7931,
+          "share_of_region_wide_volume_pct": 10
+        }
+      }
+    },
+    "several_valleys": {
+      "label": "Several-valley storm (a cluster of cells)",
+      "hours": 6,
+      "half_radius_km": 12,
+      "storms": {
+        "100yr": {
+          "rain_at_centre_in": 3.92,
+          "worst_for_lake": {
+            "storm_type": "several_valleys",
+            "storm": "100yr",
+            "centre_lon": -72.7417,
+            "centre_lat": 43.5147,
+            "rain_at_centre_in": 3.92,
+            "avg_rain_over_lake_catchment_in": 3.48,
+            "lake_inflow_acft": 1707,
+            "lake_rise_ft": 3.77,
+            "streams_peak_cfs": 1430.0
+          },
+          "region_wide_inflow_acft": 5297,
+          "share_of_region_wide_volume_pct": 32
+        },
+        "500yr": {
+          "rain_at_centre_in": 5.2,
+          "worst_for_lake": {
+            "storm_type": "several_valleys",
+            "storm": "500yr",
+            "centre_lon": -72.7417,
+            "centre_lat": 43.5147,
+            "rain_at_centre_in": 5.2,
+            "avg_rain_over_lake_catchment_in": 4.62,
+            "lake_inflow_acft": 3034,
+            "lake_rise_ft": 6.32,
+            "streams_peak_cfs": 3000.0
+          },
+          "region_wide_inflow_acft": 7931,
+          "share_of_region_wide_volume_pct": 38
+        }
+      }
+    }
+  },
+  "median_share_of_region_wide_peak_by_stream_size": [
+    {
+      "catchment": "under 1 sq mi",
+      "reaches": 2224,
+      "one_valley_pct_of_region_100": 40.0,
+      "one_valley_pct_of_region_500": 48.0,
+      "several_valleys_pct_of_region_100": 66.0,
+      "several_valleys_pct_of_region_500": 72.0
+    },
+    {
+      "catchment": "1 to 5 sq mi",
+      "reaches": 354,
+      "one_valley_pct_of_region_100": 38.0,
+      "one_valley_pct_of_region_500": 45.0,
+      "several_valleys_pct_of_region_100": 65.0,
+      "several_valleys_pct_of_region_500": 71.0
+    },
+    {
+      "catchment": "5 to 20 sq mi",
+      "reaches": 170,
+      "one_valley_pct_of_region_100": 31.0,
+      "one_valley_pct_of_region_500": 37.5,
+      "several_valleys_pct_of_region_100": 63.0,
+      "several_valleys_pct_of_region_500": 69.0
+    },
+    {
+      "catchment": "20 to 100 sq mi",
+      "reaches": 76,
+      "one_valley_pct_of_region_100": 14.0,
+      "one_valley_pct_of_region_500": 17.5,
+      "several_valleys_pct_of_region_100": 53.0,
+      "several_valleys_pct_of_region_500": 57.0
+    },
+    {
+      "catchment": "over 100 sq mi",
+      "reaches": 5,
+      "one_valley_pct_of_region_100": 10.0,
+      "one_valley_pct_of_region_500": 13.0,
+      "several_valleys_pct_of_region_100": 47.0,
+      "several_valleys_pct_of_region_500": 52.0
+    }
+  ]
+}
