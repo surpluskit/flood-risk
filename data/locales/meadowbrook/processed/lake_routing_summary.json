@@ -1,0 +1,78 @@
+{
+  "lake": "Lake Wallenpaupack",
+  "lake_surface_acres": 5300,
+  "catchment_sq_mi": 226.3,
+  "storm_hours": 24,
+  "share_of_point_rain": 0.92,
+  "storms": {
+    "10yr": {
+      "rain_in": 3.73,
+      "streams_peak_cfs": 15380.0,
+      "streams_peak_hour": 19.166666666666668,
+      "hours_from_burst_to_streams_peak": 7.166666666666668,
+      "volume_from_streams_acft": 18718,
+      "volume_rain_on_lake_acft": 1577,
+      "hour_half_volume_in": 21.333333333333332,
+      "hour_90pct_volume_in": 35.333333333333336,
+      "fastest_rise_ft_per_hour": 0.25,
+      "release_cfs_to_cap_rise": {
+        "1ft": 4690.0,
+        "2ft": 2650.0,
+        "3ft": 880.0,
+        "5ft": 0.0
+      },
+      "inflow_acft_best": 20295,
+      "lake_rise_ft_best": 3.8,
+      "inflow_acft_low": 16691,
+      "lake_rise_ft_low": 3.1,
+      "inflow_acft_high": 24824,
+      "lake_rise_ft_high": 4.7
+    },
+    "100yr": {
+      "rain_in": 6.26,
+      "streams_peak_cfs": 38490.0,
+      "streams_peak_hour": 17.916666666666668,
+      "hours_from_burst_to_streams_peak": 5.916666666666668,
+      "volume_from_streams_acft": 42390,
+      "volume_rain_on_lake_acft": 2923,
+      "hour_half_volume_in": 20.333333333333332,
+      "hour_90pct_volume_in": 32.916666666666664,
+      "fastest_rise_ft_per_hour": 0.63,
+      "release_cfs_to_cap_rise": {
+        "1ft": 13890.0,
+        "2ft": 11590.0,
+        "3ft": 9390.0,
+        "5ft": 5250.0
+      },
+      "inflow_acft_best": 45313,
+      "lake_rise_ft_best": 8.5,
+      "inflow_acft_low": 36680,
+      "lake_rise_ft_low": 6.9,
+      "inflow_acft_high": 53196,
+      "lake_rise_ft_high": 10.0
+    },
+    "500yr": {
+      "rain_in": 9.06,
+      "streams_peak_cfs": 68120.0,
+      "streams_peak_hour": 17.166666666666668,
+      "hours_from_burst_to_streams_peak": 5.166666666666668,
+      "volume_from_streams_acft": 71191,
+      "volume_rain_on_lake_acft": 4466,
+      "hour_half_volume_in": 19.666666666666668,
+      "hour_90pct_volume_in": 31.5,
+      "fastest_rise_ft_per_hour": 1.11,
+      "release_cfs_to_cap_rise": {
+        "1ft": 25580.0,
+        "2ft": 23180.0,
+        "3ft": 20830.0,
+        "5ft": 16290.0
+      },
+      "inflow_acft_best": 75657,
+      "lake_rise_ft_best": 14.3,
+      "inflow_acft_low": 59921,
+      "lake_rise_ft_low": 11.3,
+      "inflow_acft_high": 87361,
+      "lake_rise_ft_high": 16.5
+    }
+  }
+}

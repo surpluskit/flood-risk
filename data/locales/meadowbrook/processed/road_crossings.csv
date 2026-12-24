@@ -1,0 +1,1043 @@
+lon,lat,road,road_class,structure,penndot_id,stream,reach_rank,catchment_acres,assessed,peak_cfs_100,stream_power_wm2_100,over_road_depth_ft_100,over_road_estimated_100,bridge_squeeze_100,washout_index_100,closed_100,peak_cfs_500,stream_power_wm2_500,over_road_depth_ft_500,over_road_estimated_500,bridge_squeeze_500,washout_index_500,closed_500,road_stream_angle
+-75.00908,41.41729,Rowland Road,unclassified,PennDOT bridge,29939,Taylortown Creek,26,4519.0,True,1869.0,1444.0,,False,2.0,301.0,False,3177.0,1912.0,,False,2.5,398.0,False,81.0
+-75.24497,41.50382,Owego Tpk,tertiary,PennDOT bridge,35714,,122,1000.0,True,602.0,1319.0,,False,2.2,275.0,False,946.0,1457.0,,False,3.1,304.0,False,84.0
+-75.18402,41.47749,PA 590 / US 6 / Main Avenue,primary,PennDOT bridge,35431,Middle Creek,44,47049.0,True,12290.0,1268.0,,False,2.0,264.0,False,21810.0,1858.0,,False,2.4,387.0,False,89.0
+-75.06049,41.48897,PA 590 / Welcome Lake Road,secondary,PennDOT culvert,5101515,,579,99.0,True,66.0,566.0,2.42,False,,242.0,True,111.0,747.0,3.12,False,,312.0,True,76.0
+-75.31359,41.34046,"(motorway road, unnamed)",motorway,PennDOT culvert,5101260,,39,1068.0,True,545.0,2294.0,2.18,False,,218.0,True,885.0,2399.0,2.87,False,,287.0,True,77.0
+-75.31361,41.34056,"(motorway road, unnamed)",motorway,PennDOT culvert,5101260,,39,1068.0,True,545.0,2294.0,2.18,False,,218.0,True,885.0,2399.0,2.87,False,,287.0,True,66.0
+-75.34585,41.37912,Ledgedale Road,tertiary,PennDOT bridge,35672,,70,3481.0,True,1676.0,1047.0,,False,3.2,218.0,False,2715.0,1322.0,,False,4.0,275.0,False,90.0
+-75.26501,41.43348,Lake Shore Drive,tertiary,PennDOT culvert,6304395,,2156,940.0,True,553.0,103.0,1.91,False,,191.0,True,872.0,100.0,2.58,False,,258.0,True,84.0
+-75.08993,41.5036,PA 590,secondary,PennDOT culvert,5101491,West Falls Creek,2089,1497.0,True,539.0,17.0,1.78,False,,178.0,True,908.0,25.0,2.64,False,,264.0,True,85.0
+-75.1935,41.35961,84,motorway,PennDOT culvert,5100379,,93,1598.0,True,585.0,1699.0,1.67,False,,167.0,True,1020.0,2440.0,2.24,False,,224.0,True,65.0
+-75.19335,41.3599,84,motorway,PennDOT culvert,5100379,,93,1598.0,True,585.0,1699.0,1.67,False,,167.0,True,1020.0,2440.0,2.24,False,,224.0,True,81.0
+-75.31302,41.34183,"(motorway road, unnamed)",motorway,PennDOT culvert,5101262,,1155,692.0,True,343.0,145.0,1.63,False,,163.0,True,556.0,193.0,2.15,False,,215.0,True,81.0
+-75.12817,41.47809,Kimbels Road,tertiary,PennDOT bridge,30009,Tinkwig Creek,48,2672.0,True,725.0,779.0,,False,2.1,162.0,False,1277.0,1206.0,,False,2.4,251.0,False,59.0
+-75.32217,41.30566,"(service road, unnamed)",service,Pipe or ford (no data),,,2863,1083.0,True,676.0,7.0,1.6,True,,160.0,True,1098.0,10.0,2.14,True,,214.0,True,83.0
+-75.10109,41.43792,Glen Eyre Road,unclassified,Pipe or ford (no data),,Blooming Grove Creek,722,1248.0,True,716.0,251.0,1.6,True,,160.0,True,1176.0,300.0,2.14,True,,214.0,True,66.0
+-75.2601,41.4273,"(service road, unnamed)",service,Pipe or ford (no data),,,423,1076.0,True,618.0,491.0,1.6,True,,160.0,True,977.0,523.0,2.14,True,,214.0,True,45.0
+-75.15577,41.50976,Lake Constance Road,residential,Pipe or ford (no data),,Swamp Brook,321,2157.0,True,817.0,307.0,1.6,True,,160.0,True,1480.0,398.0,2.14,True,,214.0,True,83.0
+-75.34222,41.51626,Hemlock Road,residential,Pipe or ford (no data),,Mile Brook,1782,2221.0,True,991.0,53.0,1.6,True,,160.0,True,1652.0,71.0,2.14,True,,214.0,True,88.0
+-75.28816,41.45492,"(service road, unnamed)",service,Pipe or ford (no data),,Purdy Creek,135,1445.0,True,132.0,360.0,1.6,True,,160.0,True,252.0,688.0,2.14,True,,214.0,True,79.0
+-75.2178,41.51851,Riverside Drive,residential,Pipe or ford (no data),,,81,1476.0,True,648.0,1960.0,1.6,True,,160.0,True,1087.0,2305.0,2.14,True,,214.0,True,47.0
+-75.27595,41.38627,Lakeland Colony North Road,residential,Pipe or ford (no data),,,333,1432.0,True,683.0,630.0,1.6,True,,160.0,True,1170.0,718.0,2.14,True,,214.0,True,60.0
+-75.34201,41.33309,Creamery Road,residential,Pipe or ford (no data),,Rock Port Creek,2811,1325.0,True,833.0,29.0,1.6,True,,160.0,True,1393.0,49.0,2.14,True,,214.0,True,88.0
+-75.14272,41.39353,Grassy Road,track,Pipe or ford (no data),,Gates Run,2121,1169.0,True,598.0,24.0,1.6,True,,160.0,True,993.0,33.0,2.14,True,,214.0,True,74.0
+-75.12896,41.49085,"(residential road, unnamed)",residential,Pipe or ford (no data),,Tinkwig Creek,288,2245.0,True,537.0,390.0,1.6,True,,160.0,True,991.0,530.0,2.14,True,,214.0,True,70.0
+-75.01154,41.37239,"(service road, unnamed)",service,Pipe or ford (no data),,,985,1362.0,True,674.0,94.0,1.6,True,,160.0,True,1113.0,129.0,2.14,True,,214.0,True,86.0
+-75.10106,41.43685,Glen Eyre Road,unclassified,Pipe or ford (no data),,,1035,1044.0,True,597.0,150.0,1.6,True,,160.0,True,979.0,190.0,2.14,True,,214.0,True,62.0
+-75.10104,41.35763,Geary Road,track,Pipe or ford (no data),,,2730,1077.0,True,564.0,6.0,1.6,True,,160.0,True,920.0,9.0,2.14,True,,214.0,True,56.0
+-75.09015,41.49097,Perry Hollow Road,unclassified,Pipe or ford (no data),,,12,1918.0,True,658.0,1493.0,1.6,True,,160.0,True,1122.0,1935.0,2.14,True,,214.0,True,84.0
+-75.09414,41.48502,Schoolhouse Road,residential,Pipe or ford (no data),,,43,1987.0,True,670.0,2161.0,1.6,True,,160.0,True,1144.0,2985.0,2.14,True,,214.0,True,35.0
+-75.24465,41.36642,Tanglewood Drive,residential,Pipe or ford (no data),,Kleinhans Creek,643,1881.0,True,1119.0,77.0,1.6,True,,160.0,True,1855.0,125.0,2.14,True,,214.0,True,78.0
+-75.32217,41.30543,"(service road, unnamed)",service,Pipe or ford (no data),,,2863,1083.0,True,676.0,7.0,1.6,True,,160.0,True,1098.0,10.0,2.14,True,,214.0,True,56.0
+-75.32221,41.30866,"(track road, unnamed)",track,Pipe or ford (no data),,,2626,1104.0,True,687.0,9.0,1.6,True,,160.0,True,1116.0,12.0,2.14,True,,214.0,True,81.0
+-75.32171,41.30731,Crestmont Drive,residential,Pipe or ford (no data),,,2626,1104.0,True,687.0,9.0,1.6,True,,160.0,True,1116.0,12.0,2.14,True,,214.0,True,62.0
+-75.30242,41.44296,"(residential road, unnamed)",residential,Pipe or ford (no data),,,1644,1585.0,True,792.0,27.0,1.6,True,,160.0,True,1270.0,38.0,2.14,True,,214.0,True,63.0
+-75.02742,41.5089,Falling Waters Boulevard,residential,Pipe or ford (no data),,Westcolang Creek,418,1924.0,True,301.0,136.0,1.6,True,,160.0,True,529.0,162.0,2.14,True,,214.0,True,52.0
+-75.18037,41.36593,"(service road, unnamed)",service,Pipe or ford (no data),,Egypt Creek,2484,2370.0,True,749.0,15.0,1.6,True,,160.0,True,1332.0,24.0,2.14,True,,214.0,True,48.0
+-75.09877,41.3553,"(track road, unnamed)",track,Pipe or ford (no data),,,1398,1095.0,True,565.0,61.0,1.6,True,,160.0,True,922.0,86.0,2.14,True,,214.0,True,78.0
+-75.32182,41.30792,"(track road, unnamed)",track,Pipe or ford (no data),,,2626,1104.0,True,687.0,9.0,1.6,True,,160.0,True,1116.0,12.0,2.14,True,,214.0,True,62.0
+-75.10051,41.35303,Geary Road,track,Pipe or ford (no data),,Shohola Creek,1067,7595.0,True,3445.0,67.0,1.6,True,,160.0,True,5815.0,105.0,2.14,True,,214.0,True,74.0
+-75.17382,41.36981,"(service road, unnamed)",service,Pipe or ford (no data),,Egypt Creek,2793,3130.0,True,1077.0,11.0,1.6,True,,160.0,True,1854.0,17.0,2.14,True,,214.0,True,85.0
+-75.34645,41.42245,Lakeview Drive East,residential,Pipe or ford (no data),,Ariel Creek,130,6517.0,True,834.0,184.0,1.6,True,,160.0,True,1574.0,196.0,2.14,True,,214.0,True,86.0
+-75.16564,41.38312,Theresa Drive,residential,Pipe or ford (no data),,Fairview Outlet,2382,2417.0,True,643.0,12.0,1.6,True,,160.0,True,1058.0,18.0,2.14,True,,214.0,True,76.0
+-75.31157,41.47623,"(unknown road, unnamed)",unknown,Pipe or ford (no data),,,1919,2038.0,True,1028.0,42.0,1.6,True,,160.0,True,1676.0,49.0,2.14,True,,214.0,True,76.0
+-75.0995,41.48477,Caputo Road,residential,Pipe or ford (no data),,Teedyuskung Creek,173,1088.0,True,744.0,282.0,1.6,True,,160.0,True,1207.0,430.0,2.14,True,,214.0,True,40.0
+-75.03811,41.51124,Hopper Road,residential,Pipe or ford (no data),,Westcolang Creek,77,1586.0,True,232.0,361.0,1.6,True,,160.0,True,446.0,295.0,2.14,True,,214.0,True,88.0
+-75.16141,41.51047,Lake Constance Road,residential,Pipe or ford (no data),,Rocky Run,688,1595.0,True,738.0,352.0,1.6,True,,160.0,True,1238.0,409.0,2.14,True,,214.0,True,57.0
+-75.12738,41.32994,Lake Laura Road,residential,Pipe or ford (no data),,Shohola Creek,954,4148.0,True,1940.0,108.0,1.6,True,,160.0,True,3258.0,162.0,2.14,True,,214.0,True,89.0
+-75.16309,41.37385,Vennie Road,residential,Pipe or ford (no data),,Egypt Creek,993,3486.0,True,1205.0,66.0,1.6,True,,160.0,True,2064.0,78.0,2.14,True,,214.0,True,89.0
+-75.1333,41.44418,"(residential road, unnamed)",residential,Pipe or ford (no data),,Decker Creek,968,3405.0,True,1656.0,120.0,1.6,True,,160.0,True,2766.0,176.0,2.14,True,,214.0,True,86.0
+-75.09845,41.48076,Howard Williams Road,residential,PennDOT bridge,65044,Teedyuskung Creek,302,1151.0,True,770.0,760.0,,False,2.6,158.0,False,1251.0,724.0,,False,4.4,151.0,False,76.0
+-75.15271,41.43558,US 6 / Grand Army of the Republic Highway,primary,PennDOT bridge,29793,Decker Creek,22,1673.0,True,777.0,728.0,,False,5.8,152.0,False,1298.0,1145.0,,False,6.2,239.0,False,66.0
+-75.31362,41.34108,84,motorway,PennDOT culvert,5100271,,39,1068.0,True,545.0,2294.0,1.35,False,,135.0,True,885.0,2399.0,1.88,False,,188.0,True,88.0
+-75.09278,41.48081,Towpath Road,tertiary,PennDOT culvert,5103316,Lackawaxen River,38,2044.0,True,686.0,1642.0,1.2,False,,120.0,True,1175.0,2813.0,1.65,False,,165.0,True,75.0
+-75.0928,41.48083,Meade Road,residential,PennDOT culvert,5103316,Lackawaxen River,38,2044.0,True,686.0,1642.0,1.2,False,,120.0,True,1175.0,2813.0,1.65,False,,165.0,True,42.0
+-75.28598,41.40948,Finn Swamp Road,tertiary,PennDOT culvert,6305052,,1630,561.0,True,366.0,58.0,1.19,False,,119.0,True,581.0,68.0,1.56,False,,156.0,True,77.0
+-75.33384,41.34508,Kuhn Hill Road,residential,PennDOT culvert,5100261,,560,116.0,True,97.0,1125.0,1.17,False,,117.0,True,154.0,1731.0,1.53,False,,153.0,True,53.0
+-75.10314,41.42103,US 6 / Grand Army of the Republic Highway,primary,PennDOT bridge,29797,Blooming Grove Creek,121,12714.0,True,3787.0,554.0,,False,2.5,115.0,False,6523.0,722.0,,False,3.3,150.0,False,88.0
+-75.02697,41.48667,PA 590,secondary,PennDOT culvert,5101550,O'Donnell Creek,62,476.0,True,323.0,1251.0,1.14,False,,114.0,True,537.0,1071.0,1.57,False,,157.0,True,86.0
+-75.23326,41.51995,White Mills Road,tertiary,PennDOT culvert,6304548,,1272,923.0,True,440.0,145.0,1.09,False,,109.0,True,721.0,164.0,1.71,False,,171.0,True,89.0
+-75.21299,41.41278,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101391,,1327,300.0,True,214.0,561.0,1.09,False,,109.0,True,349.0,915.0,1.44,False,,144.0,True,55.0
+-75.33497,41.30683,Crestmont Drive,residential,PennDOT bridge,66448,,298,899.0,True,578.0,518.0,,False,3.5,108.0,False,938.0,692.0,,False,4.2,144.0,False,55.0
+-75.28267,41.43508,Avoy Road,tertiary,PennDOT culvert,6305886,,290,2091.0,True,949.0,470.0,1.01,False,,101.0,False,1552.0,614.0,1.44,False,,144.0,True,46.0
+-75.32528,41.41202,PA 590 / Hamlin Highway,secondary,PennDOT culvert,6302530,,844,718.0,True,402.0,304.0,0.98,False,,98.0,False,633.0,382.0,1.33,False,,133.0,True,41.0
+-75.29228,41.32686,Brink Hill Road,unclassified,PennDOT bridge,29998,,241,497.0,True,292.0,446.0,,False,3.9,93.0,False,473.0,654.0,,False,4.3,136.0,False,73.0
+-75.06807,41.40709,PA 739 / Valley Road,secondary,PennDOT culvert,5101808,,1321,326.0,True,210.0,145.0,0.92,False,,92.0,False,344.0,155.0,1.19,False,,119.0,True,71.0
+-75.31919,41.31091,PA 191 / PA 507 / Main Street,secondary,PennDOT culvert,6300827,,2667,1306.0,True,753.0,8.0,0.9,False,,90.0,False,1203.0,10.0,1.19,False,,119.0,True,86.0
+-75.29134,41.3985,Luzerne-Wayne Tpk,tertiary,PennDOT culvert,6304934,,3253,457.0,True,273.0,3.0,0.85,False,,85.0,False,435.0,5.0,1.1,False,,110.0,True,88.0
+-75.24785,41.51235,White Mills Road,tertiary,PennDOT culvert,6304545,,1032,739.0,True,459.0,238.0,0.79,False,,79.0,False,716.0,275.0,1.52,False,,152.0,True,65.0
+-75.20196,41.52412,Old State Road,residential,PennDOT culvert,6300362,,221,375.0,True,264.0,1125.0,0.77,False,,77.0,False,425.0,1292.0,1.08,False,,108.0,True,88.0
+-75.32241,41.51865,Cadwalder Road,tertiary,PennDOT bridge,67707,Pond Brook,411,1605.0,True,869.0,368.0,,False,7.4,77.0,False,1408.0,454.0,,False,9.8,95.0,False,79.0
+-75.2021,41.52401,US 6 / Texas Palmyra Highway,primary,PennDOT culvert,6300362,,221,375.0,True,264.0,1125.0,0.77,False,,77.0,False,425.0,1292.0,1.08,False,,108.0,True,87.0
+-75.02726,41.38242,PA 434 / Well Road,primary,PennDOT culvert,5101081,,711,453.0,True,223.0,354.0,0.76,False,,76.0,False,365.0,301.0,1.08,False,,108.0,True,82.0
+-75.32381,41.41194,"(service road, unnamed)",service,PennDOT culvert,6302531,,2028,676.0,True,378.0,67.0,0.74,False,,74.0,False,596.0,86.0,0.94,False,,94.0,False,89.0
+-75.09492,41.3576,84,motorway,PennDOT culvert,5100442,,2909,382.0,True,172.0,2.0,0.74,False,,74.0,False,284.0,3.0,0.9,False,,90.0,False,79.0
+-75.20536,41.41747,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101401,,935,209.0,True,125.0,474.0,0.73,False,,73.0,False,202.0,359.0,1.02,False,,102.0,False,46.0
+-75.13858,41.37244,Blooming Grove Road,tertiary,PennDOT culvert,5103235,,3045,233.0,True,211.0,11.0,0.72,False,,72.0,False,333.0,14.0,0.94,False,,94.0,False,80.0
+-75.32247,41.4127,PA 590 / Hamlin Highway,secondary,PennDOT culvert,6302532,,2028,676.0,True,378.0,67.0,0.72,False,,72.0,False,596.0,86.0,1.0,False,,100.0,False,67.0
+-75.30768,41.32131,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,29908,East Branch Wallenpaupack Creek,237,21562.0,True,5728.0,335.0,,False,2.2,70.0,False,10087.0,458.0,,False,2.8,95.0,False,57.0
+-75.18221,41.4817,PA 590 / Hudson Street,secondary,PennDOT culvert,6300412,,786,43.0,True,29.0,618.0,0.7,False,,70.0,False,48.0,1023.0,0.94,False,,94.0,False,88.0
+-75.15404,41.37082,Blooming Grove Road,tertiary,PennDOT culvert,5103342,Blooming Grove Creek,2729,118.0,True,104.0,179.0,0.68,False,,68.0,False,165.0,284.0,0.88,False,,88.0,False,63.0
+-75.18275,41.48202,US 6 / Hudson Street,primary,PennDOT culvert,6300410,,977,137.0,True,103.0,203.0,0.66,False,,66.0,False,166.0,220.0,0.97,False,,97.0,False,89.0
+-75.26568,41.39645,Aquarius Drive,residential,Pipe or ford (no data),,,827,211.0,True,56.0,275.0,0.65,True,,65.0,False,104.0,408.0,0.92,True,,92.0,False,55.0
+-75.07685,41.46843,Engvaldson Road,residential,Pipe or ford (no data),,Little Blooming Grove Creek,217,531.0,True,365.0,1606.0,0.65,True,,65.0,False,599.0,1735.0,0.92,True,,92.0,False,44.0
+-75.16478,41.47844,Hickory Lane,residential,Pipe or ford (no data),,,324,526.0,True,321.0,1270.0,0.65,True,,65.0,False,520.0,1453.0,0.92,True,,92.0,False,63.0
+-75.11909,41.37992,"(track road, unnamed)",track,Pipe or ford (no data),,,1324,955.0,True,294.0,101.0,0.65,True,,65.0,False,498.0,127.0,0.92,True,,92.0,False,74.0
+-75.32371,41.47529,Beaver Pond Road,residential,Pipe or ford (no data),,,702,871.0,True,385.0,86.0,0.65,True,,65.0,False,631.0,119.0,0.92,True,,92.0,False,81.0
+-75.05688,41.44689,"(residential road, unnamed)",residential,Pipe or ford (no data),,Grassy Island Creek,390,866.0,True,415.0,205.0,0.65,True,,65.0,False,685.0,247.0,0.92,True,,92.0,False,58.0
+-75.08477,41.31082,Maple Run Road,service,Pipe or ford (no data),,Maple Creek,2540,849.0,True,420.0,10.0,0.65,True,,65.0,False,691.0,15.0,0.92,True,,92.0,False,85.0
+-75.17867,41.42174,Boundry Road,residential,Pipe or ford (no data),,Diamond Creek,2830,785.0,True,438.0,10.0,0.65,True,,65.0,False,724.0,14.0,0.92,True,,92.0,False,78.0
+-75.03438,41.47468,"(service road, unnamed)",service,Pipe or ford (no data),,Mill Creek,363,896.0,True,571.0,649.0,0.65,True,,65.0,False,937.0,716.0,0.92,True,,92.0,False,85.0
+-75.34394,41.30688,"(service road, unnamed)",service,Pipe or ford (no data),,,2842,777.0,True,509.0,14.0,0.65,True,,65.0,False,821.0,20.0,0.92,True,,92.0,False,87.0
+-75.06663,41.50438,Fawn Lake Drive,residential,Pipe or ford (no data),,,693,802.0,True,74.0,144.0,0.65,True,,65.0,False,143.0,241.0,0.92,True,,92.0,False,79.0
+-75.071,41.33611,"(track road, unnamed)",track,Pipe or ford (no data),,,1558,948.0,True,494.0,78.0,0.65,True,,65.0,False,814.0,100.0,0.92,True,,92.0,False,58.0
+-75.32827,41.30594,New Foundland Drive,residential,Pipe or ford (no data),,,87,940.0,True,603.0,2434.0,0.65,True,,65.0,False,978.0,2301.0,0.92,True,,92.0,False,71.0
+-75.08959,41.45238,Glen Eyre Road,unclassified,Pipe or ford (no data),,Blooming Grove Creek,293,541.0,True,327.0,514.0,0.65,True,,65.0,False,541.0,640.0,0.92,True,,92.0,False,64.0
+-75.07581,41.4679,Towpath Road,tertiary,Pipe or ford (no data),,Little Blooming Grove Creek,217,531.0,True,365.0,1606.0,0.65,True,,65.0,False,599.0,1735.0,0.92,True,,92.0,False,79.0
+-75.24067,41.42917,Terrace Drive,residential,Pipe or ford (no data),,Swan Creek,211,793.0,True,454.0,934.0,0.65,True,,65.0,False,728.0,1184.0,0.92,True,,92.0,False,75.0
+-75.1789,41.42138,Beaverdam Road,residential,Pipe or ford (no data),,Diamond Creek,2830,785.0,True,438.0,10.0,0.65,True,,65.0,False,724.0,14.0,0.92,True,,92.0,False,56.0
+-75.25166,41.34012,Old Greentown Road,residential,Pipe or ford (no data),,,1757,883.0,True,504.0,63.0,0.65,True,,65.0,False,844.0,80.0,0.92,True,,92.0,False,89.0
+-75.11154,41.33791,Geary Road,track,Pipe or ford (no data),,Holsey Run,1769,874.0,True,475.0,40.0,0.65,True,,65.0,False,782.0,53.0,0.92,True,,92.0,False,49.0
+-75.01865,41.428,Timbercroft Way,residential,Pipe or ford (no data),,Balliard Creek,2225,827.0,True,361.0,24.0,0.65,True,,65.0,False,596.0,28.0,0.92,True,,92.0,False,78.0
+-75.06733,41.50109,Westcolang Road,residential,Pipe or ford (no data),,,756,835.0,True,85.0,150.0,0.65,True,,65.0,False,153.0,221.0,0.92,True,,92.0,False,40.0
+-75.20121,41.40145,"(service road, unnamed)",service,Pipe or ford (no data),,,1217,224.0,True,156.0,143.0,0.65,True,,65.0,False,255.0,167.0,0.92,True,,92.0,False,82.0
+-75.32354,41.31991,"(service road, unnamed)",service,Pipe or ford (no data),,,1711,216.0,True,174.0,124.0,0.65,True,,65.0,False,279.0,140.0,0.92,True,,92.0,False,85.0
+-75.17599,41.41582,Paper Birch North Road,residential,Pipe or ford (no data),,Diamond Creek,466,226.0,True,113.0,738.0,0.65,True,,65.0,False,186.0,1050.0,0.92,True,,92.0,False,47.0
+-75.14057,41.44183,Kimbels Road,tertiary,Pipe or ford (no data),,,3532,228.0,True,144.0,0.0,0.65,True,,65.0,False,233.0,1.0,0.92,True,,92.0,False,66.0
+-75.20182,41.48043,Columbus Avenue,unclassified,Pipe or ford (no data),,Middle Creek,272,211.0,True,142.0,909.0,0.65,True,,65.0,False,230.0,996.0,0.92,True,,92.0,False,82.0
+-75.34537,41.37957,Catterson Road,residential,Pipe or ford (no data),,,399,214.0,True,132.0,405.0,0.65,True,,65.0,False,209.0,586.0,0.92,True,,92.0,False,82.0
+-75.03852,41.51443,Westcolang Road,residential,Pipe or ford (no data),,,1245,231.0,True,133.0,332.0,0.65,True,,65.0,False,220.0,322.0,0.92,True,,92.0,False,79.0
+-75.04528,41.40868,Mustang Road,residential,Pipe or ford (no data),,Taylortown Creek,1413,230.0,True,139.0,230.0,0.65,True,,65.0,False,228.0,211.0,0.92,True,,92.0,False,89.0
+-75.27878,41.3538,"(service road, unnamed)",service,Pipe or ford (no data),,,665,286.0,True,175.0,796.0,0.65,True,,65.0,False,281.0,704.0,0.92,True,,92.0,False,61.0
+-75.10926,41.49656,Woodloch Drive,residential,Pipe or ford (no data),,Teedyuskung Creek,1781,287.0,True,223.0,77.0,0.65,True,,65.0,False,360.0,90.0,0.92,True,,92.0,False,65.0
+-75.2862,41.32822,Beaver Dam Road,unclassified,Pipe or ford (no data),,,2362,290.0,True,182.0,37.0,0.65,True,,65.0,False,294.0,43.0,0.92,True,,92.0,False,52.0
+-75.09716,41.51685,West Shore Drive,residential,Pipe or ford (no data),,,2207,288.0,True,164.0,11.0,0.65,True,,65.0,False,277.0,17.0,0.92,True,,92.0,False,60.0
+-75.01897,41.30975,Five Mile Meadow Road,residential,Pipe or ford (no data),,Rock Hill Creek,1936,458.0,True,201.0,31.0,0.65,True,,65.0,False,352.0,48.0,0.92,True,,92.0,False,81.0
+-75.17551,41.46454,Mountain Spring Avenue,track,Pipe or ford (no data),,,222,335.0,True,174.0,1180.0,0.65,True,,65.0,False,284.0,1666.0,0.92,True,,92.0,False,84.0
+-75.11287,41.31012,Hobday Road,residential,Pipe or ford (no data),,Tarkill Creek,2177,377.0,True,199.0,31.0,0.65,True,,65.0,False,341.0,39.0,0.92,True,,92.0,False,54.0
+-75.17156,41.50794,Rocky Run Road,residential,Pipe or ford (no data),,,343,595.0,True,247.0,415.0,0.65,True,,65.0,False,420.0,590.0,0.92,True,,92.0,False,83.0
+-75.24542,41.43688,Crane Road,residential,Pipe or ford (no data),,Swan Creek,1157,449.0,True,262.0,193.0,0.65,True,,65.0,False,416.0,192.0,0.92,True,,92.0,False,88.0
+-75.2568,41.36701,PA 507 / Lake Wallenpaupack Road,secondary,Pipe or ford (no data),,,515,234.0,True,171.0,648.0,0.65,True,,65.0,False,278.0,763.0,0.92,True,,92.0,False,66.0
+-75.03541,41.41704,Weber Road,residential,Pipe or ford (no data),,,2174,234.0,True,136.0,35.0,0.65,True,,65.0,False,221.0,42.0,0.92,True,,92.0,False,87.0
+-75.286,41.39332,Tomahawk Road,residential,Pipe or ford (no data),,,1080,591.0,True,366.0,193.0,0.65,True,,65.0,False,586.0,208.0,0.92,True,,92.0,False,51.0
+-75.30619,41.37965,Salem Park Lane,residential,Pipe or ford (no data),,,89,430.0,True,244.0,2198.0,0.65,True,,65.0,False,389.0,2649.0,0.92,True,,92.0,False,70.0
+-75.18848,41.42308,"(service road, unnamed)",service,Pipe or ford (no data),,,1954,398.0,True,276.0,45.0,0.65,True,,65.0,False,448.0,62.0,0.92,True,,92.0,False,69.0
+-75.01789,41.34207,Fivemile Meadow Road,residential,Pipe or ford (no data),,Birchy Creek,1952,397.0,True,205.0,63.0,0.65,True,,65.0,False,337.0,70.0,0.92,True,,92.0,False,58.0
+-75.24127,41.36923,Yacht Club Drive,residential,Pipe or ford (no data),,,440,371.0,True,104.0,381.0,0.65,True,,65.0,False,191.0,489.0,0.92,True,,92.0,False,73.0
+-75.01184,41.42369,"(service road, unnamed)",service,Pipe or ford (no data),,,378,236.0,True,154.0,1239.0,0.65,True,,65.0,False,248.0,1475.0,0.92,True,,92.0,False,67.0
+-75.23566,41.36139,Butternut Road,residential,Pipe or ford (no data),,,299,337.0,True,227.0,662.0,0.65,True,,65.0,False,366.0,808.0,0.92,True,,92.0,False,63.0
+-75.23121,41.46847,"(service road, unnamed)",service,Pipe or ford (no data),,Red Shale Brook,784,359.0,True,138.0,87.0,0.65,True,,65.0,False,240.0,90.0,0.92,True,,92.0,False,87.0
+-75.21322,41.41542,"(service road, unnamed)",service,Pipe or ford (no data),,,650,363.0,True,262.0,791.0,0.65,True,,65.0,False,429.0,590.0,0.92,True,,92.0,False,75.0
+-75.03782,41.44991,"(service road, unnamed)",service,Pipe or ford (no data),,Kirkham Creek,256,327.0,True,166.0,1223.0,0.65,True,,65.0,False,275.0,1815.0,0.92,True,,92.0,False,66.0
+-75.33856,41.46034,Cliffwood Road,residential,Pipe or ford (no data),,,2232,588.0,True,336.0,19.0,0.65,True,,65.0,False,545.0,28.0,0.92,True,,92.0,False,53.0
+-75.24885,41.5139,Air Park Road,residential,Pipe or ford (no data),,,1514,647.0,True,410.0,90.0,0.65,True,,65.0,False,636.0,109.0,0.92,True,,92.0,False,46.0
+-75.3463,41.30617,Crestmont Drive,residential,Pipe or ford (no data),,,2276,691.0,True,457.0,18.0,0.65,True,,65.0,False,732.0,26.0,0.92,True,,92.0,False,80.0
+-75.10864,41.49164,Woodloch Drive,residential,Pipe or ford (no data),,Teedyuskung Creek,1167,554.0,True,444.0,176.0,0.65,True,,65.0,False,707.0,200.0,0.92,True,,92.0,False,72.0
+-75.30429,41.42499,Eisenhauer Road,residential,Pipe or ford (no data),,,2772,544.0,True,296.0,11.0,0.65,True,,65.0,False,481.0,18.0,0.92,True,,92.0,False,50.0
+-75.29516,41.31905,Creek Road,residential,Pipe or ford (no data),,,2063,627.0,True,371.0,27.0,0.65,True,,65.0,False,604.0,40.0,0.92,True,,92.0,False,62.0
+-75.34082,41.46044,Hidden Lake Drive,residential,Pipe or ford (no data),,,1005,605.0,True,344.0,112.0,0.65,True,,65.0,False,559.0,147.0,0.92,True,,92.0,False,85.0
+-75.31286,41.46137,Robin Lane,residential,Pipe or ford (no data),,Purdy Creek,2358,334.0,True,223.0,26.0,0.65,True,,65.0,False,356.0,34.0,0.92,True,,92.0,False,74.0
+-75.04372,41.40822,Hiller Road,residential,Pipe or ford (no data),,Taylortown Creek,2259,333.0,True,188.0,30.0,0.65,True,,65.0,False,309.0,39.0,0.92,True,,92.0,False,54.0
+-75.29009,41.39756,Rolling Hills Drive,residential,Pipe or ford (no data),,,869,497.0,True,299.0,118.0,0.65,True,,65.0,False,479.0,163.0,0.92,True,,92.0,False,46.0
+-75.29948,41.34407,Beaver Dam Road,residential,Pipe or ford (no data),,,1424,504.0,True,267.0,30.0,0.65,True,,65.0,False,431.0,37.0,0.92,True,,92.0,False,78.0
+-75.32483,41.43513,Wallace Road,residential,Pipe or ford (no data),,,1725,391.0,True,165.0,66.0,0.65,True,,65.0,False,264.0,92.0,0.92,True,,92.0,False,89.0
+-75.06429,41.33207,Surrey Drive,residential,Pipe or ford (no data),,York Creek,1411,423.0,True,169.0,37.0,0.65,True,,65.0,False,283.0,52.0,0.92,True,,92.0,False,53.0
+-75.29282,41.40041,"(service road, unnamed)",service,Pipe or ford (no data),,,2428,428.0,True,263.0,12.0,0.65,True,,65.0,False,416.0,17.0,0.92,True,,92.0,False,73.0
+-75.13012,41.51134,Tinkwig Drive,residential,Pipe or ford (no data),,,567,428.0,True,301.0,615.0,0.65,True,,65.0,False,477.0,532.0,0.92,True,,92.0,False,72.0
+-75.18784,41.41833,"(service road, unnamed)",service,Pipe or ford (no data),,,639,233.0,True,162.0,857.0,0.65,True,,65.0,False,265.0,906.0,0.92,True,,92.0,False,35.0
+-75.23163,41.49618,Beechnut Drive,unclassified,Pipe or ford (no data),,,694,253.0,True,196.0,884.0,0.65,True,,65.0,False,303.0,799.0,0.92,True,,92.0,False,50.0
+-75.17532,41.45025,Bear Run Road,unclassified,Pipe or ford (no data),,,260,250.0,True,134.0,357.0,0.65,True,,65.0,False,216.0,447.0,0.92,True,,92.0,False,85.0
+-75.17537,41.45029,Plant Lane,residential,Pipe or ford (no data),,,260,250.0,True,134.0,357.0,0.65,True,,65.0,False,216.0,447.0,0.92,True,,92.0,False,51.0
+-75.25796,41.36723,Penwood Drive,residential,Pipe or ford (no data),,,515,234.0,True,171.0,648.0,0.65,True,,65.0,False,278.0,763.0,0.92,True,,92.0,False,44.0
+-75.25057,41.44513,Knapp Road,residential,Pipe or ford (no data),,Swan Creek,3184,249.0,True,144.0,3.0,0.65,True,,65.0,False,228.0,4.0,0.92,True,,92.0,False,60.0
+-75.26556,41.45529,Maines Road,residential,Pipe or ford (no data),,,1178,242.0,True,148.0,256.0,0.65,True,,65.0,False,233.0,258.0,0.92,True,,92.0,False,88.0
+-75.31193,41.34889,Old Schoolhouse Road,residential,Pipe or ford (no data),,,1754,241.0,True,181.0,52.0,0.65,True,,65.0,False,291.0,74.0,0.92,True,,92.0,False,67.0
+-75.13641,41.33807,Blooming Grove Club Access,service,Pipe or ford (no data),,,2211,588.0,True,169.0,36.0,0.65,True,,65.0,False,306.0,42.0,0.92,True,,92.0,False,78.0
+-75.26555,41.39632,Mustang Road,residential,Pipe or ford (no data),,,827,211.0,True,56.0,275.0,0.65,True,,65.0,False,104.0,408.0,0.92,True,,92.0,False,34.0
+-75.11995,41.51391,Tinkwig Drive,residential,Pipe or ford (no data),,,2101,208.0,True,137.0,47.0,0.65,True,,65.0,False,226.0,59.0,0.92,True,,92.0,False,75.0
+-75.29069,41.39775,Wallenpaupack Drive,residential,Pipe or ford (no data),,,869,497.0,True,299.0,118.0,0.65,True,,65.0,False,479.0,163.0,0.92,True,,92.0,False,75.0
+-75.27876,41.35102,Bartleson Road,residential,Pipe or ford (no data),,,966,269.0,True,167.0,240.0,0.65,True,,65.0,False,267.0,234.0,0.92,True,,92.0,False,54.0
+-75.18786,41.41829,Arlene Drive,residential,Pipe or ford (no data),,,639,233.0,True,162.0,857.0,0.65,True,,65.0,False,265.0,906.0,0.92,True,,92.0,False,62.0
+-75.04558,41.33117,Willow Drive,residential,Pipe or ford (no data),,,960,274.0,True,162.0,386.0,0.65,True,,65.0,False,267.0,409.0,0.92,True,,92.0,False,70.0
+-75.20231,41.32269,North Shore Road,residential,Pipe or ford (no data),,,1133,265.0,True,145.0,204.0,0.65,True,,65.0,False,236.0,204.0,0.92,True,,92.0,False,74.0
+-75.15989,41.50054,Covered Bridge Road,residential,Pipe or ford (no data),,,191,238.0,True,146.0,1602.0,0.65,True,,65.0,False,240.0,2217.0,0.92,True,,92.0,False,79.0
+-75.07346,41.42078,Quarry Road,track,Pipe or ford (no data),,Burchards Creek,2920,259.0,True,150.0,18.0,0.65,True,,65.0,False,247.0,21.0,0.92,True,,92.0,False,42.0
+-75.13479,41.43087,Decker Creek Drive,residential,Pipe or ford (no data),,,258,257.0,True,155.0,1214.0,0.65,True,,65.0,False,250.0,1458.0,0.92,True,,92.0,False,47.0
+-75.1584,41.50058,"(residential road, unnamed)",residential,Pipe or ford (no data),,Swamp Brook,2528,260.0,True,161.0,18.0,0.65,True,,65.0,False,265.0,24.0,0.92,True,,92.0,False,34.0
+-75.13082,41.4936,Tinkwig Drive,residential,Pipe or ford (no data),,,421,232.0,True,180.0,1107.0,0.65,True,,65.0,False,287.0,1323.0,0.92,True,,92.0,False,65.0
+-75.26451,41.39521,Mohican Road,residential,Pipe or ford (no data),,,827,211.0,True,56.0,275.0,0.65,True,,65.0,False,104.0,408.0,0.92,True,,92.0,False,47.0
+-75.20129,41.40111,Gumbletown Road,tertiary,Pipe or ford (no data),,,1217,224.0,True,156.0,143.0,0.65,True,,65.0,False,255.0,167.0,0.92,True,,92.0,False,40.0
+-75.20122,41.40213,"(service road, unnamed)",service,Pipe or ford (no data),,,1217,224.0,True,156.0,143.0,0.65,True,,65.0,False,255.0,167.0,0.92,True,,92.0,False,70.0
+-75.13072,41.45982,Kimbels Road,tertiary,Pipe or ford (no data),,,659,268.0,True,179.0,821.0,0.65,True,,65.0,False,294.0,901.0,0.92,True,,92.0,False,64.0
+-75.11161,41.39382,"(track road, unnamed)",track,Pipe or ford (no data),,,2890,262.0,True,146.0,6.0,0.65,True,,65.0,False,241.0,9.0,0.92,True,,92.0,False,63.0
+-75.01631,41.33545,Big Bass Drive,residential,Pipe or ford (no data),,Birchy Creek,1249,267.0,True,146.0,205.0,0.65,True,,65.0,False,239.0,192.0,0.92,True,,92.0,False,86.0
+-75.20362,41.41792,"(service road, unnamed)",service,Pipe or ford (no data),,,935,209.0,True,125.0,474.0,0.65,True,,65.0,False,202.0,359.0,0.92,True,,92.0,False,75.0
+-75.10059,41.41857,Lake Giles Road,residential,Pipe or ford (no data),,,451,280.0,True,154.0,488.0,0.65,True,,65.0,False,252.0,638.0,0.92,True,,92.0,False,67.0
+-75.32874,41.47312,Lake Road,residential,Pipe or ford (no data),,,969,483.0,True,132.0,137.0,0.65,True,,65.0,False,241.0,146.0,0.92,True,,92.0,False,77.0
+-75.01639,41.50675,Eagle Rock Road,residential,Pipe or ford (no data),,,361,482.0,True,279.0,448.0,0.65,True,,65.0,False,464.0,542.0,0.92,True,,92.0,False,75.0
+-75.12642,41.51233,Tinkwig Drive,residential,Pipe or ford (no data),,Tinkwig Creek,1008,459.0,True,267.0,247.0,0.65,True,,65.0,False,457.0,234.0,0.92,True,,92.0,False,88.0
+-75.05881,41.41723,Friendly Acres Lane,residential,Pipe or ford (no data),,,2487,275.0,True,163.0,22.0,0.65,True,,65.0,False,265.0,28.0,0.92,True,,92.0,False,36.0
+-75.30503,41.38089,Sanctuary Road,unclassified,Pipe or ford (no data),,,89,430.0,True,244.0,2198.0,0.65,True,,65.0,False,389.0,2649.0,0.92,True,,92.0,False,67.0
+-75.16565,41.38755,"(track road, unnamed)",track,Pipe or ford (no data),,,2600,297.0,True,87.0,9.0,0.65,True,,65.0,False,154.0,10.0,0.92,True,,92.0,False,64.0
+-75.11583,41.33394,Geary Road,track,Pipe or ford (no data),,Shohola Creek,2417,299.0,True,132.0,31.0,0.65,True,,65.0,False,219.0,39.0,0.92,True,,92.0,False,64.0
+-75.06119,41.35034,Travis Road,residential,Pipe or ford (no data),,,3352,306.0,True,211.0,2.0,0.65,True,,65.0,False,343.0,3.0,0.92,True,,92.0,False,86.0
+-75.07489,41.50066,Wolden Meadows Road,residential,Pipe or ford (no data),,West Falls Creek,1357,307.0,True,195.0,222.0,0.65,True,,65.0,False,315.0,228.0,0.92,True,,92.0,False,77.0
+-75.13066,41.46061,Kimbels Road,tertiary,Pipe or ford (no data),,,547,315.0,True,177.0,891.0,0.65,True,,65.0,False,286.0,1439.0,0.92,True,,92.0,False,59.0
+-75.32273,41.38852,Ledgedale Road,tertiary,Pipe or ford (no data),,Ariel Creek,713,370.0,True,311.0,229.0,0.65,True,,65.0,False,488.0,335.0,0.92,True,,92.0,False,90.0
+-75.3148,41.30663,Rita Drive,residential,Pipe or ford (no data),,Wallenpaupack Creek,3150,326.0,True,242.0,4.0,0.65,True,,65.0,False,386.0,5.0,0.92,True,,92.0,False,69.0
+-75.16327,41.48294,PA 590,secondary,Pipe or ford (no data),,,585,322.0,True,186.0,681.0,0.65,True,,65.0,False,301.0,741.0,0.92,True,,92.0,False,43.0
+-75.31399,41.34438,Old Schoolhouse Road,residential,Pipe or ford (no data),,,3055,329.0,True,248.0,10.0,0.65,True,,65.0,False,399.0,13.0,0.92,True,,92.0,False,40.0
+-75.20094,41.34794,Bruce Lake Trail,track,Pipe or ford (no data),,Egypt Creek,1402,286.0,True,138.0,91.0,0.65,True,,65.0,False,223.0,111.0,0.92,True,,92.0,False,67.0
+-75.16127,41.31107,Lake Laura Road,residential,Pipe or ford (no data),,Big Inlet,1229,492.0,True,231.0,86.0,0.65,True,,65.0,False,377.0,98.0,0.92,True,,92.0,False,84.0
+-75.3192,41.41508,Rose Road,residential,Pipe or ford (no data),,,2507,488.0,True,282.0,13.0,0.65,True,,65.0,False,443.0,18.0,0.92,True,,92.0,False,87.0
+-75.29273,41.32066,Lake Court,residential,Pipe or ford (no data),,,182,583.0,True,345.0,916.0,0.65,True,,65.0,False,561.0,1258.0,0.92,True,,92.0,False,80.0
+-75.13158,41.39281,White Deer Lake Road,track,Pipe or ford (no data),,,3251,559.0,True,155.0,1.0,0.65,True,,65.0,False,261.0,2.0,0.92,True,,92.0,False,81.0
+-75.07239,41.41959,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100062,Burchards Creek,2920,259.0,True,150.0,18.0,0.63,False,,63.0,False,247.0,21.0,0.92,False,,92.0,False,50.0
+-75.05302,41.4799,PA 590 / Welcome Lake Road,secondary,PennDOT culvert,5103522,,1704,43.0,True,31.0,328.0,0.6,False,,60.0,False,51.0,503.0,0.77,False,,77.0,False,76.0
+-75.05338,41.48017,PA 590 / Welcome Lake Road,secondary,PennDOT culvert,5103522,,917,184.0,True,144.0,365.0,0.6,False,,60.0,False,236.0,302.0,0.77,False,,77.0,False,88.0
+-75.03134,41.40592,Greeley Lake Road,unclassified,PennDOT culvert,5101824,,652,150.0,True,91.0,556.0,0.59,False,,59.0,False,148.0,587.0,0.75,False,,75.0,False,86.0
+-75.26493,41.51266,Shuman Road,residential,PennDOT culvert,6305915,,1934,170.0,True,127.0,38.0,0.58,False,,58.0,False,196.0,54.0,0.72,False,,72.0,False,78.0
+-75.3102,41.35199,Ledgedale Road,tertiary,PennDOT culvert,5103106,,1198,78.0,True,63.0,580.0,0.58,False,,58.0,False,102.0,778.0,0.79,False,,79.0,False,72.0
+-75.206,41.41738,"(service road, unnamed)",service,PennDOT culvert,5101400,,935,209.0,True,125.0,474.0,0.57,False,,57.0,False,202.0,359.0,0.89,False,,89.0,False,47.0
+-75.28084,41.43778,Avoy Road,tertiary,PennDOT bridge,66482,,601,2146.0,True,962.0,275.0,,False,5.5,57.0,False,1575.0,330.0,,False,7.6,69.0,False,56.0
+-75.25279,41.43059,Lake Shore Drive,tertiary,PennDOT culvert,6304401,,1884,115.0,True,80.0,307.0,0.55,False,,55.0,False,126.0,196.0,0.75,False,,75.0,False,68.0
+-75.20373,41.51574,US 6 / Texas Palmyra Highway,primary,PennDOT culvert,6300372,,193,186.0,True,136.0,217.0,0.55,False,,55.0,False,219.0,201.0,0.72,False,,72.0,False,73.0
+-75.13544,41.42831,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100034,,707,239.0,True,145.0,746.0,0.54,False,,54.0,False,233.0,993.0,0.72,False,,72.0,False,83.0
+-75.12814,41.47224,Kimbels Road,tertiary,PennDOT culvert,5103303,,1260,138.0,True,85.0,457.0,0.51,False,,51.0,False,141.0,646.0,0.75,False,,75.0,False,53.0
+-75.33713,41.32657,Peet Road,residential,PennDOT bridge,35665,Rock Port Creek,718,1206.0,True,748.0,242.0,,False,4.6,50.0,False,1255.0,333.0,,False,5.6,69.0,False,70.0
+-75.0235,41.33678,PA 739 / PA-739,secondary,PennDOT culvert,5103675,,1502,165.0,True,89.0,236.0,0.5,False,,50.0,False,147.0,183.0,0.71,False,,71.0,False,76.0
+-75.308,41.34031,84,motorway,PennDOT culvert,5100273,,950,81.0,True,69.0,741.0,0.5,False,,50.0,False,105.0,1127.0,0.71,False,,71.0,False,49.0
+-75.18832,41.36864,Egypt Road,tertiary,PennDOT culvert,5103127,,1108,139.0,True,84.0,327.0,0.5,False,,50.0,False,136.0,366.0,0.62,False,,62.0,False,61.0
+-75.22986,41.49121,Owego Tpk,tertiary,PennDOT culvert,6305520,,1955,416.0,True,333.0,35.0,0.5,False,,50.0,False,516.0,49.0,0.82,False,,82.0,False,68.0
+-75.3082,41.34016,"(motorway road, unnamed)",motorway,PennDOT culvert,5100273,,950,81.0,True,69.0,741.0,0.5,False,,50.0,False,105.0,1127.0,0.71,False,,71.0,False,66.0
+-75.18265,41.47524,PA 590 / US 6 / Main Avenue,primary,PennDOT culvert,6300423,,3054,121.0,True,127.0,9.0,0.48,False,,48.0,False,198.0,11.0,0.62,False,,62.0,False,87.0
+-75.05976,41.48336,Urban Road,residential,PennDOT bridge,65043,West Falls Creek,494,2224.0,True,949.0,229.0,,False,4.7,48.0,False,1548.0,312.0,,False,5.6,65.0,False,85.0
+-75.31698,41.36935,Ledgedale Road,tertiary,PennDOT culvert,6304817,,1706,82.0,True,56.0,63.0,0.46,False,,46.0,False,89.0,56.0,0.62,False,,62.0,False,86.0
+-75.21386,41.44646,Lake Shore Drive,tertiary,PennDOT culvert,6304427,,1675,60.0,True,47.0,87.0,0.46,False,,46.0,False,75.0,82.0,0.62,False,,62.0,False,60.0
+-75.05898,41.41446,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100071,,1204,299.0,True,176.0,241.0,0.45,False,,45.0,False,287.0,215.0,0.78,False,,78.0,False,69.0
+-75.16118,41.37485,Blooming Grove Road,tertiary,PennDOT culvert,5103219,,2592,162.0,True,95.0,36.0,0.45,False,,45.0,False,154.0,59.0,0.57,False,,57.0,False,82.0
+-75.33051,41.41274,PA 590 / Hamlin Highway,secondary,PennDOT bridge,68342,,616,915.0,True,527.0,214.0,,False,4.6,45.0,False,832.0,283.0,,False,5.6,59.0,False,66.0
+-75.27736,41.43778,PA 590 / Purdytown Tpk,secondary,PennDOT bridge,35555,,497,2153.0,True,965.0,211.0,,False,4.2,44.0,False,1580.0,276.0,,False,5.3,58.0,False,83.0
+-75.14202,41.40396,PA 402,secondary,PennDOT culvert,5101055,,2387,70.0,True,64.0,77.0,0.44,False,,44.0,False,102.0,80.0,0.56,False,,56.0,False,89.0
+-75.18765,41.48753,Bowling Center Lane,service,PennDOT culvert,6300402,,932,120.0,True,95.0,622.0,0.43,False,,43.0,False,151.0,575.0,0.69,False,,69.0,False,37.0
+-75.18771,41.48749,US 6 / Texas Palmyra Highway,primary,PennDOT culvert,6300402,,932,120.0,True,95.0,622.0,0.43,False,,43.0,False,151.0,575.0,0.69,False,,69.0,False,57.0
+-75.21017,41.47692,Owego Tpk,residential,PennDOT culvert,6305540,,926,78.0,True,44.0,494.0,0.41,False,,41.0,False,72.0,809.0,0.52,False,,52.0,False,82.0
+-75.32127,41.41324,PA 590 / Hamlin Highway,secondary,PennDOT culvert,6302533,,1926,53.0,True,34.0,250.0,0.41,False,,41.0,False,53.0,390.0,0.52,False,,52.0,False,73.0
+-75.23736,41.40408,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101373,,676,85.0,True,55.0,735.0,0.41,False,,41.0,False,89.0,1055.0,0.58,False,,58.0,False,68.0
+-75.16563,41.47914,PA 590,secondary,PennDOT culvert,6302640,,957,67.0,True,43.0,536.0,0.41,False,,41.0,False,70.0,872.0,0.56,False,,56.0,False,81.0
+-75.27618,41.43825,"(service road, unnamed)",service,PennDOT bridge,35556,Purdy Creek,503,2987.0,True,450.0,191.0,,False,2.4,40.0,False,840.0,194.0,,False,4.4,40.0,False,61.0
+-75.27644,41.43835,PA 590 / Purdytown Tpk,secondary,PennDOT bridge,35556,Purdy Creek,503,2987.0,True,450.0,191.0,,False,2.4,40.0,False,840.0,194.0,,False,4.4,40.0,False,70.0
+-75.10946,41.31434,Hobday Road,residential,PennDOT culvert,5101008,,2410,97.0,True,72.0,60.0,0.39,False,,39.0,False,120.0,61.0,0.56,False,,56.0,False,86.0
+-75.10943,41.31437,PA 402 / PA-402,secondary,PennDOT culvert,5101008,,2410,97.0,True,72.0,60.0,0.39,False,,39.0,False,120.0,61.0,0.56,False,,56.0,False,56.0
+-75.17839,41.38364,Blooming Grove Road,tertiary,PennDOT culvert,5103210,,1491,51.0,True,34.0,291.0,0.39,False,,39.0,False,57.0,395.0,0.62,False,,62.0,False,46.0
+-75.33735,41.37695,Ledgedale Road,tertiary,PennDOT culvert,6304796,,868,48.0,True,42.0,151.0,0.39,False,,39.0,False,65.0,137.0,0.53,False,,53.0,False,84.0
+-75.33842,41.3096,Shelbert Road,residential,PennDOT bridge,66447,,937,883.0,True,571.0,188.0,,False,6.0,39.0,False,925.0,228.0,,False,8.0,48.0,False,68.0
+-75.19119,41.36891,Egypt Road,tertiary,PennDOT culvert,5103126,,1543,87.0,True,64.0,418.0,0.38,False,,38.0,False,102.0,349.0,0.61,False,,61.0,False,62.0
+-75.28677,41.42794,PA 590 / Purdytown Tpk,secondary,PennDOT culvert,6302549,,2130,226.0,True,181.0,89.0,0.38,False,,38.0,False,285.0,100.0,0.52,False,,52.0,False,83.0
+-75.27094,41.52429,Owego Turnpike,tertiary,PennDOT culvert,6305502,,2283,112.0,True,77.0,123.0,0.37,False,,37.0,False,121.0,76.0,0.48,False,,48.0,False,86.0
+-75.04044,41.37515,PA 434 / Well Road,primary,PennDOT culvert,5101075,,2698,61.0,True,34.0,56.0,0.37,False,,37.0,False,56.0,58.0,0.52,False,,52.0,False,80.0
+-75.0444,41.31201,Widgeon Lane,residential,Pipe or ford (no data),,,1676,85.0,True,59.0,72.0,0.36,True,,36.0,False,96.0,66.0,0.54,True,,54.0,False,77.0
+-75.17958,41.38364,"(service road, unnamed)",service,Pipe or ford (no data),,,1491,51.0,True,34.0,291.0,0.36,True,,36.0,False,57.0,395.0,0.54,True,,54.0,False,58.0
+-75.13797,41.36662,Ranch Road,residential,Pipe or ford (no data),,,1366,52.0,True,34.0,189.0,0.36,True,,36.0,False,57.0,196.0,0.54,True,,54.0,False,62.0
+-75.13019,41.39785,White Deer Lake Road,track,Pipe or ford (no data),,,2315,51.0,True,26.0,35.0,0.36,True,,36.0,False,44.0,28.0,0.54,True,,54.0,False,80.0
+-75.31179,41.45839,Pine Creek Road,residential,Pipe or ford (no data),,,2906,51.0,True,43.0,18.0,0.36,True,,36.0,False,68.0,20.0,0.54,True,,54.0,False,71.0
+-75.30234,41.50214,PA 191 / Lake Ariel Highway,secondary,Pipe or ford (no data),,,2309,51.0,True,37.0,36.0,0.36,True,,36.0,False,59.0,33.0,0.54,True,,54.0,False,84.0
+-75.13014,41.36646,Ranch Road,residential,Pipe or ford (no data),,,3124,51.0,True,38.0,5.0,0.36,True,,36.0,False,62.0,4.0,0.54,True,,54.0,False,79.0
+-75.34445,41.415,Lakeview Drive,residential,Pipe or ford (no data),,,1315,53.0,True,34.0,165.0,0.36,True,,36.0,False,54.0,160.0,0.54,True,,54.0,False,84.0
+-75.34525,41.4147,Elmwood Court,residential,Pipe or ford (no data),,,1315,53.0,True,34.0,165.0,0.36,True,,36.0,False,54.0,160.0,0.54,True,,54.0,False,74.0
+-75.0503,41.42968,"(track road, unnamed)",track,Pipe or ford (no data),,,2290,53.0,True,22.0,81.0,0.36,True,,36.0,False,36.0,85.0,0.54,True,,54.0,False,89.0
+-75.32637,41.42021,Rose Road,residential,Pipe or ford (no data),,,3138,53.0,True,42.0,5.0,0.36,True,,36.0,False,65.0,5.0,0.54,True,,54.0,False,80.0
+-75.01087,41.48528,Park Place,residential,Pipe or ford (no data),,,1207,53.0,True,38.0,483.0,0.36,True,,36.0,False,63.0,774.0,0.54,True,,54.0,False,58.0
+-75.26975,41.3614,Lennon Road,residential,Pipe or ford (no data),,,773,54.0,True,35.0,631.0,0.36,True,,36.0,False,57.0,1022.0,0.54,True,,54.0,False,80.0
+-75.26872,41.36118,Lennon Road,residential,Pipe or ford (no data),,,773,54.0,True,35.0,631.0,0.36,True,,36.0,False,57.0,1022.0,0.54,True,,54.0,False,49.0
+-75.06057,41.32918,Buckboard Lane,residential,Pipe or ford (no data),,,2839,53.0,True,37.0,19.0,0.36,True,,36.0,False,60.0,19.0,0.54,True,,54.0,False,72.0
+-75.14108,41.4986,"(residential road, unnamed)",residential,Pipe or ford (no data),,,1673,53.0,True,44.0,227.0,0.36,True,,36.0,False,69.0,261.0,0.54,True,,54.0,False,81.0
+-75.34362,41.41518,"(service road, unnamed)",service,Pipe or ford (no data),,,1315,53.0,True,34.0,165.0,0.36,True,,36.0,False,54.0,160.0,0.54,True,,54.0,False,76.0
+-75.03588,41.30937,Canoebrook Drive,residential,Pipe or ford (no data),,,2674,55.0,True,35.0,39.0,0.36,True,,36.0,False,57.0,42.0,0.54,True,,54.0,False,48.0
+-75.09586,41.31604,Maple Run Road,service,Pipe or ford (no data),,,1721,55.0,True,32.0,119.0,0.36,True,,36.0,False,53.0,113.0,0.54,True,,54.0,False,51.0
+-75.20535,41.51822,Riverside Drive,residential,Pipe or ford (no data),,Lackawaxen River,1068,85.0,True,34.0,201.0,0.36,True,,36.0,False,59.0,188.0,0.54,True,,54.0,False,80.0
+-75.26551,41.41405,Briar Hill Road,residential,Pipe or ford (no data),,,2349,57.0,True,49.0,39.0,0.36,True,,36.0,False,78.0,38.0,0.54,True,,54.0,False,80.0
+-75.18891,41.46716,"(service road, unnamed)",service,Pipe or ford (no data),,,3037,57.0,True,60.0,5.0,0.36,True,,36.0,False,89.0,4.0,0.54,True,,54.0,False,53.0
+-75.02552,41.51436,Karl Hope Boulevard,residential,Pipe or ford (no data),,,1416,57.0,True,34.0,349.0,0.36,True,,36.0,False,55.0,565.0,0.54,True,,54.0,False,64.0
+-75.02544,41.51445,Karl Hope Boulevard,residential,Pipe or ford (no data),,,1416,57.0,True,34.0,349.0,0.36,True,,36.0,False,55.0,565.0,0.54,True,,54.0,False,66.0
+-75.12864,41.50549,Tinkwig Drive,residential,Pipe or ford (no data),,,906,59.0,True,49.0,564.0,0.36,True,,36.0,False,78.0,808.0,0.54,True,,54.0,False,73.0
+-75.33221,41.42231,Rose Road,residential,Pipe or ford (no data),,,2821,59.0,True,46.0,13.0,0.36,True,,36.0,False,72.0,13.0,0.54,True,,54.0,False,83.0
+-75.0436,41.31419,Curlew Drive,residential,Pipe or ford (no data),,,2622,59.0,True,40.0,26.0,0.36,True,,36.0,False,64.0,26.0,0.54,True,,54.0,False,77.0
+-75.29972,41.39888,"(service road, unnamed)",service,Pipe or ford (no data),,,1789,59.0,True,43.0,53.0,0.36,True,,36.0,False,68.0,46.0,0.54,True,,54.0,False,70.0
+-75.28149,41.36395,Burns Hill Road,residential,Pipe or ford (no data),,,1320,56.0,True,43.0,477.0,0.36,True,,36.0,False,70.0,777.0,0.54,True,,54.0,False,89.0
+-75.28016,41.36425,Ve Trail,track,Pipe or ford (no data),,,1320,56.0,True,43.0,477.0,0.36,True,,36.0,False,70.0,777.0,0.54,True,,54.0,False,33.0
+-75.15585,41.38068,Christopher Way,residential,Pipe or ford (no data),,,2062,55.0,True,41.0,203.0,0.36,True,,36.0,False,66.0,229.0,0.54,True,,54.0,False,70.0
+-75.27928,41.35396,"(service road, unnamed)",service,Pipe or ford (no data),,,2001,55.0,True,40.0,212.0,0.36,True,,36.0,False,65.0,256.0,0.54,True,,54.0,False,88.0
+-75.11294,41.50133,Moss Creek Drive,residential,Pipe or ford (no data),,,1241,58.0,True,42.0,444.0,0.36,True,,36.0,False,66.0,596.0,0.54,True,,54.0,False,80.0
+-75.18398,41.47542,Maple Avenue,residential,Pipe or ford (no data),,,2011,57.0,True,60.0,123.0,0.36,True,,36.0,False,93.0,135.0,0.54,True,,54.0,False,51.0
+-75.18479,41.47464,Church Street,residential,Pipe or ford (no data),,,2011,57.0,True,60.0,123.0,0.36,True,,36.0,False,93.0,135.0,0.54,True,,54.0,False,50.0
+-75.12074,41.41876,"(track road, unnamed)",track,Pipe or ford (no data),,,918,57.0,True,34.0,505.0,0.36,True,,36.0,False,56.0,832.0,0.54,True,,54.0,False,72.0
+-75.22035,41.47121,Dewberry Drive,residential,Pipe or ford (no data),,,2307,89.0,True,55.0,21.0,0.36,True,,36.0,False,89.0,19.0,0.54,True,,54.0,False,75.0
+-75.33484,41.49741,"(residential road, unnamed)",residential,Pipe or ford (no data),,,514,89.0,True,71.0,1083.0,0.36,True,,36.0,False,112.0,1544.0,0.54,True,,54.0,False,71.0
+-75.07287,41.31467,Appaloosa Drive,residential,Pipe or ford (no data),,,1295,55.0,True,38.0,178.0,0.36,True,,36.0,False,61.0,178.0,0.54,True,,54.0,False,65.0
+-75.33605,41.47803,Stock Farm Road,unclassified,Pipe or ford (no data),,,1380,55.0,True,43.0,352.0,0.36,True,,36.0,False,68.0,420.0,0.54,True,,54.0,False,88.0
+-75.32205,41.33995,Creamery Road,residential,Pipe or ford (no data),,,580,55.0,True,38.0,814.0,0.36,True,,36.0,False,62.0,1329.0,0.54,True,,54.0,False,88.0
+-75.23774,41.44452,Bear Paw Drive,residential,Pipe or ford (no data),,,1651,54.0,True,38.0,288.0,0.36,True,,36.0,False,62.0,385.0,0.54,True,,54.0,False,84.0
+-75.26584,41.50282,Hoadley's Road,residential,Pipe or ford (no data),,,2502,56.0,True,22.0,70.0,0.36,True,,36.0,False,38.0,87.0,0.54,True,,54.0,False,77.0
+-75.28101,41.36416,"(service road, unnamed)",service,Pipe or ford (no data),,,1320,56.0,True,43.0,477.0,0.36,True,,36.0,False,70.0,777.0,0.54,True,,54.0,False,74.0
+-75.24292,41.37959,Cedar Drive,residential,Pipe or ford (no data),,,604,87.0,True,72.0,1017.0,0.36,True,,36.0,False,118.0,1667.0,0.54,True,,54.0,False,70.0
+-75.06934,41.47438,"(residential road, unnamed)",residential,Pipe or ford (no data),,,303,87.0,True,62.0,1086.0,0.36,True,,36.0,False,103.0,1328.0,0.54,True,,54.0,False,62.0
+-75.06826,41.47346,Towpath Road,tertiary,Pipe or ford (no data),,,303,87.0,True,62.0,1086.0,0.36,True,,36.0,False,103.0,1328.0,0.54,True,,54.0,False,65.0
+-75.07047,41.47306,Towpath Road,tertiary,Pipe or ford (no data),,,154,90.0,True,53.0,1470.0,0.36,True,,36.0,False,88.0,2441.0,0.54,True,,54.0,False,78.0
+-75.09421,41.47991,Towpath Road,tertiary,Pipe or ford (no data),,,1875,89.0,True,23.0,107.0,0.36,True,,36.0,False,43.0,42.0,0.54,True,,54.0,False,83.0
+-75.09444,41.48008,Schoolhouse Road,residential,Pipe or ford (no data),,,1875,89.0,True,23.0,107.0,0.36,True,,36.0,False,43.0,42.0,0.54,True,,54.0,False,89.0
+-75.26347,41.32522,"(residential road, unnamed)",residential,Pipe or ford (no data),,,2302,89.0,True,64.0,156.0,0.36,True,,36.0,False,103.0,118.0,0.54,True,,54.0,False,66.0
+-75.26338,41.32495,West Lake Drive,residential,Pipe or ford (no data),,,2302,89.0,True,64.0,156.0,0.36,True,,36.0,False,103.0,118.0,0.54,True,,54.0,False,65.0
+-75.15202,41.37614,Christopher Way,residential,Pipe or ford (no data),,,2394,61.0,True,27.0,50.0,0.36,True,,36.0,False,45.0,47.0,0.54,True,,54.0,False,66.0
+-75.16826,41.40424,Ozark Road,residential,Pipe or ford (no data),,,2596,60.0,True,38.0,20.0,0.36,True,,36.0,False,61.0,19.0,0.54,True,,54.0,False,82.0
+-75.1611,41.40889,Heavenly Valley Drive,residential,Pipe or ford (no data),,,1888,60.0,True,46.0,170.0,0.36,True,,36.0,False,76.0,190.0,0.54,True,,54.0,False,84.0
+-75.22855,41.40703,"(service road, unnamed)",service,Pipe or ford (no data),,,1481,60.0,True,33.0,308.0,0.36,True,,36.0,False,54.0,505.0,0.54,True,,54.0,False,76.0
+-75.34192,41.51181,Mill Brook Road,tertiary,Pipe or ford (no data),,,703,60.0,True,33.0,584.0,0.36,True,,36.0,False,54.0,955.0,0.54,True,,54.0,False,40.0
+-75.15745,41.31309,Lake Laura Road,residential,Pipe or ford (no data),,,2733,61.0,True,11.0,33.0,0.36,True,,36.0,False,20.0,38.0,0.54,True,,54.0,False,85.0
+-75.19526,41.37055,"(service road, unnamed)",service,Pipe or ford (no data),,,2917,61.0,True,43.0,33.0,0.36,True,,36.0,False,69.0,34.0,0.54,True,,54.0,False,87.0
+-75.15018,41.43896,Kimbels Road,tertiary,Pipe or ford (no data),,,914,61.0,True,13.0,184.0,0.36,True,,36.0,False,23.0,304.0,0.54,True,,54.0,False,70.0
+-75.1766,41.41468,Meadowbrook Road,residential,Pipe or ford (no data),,Diamond Creek,600,189.0,True,86.0,628.0,0.36,True,,36.0,False,141.0,1030.0,0.54,True,,54.0,False,71.0
+-75.01032,41.4837,PA 590,secondary,Pipe or ford (no data),,,314,195.0,True,92.0,878.0,0.36,True,,36.0,False,155.0,1446.0,0.54,True,,54.0,False,87.0
+-75.12396,41.47667,Mountain Top Court,residential,Pipe or ford (no data),,,1169,59.0,True,41.0,359.0,0.36,True,,36.0,False,68.0,459.0,0.54,True,,54.0,False,44.0
+-75.33128,41.45315,Granite Court,residential,Pipe or ford (no data),,,3001,59.0,True,36.0,7.0,0.36,True,,36.0,False,58.0,7.0,0.54,True,,54.0,False,87.0
+-75.12406,41.47667,Creek Road,residential,Pipe or ford (no data),,,1169,59.0,True,41.0,359.0,0.36,True,,36.0,False,68.0,459.0,0.54,True,,54.0,False,33.0
+-75.30167,41.37888,Sanctuary Road,unclassified,Pipe or ford (no data),,,405,59.0,True,37.0,913.0,0.36,True,,36.0,False,60.0,1481.0,0.54,True,,54.0,False,42.0
+-75.0793,41.49201,Rocky Ridge Road,residential,Pipe or ford (no data),,,1958,59.0,True,41.0,66.0,0.36,True,,36.0,False,68.0,59.0,0.54,True,,54.0,False,83.0
+-75.30582,41.37894,Salem Park Lane,residential,Pipe or ford (no data),,,405,59.0,True,37.0,913.0,0.36,True,,36.0,False,60.0,1481.0,0.54,True,,54.0,False,61.0
+-75.15276,41.48954,Chuck Foster Drive,residential,Pipe or ford (no data),,Swamp Brook,2334,66.0,True,48.0,26.0,0.36,True,,36.0,False,78.0,23.0,0.54,True,,54.0,False,60.0
+-75.23335,41.36167,Eastwood Drive,residential,Pipe or ford (no data),,,2646,65.0,True,48.0,36.0,0.36,True,,36.0,False,78.0,42.0,0.54,True,,54.0,False,65.0
+-75.01041,41.48394,Canal Lane,residential,Pipe or ford (no data),,,314,195.0,True,92.0,878.0,0.36,True,,36.0,False,155.0,1446.0,0.54,True,,54.0,False,77.0
+-75.01041,41.48491,Blossom Road,residential,Pipe or ford (no data),,,314,195.0,True,92.0,878.0,0.36,True,,36.0,False,155.0,1446.0,0.54,True,,54.0,False,81.0
+-75.32987,41.47557,Big Spring Lane,residential,Pipe or ford (no data),,,1066,194.0,True,149.0,380.0,0.36,True,,36.0,False,234.0,366.0,0.54,True,,54.0,False,81.0
+-75.30341,41.31595,Running Bear Lane,residential,Pipe or ford (no data),,,948,193.0,True,137.0,666.0,0.36,True,,36.0,False,217.0,795.0,0.54,True,,54.0,False,89.0
+-75.18798,41.41768,"(service road, unnamed)",service,Pipe or ford (no data),,,1378,192.0,True,135.0,293.0,0.36,True,,36.0,False,220.0,253.0,0.54,True,,54.0,False,89.0
+-75.00958,41.48625,Riverview Drive,residential,Pipe or ford (no data),,,71,192.0,True,91.0,1885.0,0.36,True,,36.0,False,153.0,3170.0,0.54,True,,54.0,False,81.0
+-75.26698,41.49683,Wangum Road,unclassified,Pipe or ford (no data),,,1684,65.0,True,19.0,143.0,0.36,True,,36.0,False,34.0,88.0,0.54,True,,54.0,False,76.0
+-75.1124,41.49317,Woodloch Drive,residential,Pipe or ford (no data),,,1444,65.0,True,51.0,163.0,0.36,True,,36.0,False,82.0,182.0,0.54,True,,54.0,False,58.0
+-75.04344,41.41153,Ranger Road,residential,Pipe or ford (no data),,,1597,65.0,True,43.0,290.0,0.36,True,,36.0,False,70.0,397.0,0.54,True,,54.0,False,76.0
+-75.34376,41.47149,PA 191 / Lake Ariel Highway,secondary,Pipe or ford (no data),,,2928,64.0,True,43.0,7.0,0.36,True,,36.0,False,68.0,7.0,0.54,True,,54.0,False,85.0
+-75.12268,41.44649,"(unknown road, unnamed)",unknown,Pipe or ford (no data),,,767,66.0,True,51.0,767.0,0.36,True,,36.0,False,83.0,1170.0,0.54,True,,54.0,False,75.0
+-75.28781,41.41265,Ascot Avenue,service,Pipe or ford (no data),,,1475,66.0,True,44.0,338.0,0.36,True,,36.0,False,70.0,472.0,0.54,True,,54.0,False,53.0
+-75.29243,41.3383,Beaver Dam Road,unclassified,Pipe or ford (no data),,,3277,66.0,True,30.0,2.0,0.36,True,,36.0,False,49.0,2.0,0.54,True,,54.0,False,83.0
+-75.31309,41.48077,"(service road, unnamed)",service,Pipe or ford (no data),,,1083,66.0,True,62.0,720.0,0.36,True,,36.0,False,96.0,1115.0,0.54,True,,54.0,False,74.0
+-75.27028,41.51752,PA 191 / Lake Ariel Highway,secondary,Pipe or ford (no data),,,723,182.0,True,128.0,648.0,0.36,True,,36.0,False,201.0,1002.0,0.54,True,,54.0,False,70.0
+-75.23321,41.38957,"(service road, unnamed)",service,Pipe or ford (no data),,,685,178.0,True,84.0,598.0,0.36,True,,36.0,False,139.0,772.0,0.54,True,,54.0,False,66.0
+-75.29847,41.40002,"(service road, unnamed)",service,Pipe or ford (no data),,,2250,177.0,True,88.0,60.0,0.36,True,,36.0,False,140.0,67.0,0.54,True,,54.0,False,88.0
+-75.03203,41.32973,Lone Pine Bay,residential,Pipe or ford (no data),,,686,176.0,True,90.0,250.0,0.36,True,,36.0,False,150.0,261.0,0.54,True,,54.0,False,89.0
+-75.00871,41.33397,Big Bass Drive,residential,Pipe or ford (no data),,,2810,176.0,True,115.0,10.0,0.36,True,,36.0,False,187.0,14.0,0.54,True,,54.0,False,59.0
+-75.21357,41.31222,Wilson Lane,residential,Pipe or ford (no data),,,3098,188.0,True,129.0,6.0,0.36,True,,36.0,False,207.0,8.0,0.54,True,,54.0,False,59.0
+-75.21357,41.31221,South Chestnut Lane,residential,Pipe or ford (no data),,,3098,188.0,True,129.0,6.0,0.36,True,,36.0,False,207.0,8.0,0.54,True,,54.0,False,36.0
+-75.28757,41.3854,Lakeland Drive,residential,Pipe or ford (no data),,,2202,187.0,True,86.0,15.0,0.36,True,,36.0,False,135.0,14.0,0.54,True,,54.0,False,88.0
+-75.29118,41.41089,Everly Road,residential,Pipe or ford (no data),,,380,165.0,True,108.0,888.0,0.36,True,,36.0,False,172.0,1218.0,0.54,True,,54.0,False,79.0
+-75.06602,41.496,"(unknown road, unnamed)",unknown,Pipe or ford (no data),,,1540,174.0,True,105.0,132.0,0.36,True,,36.0,False,169.0,136.0,0.54,True,,54.0,False,33.0
+-75.13755,41.4428,Kimbels Road,tertiary,Pipe or ford (no data),,,3465,174.0,True,110.0,1.0,0.36,True,,36.0,False,182.0,1.0,0.54,True,,54.0,False,77.0
+-75.31477,41.45672,Fawn Road,residential,Pipe or ford (no data),,Purdy Creek,2408,174.0,True,108.0,39.0,0.36,True,,36.0,False,174.0,40.0,0.54,True,,54.0,False,58.0
+-75.32601,41.3194,PA 191 / East Sterling Road,secondary,Pipe or ford (no data),,,609,170.0,True,136.0,949.0,0.36,True,,36.0,False,217.0,1281.0,0.54,True,,54.0,False,64.0
+-75.32665,41.31802,"(service road, unnamed)",service,Pipe or ford (no data),,,609,170.0,True,136.0,949.0,0.36,True,,36.0,False,217.0,1281.0,0.54,True,,54.0,False,45.0
+-75.26536,41.50989,Krols Lane,residential,Pipe or ford (no data),,,1934,170.0,True,127.0,38.0,0.36,True,,36.0,False,196.0,54.0,0.54,True,,54.0,False,59.0
+-75.0413,41.46484,"(service road, unnamed)",service,Pipe or ford (no data),,,992,169.0,True,111.0,584.0,0.36,True,,36.0,False,183.0,720.0,0.54,True,,54.0,False,80.0
+-75.26681,41.35949,"(service road, unnamed)",service,Pipe or ford (no data),,,282,60.0,True,31.0,941.0,0.36,True,,36.0,False,53.0,1608.0,0.54,True,,54.0,False,33.0
+-75.18341,41.50436,Mazzga Road,residential,Pipe or ford (no data),,,1550,59.0,True,50.0,132.0,0.36,True,,36.0,False,78.0,135.0,0.54,True,,54.0,False,77.0
+-75.1802,41.3719,"(service road, unnamed)",service,Pipe or ford (no data),,,1335,168.0,True,118.0,322.0,0.36,True,,36.0,False,188.0,304.0,0.54,True,,54.0,False,82.0
+-75.13665,41.49392,Muldovan Drive,residential,Pipe or ford (no data),,,1039,168.0,True,136.0,260.0,0.36,True,,36.0,False,215.0,265.0,0.54,True,,54.0,False,56.0
+-75.15254,41.4464,"(track road, unnamed)",track,Pipe or ford (no data),,,1128,168.0,True,117.0,261.0,0.36,True,,36.0,False,188.0,283.0,0.54,True,,54.0,False,81.0
+-75.119,41.42168,"(track road, unnamed)",track,Pipe or ford (no data),,,406,167.0,True,112.0,1118.0,0.36,True,,36.0,False,178.0,1617.0,0.54,True,,54.0,False,72.0
+-75.20033,41.32934,Perry Road,residential,Pipe or ford (no data),,,2966,166.0,True,84.0,6.0,0.36,True,,36.0,False,138.0,8.0,0.54,True,,54.0,False,42.0
+-75.20063,41.32878,Tauschman Road,residential,Pipe or ford (no data),,,2966,166.0,True,84.0,6.0,0.36,True,,36.0,False,138.0,8.0,0.54,True,,54.0,False,71.0
+-75.15179,41.36801,Power Line Drive,residential,Pipe or ford (no data),,,1036,61.0,True,47.0,428.0,0.36,True,,36.0,False,75.0,557.0,0.54,True,,54.0,False,68.0
+-75.27882,41.45782,"(service road, unnamed)",service,Pipe or ford (no data),,,1018,61.0,True,45.0,588.0,0.36,True,,36.0,False,70.0,880.0,0.54,True,,54.0,False,86.0
+-75.15068,41.37513,"(service road, unnamed)",service,Pipe or ford (no data),,,2394,61.0,True,27.0,50.0,0.36,True,,36.0,False,45.0,47.0,0.54,True,,54.0,False,61.0
+-75.1433,41.41074,utility access road,track,Pipe or ford (no data),,,2756,61.0,True,49.0,17.0,0.36,True,,36.0,False,79.0,18.0,0.54,True,,54.0,False,37.0
+-75.29227,41.41494,Everly Road,residential,Pipe or ford (no data),,,1724,62.0,True,38.0,147.0,0.36,True,,36.0,False,59.0,153.0,0.54,True,,54.0,False,83.0
+-75.25465,41.36184,Tanglewood Drive,residential,Pipe or ford (no data),,,712,61.0,True,39.0,665.0,0.36,True,,36.0,False,64.0,1075.0,0.54,True,,54.0,False,82.0
+-75.25502,41.36271,Ruffed Grouse Drive,residential,Pipe or ford (no data),,,712,61.0,True,39.0,665.0,0.36,True,,36.0,False,64.0,1075.0,0.54,True,,54.0,False,62.0
+-75.18044,41.46112,Mountain Spring Avenue,track,Pipe or ford (no data),,,1088,61.0,True,49.0,175.0,0.36,True,,36.0,False,75.0,172.0,0.54,True,,54.0,False,63.0
+-75.2158,41.36537,"(service road, unnamed)",service,Pipe or ford (no data),,,1478,163.0,True,110.0,188.0,0.36,True,,36.0,False,177.0,184.0,0.54,True,,54.0,False,83.0
+-75.29954,41.40239,Everly Road,residential,Pipe or ford (no data),,,1814,161.0,True,80.0,45.0,0.36,True,,36.0,False,127.0,43.0,0.54,True,,54.0,False,83.0
+-75.0553,41.31449,Hemlock Farms Road,residential,Pipe or ford (no data),,,1341,159.0,True,100.0,90.0,0.36,True,,36.0,False,164.0,107.0,0.54,True,,54.0,False,73.0
+-75.0563,41.31515,Mustang Drive,residential,Pipe or ford (no data),,,1341,159.0,True,100.0,90.0,0.36,True,,36.0,False,164.0,107.0,0.54,True,,54.0,False,39.0
+-75.32577,41.47635,Beaver Pond Road,residential,Pipe or ford (no data),,,1193,123.0,True,91.0,71.0,0.36,True,,36.0,False,142.0,66.0,0.54,True,,54.0,False,33.0
+-75.21419,41.30933,Branch Road,residential,Pipe or ford (no data),,,2449,123.0,True,84.0,46.0,0.36,True,,36.0,False,134.0,41.0,0.54,True,,54.0,False,89.0
+-75.2254,41.37814,"(service road, unnamed)",service,Pipe or ford (no data),,,698,122.0,True,65.0,626.0,0.36,True,,36.0,False,109.0,1050.0,0.54,True,,54.0,False,86.0
+-75.27921,41.32176,Lake Paupack Road,residential,Pipe or ford (no data),,,649,121.0,True,78.0,796.0,0.36,True,,36.0,False,125.0,1010.0,0.54,True,,54.0,False,74.0
+-75.16544,41.47316,Eade Avenue,residential,Pipe or ford (no data),,,744,157.0,True,101.0,224.0,0.36,True,,36.0,False,164.0,255.0,0.54,True,,54.0,False,54.0
+-75.16538,41.47142,T-371,service,Pipe or ford (no data),,,744,157.0,True,101.0,224.0,0.36,True,,36.0,False,164.0,255.0,0.54,True,,54.0,False,77.0
+-75.16562,41.47293,Eade Avenue,residential,Pipe or ford (no data),,,744,157.0,True,101.0,224.0,0.36,True,,36.0,False,164.0,255.0,0.54,True,,54.0,False,50.0
+-75.33647,41.41391,Miller Road,residential,Pipe or ford (no data),,,1390,155.0,True,107.0,342.0,0.36,True,,36.0,False,168.0,281.0,0.54,True,,54.0,False,88.0
+-75.04843,41.32855,Mountain View Drive,residential,Pipe or ford (no data),,,1213,154.0,True,91.0,464.0,0.36,True,,36.0,False,150.0,515.0,0.54,True,,54.0,False,75.0
+-75.03457,41.50794,Bridle Road,residential,Pipe or ford (no data),,,563,165.0,True,119.0,237.0,0.36,True,,36.0,False,194.0,281.0,0.54,True,,54.0,False,89.0
+-75.17807,41.47741,"(service road, unnamed)",service,Pipe or ford (no data),,,2469,164.0,True,147.0,8.0,0.36,True,,36.0,False,233.0,9.0,0.54,True,,54.0,False,63.0
+-75.00822,41.48973,Riverview Drive,residential,Pipe or ford (no data),,,159,163.0,True,80.0,911.0,0.36,True,,36.0,False,134.0,1085.0,0.54,True,,54.0,False,79.0
+-75.15546,41.47266,T-371,service,Pipe or ford (no data),,,169,138.0,True,58.0,1067.0,0.36,True,,36.0,False,97.0,1784.0,0.54,True,,54.0,False,83.0
+-75.16651,41.41956,Paper Birch North Road,residential,Pipe or ford (no data),,,2955,152.0,True,100.0,7.0,0.36,True,,36.0,False,162.0,11.0,0.54,True,,54.0,False,43.0
+-75.10452,41.49231,Hidden Gorge Drive,residential,Pipe or ford (no data),,,1175,151.0,True,100.0,445.0,0.36,True,,36.0,False,162.0,402.0,0.54,True,,54.0,False,75.0
+-75.12817,41.47007,"(residential road, unnamed)",residential,Pipe or ford (no data),,,1186,150.0,True,93.0,111.0,0.36,True,,36.0,False,154.0,131.0,0.54,True,,54.0,False,76.0
+-75.12825,41.46986,"(unknown road, unnamed)",unknown,Pipe or ford (no data),,,1186,150.0,True,93.0,111.0,0.36,True,,36.0,False,154.0,131.0,0.54,True,,54.0,False,56.0
+-75.0546,41.51639,Forest Ridge Drive,residential,Pipe or ford (no data),,,1176,148.0,True,89.0,79.0,0.36,True,,36.0,False,146.0,73.0,0.54,True,,54.0,False,57.0
+-75.34267,41.42588,Lakeview Drive East,residential,Pipe or ford (no data),,,1773,145.0,True,121.0,67.0,0.36,True,,36.0,False,189.0,95.0,0.54,True,,54.0,False,80.0
+-75.05145,41.51645,Westcolang Road,residential,Pipe or ford (no data),,,424,157.0,True,93.0,973.0,0.36,True,,36.0,False,152.0,1466.0,0.54,True,,54.0,False,66.0
+-75.24241,41.45442,"(service road, unnamed)",service,Pipe or ford (no data),,,939,187.0,True,128.0,492.0,0.36,True,,36.0,False,201.0,431.0,0.54,True,,54.0,False,85.0
+-75.14783,41.38703,"(track road, unnamed)",track,Pipe or ford (no data),,,2357,183.0,True,105.0,44.0,0.36,True,,36.0,False,170.0,49.0,0.54,True,,54.0,False,39.0
+-75.09236,41.43347,Glen Eyre Road,unclassified,Pipe or ford (no data),,,630,143.0,True,91.0,816.0,0.36,True,,36.0,False,149.0,1206.0,0.54,True,,54.0,False,60.0
+-75.09402,41.31772,Maple Run Road,service,Pipe or ford (no data),,,2505,142.0,True,103.0,34.0,0.36,True,,36.0,False,166.0,45.0,0.54,True,,54.0,False,59.0
+-75.13153,41.49819,Tinkwig Drive,residential,Pipe or ford (no data),,,1070,141.0,True,93.0,282.0,0.36,True,,36.0,False,148.0,412.0,0.54,True,,54.0,False,82.0
+-75.07893,41.48727,Urban Road,residential,Pipe or ford (no data),,Little Blooming Grove Creek,944,139.0,True,102.0,517.0,0.36,True,,36.0,False,165.0,466.0,0.54,True,,54.0,False,68.0
+-75.23772,41.50253,"(service road, unnamed)",service,Pipe or ford (no data),,,2721,139.0,True,114.0,6.0,0.36,True,,36.0,False,174.0,7.0,0.54,True,,54.0,False,80.0
+-75.23648,41.50107,"(track road, unnamed)",track,Pipe or ford (no data),,,2721,139.0,True,114.0,6.0,0.36,True,,36.0,False,174.0,7.0,0.54,True,,54.0,False,75.0
+-75.29071,41.39274,Indian Drive,residential,Pipe or ford (no data),,,2012,67.0,True,36.0,40.0,0.36,True,,36.0,False,58.0,32.0,0.54,True,,54.0,False,37.0
+-75.14177,41.49454,Catamount Road,residential,Pipe or ford (no data),,,2997,67.0,True,53.0,14.0,0.36,True,,36.0,False,84.0,16.0,0.54,True,,54.0,False,64.0
+-75.04638,41.43584,Cowgill Road,track,Pipe or ford (no data),,,2466,69.0,True,34.0,35.0,0.36,True,,36.0,False,55.0,32.0,0.54,True,,54.0,False,78.0
+-75.04576,41.33152,Willow Drive,residential,Pipe or ford (no data),,,2155,69.0,True,50.0,66.0,0.36,True,,36.0,False,81.0,68.0,0.54,True,,54.0,False,37.0
+-75.04393,41.33186,Tupelo Drive,residential,Pipe or ford (no data),,,2155,69.0,True,50.0,66.0,0.36,True,,36.0,False,81.0,68.0,0.54,True,,54.0,False,63.0
+-75.03713,41.45171,Palm Road,residential,Pipe or ford (no data),,,1459,68.0,True,41.0,324.0,0.36,True,,36.0,False,68.0,494.0,0.54,True,,54.0,False,66.0
+-75.31368,41.47842,"(service road, unnamed)",service,Pipe or ford (no data),,,1343,68.0,True,64.0,584.0,0.36,True,,36.0,False,99.0,800.0,0.54,True,,54.0,False,56.0
+-75.26959,41.36014,Lennon Road,residential,Pipe or ford (no data),,,553,68.0,True,34.0,632.0,0.36,True,,36.0,False,58.0,1078.0,0.54,True,,54.0,False,76.0
+-75.01264,41.3616,"(service road, unnamed)",service,Pipe or ford (no data),,,1248,138.0,True,105.0,123.0,0.36,True,,36.0,False,168.0,148.0,0.54,True,,54.0,False,78.0
+-75.18242,41.48273,Prospect Street,residential,Pipe or ford (no data),,,977,137.0,True,103.0,203.0,0.36,True,,36.0,False,166.0,220.0,0.54,True,,54.0,False,62.0
+-75.20767,41.47728,"(track road, unnamed)",track,Pipe or ford (no data),,,681,136.0,True,96.0,232.0,0.36,True,,36.0,False,155.0,272.0,0.54,True,,54.0,False,80.0
+-75.03551,41.37226,Long Food Strip,track,Pipe or ford (no data),,,1303,135.0,True,79.0,332.0,0.36,True,,36.0,False,129.0,324.0,0.54,True,,54.0,False,90.0
+-75.01136,41.35036,"(track road, unnamed)",track,Pipe or ford (no data),,,1085,133.0,True,90.0,108.0,0.36,True,,36.0,False,144.0,117.0,0.54,True,,54.0,False,43.0
+-75.08846,41.31952,"(track road, unnamed)",track,Pipe or ford (no data),,,2985,68.0,True,51.0,13.0,0.36,True,,36.0,False,82.0,17.0,0.54,True,,54.0,False,87.0
+-75.0096,41.51484,Minuteman Lane,residential,Pipe or ford (no data),,,379,67.0,True,39.0,914.0,0.36,True,,36.0,False,64.0,1500.0,0.54,True,,54.0,False,42.0
+-75.29197,41.39206,Lakeland Drive,residential,Pipe or ford (no data),,,2012,67.0,True,36.0,40.0,0.36,True,,36.0,False,58.0,32.0,0.54,True,,54.0,False,76.0
+-75.32594,41.47856,PA 191 / Lake Ariel Highway,secondary,Pipe or ford (no data),,,1193,123.0,True,91.0,71.0,0.36,True,,36.0,False,142.0,66.0,0.54,True,,54.0,False,85.0
+-75.10789,41.48678,Howard Williams Road,residential,Pipe or ford (no data),,,346,133.0,True,79.0,1085.0,0.36,True,,36.0,False,130.0,1786.0,0.54,True,,54.0,False,43.0
+-75.21164,41.40721,Gumbletown Road,tertiary,Pipe or ford (no data),,,534,133.0,True,100.0,1064.0,0.36,True,,36.0,False,163.0,1734.0,0.54,True,,54.0,False,71.0
+-75.19073,41.46372,PA 590 / Purdytown Turnpike,secondary,Pipe or ford (no data),,,2088,131.0,True,114.0,43.0,0.36,True,,36.0,False,172.0,61.0,0.54,True,,54.0,False,68.0
+-75.1913,41.465,"(service road, unnamed)",service,Pipe or ford (no data),,,2088,131.0,True,114.0,43.0,0.36,True,,36.0,False,172.0,61.0,0.54,True,,54.0,False,49.0
+-75.30417,41.36165,South Granite Drive,residential,Pipe or ford (no data),,,1592,130.0,True,102.0,274.0,0.36,True,,36.0,False,169.0,343.0,0.54,True,,54.0,False,74.0
+-75.3242,41.47116,Ridge Road,residential,Pipe or ford (no data),,,1333,129.0,True,106.0,153.0,0.36,True,,36.0,False,168.0,199.0,0.54,True,,54.0,False,51.0
+-75.32423,41.47138,Lake Road,residential,Pipe or ford (no data),,,1333,129.0,True,106.0,153.0,0.36,True,,36.0,False,168.0,199.0,0.54,True,,54.0,False,66.0
+-75.18094,41.47608,Wayne Avenue,residential,Pipe or ford (no data),,,3054,121.0,True,127.0,9.0,0.36,True,,36.0,False,198.0,11.0,0.54,True,,54.0,False,45.0
+-75.18073,41.47678,Bishop Avenue,residential,Pipe or ford (no data),,,3054,121.0,True,127.0,9.0,0.36,True,,36.0,False,198.0,11.0,0.54,True,,54.0,False,90.0
+-75.18073,41.37523,Atkinson Road,residential,Pipe or ford (no data),,,1824,126.0,True,87.0,216.0,0.36,True,,36.0,False,138.0,151.0,0.54,True,,54.0,False,43.0
+-75.18074,41.37522,"(service road, unnamed)",service,Pipe or ford (no data),,,1824,126.0,True,87.0,216.0,0.36,True,,36.0,False,138.0,151.0,0.54,True,,54.0,False,49.0
+-75.13332,41.36795,"(service road, unnamed)",service,Pipe or ford (no data),,,1780,125.0,True,98.0,232.0,0.36,True,,36.0,False,159.0,258.0,0.54,True,,54.0,False,70.0
+-75.12179,41.44998,Graystone Road,residential,Pipe or ford (no data),,,706,125.0,True,94.0,720.0,0.36,True,,36.0,False,155.0,808.0,0.54,True,,54.0,False,71.0
+-75.32537,41.30865,"(service road, unnamed)",service,Pipe or ford (no data),,,2141,124.0,True,93.0,45.0,0.36,True,,36.0,False,149.0,56.0,0.54,True,,54.0,False,47.0
+-75.09201,41.44932,Glen Eyre Road,unclassified,Pipe or ford (no data),,,215,124.0,True,90.0,1635.0,0.36,True,,36.0,False,147.0,2671.0,0.54,True,,54.0,False,88.0
+-75.15422,41.37054,Kleinhans Road,residential,Pipe or ford (no data),,Blooming Grove Creek,2729,118.0,True,104.0,179.0,0.36,True,,36.0,False,165.0,284.0,0.54,True,,54.0,False,57.0
+-75.25442,41.36301,Ruffed Grouse Drive,residential,Pipe or ford (no data),,,425,117.0,True,92.0,1236.0,0.36,True,,36.0,False,150.0,2015.0,0.54,True,,54.0,False,58.0
+-75.25386,41.36182,Tanglewood Drive,residential,Pipe or ford (no data),,,425,117.0,True,92.0,1236.0,0.36,True,,36.0,False,150.0,2015.0,0.54,True,,54.0,False,69.0
+-75.18154,41.4758,Penn Avenue,residential,Pipe or ford (no data),,,3054,121.0,True,127.0,9.0,0.36,True,,36.0,False,198.0,11.0,0.54,True,,54.0,False,90.0
+-75.18166,41.48338,Highland Street,residential,Pipe or ford (no data),,,325,121.0,True,90.0,1384.0,0.36,True,,36.0,False,145.0,2230.0,0.54,True,,54.0,False,82.0
+-75.30378,41.3145,"(service road, unnamed)",service,Pipe or ford (no data),,,1672,120.0,True,94.0,329.0,0.36,True,,36.0,False,147.0,252.0,0.54,True,,54.0,False,84.0
+-75.17554,41.38803,"(track road, unnamed)",track,Pipe or ford (no data),,,2800,119.0,True,71.0,20.0,0.36,True,,36.0,False,118.0,25.0,0.54,True,,54.0,False,47.0
+-75.01342,41.52393,Candlewick Way,residential,Pipe or ford (no data),,,332,96.0,True,69.0,817.0,0.36,True,,36.0,False,112.0,1065.0,0.54,True,,54.0,False,78.0
+-75.09282,41.31625,Maple Run Road,service,Pipe or ford (no data),,,3120,110.0,True,82.0,4.0,0.36,True,,36.0,False,134.0,6.0,0.54,True,,54.0,False,60.0
+-75.07488,41.50422,Wolden Meadows Road,residential,Pipe or ford (no data),,,1504,110.0,True,61.0,255.0,0.36,True,,36.0,False,98.0,303.0,0.54,True,,54.0,False,38.0
+-75.32349,41.32013,"(service road, unnamed)",service,Pipe or ford (no data),,,1125,109.0,True,70.0,84.0,0.36,True,,36.0,False,112.0,75.0,0.54,True,,54.0,False,45.0
+-75.05219,41.44888,"(residential road, unnamed)",residential,Pipe or ford (no data),,,620,109.0,True,67.0,767.0,0.36,True,,36.0,False,110.0,1259.0,0.54,True,,54.0,False,73.0
+-75.07639,41.42227,Glen Eyre Road,unclassified,Pipe or ford (no data),,Burchards Creek,3200,115.0,True,67.0,4.0,0.36,True,,36.0,False,111.0,6.0,0.54,True,,54.0,False,61.0
+-75.22793,41.4122,"(service road, unnamed)",service,Pipe or ford (no data),,,492,114.0,True,63.0,796.0,0.36,True,,36.0,False,102.0,1288.0,0.54,True,,54.0,False,34.0
+-75.06026,41.48339,"(service road, unnamed)",service,Pipe or ford (no data),,,696,114.0,True,73.0,117.0,0.36,True,,36.0,False,119.0,102.0,0.54,True,,54.0,False,72.0
+-75.22815,41.36655,Indian Drive,residential,Pipe or ford (no data),,,1708,119.0,True,78.0,231.0,0.36,True,,36.0,False,128.0,234.0,0.54,True,,54.0,False,73.0
+-75.10223,41.34818,Geary Road,track,Pipe or ford (no data),,,975,72.0,True,41.0,233.0,0.36,True,,36.0,False,67.0,236.0,0.54,True,,54.0,False,73.0
+-75.10175,41.34782,Madden Road,track,Pipe or ford (no data),,,975,72.0,True,41.0,233.0,0.36,True,,36.0,False,67.0,236.0,0.54,True,,54.0,False,50.0
+-75.04733,41.51762,Cove Oaks Lane,residential,Pipe or ford (no data),,,2007,71.0,True,35.0,54.0,0.36,True,,36.0,False,58.0,45.0,0.54,True,,54.0,False,84.0
+-75.04576,41.51698,Cove Oaks Lane,residential,Pipe or ford (no data),,,2007,71.0,True,35.0,54.0,0.36,True,,36.0,False,58.0,45.0,0.54,True,,54.0,False,74.0
+-75.04733,41.5178,Westcolang Road,residential,Pipe or ford (no data),,,2007,71.0,True,35.0,54.0,0.36,True,,36.0,False,58.0,45.0,0.54,True,,54.0,False,68.0
+-75.19903,41.41796,Ripplewood Drive,residential,Pipe or ford (no data),,,1517,70.0,True,39.0,152.0,0.36,True,,36.0,False,63.0,152.0,0.54,True,,54.0,False,83.0
+-75.17285,41.41568,Paper Birch North Road,residential,Pipe or ford (no data),,,1433,112.0,True,82.0,145.0,0.36,True,,36.0,False,134.0,191.0,0.54,True,,54.0,False,79.0
+-75.08295,41.3507,Madden Road,residential,Pipe or ford (no data),,,2416,111.0,True,75.0,27.0,0.36,True,,36.0,False,122.0,33.0,0.54,True,,54.0,False,32.0
+-75.26872,41.35984,Lennon Road,residential,Pipe or ford (no data),,,553,68.0,True,34.0,632.0,0.36,True,,36.0,False,58.0,1078.0,0.54,True,,54.0,False,50.0
+-75.03688,41.52159,Oak Hill Road,residential,Pipe or ford (no data),,,2051,70.0,True,32.0,90.0,0.36,True,,36.0,False,53.0,90.0,0.54,True,,54.0,False,88.0
+-75.3057,41.34513,"(service road, unnamed)",service,Pipe or ford (no data),,,1516,70.0,True,39.0,139.0,0.36,True,,36.0,False,65.0,135.0,0.54,True,,54.0,False,76.0
+-75.33856,41.44931,Boulder Road,residential,Pipe or ford (no data),,,2899,70.0,True,45.0,14.0,0.36,True,,36.0,False,70.0,15.0,0.54,True,,54.0,False,53.0
+-75.12703,41.42906,Blue Heron Way,residential,Pipe or ford (no data),,,1713,69.0,True,43.0,234.0,0.36,True,,36.0,False,69.0,305.0,0.54,True,,54.0,False,63.0
+-75.18092,41.47962,"(track road, unnamed)",track,Pipe or ford (no data),,,2455,69.0,True,47.0,17.0,0.36,True,,36.0,False,78.0,15.0,0.54,True,,54.0,False,68.0
+-75.18102,41.47969,Park Place,unclassified,Pipe or ford (no data),,,2455,69.0,True,47.0,17.0,0.36,True,,36.0,False,78.0,15.0,0.54,True,,54.0,False,66.0
+-75.01679,41.39311,Desert Eagle Drive,residential,Pipe or ford (no data),,,2910,72.0,True,42.0,7.0,0.36,True,,36.0,False,68.0,7.0,0.54,True,,54.0,False,54.0
+-75.03743,41.50696,Falling Waters Boulevard,residential,Pipe or ford (no data),,,2531,86.0,True,62.0,57.0,0.36,True,,36.0,False,101.0,67.0,0.54,True,,54.0,False,58.0
+-75.23847,41.40461,"(track road, unnamed)",track,Pipe or ford (no data),,,676,85.0,True,55.0,735.0,0.36,True,,36.0,False,89.0,1055.0,0.54,True,,54.0,False,35.0
+-75.24088,41.40545,Bessie Lane,residential,Pipe or ford (no data),,,676,85.0,True,55.0,735.0,0.36,True,,36.0,False,89.0,1055.0,0.54,True,,54.0,False,89.0
+-75.23967,41.40497,"(service road, unnamed)",service,Pipe or ford (no data),,,676,85.0,True,55.0,735.0,0.36,True,,36.0,False,89.0,1055.0,0.54,True,,54.0,False,52.0
+-75.24057,41.40523,"(service road, unnamed)",service,Pipe or ford (no data),,,676,85.0,True,55.0,735.0,0.36,True,,36.0,False,89.0,1055.0,0.54,True,,54.0,False,82.0
+-75.33157,41.35601,Ledgedale Farm Lane,residential,Pipe or ford (no data),,,1615,87.0,True,56.0,226.0,0.36,True,,36.0,False,90.0,232.0,0.54,True,,54.0,False,87.0
+-75.1514,41.35347,Commanche Pass,residential,Pipe or ford (no data),,,1739,87.0,True,63.0,285.0,0.36,True,,36.0,False,102.0,316.0,0.54,True,,54.0,False,32.0
+-75.05089,41.33071,Mountain View Drive,residential,Pipe or ford (no data),,,2389,87.0,True,50.0,24.0,0.36,True,,36.0,False,82.0,22.0,0.54,True,,54.0,False,40.0
+-75.33885,41.4423,High Point Drive,residential,Pipe or ford (no data),,,1173,101.0,True,63.0,431.0,0.36,True,,36.0,False,97.0,624.0,0.54,True,,54.0,False,62.0
+-75.1219,41.41506,"(track road, unnamed)",track,Pipe or ford (no data),,,1374,108.0,True,77.0,426.0,0.36,True,,36.0,False,128.0,365.0,0.54,True,,54.0,False,88.0
+-75.02157,41.35455,Long Food Strip,track,Pipe or ford (no data),,,1971,108.0,True,73.0,87.0,0.36,True,,36.0,False,119.0,92.0,0.54,True,,54.0,False,47.0
+-75.13023,41.43245,Blue Heron Way,residential,Pipe or ford (no data),,,793,108.0,True,70.0,378.0,0.36,True,,36.0,False,113.0,471.0,0.54,True,,54.0,False,65.0
+-75.23262,41.31817,Lower Lake Road,residential,Pipe or ford (no data),,,2199,107.0,True,63.0,82.0,0.36,True,,36.0,False,101.0,84.0,0.54,True,,54.0,False,84.0
+-75.19724,41.47269,"(track road, unnamed)",track,Pipe or ford (no data),,,1484,107.0,True,83.0,96.0,0.36,True,,36.0,False,135.0,112.0,0.54,True,,54.0,False,70.0
+-75.24208,41.37932,Maple Drive,residential,Pipe or ford (no data),,,604,87.0,True,72.0,1017.0,0.36,True,,36.0,False,118.0,1667.0,0.54,True,,54.0,False,61.0
+-75.11478,41.38289,"(track road, unnamed)",track,Pipe or ford (no data),,,1420,86.0,True,67.0,68.0,0.36,True,,36.0,False,107.0,62.0,0.54,True,,54.0,False,66.0
+-75.20004,41.41691,Ripplewood Drive,residential,Pipe or ford (no data),,,562,99.0,True,61.0,805.0,0.36,True,,36.0,False,99.0,1306.0,0.54,True,,54.0,False,80.0
+-75.17218,41.41419,Magic Mountain Drive,residential,Pipe or ford (no data),,,1322,99.0,True,71.0,126.0,0.36,True,,36.0,False,117.0,141.0,0.54,True,,54.0,False,55.0
+-75.32506,41.45386,South Fairway Drive,residential,Pipe or ford (no data),,,2167,99.0,True,62.0,29.0,0.36,True,,36.0,False,97.0,27.0,0.54,True,,54.0,False,82.0
+-75.24199,41.46185,Boneridge Road,residential,Pipe or ford (no data),,,1147,99.0,True,51.0,117.0,0.36,True,,36.0,False,82.0,103.0,0.54,True,,54.0,False,67.0
+-75.04689,41.3268,Mountain View Drive,residential,Pipe or ford (no data),,,1804,106.0,True,62.0,150.0,0.36,True,,36.0,False,102.0,171.0,0.54,True,,54.0,False,83.0
+-75.33084,41.46082,North Fairway Drive,residential,Pipe or ford (no data),,,3008,103.0,True,90.0,4.0,0.36,True,,36.0,False,142.0,4.0,0.54,True,,54.0,False,70.0
+-75.16261,41.41853,Paper Birch North Road,residential,Pipe or ford (no data),,,1942,102.0,True,72.0,115.0,0.36,True,,36.0,False,116.0,121.0,0.54,True,,54.0,False,60.0
+-75.20577,41.49858,Fern Drive,residential,Pipe or ford (no data),,,1593,102.0,True,71.0,144.0,0.36,True,,36.0,False,114.0,154.0,0.54,True,,54.0,False,82.0
+-75.28945,41.39289,Comanche Circle,residential,Pipe or ford (no data),,,757,95.0,True,49.0,488.0,0.36,True,,36.0,False,80.0,681.0,0.54,True,,54.0,False,73.0
+-75.28733,41.39272,Tomahawk Road,residential,Pipe or ford (no data),,,757,95.0,True,49.0,488.0,0.36,True,,36.0,False,80.0,681.0,0.54,True,,54.0,False,83.0
+-75.31842,41.39894,Altemier Road,residential,Pipe or ford (no data),,,1751,95.0,True,62.0,200.0,0.36,True,,36.0,False,97.0,206.0,0.54,True,,54.0,False,49.0
+-75.07867,41.42362,Glen Eyre Road,unclassified,Pipe or ford (no data),,Burchards Creek,2038,94.0,True,53.0,53.0,0.36,True,,36.0,False,87.0,51.0,0.54,True,,54.0,False,67.0
+-75.18403,41.52383,Laabs Road,residential,Pipe or ford (no data),,,1552,94.0,True,65.0,183.0,0.36,True,,36.0,False,103.0,190.0,0.54,True,,54.0,False,55.0
+-75.34187,41.33325,Creamery Road,residential,Pipe or ford (no data),,,3555,94.0,True,62.0,1.0,0.36,True,,36.0,False,98.0,1.0,0.54,True,,54.0,False,57.0
+-75.22797,41.40738,PA 507 / Lake Wallenpaupack Road,secondary,Pipe or ford (no data),,,1312,101.0,True,59.0,331.0,0.36,True,,36.0,False,96.0,413.0,0.54,True,,54.0,False,65.0
+-75.33813,41.44285,Czubowicz Road,residential,Pipe or ford (no data),,,1173,101.0,True,63.0,431.0,0.36,True,,36.0,False,97.0,624.0,0.54,True,,54.0,False,73.0
+-75.24187,41.49378,Wangum Road,unclassified,Pipe or ford (no data),,,1056,83.0,True,45.0,97.0,0.36,True,,36.0,False,70.0,79.0,0.54,True,,54.0,False,74.0
+-75.24015,41.40509,"(service road, unnamed)",service,Pipe or ford (no data),,,676,85.0,True,55.0,735.0,0.36,True,,36.0,False,89.0,1055.0,0.54,True,,54.0,False,70.0
+-75.24116,41.40567,Lizzie Lane,residential,Pipe or ford (no data),,,676,85.0,True,55.0,735.0,0.36,True,,36.0,False,89.0,1055.0,0.54,True,,54.0,False,89.0
+-75.01299,41.51056,Westcolang Road,residential,Pipe or ford (no data),,Westcolang Creek,1392,85.0,True,53.0,389.0,0.36,True,,36.0,False,87.0,638.0,0.54,True,,54.0,False,41.0
+-75.0136,41.5107,"(service road, unnamed)",service,Pipe or ford (no data),,Westcolang Creek,1392,85.0,True,53.0,389.0,0.36,True,,36.0,False,87.0,638.0,0.54,True,,54.0,False,84.0
+-75.25838,41.36719,Penwood Drive,residential,Pipe or ford (no data),,,545,85.0,True,59.0,908.0,0.36,True,,36.0,False,96.0,1477.0,0.54,True,,54.0,False,86.0
+-75.33021,41.31557,"(service road, unnamed)",service,Pipe or ford (no data),,,1098,85.0,True,64.0,587.0,0.36,True,,36.0,False,104.0,855.0,0.54,True,,54.0,False,34.0
+-75.33093,41.45458,Slate Court,residential,Pipe or ford (no data),,,1206,74.0,True,46.0,439.0,0.36,True,,36.0,False,72.0,615.0,0.54,True,,54.0,False,47.0
+-75.26052,41.36296,Tanglewood Drive,residential,Pipe or ford (no data),,,1038,79.0,True,54.0,558.0,0.36,True,,36.0,False,88.0,909.0,0.54,True,,54.0,False,88.0
+-75.03285,41.33901,Forest Drive,residential,Pipe or ford (no data),,,2450,79.0,True,54.0,18.0,0.36,True,,36.0,False,87.0,17.0,0.54,True,,54.0,False,80.0
+-75.25259,41.49525,Wangum Road,unclassified,Pipe or ford (no data),,,1435,83.0,True,39.0,81.0,0.36,True,,36.0,False,64.0,62.0,0.54,True,,54.0,False,83.0
+-75.24326,41.38118,Red Wood Drive,residential,Pipe or ford (no data),,,495,84.0,True,65.0,378.0,0.36,True,,36.0,False,103.0,454.0,0.54,True,,54.0,False,32.0
+-75.24237,41.38127,Juniper Drive,residential,Pipe or ford (no data),,,495,84.0,True,65.0,378.0,0.36,True,,36.0,False,103.0,454.0,0.54,True,,54.0,False,52.0
+-75.05595,41.51144,Locust Lane,residential,Pipe or ford (no data),,,2049,83.0,True,50.0,125.0,0.36,True,,36.0,False,82.0,139.0,0.54,True,,54.0,False,36.0
+-75.05873,41.51222,Forest Ridge Drive,residential,Pipe or ford (no data),,,2049,83.0,True,50.0,125.0,0.36,True,,36.0,False,82.0,139.0,0.54,True,,54.0,False,55.0
+-75.05718,41.51188,Forest View Drive,residential,Pipe or ford (no data),,,2049,83.0,True,50.0,125.0,0.36,True,,36.0,False,82.0,139.0,0.54,True,,54.0,False,70.0
+-75.33592,41.35861,Kuhn Hill Road,residential,Pipe or ford (no data),,,360,93.0,True,58.0,1056.0,0.36,True,,36.0,False,93.0,1693.0,0.54,True,,54.0,False,66.0
+-75.05394,41.51013,Upper Lakeview Drive,residential,Pipe or ford (no data),,,1251,90.0,True,55.0,299.0,0.36,True,,36.0,False,90.0,356.0,0.54,True,,54.0,False,42.0
+-75.05577,41.51118,Westcolang Road,residential,Pipe or ford (no data),,,1251,90.0,True,55.0,299.0,0.36,True,,36.0,False,90.0,356.0,0.54,True,,54.0,False,73.0
+-75.23844,41.40758,"(service road, unnamed)",service,Pipe or ford (no data),,,958,79.0,True,56.0,609.0,0.36,True,,36.0,False,90.0,856.0,0.54,True,,54.0,False,84.0
+-75.23739,41.40716,"(service road, unnamed)",service,Pipe or ford (no data),,,958,79.0,True,56.0,609.0,0.36,True,,36.0,False,90.0,856.0,0.54,True,,54.0,False,67.0
+-75.23832,41.40758,Veherlien Lane,residential,Pipe or ford (no data),,,958,79.0,True,56.0,609.0,0.36,True,,36.0,False,90.0,856.0,0.54,True,,54.0,False,78.0
+-75.23646,41.40678,Buehler Road,residential,Pipe or ford (no data),,,958,79.0,True,56.0,609.0,0.36,True,,36.0,False,90.0,856.0,0.54,True,,54.0,False,85.0
+-75.012,41.36256,"(service road, unnamed)",service,Pipe or ford (no data),,,1150,79.0,True,56.0,83.0,0.36,True,,36.0,False,90.0,73.0,0.54,True,,54.0,False,53.0
+-75.04348,41.31548,Canoebrook Drive,residential,Pipe or ford (no data),,,2622,59.0,True,40.0,26.0,0.36,True,,36.0,False,64.0,26.0,0.54,True,,54.0,False,85.0
+-75.18251,41.40394,PA 390,secondary,Pipe or ford (no data),,,3006,59.0,True,45.0,14.0,0.36,True,,36.0,False,73.0,18.0,0.54,True,,54.0,False,77.0
+-75.1828,41.40484,Westbrook Court,residential,Pipe or ford (no data),,,3006,59.0,True,45.0,14.0,0.36,True,,36.0,False,73.0,18.0,0.54,True,,54.0,False,74.0
+-75.33684,41.40356,Ledgedale Road,tertiary,Pipe or ford (no data),,,884,87.0,True,40.0,266.0,0.36,True,,36.0,False,66.0,282.0,0.54,True,,54.0,False,50.0
+-75.17617,41.45152,Dawson Road,residential,Pipe or ford (no data),,,2896,94.0,True,59.0,9.0,0.36,True,,36.0,False,92.0,11.0,0.54,True,,54.0,False,74.0
+-75.02866,41.31229,Indian Cabin Trail,track,Pipe or ford (no data),,,2165,93.0,True,66.0,24.0,0.36,True,,36.0,False,108.0,22.0,0.54,True,,54.0,False,88.0
+-75.29779,41.42971,Eisenhauer Road,residential,Pipe or ford (no data),,,2039,93.0,True,83.0,140.0,0.36,True,,36.0,False,128.0,145.0,0.54,True,,54.0,False,68.0
+-75.29345,41.45412,Sunrise Trail,residential,Pipe or ford (no data),,,1225,93.0,True,53.0,407.0,0.36,True,,36.0,False,86.0,578.0,0.54,True,,54.0,False,68.0
+-75.13016,41.4627,Kimbels Road,tertiary,Pipe or ford (no data),,,865,63.0,True,49.0,537.0,0.36,True,,36.0,False,80.0,690.0,0.54,True,,54.0,False,60.0
+-75.20656,41.41293,Colony Cove East Drive,residential,Pipe or ford (no data),,,2186,63.0,True,41.0,139.0,0.36,True,,36.0,False,65.0,165.0,0.54,True,,54.0,False,90.0
+-75.21451,41.40769,Gumbletown Road,tertiary,Pipe or ford (no data),,,677,63.0,True,43.0,748.0,0.36,True,,36.0,False,71.0,1235.0,0.54,True,,54.0,False,89.0
+-75.03469,41.49849,East Lakeview Road,residential,Pipe or ford (no data),,O'Donnell Creek,1267,62.0,True,39.0,192.0,0.36,True,,36.0,False,64.0,197.0,0.54,True,,54.0,False,58.0
+-75.23209,41.37195,Indian Drive,residential,Pipe or ford (no data),,,2236,64.0,True,49.0,79.0,0.36,True,,36.0,False,78.0,88.0,0.54,True,,54.0,False,68.0
+-75.09827,41.38101,Lake Giles Road,residential,Pipe or ford (no data),,,2764,64.0,True,34.0,30.0,0.36,True,,36.0,False,55.0,31.0,0.54,True,,54.0,False,46.0
+-75.32291,41.3945,"(track road, unnamed)",track,Pipe or ford (no data),,,1505,64.0,True,49.0,348.0,0.36,True,,36.0,False,76.0,411.0,0.54,True,,54.0,False,57.0
+-75.17289,41.47303,Wellwood Avenue,residential,Pipe or ford (no data),,,731,64.0,True,43.0,166.0,0.36,True,,36.0,False,72.0,143.0,0.54,True,,54.0,False,90.0
+-75.13748,41.47792,Baisdenville Valley,service,Pipe or ford (no data),,,1061,76.0,True,32.0,252.0,0.36,True,,36.0,False,54.0,286.0,0.54,True,,54.0,False,71.0
+-75.16677,41.47342,Mountain Spring Avenue,residential,Pipe or ford (no data),,,2319,75.0,True,52.0,33.0,0.36,True,,36.0,False,85.0,32.0,0.54,True,,54.0,False,82.0
+-75.16647,41.47365,Cromwell Avenue,residential,Pipe or ford (no data),,,2319,75.0,True,52.0,33.0,0.36,True,,36.0,False,85.0,32.0,0.54,True,,54.0,False,49.0
+-75.23814,41.37786,Buck Eye Lane,residential,Pipe or ford (no data),,,1866,75.0,True,61.0,180.0,0.36,True,,36.0,False,100.0,173.0,0.54,True,,54.0,False,84.0
+-75.30773,41.36112,Forrest Street,residential,Pipe or ford (no data),,,1205,78.0,True,61.0,555.0,0.36,True,,36.0,False,101.0,665.0,0.54,True,,54.0,False,78.0
+-75.03757,41.49262,East Lakeview Road,track,Pipe or ford (no data),,,496,78.0,True,61.0,1064.0,0.36,True,,36.0,False,100.0,1599.0,0.54,True,,54.0,False,52.0
+-75.03895,41.34649,Vallone Court,residential,Pipe or ford (no data),,,2566,77.0,True,49.0,21.0,0.36,True,,36.0,False,79.0,20.0,0.54,True,,54.0,False,88.0
+-75.04925,41.51838,Westcolang Road,residential,Pipe or ford (no data),,,1223,76.0,True,47.0,307.0,0.36,True,,36.0,False,77.0,393.0,0.54,True,,54.0,False,68.0
+-75.18112,41.46561,"(unknown road, unnamed)",unknown,Pipe or ford (no data),,,1531,75.0,True,57.0,428.0,0.36,True,,36.0,False,90.0,520.0,0.54,True,,54.0,False,86.0
+-75.3172,41.32804,Hausler Drive,residential,Pipe or ford (no data),,,1059,74.0,True,41.0,103.0,0.36,True,,36.0,False,65.0,83.0,0.54,True,,54.0,False,66.0
+-75.31499,41.32904,Long River Road,residential,Pipe or ford (no data),,,1059,74.0,True,41.0,103.0,0.36,True,,36.0,False,65.0,83.0,0.54,True,,54.0,False,64.0
+-75.16518,41.47304,"(service road, unnamed)",service,Pipe or ford (no data),,,253,74.0,True,39.0,963.0,0.36,True,,36.0,False,65.0,1492.0,0.54,True,,54.0,False,74.0
+-75.16381,41.4721,T-371,service,Pipe or ford (no data),,,253,74.0,True,39.0,963.0,0.36,True,,36.0,False,65.0,1492.0,0.54,True,,54.0,False,76.0
+-75.33055,41.45629,South Fairway Drive,residential,Pipe or ford (no data),,,1206,74.0,True,46.0,439.0,0.36,True,,36.0,False,72.0,615.0,0.54,True,,54.0,False,72.0
+-75.05339,41.44842,"(residential road, unnamed)",residential,Pipe or ford (no data),,,974,76.0,True,41.0,456.0,0.36,True,,36.0,False,66.0,735.0,0.54,True,,54.0,False,75.0
+-75.13682,41.47769,Markle Road,residential,Pipe or ford (no data),,,1061,76.0,True,32.0,252.0,0.36,True,,36.0,False,54.0,286.0,0.54,True,,54.0,False,62.0
+-75.17302,41.49501,Spruce Street,residential,Pipe or ford (no data),,,2475,74.0,True,38.0,17.0,0.36,True,,36.0,False,62.0,14.0,0.54,True,,54.0,False,67.0
+-75.23921,41.4379,Bear Paw Drive,residential,Pipe or ford (no data),,,2489,74.0,True,42.0,18.0,0.36,True,,36.0,False,69.0,16.0,0.54,True,,54.0,False,60.0
+-75.27768,41.41662,Peifer Road,residential,Pipe or ford (no data),,,2561,74.0,True,51.0,43.0,0.36,True,,36.0,False,80.0,49.0,0.54,True,,54.0,False,71.0
+-75.03644,41.32525,Hickory Drive,residential,Pipe or ford (no data),,,796,73.0,True,37.0,470.0,0.36,True,,36.0,False,63.0,745.0,0.54,True,,54.0,False,45.0
+-75.28772,41.34919,Bartleson Road,residential,Pipe or ford (no data),,,2222,73.0,True,44.0,43.0,0.36,True,,36.0,False,70.0,40.0,0.54,True,,54.0,False,52.0
+-75.07132,41.32565,"(track road, unnamed)",track,Pipe or ford (no data),,,1190,73.0,True,49.0,478.0,0.36,True,,36.0,False,80.0,668.0,0.54,True,,54.0,False,67.0
+-75.07041,41.32497,Surrey Drive,residential,Pipe or ford (no data),,,1190,73.0,True,49.0,478.0,0.36,True,,36.0,False,80.0,668.0,0.54,True,,54.0,False,70.0
+-75.17993,41.46519,"(unknown road, unnamed)",unknown,Pipe or ford (no data),,,1531,75.0,True,57.0,428.0,0.36,True,,36.0,False,90.0,520.0,0.54,True,,54.0,False,72.0
+-75.33382,41.47762,"(service road, unnamed)",service,PennDOT culvert,6301067,,2316,106.0,True,92.0,48.0,0.35,False,,35.0,False,144.0,53.0,0.55,False,,55.0,False,46.0
+-75.33379,41.4776,PA 191 / Lake Ariel Highway,secondary,PennDOT culvert,6301067,,2316,106.0,True,92.0,48.0,0.35,False,,35.0,False,144.0,53.0,0.55,False,,55.0,False,54.0
+-75.22836,41.43326,Lake Shore Drive,tertiary,PennDOT culvert,6304413,,1577,51.0,True,36.0,261.0,0.35,False,,35.0,False,58.0,329.0,0.49,False,,49.0,False,64.0
+-75.01611,41.32768,PA 739 / PA-739,secondary,PennDOT culvert,5101740,Birchy Creek,2656,78.0,True,57.0,36.0,0.34,False,,34.0,False,92.0,41.0,0.44,False,,44.0,False,70.0
+-75.22384,41.44202,Lake Shore Drive,tertiary,PennDOT bridge,35647,Spinner Brook,658,1722.0,True,681.0,161.0,,False,5.2,34.0,False,1101.0,218.0,,False,6.2,45.0,False,77.0
+-75.31846,41.36247,Ledgedale Road,tertiary,PennDOT culvert,5103117,,172,298.0,True,175.0,1444.0,0.34,False,,34.0,False,285.0,1999.0,0.48,False,,48.0,False,88.0
+-75.12805,41.36263,PA 402 / PA-402,secondary,PennDOT culvert,5101041,,1913,110.0,True,75.0,298.0,0.33,False,,33.0,False,122.0,345.0,0.63,False,,63.0,False,34.0
+-75.23706,41.45174,PA 590 / Purdytown Tpk,secondary,PennDOT bridge,35559,Spinner Brook,761,1269.0,True,413.0,159.0,,False,3.6,33.0,False,667.0,189.0,,False,4.9,39.0,False,83.0
+-75.05117,41.3732,PA 434 / Well Road,primary,PennDOT culvert,5101073,,2689,61.0,True,34.0,50.0,0.33,False,,33.0,False,55.0,52.0,0.49,False,,49.0,False,50.0
+-75.32604,41.50714,Cadwalder Road,tertiary,PennDOT culvert,6305813,,875,66.0,True,43.0,587.0,0.32,False,,32.0,False,72.0,983.0,0.52,False,,52.0,False,53.0
+-75.18006,41.36727,Egypt Road,tertiary,PennDOT culvert,5103133,,1731,230.0,True,166.0,43.0,0.32,False,,32.0,False,264.0,51.0,0.44,False,,44.0,False,88.0
+-75.10745,41.50355,PA 590,secondary,PennDOT culvert,5101478,,1643,59.0,True,49.0,414.0,0.31,False,,31.0,False,80.0,618.0,0.46,False,,46.0,False,82.0
+-75.01113,41.48349,PA 590,secondary,PennDOT culvert,5101555,,764,64.0,True,44.0,683.0,0.31,False,,31.0,False,74.0,1148.0,0.48,False,,48.0,False,86.0
+-75.08274,41.46677,Towpath Road,tertiary,PennDOT culvert,5103323,,1266,68.0,True,35.0,203.0,0.31,False,,31.0,False,59.0,213.0,0.47,False,,47.0,False,87.0
+-75.01065,41.48362,PA 590,secondary,PennDOT culvert,5101555,,1207,53.0,True,38.0,483.0,0.31,False,,31.0,False,63.0,774.0,0.48,False,,48.0,False,78.0
+-75.06168,41.36808,PA 434 / Well Road,primary,PennDOT culvert,5101069,,2562,30.0,True,39.0,48.0,0.3,False,,30.0,False,59.0,50.0,0.41,False,,41.0,False,75.0
+-75.29677,41.34115,Beaver Dam Road,unclassified,PennDOT culvert,5100287,,2128,63.0,True,49.0,263.0,0.3,False,,30.0,False,76.0,298.0,0.45,False,,45.0,False,64.0
+-75.19622,41.5026,US 6 / Texas Palmyra Highway,primary,PennDOT culvert,6300388,,367,66.0,True,38.0,602.0,0.3,False,,30.0,False,64.0,706.0,0.38,False,,38.0,False,69.0
+-75.12902,41.37224,Blooming Grove Road,tertiary,PennDOT culvert,5103241,,2397,107.0,True,57.0,66.0,0.29,False,,29.0,False,94.0,80.0,0.51,False,,51.0,False,83.0
+-75.01747,41.41566,Weber Road,residential,PennDOT bridge,30037,Taylortown Creek,888,4396.0,True,1841.0,141.0,,False,5.5,29.0,False,3124.0,201.0,,False,6.5,42.0,False,63.0
+-75.19103,41.48913,US 6 / Texas Palmyra Highway,primary,PennDOT culvert,6300398,,575,56.0,True,34.0,720.0,0.29,False,,29.0,False,54.0,1144.0,0.44,False,,44.0,False,89.0
+-75.20169,41.46093,PA 590 / Purdytown Tpk,secondary,PennDOT bridge,35561,Seeley Brook,439,629.0,True,212.0,141.0,,False,6.4,29.0,False,359.0,187.0,,False,8.2,39.0,False,87.0
+-75.32828,41.36994,Ledgedale Road,tertiary,PennDOT culvert,6304808,,1407,44.0,True,35.0,128.0,0.28,False,,28.0,False,56.0,119.0,0.41,False,,41.0,False,89.0
+-75.31285,41.50513,Middle Creek Road,tertiary,PennDOT culvert,6305359,,1031,122.0,True,87.0,334.0,0.28,False,,28.0,False,141.0,307.0,0.59,False,,59.0,False,61.0
+-75.17876,41.46588,"(unknown road, unnamed)",unknown,PennDOT culvert,6300453,,1531,75.0,True,57.0,428.0,0.28,False,,28.0,False,90.0,520.0,0.34,False,,34.0,False,82.0
+-75.27049,41.4781,Hoadleys Road,tertiary,PennDOT culvert,6305612,,1096,62.0,True,42.0,509.0,0.28,False,,28.0,False,69.0,836.0,0.43,False,,43.0,False,45.0
+-75.04357,41.40987,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100082,,1597,65.0,True,43.0,290.0,0.26,False,,26.0,False,70.0,397.0,0.43,False,,43.0,False,61.0
+-75.04354,41.41004,Weber Road,residential,PennDOT culvert,5100082,,1597,65.0,True,43.0,290.0,0.26,False,,26.0,False,70.0,397.0,0.43,False,,43.0,False,65.0
+-75.04359,41.40986,Mustang Road,residential,PennDOT culvert,5100082,,1597,65.0,True,43.0,290.0,0.26,False,,26.0,False,70.0,397.0,0.43,False,,43.0,False,49.0
+-75.3356,41.50105,Middle Creek Road,tertiary,PennDOT culvert,6305340,,484,144.0,True,116.0,203.0,0.26,False,,26.0,False,185.0,237.0,0.5,False,,50.0,False,78.0
+-75.06157,41.49027,PA 590 / Welcome Lake Road,secondary,PennDOT culvert,5101512,,1970,87.0,True,67.0,314.0,0.26,False,,26.0,False,109.0,510.0,0.4,False,,40.0,False,61.0
+-75.03514,41.35333,84,motorway,PennDOT culvert,5100478,,2686,41.0,True,42.0,23.0,0.26,False,,26.0,False,66.0,23.0,0.42,False,,42.0,False,74.0
+-75.27442,41.49581,Hoadleys Road,tertiary,PennDOT bridge,35717,Wangum Creek,972,4169.0,True,2109.0,121.0,,False,6.2,25.0,False,3496.0,160.0,,False,7.7,33.0,False,53.0
+-75.31398,41.33487,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101256,,3069,43.0,True,36.0,12.0,0.25,False,,25.0,False,59.0,13.0,0.34,False,,34.0,False,69.0
+-75.18887,41.48823,US 6 / Texas Palmyra Highway,primary,PennDOT culvert,6300401,,1111,45.0,True,29.0,452.0,0.24,False,,24.0,False,46.0,716.0,0.34,False,,34.0,False,58.0
+-75.32058,41.3818,Ledgedale Road,tertiary,PennDOT bridge,45710,Ariel Creek,554,9951.0,True,2140.0,114.0,,False,2.9,24.0,False,3561.0,133.0,,False,4.1,28.0,False,60.0
+-75.33795,41.44615,Avoy Road,tertiary,PennDOT culvert,6305853,,1360,90.0,True,54.0,387.0,0.24,False,,24.0,False,83.0,544.0,0.47,False,,47.0,False,61.0
+-75.20005,41.50741,US 6 / Texas Palmyra Highway,primary,PennDOT culvert,6300381,,238,224.0,True,149.0,173.0,0.24,False,,24.0,False,239.0,159.0,0.69,False,,69.0,False,82.0
+-75.34242,41.50086,Middle Creek Road,tertiary,PennDOT culvert,6305336,,330,124.0,True,84.0,543.0,0.24,False,,24.0,False,135.0,670.0,0.5,False,,50.0,False,82.0
+-75.02759,41.40456,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100091,,724,66.0,True,63.0,989.0,0.23,False,,23.0,False,100.0,1569.0,0.34,False,,34.0,False,90.0
+-75.13935,41.4103,White Deer Lake Road,track,PennDOT culvert,5101058,,2541,42.0,True,34.0,131.0,0.22,False,,22.0,False,55.0,173.0,0.31,False,,31.0,False,77.0
+-75.27631,41.40099,Luzerne-Wayne Tpk,residential,PennDOT culvert,6304939,,1329,55.0,True,41.0,132.0,0.22,False,,22.0,False,66.0,124.0,0.36,False,,36.0,False,70.0
+-75.1397,41.41018,PA 402,secondary,PennDOT culvert,5101058,,2541,42.0,True,34.0,131.0,0.22,False,,22.0,False,55.0,173.0,0.31,False,,31.0,False,85.0
+-75.1267,41.46442,Hendershot,unclassified,PennDOT bridge,30041,Decker Creek,1297,4899.0,True,2204.0,103.0,,False,4.1,21.0,False,3780.0,149.0,,False,4.8,31.0,False,70.0
+-75.18635,41.47739,Columbus Avenue,unclassified,PennDOT culvert,6304519,,2345,31.0,True,24.0,128.0,0.21,False,,21.0,False,37.0,149.0,0.33,False,,33.0,False,85.0
+-75.1795,41.50101,Ridge Avenue,residential,PennDOT culvert,6304392,,2257,53.0,True,36.0,199.0,0.21,False,,21.0,False,59.0,303.0,0.32,False,,32.0,False,59.0
+-75.06811,41.36731,Blooming Grove Road,tertiary,PennDOT culvert,5103345,,3266,32.0,True,21.0,9.0,0.21,False,,21.0,False,33.0,10.0,0.3,False,,30.0,False,89.0
+-75.18648,41.47749,"(service road, unnamed)",service,PennDOT culvert,6304519,,2345,31.0,True,24.0,128.0,0.21,False,,21.0,False,37.0,149.0,0.33,False,,33.0,False,65.0
+-75.10536,41.30784,PA 402 / PA-402,secondary,PennDOT culvert,5101002,,2044,51.0,True,33.0,108.0,0.2,False,,20.0,False,53.0,110.0,0.29,False,,29.0,False,49.0
+-75.12816,41.37283,PA 402,secondary,PennDOT bridge,47022,Blooming Grove Creek,872,9229.0,True,3298.0,95.0,,False,3.6,20.0,False,5591.0,140.0,,False,4.1,29.0,False,79.0
+-75.22611,41.40805,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101380,,1103,80.0,True,60.0,485.0,0.2,False,,20.0,False,96.0,693.0,0.41,False,,41.0,False,77.0
+-75.32096,41.3183,Beehn Road State Route 3046,residential,PennDOT bridge,56778,,1590,425.0,True,309.0,90.0,,False,5.0,19.0,False,493.0,112.0,,False,6.4,23.0,False,80.0
+-75.17353,41.47261,PA 590 / US 6 / Bellemonte Avenue,primary,PennDOT culvert,6300443,,731,64.0,True,43.0,166.0,0.19,False,,19.0,False,72.0,143.0,0.32,False,,32.0,False,62.0
+-75.3402,41.32852,PA 191 / East Sterling Road,secondary,PennDOT bridge,35456,Rock Port Creek,1348,1237.0,True,773.0,93.0,,False,5.3,19.0,False,1293.0,122.0,,False,6.7,25.0,False,64.0
+-75.34002,41.33599,Creamery Road,residential,PennDOT bridge,35852,Wallenpaupack Creek,1185,44311.0,True,14543.0,91.0,,False,2.2,19.0,False,25102.0,156.0,,False,2.2,32.0,False,68.0
+-75.05741,41.41404,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100072,,2215,48.0,True,24.0,150.0,0.19,False,,19.0,False,40.0,250.0,0.33,False,,33.0,False,70.0
+-75.33411,41.34441,Kuhn Hill Road,residential,PennDOT culvert,5100256,,1509,43.0,True,54.0,331.0,0.19,False,,19.0,False,82.0,502.0,0.28,False,,28.0,False,82.0
+-75.07155,41.41916,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100063,,1450,37.0,True,21.0,168.0,0.19,False,,19.0,False,35.0,155.0,0.31,False,,31.0,False,81.0
+-75.33358,41.3444,84,motorway,PennDOT culvert,5100256,,1509,43.0,True,54.0,331.0,0.19,False,,19.0,False,82.0,502.0,0.28,False,,28.0,False,54.0
+-75.03623,41.40685,US 6 / Grand Army of the Republic Highway,primary,PennDOT bridge,29799,Taylortown Creek,697,3058.0,True,1489.0,93.0,,False,17.7,19.0,False,2483.0,139.0,,False,19.8,29.0,False,74.0
+-75.20012,41.47025,Owego Tpk,residential,PennDOT culvert,6305545,,1854,31.0,True,33.0,311.0,0.18,False,,18.0,False,53.0,454.0,0.3,False,,30.0,False,76.0
+-75.30416,41.31367,Hemlock Grove Road,tertiary,PennDOT culvert,5103014,,2065,37.0,True,28.0,251.0,0.18,False,,18.0,False,44.0,395.0,0.32,False,,32.0,False,49.0
+-75.07548,41.36309,Spring Road,unclassified,PennDOT bridge,30015,Shohola Creek,1231,10368.0,True,4348.0,87.0,,False,11.4,18.0,False,7416.0,124.0,,False,13.6,26.0,False,57.0
+-75.0321,41.48088,PA 590,secondary,PennDOT culvert,5101546,,672,37.0,True,28.0,284.0,0.17,False,,17.0,False,46.0,264.0,0.32,False,,32.0,False,79.0
+-75.24194,41.42947,Lake Shore Drive,tertiary,PennDOT culvert,6304403,,2217,34.0,True,25.0,212.0,0.17,False,,17.0,False,40.0,340.0,0.31,False,,31.0,False,84.0
+-75.08703,41.41963,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100056,,1666,45.0,True,24.0,248.0,0.17,False,,17.0,False,38.0,393.0,0.31,False,,31.0,False,55.0
+-75.25993,41.36394,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101313,,1038,79.0,True,54.0,558.0,0.17,False,,17.0,False,88.0,909.0,0.4,False,,40.0,False,49.0
+-75.09476,41.41818,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100051,,2129,27.0,True,17.0,133.0,0.17,False,,17.0,False,27.0,146.0,0.27,False,,27.0,False,63.0
+-75.03168,41.40415,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100087,,1136,50.0,True,38.0,114.0,0.16,False,,16.0,False,62.0,99.0,0.22,False,,22.0,False,88.0
+-75.32604,41.50692,Mill Brook Road,tertiary,PennDOT culvert,6305440,,875,66.0,True,43.0,587.0,0.16,False,,16.0,False,72.0,983.0,0.25,False,,25.0,False,84.0
+-75.20782,41.33956,PA 390 / Fairview Lake Road,secondary,PennDOT culvert,5100847,,2992,70.0,True,50.0,6.0,0.16,False,,16.0,False,80.0,6.0,0.26,False,,26.0,False,76.0
+-75.16601,41.40333,Ozark Road,residential,Pipe or ford (no data),,,1027,29.0,True,18.0,270.0,0.15,True,,15.0,False,29.0,268.0,0.26,True,,26.0,False,69.0
+-75.26468,41.45004,Pennell Road,residential,Pipe or ford (no data),,,2204,28.0,True,21.0,177.0,0.15,True,,15.0,False,34.0,242.0,0.26,True,,26.0,False,81.0
+-75.09322,41.34491,Madden Road,track,Pipe or ford (no data),,,1495,28.0,True,15.0,263.0,0.15,True,,15.0,False,26.0,456.0,0.26,True,,26.0,False,65.0
+-75.28936,41.39675,Rolling Hills Drive,residential,Pipe or ford (no data),,,1851,27.0,True,22.0,111.0,0.15,True,,15.0,False,35.0,103.0,0.26,True,,26.0,False,67.0
+-75.19993,41.34926,Bruce Lake Trail,track,Pipe or ford (no data),,Egypt Creek,2696,27.0,True,15.0,37.0,0.15,True,,15.0,False,24.0,31.0,0.26,True,,26.0,False,81.0
+-75.0114,41.5188,Liberty Lane,residential,Pipe or ford (no data),,,1946,30.0,True,19.0,132.0,0.15,True,,15.0,False,31.0,132.0,0.26,True,,26.0,False,53.0
+-75.13034,41.46211,Kimbels Road,tertiary,Pipe or ford (no data),,Decker Creek,2383,30.0,True,22.0,154.0,0.15,True,,15.0,False,36.0,221.0,0.26,True,,26.0,False,58.0
+-75.12885,41.45478,Kimbels Road,tertiary,Pipe or ford (no data),,Decker Creek,3082,27.0,True,26.0,11.0,0.15,True,,15.0,False,42.0,11.0,0.26,True,,26.0,False,87.0
+-75.26998,41.395,Mohican Road,residential,Pipe or ford (no data),,,2575,29.0,True,18.0,69.0,0.15,True,,15.0,False,30.0,74.0,0.26,True,,26.0,False,71.0
+-75.26998,41.3954,Aquarius Drive,residential,Pipe or ford (no data),,,2575,29.0,True,18.0,69.0,0.15,True,,15.0,False,30.0,74.0,0.26,True,,26.0,False,36.0
+-75.0493,41.30705,Falling Brook Road,residential,Pipe or ford (no data),,,782,26.0,True,22.0,255.0,0.15,True,,15.0,False,35.0,232.0,0.26,True,,26.0,False,86.0
+-75.04173,41.347,Village Center Drive,service,Pipe or ford (no data),,McConnell Creek,1271,28.0,True,21.0,138.0,0.15,True,,15.0,False,32.0,118.0,0.26,True,,26.0,False,82.0
+-75.06386,41.49411,Corkeys Road,residential,Pipe or ford (no data),,,2197,28.0,True,21.0,156.0,0.15,True,,15.0,False,34.0,194.0,0.26,True,,26.0,False,67.0
+-75.08948,41.31468,Maple Run Road,service,Pipe or ford (no data),,,2488,37.0,True,23.0,59.0,0.15,True,,15.0,False,37.0,59.0,0.26,True,,26.0,False,56.0
+-75.01813,41.51595,Anadiron Way,residential,Pipe or ford (no data),,,1595,35.0,True,18.0,162.0,0.15,True,,15.0,False,30.0,149.0,0.26,True,,26.0,False,74.0
+-75.11649,41.32173,Carefree Cottage Road,residential,Pipe or ford (no data),,,1863,37.0,True,19.0,114.0,0.15,True,,15.0,False,33.0,96.0,0.26,True,,26.0,False,45.0
+-75.19014,41.4199,"(service road, unnamed)",service,Pipe or ford (no data),,,1839,37.0,True,25.0,268.0,0.15,True,,15.0,False,40.0,428.0,0.26,True,,26.0,False,78.0
+-75.28514,41.44866,Sheridan Road,residential,Pipe or ford (no data),,,540,38.0,True,18.0,560.0,0.15,True,,15.0,False,30.0,933.0,0.26,True,,26.0,False,66.0
+-75.13442,41.43146,Blue Heron Way,residential,Pipe or ford (no data),,,833,38.0,True,24.0,549.0,0.15,True,,15.0,False,38.0,870.0,0.26,True,,26.0,False,43.0
+-75.11904,41.45929,Martin Road,unclassified,Pipe or ford (no data),,,353,38.0,True,29.0,1021.0,0.15,True,,15.0,False,49.0,1536.0,0.26,True,,26.0,False,74.0
+-75.32291,41.38035,Orion Way,residential,Pipe or ford (no data),,,780,38.0,True,25.0,599.0,0.15,True,,15.0,False,40.0,958.0,0.26,True,,26.0,False,48.0
+-75.32292,41.38034,Deerfoot Circle,residential,Pipe or ford (no data),,,780,38.0,True,25.0,599.0,0.15,True,,15.0,False,40.0,958.0,0.26,True,,26.0,False,48.0
+-75.28659,41.44774,Ferris Road,residential,Pipe or ford (no data),,,540,38.0,True,18.0,560.0,0.15,True,,15.0,False,30.0,933.0,0.26,True,,26.0,False,73.0
+-75.05789,41.52032,Deer Trail Drive,residential,Pipe or ford (no data),,,2326,30.0,True,17.0,144.0,0.15,True,,15.0,False,28.0,237.0,0.26,True,,26.0,False,73.0
+-75.00987,41.51839,Upper Independence Drive,residential,Pipe or ford (no data),,,1946,30.0,True,19.0,132.0,0.15,True,,15.0,False,31.0,132.0,0.26,True,,26.0,False,88.0
+-75.0113,41.5188,Candlewick Way,residential,Pipe or ford (no data),,,1946,30.0,True,19.0,132.0,0.15,True,,15.0,False,31.0,132.0,0.26,True,,26.0,False,34.0
+-75.12176,41.30751,High Knob Tower Road,service,Pipe or ford (no data),,,522,30.0,True,8.0,309.0,0.15,True,,15.0,False,14.0,540.0,0.26,True,,26.0,False,52.0
+-75.16601,41.40333,Winter Lane,residential,Pipe or ford (no data),,,1027,29.0,True,18.0,270.0,0.15,True,,15.0,False,29.0,268.0,0.26,True,,26.0,False,36.0
+-75.29606,41.51595,"(residential road, unnamed)",residential,Pipe or ford (no data),,Collins Brook,1687,31.0,True,21.0,98.0,0.15,True,,15.0,False,34.0,80.0,0.26,True,,26.0,False,40.0
+-75.15015,41.49372,Juneberry Road,residential,Pipe or ford (no data),,,801,31.0,True,23.0,645.0,0.15,True,,15.0,False,38.0,1065.0,0.26,True,,26.0,False,79.0
+-75.1262,41.48243,Creek Road,residential,Pipe or ford (no data),,Tinkwig Creek,743,31.0,True,24.0,721.0,0.15,True,,15.0,False,39.0,1172.0,0.26,True,,26.0,False,79.0
+-75.06952,41.42218,Cowgill Road,track,Pipe or ford (no data),,,2758,30.0,True,18.0,31.0,0.15,True,,15.0,False,29.0,28.0,0.26,True,,26.0,False,72.0
+-75.14572,41.47297,T-371,service,Pipe or ford (no data),,,1256,37.0,True,28.0,462.0,0.15,True,,15.0,False,44.0,725.0,0.26,True,,26.0,False,85.0
+-75.19356,41.39463,"(service road, unnamed)",service,Pipe or ford (no data),,,3402,37.0,True,22.0,2.0,0.15,True,,15.0,False,37.0,2.0,0.26,True,,26.0,False,52.0
+-75.17575,41.48775,"(service road, unnamed)",service,Pipe or ford (no data),,,1382,37.0,True,30.0,120.0,0.15,True,,15.0,False,48.0,107.0,0.26,True,,26.0,False,87.0
+-75.1344,41.4308,Blue Heron Way,residential,Pipe or ford (no data),,,1670,36.0,True,24.0,299.0,0.15,True,,15.0,False,38.0,474.0,0.26,True,,26.0,False,30.0
+-75.03342,41.48151,"(residential road, unnamed)",residential,Pipe or ford (no data),,,672,37.0,True,28.0,284.0,0.15,True,,15.0,False,46.0,264.0,0.26,True,,26.0,False,54.0
+-75.17646,41.48732,Spruce Street,residential,Pipe or ford (no data),,,1382,37.0,True,30.0,120.0,0.15,True,,15.0,False,48.0,107.0,0.26,True,,26.0,False,39.0
+-75.0399,41.32495,Cottonwood Drive,residential,Pipe or ford (no data),,,2122,35.0,True,23.0,89.0,0.15,True,,15.0,False,39.0,82.0,0.26,True,,26.0,False,69.0
+-75.17337,41.47567,Wellwood Avenue,residential,Pipe or ford (no data),,,4105,36.0,True,25.0,0.0,0.15,True,,15.0,False,40.0,0.0,0.26,True,,26.0,False,59.0
+-75.11671,41.33051,Geary Road,residential,Pipe or ford (no data),,,3236,36.0,True,5.0,9.0,0.15,True,,15.0,False,10.0,7.0,0.26,True,,26.0,False,75.0
+-75.29024,41.51297,Middle Creek Road,tertiary,Pipe or ford (no data),,Middle Creek,1074,36.0,True,27.0,532.0,0.15,True,,15.0,False,43.0,847.0,0.26,True,,26.0,False,84.0
+-75.31448,41.4601,Fawn Road,residential,Pipe or ford (no data),,,2844,35.0,True,27.0,21.0,0.15,True,,15.0,False,43.0,20.0,0.26,True,,26.0,False,71.0
+-75.18966,41.42083,"(service road, unnamed)",service,Pipe or ford (no data),,,1839,37.0,True,25.0,268.0,0.15,True,,15.0,False,40.0,428.0,0.26,True,,26.0,False,44.0
+-75.20011,41.3192,North Shore Road,residential,Pipe or ford (no data),,,3064,37.0,True,27.0,8.0,0.15,True,,15.0,False,43.0,7.0,0.26,True,,26.0,False,49.0
+-75.0503,41.32345,Bluestone Drive,residential,Pipe or ford (no data),,,2308,35.0,True,20.0,144.0,0.15,True,,15.0,False,33.0,222.0,0.26,True,,26.0,False,47.0
+-75.01651,41.51528,Upper Independence Drive,residential,Pipe or ford (no data),,,1595,35.0,True,18.0,162.0,0.15,True,,15.0,False,30.0,149.0,0.26,True,,26.0,False,67.0
+-75.10433,41.4148,"(track road, unnamed)",track,Pipe or ford (no data),,Blooming Grove Creek,2082,34.0,True,23.0,68.0,0.15,True,,15.0,False,39.0,55.0,0.26,True,,26.0,False,40.0
+-75.09439,41.31772,Maple Run Road,service,Pipe or ford (no data),,,2479,34.0,True,23.0,88.0,0.15,True,,15.0,False,38.0,102.0,0.26,True,,26.0,False,70.0
+-75.01266,41.51493,Liberty Lane,residential,Pipe or ford (no data),,,617,36.0,True,18.0,526.0,0.15,True,,15.0,False,31.0,905.0,0.26,True,,26.0,False,77.0
+-75.04966,41.46061,"(residential road, unnamed)",residential,Pipe or ford (no data),,,3170,36.0,True,4.0,9.0,0.15,True,,15.0,False,8.0,12.0,0.26,True,,26.0,False,79.0
+-75.05112,41.45938,"(service road, unnamed)",service,Pipe or ford (no data),,,3170,36.0,True,4.0,9.0,0.15,True,,15.0,False,8.0,12.0,0.26,True,,26.0,False,90.0
+-75.05244,41.31556,Village Lane,residential,Pipe or ford (no data),,,2535,35.0,True,21.0,31.0,0.15,True,,15.0,False,36.0,25.0,0.26,True,,26.0,False,68.0
+-75.05532,41.30881,Fetlock Drive,residential,Pipe or ford (no data),,,1762,34.0,True,19.0,217.0,0.15,True,,15.0,False,30.0,318.0,0.26,True,,26.0,False,66.0
+-75.05531,41.30882,Hemlock Farms Road,residential,Pipe or ford (no data),,,1762,34.0,True,19.0,217.0,0.15,True,,15.0,False,30.0,318.0,0.26,True,,26.0,False,41.0
+-75.17609,41.48828,"(service road, unnamed)",service,Pipe or ford (no data),,,1834,41.0,True,26.0,208.0,0.15,True,,15.0,False,43.0,280.0,0.26,True,,26.0,False,69.0
+-75.17585,41.48902,"(service road, unnamed)",service,Pipe or ford (no data),,,1834,41.0,True,26.0,208.0,0.15,True,,15.0,False,43.0,280.0,0.26,True,,26.0,False,86.0
+-75.33938,41.3375,Creamery Road,residential,Pipe or ford (no data),,,3229,42.0,True,15.0,7.0,0.15,True,,15.0,False,27.0,6.0,0.26,True,,26.0,False,84.0
+-75.08808,41.51706,1 mi. Jogging Route,service,Pipe or ford (no data),,,2494,42.0,True,25.0,67.0,0.15,True,,15.0,False,40.0,72.0,0.26,True,,26.0,False,32.0
+-75.07389,41.41664,PA 739 / Valley Road,secondary,Pipe or ford (no data),,,3218,42.0,True,27.0,5.0,0.15,True,,15.0,False,43.0,5.0,0.26,True,,26.0,False,70.0
+-75.01143,41.37189,Milebrook Strip,service,Pipe or ford (no data),,,1799,42.0,True,24.0,184.0,0.15,True,,15.0,False,39.0,227.0,0.26,True,,26.0,False,65.0
+-75.01178,41.37166,"(service road, unnamed)",service,Pipe or ford (no data),,,1799,42.0,True,24.0,184.0,0.15,True,,15.0,False,39.0,227.0,0.26,True,,26.0,False,55.0
+-75.11436,41.49094,Winding Wall Drive,residential,Pipe or ford (no data),,,1583,42.0,True,35.0,79.0,0.15,True,,15.0,False,56.0,69.0,0.26,True,,26.0,False,59.0
+-75.26829,41.44312,PA 590 / Purdytown Tpk,secondary,PennDOT bridge,68343,,1746,541.0,True,349.0,72.0,,False,3.9,15.0,False,559.0,85.0,,False,5.3,18.0,False,89.0
+-75.27664,41.45974,"(service road, unnamed)",service,Pipe or ford (no data),,,1410,40.0,True,24.0,332.0,0.15,True,,15.0,False,38.0,526.0,0.26,True,,26.0,False,83.0
+-75.10483,41.32298,Notch Road,residential,Pipe or ford (no data),,,1164,41.0,True,28.0,457.0,0.15,True,,15.0,False,46.0,750.0,0.26,True,,26.0,False,76.0
+-75.22897,41.4544,Oak Mt Drive,residential,Pipe or ford (no data),,,1985,41.0,True,42.0,64.0,0.15,True,,15.0,False,66.0,59.0,0.26,True,,26.0,False,66.0
+-75.29382,41.51448,"(residential road, unnamed)",residential,Pipe or ford (no data),,,1350,41.0,True,25.0,219.0,0.15,True,,15.0,False,41.0,236.0,0.26,True,,26.0,False,75.0
+-75.22754,41.45463,Oak Mt Drive,residential,Pipe or ford (no data),,,1985,41.0,True,42.0,64.0,0.15,True,,15.0,False,66.0,59.0,0.26,True,,26.0,False,47.0
+-75.09625,41.31132,Maple Run Road,service,Pipe or ford (no data),,,1174,41.0,True,22.0,184.0,0.15,True,,15.0,False,36.0,160.0,0.26,True,,26.0,False,89.0
+-75.04916,41.34996,PA 739 / PA-739,secondary,Pipe or ford (no data),,,1524,41.0,True,26.0,209.0,0.15,True,,15.0,False,42.0,233.0,0.26,True,,26.0,False,65.0
+-75.24627,41.361,Walnut Lane,residential,Pipe or ford (no data),,,541,40.0,True,26.0,773.0,0.15,True,,15.0,False,43.0,1278.0,0.26,True,,26.0,False,90.0
+-75.24433,41.36181,Briarwood Drive,residential,Pipe or ford (no data),,,541,40.0,True,26.0,773.0,0.15,True,,15.0,False,43.0,1278.0,0.26,True,,26.0,False,84.0
+-75.33668,41.45824,North Gate Road,residential,Pipe or ford (no data),,,1641,40.0,True,26.0,308.0,0.15,True,,15.0,False,42.0,498.0,0.26,True,,26.0,False,79.0
+-75.33407,41.38113,Reid Road,residential,Pipe or ford (no data),,,3235,40.0,True,32.0,5.0,0.15,True,,15.0,False,51.0,5.0,0.26,True,,26.0,False,71.0
+-75.33674,41.45675,Northwood Terrace,residential,Pipe or ford (no data),,,1641,40.0,True,26.0,308.0,0.15,True,,15.0,False,42.0,498.0,0.26,True,,26.0,False,56.0
+-75.32284,41.46105,North Fairway Drive,residential,Pipe or ford (no data),,,2813,38.0,True,29.0,23.0,0.15,True,,15.0,False,46.0,22.0,0.26,True,,26.0,False,66.0
+-75.09785,41.44449,Glen Eyre Road,unclassified,Pipe or ford (no data),,Blooming Grove Creek,1344,39.0,True,33.0,174.0,0.15,True,,15.0,False,54.0,173.0,0.26,True,,26.0,False,89.0
+-75.25182,41.37036,"(service road, unnamed)",service,Pipe or ford (no data),,Kleinhans Creek,1613,39.0,True,32.0,342.0,0.15,True,,15.0,False,53.0,472.0,0.26,True,,26.0,False,73.0
+-75.03575,41.33441,Forest Drive,residential,Pipe or ford (no data),,,2327,38.0,True,26.0,46.0,0.15,True,,15.0,False,42.0,40.0,0.26,True,,26.0,False,71.0
+-75.07596,41.51274,Fawn Lake Drive,residential,Pipe or ford (no data),,,1661,38.0,True,21.0,223.0,0.15,True,,15.0,False,34.0,305.0,0.26,True,,26.0,False,68.0
+-75.04695,41.47574,"(residential road, unnamed)",residential,Pipe or ford (no data),,,1052,38.0,True,24.0,168.0,0.15,True,,15.0,False,38.0,143.0,0.26,True,,26.0,False,83.0
+-75.04647,41.47538,"(residential road, unnamed)",residential,Pipe or ford (no data),,,1052,38.0,True,24.0,168.0,0.15,True,,15.0,False,38.0,143.0,0.26,True,,26.0,False,73.0
+-75.26984,41.36176,Lennon Road,residential,Pipe or ford (no data),,,809,39.0,True,35.0,789.0,0.15,True,,15.0,False,56.0,1262.0,0.26,True,,26.0,False,73.0
+-75.04873,41.46009,"(service road, unnamed)",service,Pipe or ford (no data),,,2543,39.0,True,4.0,22.0,0.15,True,,15.0,False,9.0,49.0,0.26,True,,26.0,False,71.0
+-75.04867,41.45975,Towpath Road,tertiary,Pipe or ford (no data),,,2543,39.0,True,4.0,22.0,0.15,True,,15.0,False,9.0,49.0,0.26,True,,26.0,False,54.0
+-75.27971,41.32187,Lake Paupack Road,residential,Pipe or ford (no data),,,874,39.0,True,22.0,471.0,0.15,True,,15.0,False,36.0,771.0,0.26,True,,26.0,False,73.0
+-75.01037,41.51651,Upper Independence Drive,residential,Pipe or ford (no data),,,651,43.0,True,24.0,442.0,0.15,True,,15.0,False,40.0,526.0,0.26,True,,26.0,False,66.0
+-75.18107,41.48191,Prospect Street,residential,Pipe or ford (no data),,,786,43.0,True,29.0,618.0,0.15,True,,15.0,False,48.0,1023.0,0.26,True,,26.0,False,38.0
+-75.05541,41.50677,Oak Ridge Circle,residential,Pipe or ford (no data),,,2016,44.0,True,20.0,95.0,0.15,True,,15.0,False,34.0,73.0,0.26,True,,26.0,False,58.0
+-75.0536,41.50645,Upper Lakeview Drive,residential,Pipe or ford (no data),,,2016,44.0,True,20.0,95.0,0.15,True,,15.0,False,34.0,73.0,0.26,True,,26.0,False,77.0
+-75.04862,41.3138,Forest Drive,residential,Pipe or ford (no data),,,2435,45.0,True,18.0,56.0,0.15,True,,15.0,False,30.0,47.0,0.26,True,,26.0,False,58.0
+-75.04802,41.31616,Ridgeway Drive,residential,Pipe or ford (no data),,,2435,45.0,True,18.0,56.0,0.15,True,,15.0,False,30.0,47.0,0.26,True,,26.0,False,32.0
+-75.04802,41.31564,Rockwood Drive,residential,Pipe or ford (no data),,,2435,45.0,True,18.0,56.0,0.15,True,,15.0,False,30.0,47.0,0.26,True,,26.0,False,50.0
+-75.05948,41.40214,Pit Road,service,Pipe or ford (no data),,,818,45.0,True,23.0,457.0,0.15,True,,15.0,False,38.0,755.0,0.26,True,,26.0,False,86.0
+-75.02919,41.4172,Weber Road,residential,Pipe or ford (no data),,,2347,45.0,True,30.0,101.0,0.15,True,,15.0,False,49.0,117.0,0.26,True,,26.0,False,80.0
+-75.10606,41.48588,Howard Williams Road,residential,Pipe or ford (no data),,,614,45.0,True,34.0,835.0,0.15,True,,15.0,False,55.0,1351.0,0.26,True,,26.0,False,44.0
+-75.0658,41.48443,Urban Road,residential,Pipe or ford (no data),,,1652,45.0,True,31.0,282.0,0.15,True,,15.0,False,51.0,402.0,0.26,True,,26.0,False,67.0
+-75.23861,41.38164,Shiney Mountain Road,residential,Pipe or ford (no data),,,1336,49.0,True,38.0,465.0,0.15,True,,15.0,False,59.0,653.0,0.26,True,,26.0,False,84.0
+-75.19029,41.42326,"(service road, unnamed)",service,Pipe or ford (no data),,,2224,49.0,True,30.0,123.0,0.15,True,,15.0,False,48.0,146.0,0.26,True,,26.0,False,81.0
+-75.18954,41.42354,"(service road, unnamed)",service,Pipe or ford (no data),,,2224,49.0,True,30.0,123.0,0.15,True,,15.0,False,48.0,146.0,0.26,True,,26.0,False,41.0
+-75.34035,41.30545,Hilltop Road,residential,Pipe or ford (no data),,,1891,49.0,True,27.0,219.0,0.15,True,,15.0,False,43.0,349.0,0.26,True,,26.0,False,76.0
+-75.27163,41.3956,Calypso Drive,residential,Pipe or ford (no data),,,1973,49.0,True,35.0,67.0,0.15,True,,15.0,False,56.0,59.0,0.26,True,,26.0,False,69.0
+-75.28005,41.39812,Sundew Road,residential,Pipe or ford (no data),,,1965,43.0,True,29.0,123.0,0.15,True,,15.0,False,49.0,127.0,0.26,True,,26.0,False,63.0
+-75.27491,41.33351,"(service road, unnamed)",service,Pipe or ford (no data),,,2786,43.0,True,23.0,47.0,0.15,True,,15.0,False,38.0,54.0,0.26,True,,26.0,False,38.0
+-75.12905,41.39982,White Deer Lake Road,track,Pipe or ford (no data),,,2815,43.0,True,30.0,16.0,0.15,True,,15.0,False,48.0,15.0,0.26,True,,26.0,False,55.0
+-75.11563,41.46161,Gelderman Road,track,Pipe or ford (no data),,,3102,43.0,True,21.0,9.0,0.15,True,,15.0,False,34.0,9.0,0.26,True,,26.0,False,53.0
+-75.18286,41.38328,PA 390 / Fairview Lake Road,secondary,Pipe or ford (no data),,,3010,43.0,True,28.0,13.0,0.15,True,,15.0,False,47.0,12.0,0.26,True,,26.0,False,39.0
+-75.24607,41.49487,Wangum Road,unclassified,Pipe or ford (no data),,,1984,43.0,True,32.0,95.0,0.15,True,,15.0,False,51.0,91.0,0.26,True,,26.0,False,83.0
+-75.11554,41.46138,Towpath Road,tertiary,Pipe or ford (no data),,,3102,43.0,True,21.0,9.0,0.15,True,,15.0,False,34.0,9.0,0.26,True,,26.0,False,90.0
+-75.23403,41.49312,Owego Tpk,tertiary,Pipe or ford (no data),,,2427,42.0,True,36.0,101.0,0.15,True,,15.0,False,56.0,117.0,0.26,True,,26.0,False,37.0
+-75.28547,41.32721,Old Greentown Road,residential,Pipe or ford (no data),,,3284,43.0,True,32.0,3.0,0.15,True,,15.0,False,51.0,3.0,0.26,True,,26.0,False,82.0
+-75.338,41.47969,White Road,unclassified,Pipe or ford (no data),,,2483,42.0,True,32.0,31.0,0.15,True,,15.0,False,51.0,29.0,0.26,True,,26.0,False,45.0
+-75.31472,41.33611,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,29910,,989,1541.0,True,783.0,71.0,,False,8.3,15.0,False,1271.0,102.0,,False,9.4,21.0,False,63.0
+-75.17988,41.48227,Highland Street,residential,Pipe or ford (no data),,,786,43.0,True,29.0,618.0,0.15,True,,15.0,False,48.0,1023.0,0.26,True,,26.0,False,40.0
+-75.32176,41.34387,Old Schoolhouse Road,residential,Pipe or ford (no data),,,1189,44.0,True,28.0,421.0,0.15,True,,15.0,False,45.0,677.0,0.26,True,,26.0,False,40.0
+-75.00932,41.51518,Minuteman Lane,residential,Pipe or ford (no data),,,651,43.0,True,24.0,442.0,0.15,True,,15.0,False,40.0,526.0,0.26,True,,26.0,False,74.0
+-75.02,41.51515,Constitution Drive,residential,Pipe or ford (no data),,,1417,42.0,True,24.0,316.0,0.15,True,,15.0,False,39.0,513.0,0.26,True,,26.0,False,61.0
+-75.01931,41.51324,Upper Independence Drive,residential,Pipe or ford (no data),,,1417,42.0,True,24.0,316.0,0.15,True,,15.0,False,39.0,513.0,0.26,True,,26.0,False,66.0
+-75.03696,41.4525,Palm Road,residential,Pipe or ford (no data),,,1892,50.0,True,29.0,199.0,0.15,True,,15.0,False,48.0,278.0,0.26,True,,26.0,False,76.0
+-75.01352,41.44049,"(track road, unnamed)",track,Pipe or ford (no data),,,2727,50.0,True,29.0,17.0,0.15,True,,15.0,False,46.0,15.0,0.26,True,,26.0,False,86.0
+-75.28776,41.3773,Big Lake Trail (Red),track,Pipe or ford (no data),,,1612,50.0,True,27.0,167.0,0.15,True,,15.0,False,45.0,174.0,0.26,True,,26.0,False,36.0
+-75.1968,41.36398,"(service road, unnamed)",service,Pipe or ford (no data),,,2297,50.0,True,30.0,79.0,0.15,True,,15.0,False,48.0,83.0,0.26,True,,26.0,False,54.0
+-75.28904,41.37702,Big Lake Trail (Red),track,Pipe or ford (no data),,,1612,50.0,True,27.0,167.0,0.15,True,,15.0,False,45.0,174.0,0.26,True,,26.0,False,74.0
+-75.09283,41.32024,"(track road, unnamed)",track,Pipe or ford (no data),,,1944,50.0,True,39.0,167.0,0.15,True,,15.0,False,64.0,197.0,0.26,True,,26.0,False,73.0
+-75.0932,41.31861,Hawley Camp Road,track,Pipe or ford (no data),,,1944,50.0,True,39.0,167.0,0.15,True,,15.0,False,64.0,197.0,0.26,True,,26.0,False,54.0
+-75.28775,41.45269,Sheridan Road,residential,Pipe or ford (no data),,,1305,49.0,True,35.0,437.0,0.15,True,,15.0,False,56.0,659.0,0.26,True,,26.0,False,51.0
+-75.28878,41.45341,Windsor Road,residential,Pipe or ford (no data),,,1305,49.0,True,35.0,437.0,0.15,True,,15.0,False,56.0,659.0,0.26,True,,26.0,False,80.0
+-75.20102,41.4219,"(service road, unnamed)",service,Pipe or ford (no data),,,1602,49.0,True,30.0,182.0,0.15,True,,15.0,False,48.0,196.0,0.26,True,,26.0,False,83.0
+-75.20314,41.42071,"(service road, unnamed)",service,Pipe or ford (no data),,,1602,49.0,True,30.0,182.0,0.15,True,,15.0,False,48.0,196.0,0.26,True,,26.0,False,62.0
+-75.20261,41.42079,Deer Road,residential,Pipe or ford (no data),,,1602,49.0,True,30.0,182.0,0.15,True,,15.0,False,48.0,196.0,0.26,True,,26.0,False,87.0
+-75.20384,41.42049,No Colony Cove Road,residential,Pipe or ford (no data),,,1602,49.0,True,30.0,182.0,0.15,True,,15.0,False,48.0,196.0,0.26,True,,26.0,False,86.0
+-75.33759,41.34868,Kuhn Hill Road,residential,Pipe or ford (no data),,,491,49.0,True,35.0,905.0,0.15,True,,15.0,False,57.0,1474.0,0.26,True,,26.0,False,80.0
+-75.33215,41.51999,Racht Road,residential,Pipe or ford (no data),,,2470,49.0,True,39.0,26.0,0.15,True,,15.0,False,62.0,24.0,0.26,True,,26.0,False,65.0
+-75.29111,41.3616,Swanick Drive,service,Pipe or ford (no data),,,481,49.0,True,40.0,1056.0,0.15,True,,15.0,False,65.0,1633.0,0.26,True,,26.0,False,61.0
+-75.05483,41.31079,Forest Drive,residential,Pipe or ford (no data),,,1945,45.0,True,24.0,178.0,0.15,True,,15.0,False,40.0,254.0,0.26,True,,26.0,False,83.0
+-75.21548,41.36558,"(service road, unnamed)",service,Pipe or ford (no data),,,2629,47.0,True,29.0,58.0,0.15,True,,15.0,False,47.0,64.0,0.26,True,,26.0,False,58.0
+-75.04477,41.47142,"(residential road, unnamed)",residential,Pipe or ford (no data),,,2237,47.0,True,31.0,88.0,0.15,True,,15.0,False,50.0,92.0,0.26,True,,26.0,False,62.0
+-75.04684,41.47151,Saxton Pond Road,service,Pipe or ford (no data),,,2237,47.0,True,31.0,88.0,0.15,True,,15.0,False,50.0,92.0,0.26,True,,26.0,False,81.0
+-75.0737,41.35199,"(service road, unnamed)",service,Pipe or ford (no data),,,2418,47.0,True,30.0,67.0,0.15,True,,15.0,False,49.0,71.0,0.26,True,,26.0,False,69.0
+-75.33552,41.35933,Kuhn Hill Road,residential,Pipe or ford (no data),,,862,46.0,True,30.0,556.0,0.15,True,,15.0,False,49.0,909.0,0.26,True,,26.0,False,54.0
+-75.0201,41.5014,Eagle Rock Road,residential,Pipe or ford (no data),,,1785,46.0,True,21.0,191.0,0.15,True,,15.0,False,36.0,327.0,0.26,True,,26.0,False,82.0
+-75.26896,41.3118,Lake Paupack Road,residential,Pipe or ford (no data),,,2339,47.0,True,31.0,35.0,0.15,True,,15.0,False,51.0,30.0,0.26,True,,26.0,False,85.0
+-75.06626,41.36503,Lords Way,residential,Pipe or ford (no data),,Billings Creek,3634,45.0,True,22.0,0.0,0.15,True,,15.0,False,35.0,0.0,0.26,True,,26.0,False,75.0
+-75.03158,41.40592,Greeley Lake Road,unclassified,PennDOT culvert,5101823,,1136,50.0,True,38.0,114.0,0.15,False,,15.0,False,62.0,99.0,0.24,False,,24.0,False,88.0
+-75.04585,41.49449,Maplewood Drive,residential,Pipe or ford (no data),,,1852,45.0,True,32.0,110.0,0.15,True,,15.0,False,53.0,106.0,0.26,True,,26.0,False,38.0
+-75.04335,41.4743,Leif Road,residential,Pipe or ford (no data),,,426,45.0,True,26.0,785.0,0.15,True,,15.0,False,44.0,1328.0,0.26,True,,26.0,False,43.0
+-75.13618,41.479,"(service road, unnamed)",service,Pipe or ford (no data),,,1338,46.0,True,27.0,232.0,0.15,True,,15.0,False,45.0,261.0,0.26,True,,26.0,False,84.0
+-75.11034,41.35956,"(track road, unnamed)",track,Pipe or ford (no data),,,1796,46.0,True,26.0,162.0,0.15,True,,15.0,False,43.0,184.0,0.26,True,,26.0,False,87.0
+-75.13545,41.478,Markle Road,residential,Pipe or ford (no data),,,1338,46.0,True,27.0,232.0,0.15,True,,15.0,False,45.0,261.0,0.26,True,,26.0,False,62.0
+-75.16162,41.40105,Ozark Road,residential,Pipe or ford (no data),,,2228,49.0,True,31.0,102.0,0.15,True,,15.0,False,51.0,113.0,0.26,True,,26.0,False,65.0
+-75.04347,41.31026,Broadmoor Drive,residential,Pipe or ford (no data),,,3072,48.0,True,33.0,6.0,0.15,True,,15.0,False,53.0,6.0,0.26,True,,26.0,False,75.0
+-75.04728,41.49775,Maplewood Drive,residential,Pipe or ford (no data),,,1375,48.0,True,31.0,135.0,0.15,True,,15.0,False,52.0,122.0,0.26,True,,26.0,False,82.0
+-75.1913,41.39921,"(service road, unnamed)",service,Pipe or ford (no data),,,4057,48.0,True,31.0,0.0,0.15,True,,15.0,False,51.0,0.0,0.26,True,,26.0,False,68.0
+-75.07763,41.35371,Madden Road,residential,Pipe or ford (no data),,,2436,48.0,True,29.0,52.0,0.15,True,,15.0,False,47.0,52.0,0.26,True,,26.0,False,76.0
+-75.33723,41.37767,Rolling Acres Road,residential,Pipe or ford (no data),,,868,48.0,True,42.0,151.0,0.15,True,,15.0,False,65.0,137.0,0.26,True,,26.0,False,84.0
+-75.33882,41.44206,High Point Drive,residential,Pipe or ford (no data),,,2162,48.0,True,47.0,133.0,0.15,True,,15.0,False,73.0,148.0,0.26,True,,26.0,False,60.0
+-75.27019,41.39582,Aquarius Drive,residential,Pipe or ford (no data),,,1973,49.0,True,35.0,67.0,0.15,True,,15.0,False,56.0,59.0,0.26,True,,26.0,False,85.0
+-75.34476,41.46523,Split Rail Lane,residential,Pipe or ford (no data),,,2328,46.0,True,39.0,69.0,0.15,True,,15.0,False,61.0,71.0,0.26,True,,26.0,False,60.0
+-75.33451,41.47645,Lake Road,residential,Pipe or ford (no data),,,1683,32.0,True,20.0,199.0,0.15,True,,15.0,False,32.0,229.0,0.26,True,,26.0,False,50.0
+-75.25396,41.33594,Old Greentown Road,residential,Pipe or ford (no data),,,2320,32.0,True,26.0,111.0,0.15,True,,15.0,False,42.0,121.0,0.26,True,,26.0,False,90.0
+-75.25282,41.34,Old Greentown Road,residential,Pipe or ford (no data),,,2403,31.0,True,24.0,87.0,0.15,True,,15.0,False,39.0,92.0,0.26,True,,26.0,False,81.0
+-75.28961,41.31802,Deep Hollow Drive,residential,Pipe or ford (no data),,East Branch Wallenpaupack Creek,1097,32.0,True,27.0,575.0,0.15,True,,15.0,False,42.0,895.0,0.26,True,,26.0,False,82.0
+-75.19972,41.46062,Paupack Pt Road,residential,Pipe or ford (no data),,,1957,26.0,True,21.0,275.0,0.15,True,,15.0,False,33.0,432.0,0.26,True,,26.0,False,86.0
+-75.16831,41.47044,Mountain Spring Avenue,residential,Pipe or ford (no data),,,2006,26.0,True,18.0,228.0,0.15,True,,15.0,False,29.0,368.0,0.26,True,,26.0,False,80.0
+-75.2094,41.3194,"(service road, unnamed)",service,Pipe or ford (no data),,,1835,32.0,True,18.0,218.0,0.15,True,,15.0,False,29.0,351.0,0.26,True,,26.0,False,83.0
+-75.21596,41.36202,Shiney Mountain Road,residential,Pipe or ford (no data),,,1699,31.0,True,22.0,87.0,0.15,True,,15.0,False,36.0,71.0,0.26,True,,26.0,False,70.0
+-75.12903,41.45633,Kimbels Road,tertiary,Pipe or ford (no data),,Decker Creek,3052,32.0,True,30.0,20.0,0.15,True,,15.0,False,49.0,22.0,0.26,True,,26.0,False,59.0
+-75.00833,41.51714,Minuteman Lane,residential,Pipe or ford (no data),,,242,32.0,True,19.0,1034.0,0.15,True,,15.0,False,31.0,1688.0,0.26,True,,26.0,False,61.0
+-75.18109,41.37655,Atkinson Road,residential,Pipe or ford (no data),,,1801,32.0,True,22.0,230.0,0.15,True,,15.0,False,35.0,314.0,0.26,True,,26.0,False,37.0
+-75.11166,41.38873,"(track road, unnamed)",track,Pipe or ford (no data),,,3263,32.0,True,21.0,5.0,0.15,True,,15.0,False,34.0,4.0,0.26,True,,26.0,False,70.0
+-75.34468,41.4659,"(residential road, unnamed)",residential,Pipe or ford (no data),,,2337,33.0,True,24.0,44.0,0.15,True,,15.0,False,38.0,38.0,0.26,True,,26.0,False,52.0
+-75.28975,41.31764,Creek Road,residential,Pipe or ford (no data),,East Branch Wallenpaupack Creek,1097,32.0,True,27.0,575.0,0.15,True,,15.0,False,42.0,895.0,0.26,True,,26.0,False,86.0
+-75.20937,41.31942,"(service road, unnamed)",service,Pipe or ford (no data),,,1835,32.0,True,18.0,218.0,0.15,True,,15.0,False,29.0,351.0,0.26,True,,26.0,False,40.0
+-75.21716,41.51856,Riverside Drive,residential,Pipe or ford (no data),,,936,32.0,True,29.0,693.0,0.15,True,,15.0,False,47.0,1123.0,0.26,True,,26.0,False,65.0
+-75.34622,41.36382,Wallenpaupack Drive,residential,Pipe or ford (no data),,,785,33.0,True,25.0,603.0,0.15,True,,15.0,False,41.0,889.0,0.26,True,,26.0,False,54.0
+-75.34458,41.46556,Split Rail Lane,residential,Pipe or ford (no data),,,2337,33.0,True,24.0,44.0,0.15,True,,15.0,False,38.0,38.0,0.26,True,,26.0,False,74.0
+-75.17012,41.41723,Paper Birch North Road,residential,Pipe or ford (no data),,,2034,33.0,True,22.0,86.0,0.15,True,,15.0,False,36.0,75.0,0.26,True,,26.0,False,80.0
+-75.17183,41.4168,Magic Mountain Drive,residential,Pipe or ford (no data),,,2034,33.0,True,22.0,86.0,0.15,True,,15.0,False,36.0,75.0,0.26,True,,26.0,False,80.0
+-75.24332,41.43786,Hemlock Lane,residential,Pipe or ford (no data),,,1883,34.0,True,15.0,162.0,0.15,True,,15.0,False,25.0,237.0,0.26,True,,26.0,False,77.0
+-75.1924,41.45558,Oak Lane,residential,Pipe or ford (no data),,,1501,31.0,True,16.0,241.0,0.15,True,,15.0,False,26.0,335.0,0.26,True,,26.0,False,66.0
+-75.18819,41.47686,North Street,residential,Pipe or ford (no data),,,2345,31.0,True,24.0,128.0,0.15,True,,15.0,False,37.0,149.0,0.26,True,,26.0,False,66.0
+-75.18459,41.31454,North Shore Road,residential,Pipe or ford (no data),,,2702,31.0,True,16.0,84.0,0.15,True,,15.0,False,27.0,131.0,0.26,True,,26.0,False,61.0
+-75.03122,41.40404,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100088,,581,133.0,True,79.0,793.0,0.14,False,,14.0,False,128.0,1285.0,0.23,False,,23.0,False,61.0
+-75.04314,41.47499,PA 590 / Welcome Lake Road,secondary,PennDOT culvert,5101536,,426,45.0,True,26.0,785.0,0.14,False,,14.0,False,44.0,1328.0,0.26,False,,26.0,False,53.0
+-75.32272,41.50417,Middle Creek Road,tertiary,PennDOT culvert,6305351,,1727,108.0,True,103.0,96.0,0.13,False,,13.0,False,161.0,109.0,0.2,False,,20.0,False,55.0
+-75.33616,41.40194,Ledgedale Road,tertiary,PennDOT culvert,6304863,,1969,38.0,True,29.0,188.0,0.13,False,,13.0,False,46.0,230.0,0.17,False,,17.0,False,84.0
+-75.29443,41.51298,Middle Creek Road,tertiary,PennDOT bridge,35703,Collins Brook,1741,2398.0,True,1208.0,57.0,,False,6.2,12.0,False,1955.0,75.0,,False,7.7,16.0,False,69.0
+-75.2062,41.41686,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,29919,Sheridan Brook,1689,626.0,True,399.0,60.0,,False,4.7,12.0,False,658.0,78.0,,False,6.0,16.0,False,85.0
+-75.18052,41.46547,"(unknown road, unnamed)",unknown,PennDOT culvert,6300455,,1531,75.0,True,57.0,428.0,0.12,False,,12.0,False,90.0,520.0,0.16,False,,16.0,False,69.0
+-75.11233,41.42266,US 6 / Grand Army of the Republic Highway,primary,PennDOT bridge,29796,Spring Brook,1188,1080.0,True,722.0,57.0,,False,11.7,12.0,False,1187.0,85.0,,False,12.8,18.0,False,75.0
+-75.18029,41.4653,PA 590 / US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,6300455,,1531,75.0,True,57.0,428.0,0.12,False,,12.0,False,90.0,520.0,0.16,False,,16.0,False,90.0
+-75.03057,41.48261,PA 590,secondary,PennDOT culvert,5101547,,209,71.0,True,42.0,1245.0,0.12,False,,12.0,False,70.0,2043.0,0.17,False,,17.0,False,78.0
+-75.3384,41.51068,Mill Brook Road,tertiary,PennDOT bridge,35707,Mile Brook,1832,2438.0,True,1061.0,54.0,,False,3.5,11.0,False,1774.0,73.0,,False,4.5,15.0,False,82.0
+-75.0672,41.49547,PA 590 / Welcome Lake Road,secondary,PennDOT bridge,29925,West Falls Creek,1783,1668.0,True,590.0,54.0,,False,2.3,11.0,False,964.0,68.0,,False,3.0,14.0,False,86.0
+-75.27602,41.51301,PA 191 / Lake Ariel Highway,secondary,PennDOT bridge,35464,,1132,2122.0,True,1230.0,50.0,,False,19.1,10.0,False,1964.0,75.0,,False,20.4,16.0,False,89.0
+-75.0631,41.36809,PA 739 / Valley Road,secondary,PennDOT bridge,29938,,2562,30.0,True,39.0,48.0,,False,10.0,10.0,False,59.0,50.0,,False,11.1,10.0,False,37.0
+-75.01179,41.42255,Rowland Road,unclassified,PennDOT culvert,5103713,Balliard Creek,392,1130.0,True,491.0,866.0,0.1,False,,10.0,False,817.0,977.0,1.03,False,,103.0,False,84.0
+-75.16167,41.375,Blooming Grove Road,tertiary,PennDOT bridge,30005,Fairview Outlet,1179,2542.0,True,715.0,45.0,,False,5.2,9.0,False,1177.0,51.0,,False,7.7,11.0,False,72.0
+-75.26735,41.36034,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101307,,773,54.0,True,35.0,631.0,0.09,False,,9.0,False,57.0,1022.0,0.28,False,,28.0,False,71.0
+-75.26726,41.36032,"(service road, unnamed)",service,PennDOT culvert,5101307,,773,54.0,True,35.0,631.0,0.09,False,,9.0,False,57.0,1022.0,0.28,False,,28.0,False,68.0
+-75.04595,41.34761,PA 739 / PA-739,secondary,PennDOT culvert,5101761,,1845,39.0,True,23.0,126.0,0.09,False,,9.0,False,37.0,121.0,0.23,False,,23.0,False,86.0
+-75.31814,41.36229,Ledgedale Road,tertiary,PennDOT culvert,5103116,,619,119.0,True,92.0,978.0,0.09,False,,9.0,False,151.0,1604.0,0.17,False,,17.0,False,56.0
+-75.18839,41.42275,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,29920,,1954,398.0,True,276.0,45.0,,False,10.4,9.0,False,448.0,62.0,,False,12.2,13.0,False,89.0
+-75.12793,41.33214,PA 402 / PA-402,secondary,PennDOT culvert,5101017,,1521,183.0,True,84.0,135.0,0.08,False,,8.0,False,136.0,151.0,0.16,False,,16.0,False,58.0
+-75.27593,41.50579,Hoadleys Road,tertiary,PennDOT bridge,35718,Middle Creek,1826,32561.0,True,10018.0,36.0,,False,6.2,8.0,False,17489.0,58.0,,False,6.6,12.0,False,76.0
+-75.30756,41.44306,Avoy Road,tertiary,PennDOT bridge,49104,,2200,1226.0,True,605.0,39.0,,False,12.2,8.0,False,965.0,54.0,,False,13.9,11.0,False,87.0
+-75.01088,41.43188,Market Road,unclassified,PennDOT culvert,5101899,,2208,44.0,True,31.0,210.0,0.07,False,,7.0,False,50.0,338.0,0.11,False,,11.0,False,68.0
+-75.011,41.43184,Market Road,unclassified,PennDOT culvert,5101899,,2341,53.0,True,33.0,171.0,0.07,False,,7.0,False,53.0,273.0,0.11,False,,11.0,False,69.0
+-75.32235,41.38529,Ledgedale Road,tertiary,PennDOT culvert,6304835,Ariel Creek,1513,37.0,True,23.0,265.0,0.06,False,,6.0,False,37.0,349.0,0.09,False,,9.0,False,79.0
+-75.31736,41.30645,PA 447 / Panther Road,secondary,PennDOT bridge,29907,Wallenpaupack Creek,1539,17488.0,True,7381.0,31.0,,False,9.4,6.0,False,12379.0,47.0,,False,10.5,10.0,False,86.0
+-75.11622,41.37192,Blooming Grove Road,tertiary,PennDOT culvert,5103248,,3134,278.0,True,107.0,3.0,0.05,False,,5.0,False,176.0,5.0,0.41,False,,41.0,False,70.0
+-75.24311,41.34335,Old Greentown Road,residential,PennDOT bridge,65059,,2439,559.0,True,320.0,26.0,,False,11.5,5.0,False,537.0,34.0,,False,14.6,7.0,False,31.0
+-75.15208,41.37307,Christopher Way,residential,PennDOT bridge,30016,Blooming Grove Creek,2647,6583.0,True,2151.0,23.0,,False,3.0,5.0,False,3625.0,34.0,,False,3.5,7.0,False,88.0
+-75.06921,41.35737,Madden Road,residential,PennDOT bridge,30017,York Creek,983,2728.0,True,1273.0,24.0,,False,17.1,5.0,False,2119.0,40.0,,False,17.4,8.0,False,88.0
+-75.26569,41.31972,Lake Paupack Road,residential,PennDOT bridge,30034,East Branch Wallenpaupack Creek,1930,9143.0,True,1371.0,19.0,,False,8.2,4.0,False,2512.0,28.0,,False,10.0,6.0,False,70.0
+-75.1563,41.43873,US 6 / Grand Army of the Republic Highway,primary,PennDOT bridge,29792,Decker Creek,2106,893.0,True,443.0,17.0,,False,8.8,4.0,False,724.0,25.0,,False,9.6,5.0,False,84.0
+-75.32095,41.48193,PA 191 / Lake Ariel Highway,secondary,PennDOT bridge,35462,,1473,703.0,True,342.0,17.0,,False,29.3,4.0,False,542.0,26.0,,False,30.8,5.0,False,88.0
+-75.03955,41.34399,PA 739 / PA-739,secondary,PennDOT bridge,48676,McConnell Creek,1441,1441.0,True,252.0,19.0,,False,2.4,4.0,False,484.0,30.0,,False,2.9,6.0,False,76.0
+-75.06914,41.35848,84,motorway,PennDOT bridge,56628,York Creek,2123,2867.0,True,1334.0,13.0,,False,4.2,3.0,False,2224.0,18.0,,False,5.2,4.0,False,75.0
+-75.32091,41.4863,Stock Farm Road,unclassified,PennDOT bridge,66427,,2492,647.0,True,309.0,15.0,,False,11.4,3.0,False,487.0,21.0,,False,12.8,4.0,False,65.0
+-75.2291,41.34947,Old Greentown Road,residential,PennDOT bridge,30059,Kleinhans Creek,2598,723.0,True,392.0,14.0,,False,5.2,3.0,False,640.0,20.0,,False,6.0,4.0,False,57.0
+-75.21019,41.31889,PA 390,secondary,PennDOT culvert,5103502,,1835,32.0,True,18.0,218.0,0.03,False,,3.0,False,29.0,351.0,0.08,False,,8.0,False,31.0
+-75.22157,41.48484,Owego Tpk,unclassified,PennDOT bridge,40407,Middle Creek,3419,44986.0,True,12034.0,16.0,,False,2.9,3.0,False,21308.0,25.0,,False,3.3,5.0,False,56.0
+-75.06909,41.35787,84,motorway,PennDOT bridge,56629,York Creek,2123,2867.0,True,1334.0,13.0,,False,4.2,3.0,False,2224.0,18.0,,False,5.2,4.0,False,73.0
+-75.33629,41.40421,Ledgedale Road,tertiary,PennDOT bridge,53525,Ariel Creek,2498,7290.0,True,901.0,12.0,,False,2.0,2.0,False,1707.0,16.0,,False,2.9,3.0,False,40.0
+-75.27466,41.41619,Finn Swamp Road,tertiary,PennDOT bridge,45257,,2260,1540.0,True,648.0,8.0,,False,25.3,2.0,False,1106.0,12.0,,False,26.6,2.0,False,82.0
+-75.34403,41.48142,White Road,unclassified,PennDOT bridge,66456,,2720,752.0,True,413.0,12.0,,False,19.8,2.0,False,656.0,15.0,,False,25.6,3.0,False,81.0
+-75.30439,41.50921,Middle Creek Road,tertiary,PennDOT bridge,47765,Middle Creek,3916,29016.0,True,9315.0,8.0,,False,5.9,2.0,False,16176.0,12.0,,False,6.7,2.0,False,63.0
+-75.30937,41.35191,Ledgedale Road,tertiary,PennDOT culvert,5103105,,1642,33.0,True,23.0,322.0,0.02,False,,2.0,False,37.0,518.0,0.07,False,,7.0,False,84.0
+-75.24893,41.51163,White Mills Road,tertiary,PennDOT culvert,6304544,,1603,45.0,True,31.0,339.0,0.02,False,,2.0,False,49.0,536.0,0.19,False,,19.0,False,76.0
+-75.06338,41.36845,PA 739 / Valley Road,secondary,PennDOT bridge,29938,,2846,774.0,True,350.0,6.0,,False,10.0,1.0,False,586.0,9.0,,False,11.1,2.0,False,81.0
+-75.0665,41.36685,Blooming Grove Road,tertiary,PennDOT bridge,56993,Billings Creek,2802,3196.0,True,1152.0,5.0,,False,22.4,1.0,False,1920.0,7.0,,False,25.3,1.0,False,74.0
+-75.31575,41.31533,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,41933,Wallenpaupack Creek,3925,19350.0,True,8081.0,6.0,,False,10.3,1.0,False,13714.0,9.0,,False,11.4,2.0,False,86.0
+-75.09112,41.35616,84,motorway,PennDOT bridge,70558,Shohola Creek,3643,9109.0,True,4026.0,4.0,,False,2.5,1.0,False,6772.0,6.0,,False,2.9,1.0,False,64.0
+-75.21001,41.31903,"(service road, unnamed)",service,PennDOT culvert,5103501,,1835,32.0,True,18.0,218.0,0.01,False,,1.0,False,29.0,351.0,0.05,False,,5.0,False,67.0
+-75.30492,41.32068,Hemlock Grove Road,tertiary,PennDOT bridge,29992,East Branch Wallenpaupack Creek,223,21543.0,True,5724.0,418.0,,False,1.8,0.0,False,10079.0,499.0,,False,2.7,104.0,False,55.0
+-75.32304,41.50583,Mill Brook Road,tertiary,PennDOT bridge,35722,Middle Creek,523,26444.0,True,9061.0,268.0,,False,1.5,0.0,False,15680.0,345.0,,False,2.0,72.0,False,65.0
+-75.01267,41.35613,"(service road, unnamed)",service,Bridge (no inspection data),,Shohola Creek,176,21038.0,True,6994.0,411.0,,False,,0.0,False,12087.0,597.0,,False,,0.0,False,72.0
+-75.33851,41.34729,84,motorway,Bridge (no inspection data),,Wallenpaupack Creek,2735,46794.0,True,15223.0,37.0,,False,,0.0,False,26321.0,59.0,,False,,0.0,False,68.0
+-75.33863,41.34697,84,motorway,Bridge (no inspection data),,Wallenpaupack Creek,2735,46794.0,True,15223.0,37.0,,False,,0.0,False,26321.0,59.0,,False,,0.0,False,53.0
+-75.20081,41.48013,Columbus Avenue,unclassified,PennDOT bridge,46180,Middle Creek,610,46622.0,True,12248.0,256.0,,False,1.0,0.0,False,21728.0,352.0,,False,1.2,0.0,False,36.0
+-75.24895,41.49589,Wangum Road,unclassified,PennDOT bridge,53276,Middle Creek,6,37031.0,True,10548.0,2614.0,,False,1.3,0.0,False,18507.0,3752.0,,False,1.5,0.0,False,88.0
+-75.28782,41.50917,PA 191 / Lake Ariel Highway,secondary,Bridge (no inspection data),,Middle Creek,336,31802.0,True,9906.0,294.0,,False,,0.0,False,17275.0,452.0,,False,,0.0,False,75.0
+-75.08472,41.46185,Glen Eyre Road,residential,Bridge (no inspection data),,Blooming Grove Creek,376,17808.0,True,4793.0,236.0,,False,,0.0,False,8468.0,332.0,,False,,0.0,False,40.0
+-75.05709,41.35993,PA 739 / PA-739,primary,PennDOT bridge,52836,Shohola Creek,280,16715.0,True,6506.0,352.0,,False,1.9,0.0,False,11135.0,521.0,,False,2.2,109.0,False,54.0
+-75.3162,41.38008,St Mary Church Road,tertiary,PennDOT bridge,35681,Ariel Creek,3018,10096.0,True,2204.0,10.0,,False,1.9,0.0,False,3666.0,15.0,,False,2.2,3.0,False,67.0
+-75.32237,41.38437,"(service road, unnamed)",service,Bridge (no inspection data),,Ariel Creek,806,9741.0,True,2028.0,110.0,,False,,0.0,False,3375.0,132.0,,False,,0.0,False,85.0
+-75.28576,41.31516,Creek Road,residential,PennDOT bridge,30033,East Branch Wallenpaupack Creek,160,9636.0,True,1422.0,298.0,,False,1.2,0.0,False,2613.0,351.0,,False,1.9,0.0,False,71.0
+-75.10747,41.36059,84,motorway,PennDOT culvert,5100433,,2149,46.0,True,14.0,96.0,0.0,False,,0.0,False,24.0,106.0,0.0,False,,0.0,False,78.0
+-75.27657,41.5072,Hoadleys Road,tertiary,PennDOT culvert,6305625,,3191,46.0,True,39.0,8.0,0.0,False,,0.0,False,65.0,10.0,0.12,False,,12.0,False,48.0
+-75.33994,41.3477,84,motorway,Pipe or ford (no data),,,2359,31.0,True,31.0,78.0,,False,,0.0,False,47.0,78.0,,False,,0.0,False,80.0
+-75.28832,41.51205,Middle Creek Road,tertiary,PennDOT culvert,6305374,,1092,31.0,True,26.0,560.0,0.0,False,,0.0,False,40.0,861.0,0.2,False,,20.0,False,84.0
+-75.17317,41.35974,84,motorway,PennDOT culvert,5100400,,2286,32.0,True,21.0,159.0,0.0,False,,0.0,False,35.0,234.0,0.06,False,,6.0,False,43.0
+-75.32856,41.39839,Goose Pond Road,tertiary,Bridge (no inspection data),,Ariel Creek,1466,8956.0,True,1617.0,60.0,,False,,0.0,False,2697.0,75.0,,False,,0.0,False,79.0
+-75.1277,41.48892,PA 590,secondary,PennDOT bridge,29923,,1467,33.0,True,23.0,210.0,,False,0.3,0.0,False,38.0,225.0,,False,0.5,0.0,False,45.0
+-75.07058,41.41863,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100064,,1290,33.0,True,17.0,251.0,0.0,False,,0.0,False,29.0,305.0,0.22,False,,22.0,False,81.0
+-75.18399,41.47877,PA 590 / US 6 / Main Avenue,primary,PennDOT bridge,35430,Lackawaxen River,1700,9626.0,True,3858.0,96.0,,False,0.8,0.0,False,6556.0,150.0,,False,0.9,0.0,False,66.0
+-75.09033,41.35675,84,motorway,PennDOT bridge,70114,Shohola Creek,2627,9564.0,True,4193.0,21.0,,False,1.7,0.0,False,7063.0,30.0,,False,2.0,6.0,False,62.0
+-75.32366,41.38895,Ledgedale Road,tertiary,PennDOT bridge,35674,Ariel Creek,381,9285.0,True,1794.0,287.0,,False,0.9,0.0,False,2987.0,343.0,,False,1.3,0.0,False,51.0
+-75.20264,41.36003,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,3187,49.0,True,26.0,5.0,,False,,0.0,False,41.0,5.0,,False,,0.0,False,76.0
+-75.00832,41.34922,84,motorway,Pipe or ford (no data),,Birchy Creek,84,2191.0,True,1063.0,418.0,,False,,0.0,False,1758.0,621.0,,False,,0.0,False,55.0
+-75.17939,41.3982,PA 390,secondary,PennDOT bridge,29883,Fairview Outlet,2249,1069.0,True,87.0,18.0,,False,1.2,0.0,False,169.0,16.0,,False,2.6,3.0,False,70.0
+-75.12793,41.48856,PA 590,secondary,PennDOT bridge,29923,Tinkwig Creek,80,2336.0,True,568.0,959.0,,False,0.3,0.0,False,1039.0,1352.0,,False,0.5,0.0,False,82.0
+-75.3135,41.34138,84,motorway,Bridge (no inspection data),,,39,1068.0,True,545.0,2294.0,,False,,0.0,False,885.0,2399.0,,False,,0.0,False,80.0
+-75.23516,41.35204,84,motorway,Pipe or ford (no data),,,692,844.0,True,442.0,49.0,,False,,0.0,False,725.0,78.0,,False,,0.0,False,68.0
+-75.23815,41.35221,84,motorway,Pipe or ford (no data),,,200,858.0,True,448.0,563.0,,False,,0.0,False,736.0,463.0,,False,,0.0,False,40.0
+-75.05016,41.46336,Church Road,residential,PennDOT bridge,30040,West Falls Creek,145,2894.0,True,1348.0,994.0,,False,1.6,0.0,False,2209.0,1030.0,,False,2.5,215.0,False,73.0
+-75.154,41.48903,PA 590,secondary,PennDOT bridge,29922,Swamp Brook,79,4971.0,True,1710.0,1081.0,,False,1.3,0.0,False,3104.0,1420.0,,False,1.8,0.0,False,88.0
+-75.13915,41.3334,Blooming Grove Club Access,service,Bridge (no inspection data),,Shohola Creek,861,3155.0,True,1593.0,168.0,,False,,0.0,False,2659.0,199.0,,False,,0.0,False,88.0
+-75.15597,41.49146,Woodledge East Lake,residential,Bridge (no inspection data),,Swamp Brook,593,4859.0,True,1689.0,149.0,,False,,0.0,False,3064.0,244.0,,False,,0.0,False,77.0
+-75.04874,41.46277,Towpath Road,tertiary,PennDOT bridge,30011,West Falls Creek,145,2894.0,True,1348.0,994.0,,False,1.2,0.0,False,2209.0,1030.0,,False,1.9,0.0,False,77.0
+-75.10771,41.36126,84,motorway,PennDOT culvert,5100437,,2149,46.0,True,14.0,96.0,0.0,False,,0.0,False,24.0,106.0,0.0,False,,0.0,False,88.0
+-75.20264,41.36001,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,3187,49.0,True,26.0,5.0,,False,,0.0,False,41.0,5.0,,False,,0.0,False,48.0
+-75.13016,41.48762,PA 590,secondary,PennDOT culvert,5101461,,1565,52.0,True,31.0,159.0,0.0,False,,0.0,False,51.0,160.0,0.29,False,,29.0,False,45.0
+-75.14106,41.36714,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,2322,45.0,True,55.0,107.0,,False,,0.0,False,85.0,126.0,,False,,0.0,False,39.0
+-75.32032,41.34228,84,motorway,PennDOT culvert,5100267,,1189,44.0,True,28.0,421.0,0.0,False,,0.0,False,45.0,677.0,0.2,False,,20.0,False,55.0
+-75.12669,41.32937,PA 402 / PA-402,secondary,PennDOT bridge,29892,Shohola Creek,311,5261.0,True,2448.0,624.0,,False,1.8,0.0,False,4127.0,867.0,,False,2.2,181.0,False,81.0
+-75.26903,41.42805,Finn Swamp Road,tertiary,PennDOT bridge,35683,Purdy Creek,445,5473.0,True,1420.0,192.0,,False,1.9,0.0,False,2432.0,261.0,,False,2.4,54.0,False,77.0
+-75.24956,41.49329,Kuhn Lane,service,Bridge (no inspection data),,Middle Creek,90,5548.0,True,2527.0,779.0,,False,,0.0,False,4269.0,1165.0,,False,,0.0,False,86.0
+-75.14099,41.36719,84,motorway,Pipe or ford (no data),,,2322,45.0,True,55.0,107.0,,False,,0.0,False,85.0,126.0,,False,,0.0,False,58.0
+-75.01204,41.40218,US 6 / Grand Army of the Republic Highway,primary,Pipe or ford (no data),,,2136,431.0,True,242.0,19.0,,False,,0.0,False,398.0,28.0,,False,,0.0,False,89.0
+-75.00803,41.40486,PA 434,primary,PennDOT culvert,5101096,,570,437.0,True,244.0,460.0,0.0,False,,0.0,False,401.0,495.0,0.49,False,,49.0,False,58.0
+-75.20403,41.30652,"(residential road, unnamed)",residential,Bridge (no inspection data),,,4007,354.0,True,140.0,0.0,,False,,0.0,False,232.0,0.0,,False,,0.0,False,84.0
+-75.19557,41.49822,US 6 / Texas Palmyra Highway,primary,Pipe or ford (no data),,,467,366.0,True,293.0,445.0,,False,,0.0,False,460.0,629.0,,False,,0.0,False,87.0
+-75.31394,41.34189,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,3994,369.0,True,252.0,0.0,,False,,0.0,False,409.0,0.0,,False,,0.0,False,87.0
+-75.31392,41.34187,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,3994,369.0,True,252.0,0.0,,False,,0.0,False,409.0,0.0,,False,,0.0,False,72.0
+-75.14343,41.43166,US 6 / Grand Army of the Republic Highway,primary,PennDOT culvert,5100031,,528,245.0,True,162.0,918.0,0.0,False,,0.0,False,263.0,1317.0,0.0,False,,0.0,False,67.0
+-75.27901,41.34793,84,motorway,Pipe or ford (no data),,,1139,251.0,True,159.0,35.0,,False,,0.0,False,255.0,31.0,,False,,0.0,False,72.0
+-75.17139,41.38779,"(track road, unnamed)",track,Bridge (no inspection data),,Fairview Outlet,1747,1615.0,True,262.0,27.0,,False,,0.0,False,430.0,33.0,,False,,0.0,False,84.0
+-75.17304,41.35974,84,motorway,PennDOT culvert,5100400,,304,254.0,True,89.0,754.0,0.0,False,,0.0,False,149.0,1219.0,0.06,False,,6.0,False,72.0
+-75.30985,41.33113,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101254,Wallenpaupack Creek,2060,43.0,True,40.0,76.0,0.0,False,,0.0,False,65.0,73.0,0.18,False,,18.0,False,81.0
+-75.32043,41.34199,84,motorway,PennDOT culvert,5100268,,580,55.0,True,38.0,814.0,0.0,False,,0.0,False,62.0,1329.0,0.21,False,,21.0,False,85.0
+-75.20353,41.36014,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,4062,56.0,True,39.0,0.0,,False,,0.0,False,62.0,0.0,,False,,0.0,False,64.0
+-75.04865,41.35823,84,motorway,PennDOT bridge,56176,McConnell Creek,2808,2120.0,True,437.0,11.0,,False,0.9,0.0,False,756.0,17.0,,False,1.0,0.0,False,88.0
+-75.2814,41.43719,Avoy Road,tertiary,PennDOT bridge,35727,,589,2108.0,True,954.0,279.0,,False,1.8,0.0,False,1561.0,371.0,,False,2.2,77.0,False,37.0
+-75.04865,41.3576,84,motorway,PennDOT bridge,56185,McConnell Creek,3951,2045.0,True,407.0,1.0,,False,1.7,0.0,False,718.0,1.0,,False,2.5,0.0,False,89.0
+-75.28807,41.42702,PA 590 / Purdytown Tpk,secondary,PennDOT bridge,35554,,740,910.0,True,473.0,365.0,,False,1.6,0.0,False,765.0,402.0,,False,2.4,84.0,False,56.0
+-75.27059,41.35911,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,29913,,146,1019.0,True,481.0,1092.0,,False,1.9,0.0,False,828.0,1457.0,,False,2.5,304.0,False,66.0
+-75.1985,41.36614,PA 390 / Fairview Lake Road,secondary,PennDOT culvert,5100863,,1849,60.0,True,33.0,204.0,0.0,False,,0.0,False,54.0,292.0,0.19,False,,19.0,False,79.0
+-75.13651,41.36733,84,motorway,Pipe or ford (no data),,,2298,122.0,True,95.0,24.0,,False,,0.0,False,154.0,34.0,,False,,0.0,False,43.0
+-75.34387,41.33179,PA 191 / East Sterling Road,secondary,PennDOT culvert,6300862,,719,154.0,True,122.0,237.0,0.0,False,,0.0,False,192.0,249.0,0.09,False,,9.0,False,87.0
+-75.34377,41.33186,"(service road, unnamed)",service,PennDOT culvert,6300862,,719,154.0,True,122.0,237.0,0.0,False,,0.0,False,192.0,249.0,0.09,False,,9.0,False,63.0
+-75.18698,41.3594,84,motorway,Pipe or ford (no data),,,2293,186.0,True,107.0,14.0,,False,,0.0,False,177.0,17.0,,False,,0.0,False,32.0
+-75.04737,41.41122,US 6 / Grand Army of the Republic Highway,primary,PennDOT bridge,29798,Taylortown Creek,877,181.0,True,107.0,592.0,,False,0.7,0.0,False,176.0,581.0,,False,1.3,0.0,False,39.0
+-75.27323,41.34645,84,motorway,Pipe or ford (no data),,,1555,627.0,True,312.0,13.0,,False,,0.0,False,520.0,21.0,,False,,0.0,False,78.0
+-75.27097,41.34762,84,motorway,Pipe or ford (no data),,,30,696.0,True,336.0,671.0,,False,,0.0,False,564.0,1077.0,,False,,0.0,False,63.0
+-75.21963,41.35747,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,2473,62.0,True,42.0,48.0,,False,,0.0,False,66.0,52.0,,False,,0.0,False,65.0
+-75.22093,41.35718,84,motorway,PennDOT culvert,5100354,,2473,62.0,True,42.0,48.0,0.0,False,,0.0,False,66.0,52.0,0.0,False,,0.0,False,49.0
+-75.21507,41.35931,84,motorway,Bridge (no inspection data),,,2680,61.0,True,38.0,15.0,,False,,0.0,False,62.0,14.0,,False,,0.0,False,64.0
+-75.31712,41.41508,PA 590 / Hamlin Highway,secondary,PennDOT culvert,6302534,,2750,421.0,True,240.0,18.0,0.0,False,,0.0,False,378.0,22.0,0.71,False,,71.0,False,84.0
+-75.27706,41.35944,Bartleson Road,residential,PennDOT bridge,65058,,443,407.0,True,259.0,1070.0,,False,1.2,0.0,False,417.0,961.0,,False,2.1,200.0,False,45.0
+-75.2763,41.36192,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,29912,,23,430.0,True,278.0,2624.0,,False,1.9,0.0,False,447.0,3927.0,,False,2.0,818.0,False,74.0
+-75.04745,41.34855,PA 739 / PA-739,secondary,PennDOT culvert,5101763,,1030,63.0,True,40.0,233.0,0.0,False,,0.0,False,63.0,239.0,0.0,False,,0.0,False,83.0
+-75.33516,41.5086,Mill Brook Road,tertiary,PennDOT culvert,6305437,,837,63.0,True,37.0,415.0,0.0,False,,0.0,False,60.0,533.0,0.28,False,,28.0,False,63.0
+-75.04184,41.47154,Towpath Road,tertiary,PennDOT culvert,5103337,,1042,64.0,True,32.0,263.0,0.0,False,,0.0,False,54.0,291.0,0.0,False,,0.0,False,78.0
+-75.27915,41.34692,84,motorway,Pipe or ford (no data),,,2577,190.0,True,119.0,6.0,,False,,0.0,False,192.0,5.0,,False,,0.0,False,63.0
+-75.12765,41.36642,PA 402 / PA-402,secondary,Bridge (no inspection data),,,2771,222.0,True,166.0,25.0,,False,,0.0,False,270.0,36.0,,False,,0.0,False,74.0
+-75.1876,41.35969,84,motorway,Pipe or ford (no data),,,178,225.0,True,131.0,260.0,,False,,0.0,False,215.0,260.0,,False,,0.0,False,52.0
+-75.08656,41.35683,84,motorway,Pipe or ford (no data),,,1215,230.0,True,150.0,72.0,,False,,0.0,False,243.0,105.0,,False,,0.0,False,41.0
+-75.3459,41.33359,PA 191 / East Sterling Road,secondary,PennDOT bridge,35457,,401,181.0,True,165.0,1588.0,,False,0.6,0.0,False,260.0,1685.0,,False,0.9,0.0,False,85.0
+-75.24366,41.38109,"(service road, unnamed)",service,PennDOT culvert,5101341,,495,84.0,True,65.0,378.0,0.0,False,,0.0,False,103.0,454.0,0.0,False,,0.0,False,61.0
+-75.17322,41.35942,84,motorway,PennDOT culvert,5100395,,304,254.0,True,89.0,754.0,0.0,False,,0.0,False,149.0,1219.0,0.17,False,,17.0,False,70.0
+-75.24395,41.38108,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101341,,495,84.0,True,65.0,378.0,0.0,False,,0.0,False,103.0,454.0,0.0,False,,0.0,False,86.0
+-75.10939,41.36176,84,motorway,Pipe or ford (no data),,,2458,63.0,True,23.0,61.0,,False,,0.0,False,39.0,66.0,,False,,0.0,False,67.0
+-75.09005,41.41893,US 6 / Grand Army of the Republic Highway,primary,Pipe or ford (no data),,,1282,267.0,True,152.0,91.0,,False,,0.0,False,248.0,127.0,,False,,0.0,False,65.0
+-75.27154,41.5127,Shuman Road,residential,PennDOT culvert,6305914,,838,255.0,True,188.0,379.0,0.0,False,,0.0,False,293.0,356.0,0.0,False,,0.0,False,87.0
+-75.03227,41.35234,84,motorway,PennDOT culvert,5100482,,1462,62.0,True,47.0,124.0,0.0,False,,0.0,False,77.0,120.0,0.17,False,,17.0,False,85.0
+-75.10963,41.36121,84,motorway,Pipe or ford (no data),,,2458,63.0,True,23.0,61.0,,False,,0.0,False,39.0,66.0,,False,,0.0,False,69.0
+-75.2272,41.35595,84,motorway,Pipe or ford (no data),,,450,102.0,True,67.0,405.0,,False,,0.0,False,106.0,481.0,,False,,0.0,False,53.0
+-75.00773,41.40621,PA 434,primary,PennDOT culvert,5101097,,2194,102.0,True,66.0,91.0,0.0,False,,0.0,False,107.0,84.0,0.21,False,,21.0,False,84.0
+-75.12983,41.36678,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,2847,81.0,True,60.0,11.0,,False,,0.0,False,98.0,13.0,,False,,0.0,False,64.0
+-75.02834,41.3826,PA 434 / Well Road,primary,Pipe or ford (no data),,,2070,81.0,True,38.0,76.0,,False,,0.0,False,63.0,75.0,,False,,0.0,False,75.0
+-75.09597,41.41851,US 6 / Grand Army of the Republic Highway,primary,Pipe or ford (no data),,,2254,82.0,True,46.0,61.0,,False,,0.0,False,75.0,64.0,,False,,0.0,False,57.0
+-75.24331,41.3507,84,motorway,PennDOT culvert,5100341,,533,117.0,True,94.0,497.0,0.0,False,,0.0,False,150.0,522.0,0.24,False,,24.0,False,61.0
+-75.2025,41.36137,"(motorway road, unnamed)",motorway,Pipe or ford (no data),,,1202,115.0,True,66.0,435.0,,False,,0.0,False,106.0,699.0,,False,,0.0,False,68.0
+-75.24291,41.35118,84,motorway,PennDOT culvert,5100346,,533,117.0,True,94.0,497.0,0.0,False,,0.0,False,150.0,522.0,0.15,False,,15.0,False,52.0
+-75.12897,41.3668,84,motorway,Pipe or ford (no data),,,3013,134.0,True,103.0,7.0,,False,,0.0,False,170.0,10.0,,False,,0.0,False,79.0
+-75.01964,41.35078,84,motorway,Pipe or ford (no data),,,3030,114.0,True,83.0,3.0,,False,,0.0,False,132.0,4.0,,False,,0.0,False,41.0
+-75.20264,41.36053,84,motorway,Bridge (no inspection data),,,1202,115.0,True,66.0,435.0,,False,,0.0,False,106.0,699.0,,False,,0.0,False,75.0
+-75.2025,41.36083,84,motorway,Bridge (no inspection data),,,1202,115.0,True,66.0,435.0,,False,,0.0,False,106.0,699.0,,False,,0.0,False,73.0
+-75.10315,41.35934,84,motorway,Pipe or ford (no data),,,1722,26.0,True,4.0,62.0,,False,,0.0,False,7.0,109.0,,False,,0.0,False,85.0
+-75.05522,41.35769,84,motorway,PennDOT culvert,5101774,,2398,29.0,True,24.0,195.0,0.0,False,,0.0,False,39.0,316.0,0.0,False,,0.0,False,56.0
+-75.21519,41.36003,84,motorway,Bridge (no inspection data),,,1152,77.0,True,49.0,469.0,,False,,0.0,False,80.0,735.0,,False,,0.0,False,66.0
+-75.23868,41.52216,Spinner Road,residential,PennDOT culvert,6305700,,1367,37.0,True,24.0,362.0,0.0,False,,0.0,False,37.0,558.0,0.18,False,,18.0,False,80.0
+-75.03606,41.47555,Rowland Road,unclassified,Bridge (no inspection data),,Lackawaxen River,362,249680.0,False,25373.0,208.0,,False,,,False,45505.0,334.0,,False,,,False,89.0
+-75.12286,41.46703,T 458,tertiary,PennDOT bridge,30036,Lackawaxen River,34,213278.0,False,17533.0,606.0,,False,,,False,31461.0,1001.0,,False,,,False,88.0
+-75.17085,41.47304,Pike Street,residential,PennDOT bridge,30061,Wallenpaupack Creek,7,145888.0,False,664.0,98.0,,False,,,False,1047.0,155.0,,False,,,False,79.0
+-75.18142,41.46172,US 6 / Lake Wallenpaupack Road,primary,PennDOT bridge,29790,Wallenpaupack Creek,20,145168.0,False,279.0,30.0,,False,,,False,426.0,46.0,,False,,,False,74.0
+-75.18131,41.46173,US 6 / Lake Wallenpaupack Road,primary,PennDOT bridge,29790,Wallenpaupack Creek,20,145168.0,False,279.0,30.0,,False,,,False,426.0,46.0,,False,,,False,75.0
+-75.31978,41.36784,Ledgedale Road,tertiary,PennDOT bridge,30002,Wallenpaupack Creek,3894,96376.0,False,29085.0,32.0,,False,,,False,50742.0,56.0,,False,,,False,78.0
+-75.17252,41.47611,Church Street,residential,PennDOT bridge,35883,Lackawaxen River,3004,57000.0,False,14911.0,22.0,,False,,,False,26664.0,33.0,,False,,,False,68.0
+-75.34307,41.37534,Sterling Shore Road,residential,Bridge (no inspection data),,,309,3537.0,False,1694.0,412.0,,False,,,False,2748.0,502.0,,False,,,False,87.0
+-75.23919,41.38669,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,29917,Mill Brook,582,3102.0,False,1651.0,218.0,,False,,,False,2739.0,337.0,,False,,,False,76.0
+-75.08784,41.49229,"(track road, unnamed)",track,Pipe or ford (no data),,,76,1680.0,False,573.0,346.0,1.6,True,,,False,967.0,522.0,2.14,True,,,False,60.0
+-75.08583,41.49269,Blue Eddy Road,residential,Pipe or ford (no data),,,76,1680.0,False,573.0,346.0,1.6,True,,,False,967.0,522.0,2.14,True,,,False,68.0
+-75.25477,41.33075,West Lake Drive,residential,Pipe or ford (no data),,,3965,1238.0,False,653.0,1.0,1.6,True,,,False,1109.0,2.0,2.14,True,,,False,83.0
+-75.09904,41.47824,Towpath Road,tertiary,PennDOT bridge,30010,Teedyuskung Creek,438,1169.0,False,782.0,507.0,,False,,,False,1271.0,547.0,,False,,,False,82.0
+-75.18159,41.42805,Shady Lane,residential,Pipe or ford (no data),,Diamond Creek,1480,946.0,False,539.0,51.0,0.65,True,,,False,893.0,71.0,0.92,True,,,False,79.0
+-75.18233,41.42845,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT bridge,29921,Diamond Creek,1480,946.0,False,539.0,51.0,,False,,,False,893.0,71.0,,False,,,False,72.0
+-75.23889,41.42714,Lake Shore Drive,tertiary,PennDOT bridge,35646,Swan Creek,565,807.0,False,460.0,652.0,,False,,,False,737.0,629.0,,False,,,False,89.0
+-75.28546,41.39185,Beaver Lake Drive,residential,Pipe or ford (no data),,,1927,765.0,False,470.0,30.0,0.65,True,,,False,752.0,42.0,0.92,True,,,False,80.0
+-75.21268,41.44759,PA 590 / Purdytown Tpk,secondary,PennDOT culvert,6302597,,987,726.0,False,530.0,222.0,0.82,False,,,False,837.0,246.0,1.05,False,,,False,65.0
+-75.19677,41.31517,North Lake Shore Road,residential,Pipe or ford (no data),,,2530,378.0,False,235.0,12.0,0.65,True,,,False,381.0,16.0,0.92,True,,,False,89.0
+-75.19677,41.31525,Sucker Brook Road,residential,Pipe or ford (no data),,,2530,378.0,False,235.0,12.0,0.65,True,,,False,381.0,16.0,0.92,True,,,False,50.0
+-75.31229,41.46413,West Shore Drive,residential,Pipe or ford (no data),,Purdy Creek,498,358.0,False,239.0,281.0,0.65,True,,,False,380.0,311.0,0.92,True,,,False,80.0
+-75.19037,41.39321,Gumbletown Road,tertiary,PennDOT bridge,65057,Fairview Outlet,904,358.0,False,220.0,218.0,,False,,,False,364.0,246.0,,False,,,False,75.0
+-75.19159,41.31219,Whittaker Road,residential,Pipe or ford (no data),,,4008,306.0,False,172.0,0.0,0.65,True,,,False,279.0,1.0,0.92,True,,,False,46.0
+-75.26225,41.39433,Canoe Terrace,residential,Pipe or ford (no data),,,529,274.0,False,95.0,274.0,0.65,True,,,False,167.0,309.0,0.92,True,,,False,82.0
+-75.11914,41.462,Towpath Road,tertiary,PennDOT culvert,5103313,Lackawaxen River,1048,239.0,False,164.0,160.0,0.65,False,,,False,269.0,163.0,0.96,False,,,False,87.0
+-75.08524,41.36375,Hatton Road,unclassified,Pipe or ford (no data),,,3034,171.0,False,116.0,3.0,0.36,True,,,False,186.0,4.0,0.54,True,,,False,82.0
+-75.07036,41.51895,Fawn Lake Drive,residential,Pipe or ford (no data),,,2064,170.0,False,132.0,88.0,0.36,True,,,False,213.0,94.0,0.54,True,,,False,70.0
+-75.25505,41.42573,"(service road, unnamed)",service,Pipe or ford (no data),,,550,151.0,False,111.0,614.0,0.36,True,,,False,174.0,963.0,0.54,True,,,False,72.0
+-75.04143,41.4734,Hotel Road,residential,Pipe or ford (no data),,,597,148.0,False,90.0,653.0,0.36,True,,,False,149.0,936.0,0.54,True,,,False,83.0
+-75.043,41.47404,"(residential road, unnamed)",residential,Pipe or ford (no data),,,597,148.0,False,90.0,653.0,0.36,True,,,False,149.0,936.0,0.54,True,,,False,79.0
+-75.04096,41.47296,Towpath Road,tertiary,Pipe or ford (no data),,,597,148.0,False,90.0,653.0,0.36,True,,,False,149.0,936.0,0.54,True,,,False,70.0
+-75.2929,41.45462,Playground Trail,residential,Pipe or ford (no data),,,1346,131.0,False,68.0,355.0,0.36,True,,,False,110.0,479.0,0.54,True,,,False,84.0
+-75.29251,41.45582,West Shore Drive,residential,Pipe or ford (no data),,,1346,131.0,False,68.0,355.0,0.36,True,,,False,110.0,479.0,0.54,True,,,False,85.0
+-75.1595,41.36791,Kleinhans Shore Road,residential,Pipe or ford (no data),,,2231,128.0,False,93.0,21.0,0.36,True,,,False,150.0,26.0,0.54,True,,,False,41.0
+-75.24431,41.38054,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101340,,474,128.0,False,107.0,273.0,0.0,False,,,False,175.0,372.0,0.0,False,,,False,86.0
+-75.29989,41.50166,"(service road, unnamed)",service,Pipe or ford (no data),,,1573,120.0,False,76.0,154.0,0.36,True,,,False,124.0,171.0,0.54,True,,,False,58.0
+-75.18702,41.39259,Bedivere Avenue,service,Pipe or ford (no data),,,2443,108.0,False,53.0,27.0,0.36,True,,,False,89.0,28.0,0.54,True,,,False,78.0
+-75.23135,41.4317,"(service road, unnamed)",service,Pipe or ford (no data),,,1015,108.0,False,61.0,101.0,0.36,True,,,False,99.0,88.0,0.54,True,,,False,81.0
+-75.23135,41.43158,Lake Shore Drive,tertiary,Pipe or ford (no data),,,1015,108.0,False,61.0,101.0,0.36,True,,,False,99.0,88.0,0.54,True,,,False,50.0
+-75.28146,41.39555,Beaver Lake Drive,residential,Pipe or ford (no data),,,2434,105.0,False,74.0,53.0,0.36,True,,,False,121.0,69.0,0.54,True,,,False,72.0
+-75.0341,41.47944,T-491,residential,Pipe or ford (no data),,Lackawaxen River,1148,95.0,False,58.0,216.0,0.36,True,,,False,97.0,242.0,0.54,True,,,False,62.0
+-75.03361,41.47905,PA 590,secondary,PennDOT culvert,5101543,Lackawaxen River,1148,95.0,False,58.0,216.0,0.37,False,,,False,97.0,242.0,0.6,False,,,False,79.0
+-75.03376,41.47916,"(service road, unnamed)",service,PennDOT culvert,5101543,Lackawaxen River,1148,95.0,False,58.0,216.0,0.37,False,,,False,97.0,242.0,0.6,False,,,False,63.0
+-75.33584,41.37659,Ledgedale Road,tertiary,PennDOT culvert,6304797,,409,87.0,False,70.0,512.0,0.24,False,,,False,113.0,717.0,0.34,False,,,False,81.0
+-75.33579,41.37709,Rolling Acres,residential,Pipe or ford (no data),,,409,87.0,False,70.0,512.0,0.36,True,,,False,113.0,717.0,0.54,True,,,False,35.0
+-75.1947,41.39608,Gumbletown Road,tertiary,Pipe or ford (no data),,,2747,87.0,False,57.0,19.0,0.36,True,,,False,94.0,23.0,0.54,True,,,False,71.0
+-75.1534,41.51079,Lake Constance Road,residential,Pipe or ford (no data),,,762,85.0,False,59.0,390.0,0.36,True,,,False,96.0,495.0,0.54,True,,,False,85.0
+-75.20776,41.41605,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101399,,2019,79.0,False,50.0,245.0,0.0,False,,,False,80.0,322.0,0.0,False,,,False,73.0
+-75.04606,41.31203,Widgeon Court,residential,Pipe or ford (no data),,,1844,73.0,False,30.0,117.0,0.36,True,,,False,51.0,113.0,0.54,True,,,False,88.0
+-75.15202,41.49258,Cedar Ridge Road,residential,Pipe or ford (no data),,,1082,72.0,False,54.0,130.0,0.36,True,,,False,88.0,121.0,0.54,True,,,False,71.0
+-75.1533,41.49264,Woodledge East Lake,residential,Pipe or ford (no data),,,1082,72.0,False,54.0,130.0,0.36,True,,,False,88.0,121.0,0.54,True,,,False,86.0
+-75.29341,41.46745,East Shore Drive,residential,Pipe or ford (no data),,,1011,72.0,False,44.0,303.0,0.36,True,,,False,73.0,354.0,0.54,True,,,False,76.0
+-75.16442,41.37447,Wyler Lake Road,residential,Pipe or ford (no data),,,3197,70.0,False,43.0,3.0,0.36,True,,,False,72.0,3.0,0.54,True,,,False,85.0
+-75.16439,41.37585,Egypt Road,tertiary,PennDOT culvert,5103147,,3197,70.0,False,43.0,3.0,0.17,False,,,False,72.0,3.0,0.26,False,,,False,87.0
+-75.11087,41.46155,"(residential road, unnamed)",residential,Pipe or ford (no data),,,3123,69.0,False,32.0,8.0,0.36,True,,,False,54.0,8.0,0.54,True,,,False,68.0
+-75.25067,41.45243,Hoadleys Road,tertiary,PennDOT culvert,6305597,,2072,66.0,False,45.0,38.0,0.0,False,,,False,71.0,34.0,0.29,False,,,False,45.0
+-75.29586,41.46883,East Shore Drive,residential,Pipe or ford (no data),,,2452,65.0,False,42.0,58.0,0.36,True,,,False,68.0,62.0,0.54,True,,,False,43.0
+-75.33529,41.37628,Ledgedale Road,tertiary,PennDOT culvert,6304799,,871,64.0,False,50.0,193.0,0.0,False,,,False,79.0,186.0,0.0,False,,,False,85.0
+-75.22892,41.43204,Maple Street,residential,Pipe or ford (no data),,,1996,64.0,False,47.0,280.0,0.36,True,,,False,76.0,417.0,0.54,True,,,False,30.0
+-75.26585,41.41687,Lakeside Drive,residential,Pipe or ford (no data),,,1766,64.0,False,44.0,180.0,0.36,True,,,False,70.0,199.0,0.54,True,,,False,51.0
+-75.26562,41.41799,"(service road, unnamed)",service,Pipe or ford (no data),,,1766,64.0,False,44.0,180.0,0.36,True,,,False,70.0,199.0,0.54,True,,,False,73.0
+-75.0882,41.51859,"(service road, unnamed)",service,Pipe or ford (no data),,,1584,57.0,False,36.0,293.0,0.36,True,,,False,57.0,421.0,0.54,True,,,False,83.0
+-75.2838,41.37598,Big Lake Trail (red),track,Pipe or ford (no data),,,430,57.0,False,30.0,657.0,0.36,True,,,False,50.0,941.0,0.54,True,,,False,73.0
+-75.28429,41.37617,Big Lake Trail (Red),track,Pipe or ford (no data),,,430,57.0,False,30.0,657.0,0.36,True,,,False,50.0,941.0,0.54,True,,,False,85.0
+-75.34608,41.44813,North Gate Road,residential,Pipe or ford (no data),,,2884,53.0,False,35.0,25.0,0.36,True,,,False,56.0,28.0,0.54,True,,,False,80.0
+-75.10845,41.47408,Gelderman Road,track,Pipe or ford (no data),,,372,50.0,False,33.0,1004.0,0.15,True,,,False,55.0,1673.0,0.26,True,,,False,76.0
+-75.10783,41.47417,Towpath Road,tertiary,PennDOT culvert,5103314,,372,50.0,False,33.0,1004.0,0.22,False,,,False,55.0,1673.0,0.38,False,,,False,89.0
+-75.15399,41.49452,Woodledge East Road,residential,Pipe or ford (no data),,,667,46.0,False,31.0,344.0,0.15,True,,,False,51.0,350.0,0.26,True,,,False,75.0
+-75.15214,41.4961,Juneberry Road,residential,Pipe or ford (no data),,,667,46.0,False,31.0,344.0,0.15,True,,,False,51.0,350.0,0.26,True,,,False,32.0
+-75.153,41.49527,Cedar Ridge Road,residential,Pipe or ford (no data),,,667,46.0,False,31.0,344.0,0.15,True,,,False,51.0,350.0,0.26,True,,,False,47.0
+-75.32083,41.37108,Indian Rocks Road,residential,Pipe or ford (no data),,,2581,44.0,False,30.0,111.0,0.15,True,,,False,49.0,154.0,0.26,True,,,False,83.0
+-75.22525,41.41379,"(service road, unnamed)",service,Pipe or ford (no data),,,941,43.0,False,29.0,307.0,0.15,True,,,False,46.0,331.0,0.26,True,,,False,70.0
+-75.18324,41.39192,Bedivere Avenue,service,Pipe or ford (no data),,,2651,39.0,False,28.0,96.0,0.15,True,,,False,45.0,121.0,0.26,True,,,False,79.0
+-75.24767,41.38005,PA 507 / Lake Wallenpaupack Road,secondary,PennDOT culvert,5101336,,1089,37.0,False,22.0,417.0,0.0,False,,,False,35.0,664.0,0.0,False,,,False,73.0
+-75.09072,41.52412,West Shore Drive,residential,Pipe or ford (no data),,,2544,35.0,False,24.0,95.0,0.15,True,,,False,39.0,119.0,0.26,True,,,False,79.0
+-75.12577,41.49396,Waterview Drive,residential,Pipe or ford (no data),,,1024,34.0,False,25.0,527.0,0.15,True,,,False,42.0,885.0,0.26,True,,,False,89.0
+-75.3276,41.36702,River Road,residential,Pipe or ford (no data),,,1461,34.0,False,18.0,259.0,0.15,True,,,False,29.0,372.0,0.26,True,,,False,76.0
+-75.32797,41.3663,Well Road,residential,Pipe or ford (no data),,,1461,34.0,False,18.0,259.0,0.15,True,,,False,29.0,372.0,0.26,True,,,False,36.0
+-75.10884,41.46814,Towpath Road,tertiary,Pipe or ford (no data),,Lackawaxen River,1113,34.0,False,27.0,355.0,0.15,True,,,False,43.0,425.0,0.26,True,,,False,71.0
+-75.25758,41.31827,East Lake Road,residential,Pipe or ford (no data),,,2075,25.0,False,20.0,243.0,0.15,True,,,False,32.0,389.0,0.26,True,,,False,70.0

@@ -1,0 +1,115 @@
+{
+  "notes": [
+    "Flows are calibrated to the region's gauged rain floods (step 30) for 4.84-300 sq mi, the gauges' range, and extrapolated below 4.84 sq mi, where most crossings are. Read depths and capacity shares as a ranking of crossings, not as predictions.",
+    "Screening tool only: not an engineering study; not for safety or construction decisions on its own."
+  ],
+  "assumptions": {
+    "pipe_material": "corrugated metal with headwall (assumed: PennDOT material code not decoded)",
+    "crossing_classes": "Depth bands for comparing crossings; screening choices made for this project, not engineering standards, and not a prediction of damage."
+  },
+  "culverts": 318,
+  "culverts_size_unknown": 1,
+  "bridges_over_water": 131,
+  "bridges_assessed": 112,
+  "culvert_classes": {
+    "10": {
+      "Carries the flood": 60,
+      "Water ponds against the road fill": 96,
+      "Water over the road, under 6 in": 133,
+      "Water over the road, 6 in to 1 ft": 22,
+      "Water over the road, over 1 ft": 7
+    },
+    "100": {
+      "Carries the flood": 21,
+      "Water ponds against the road fill": 32,
+      "Water over the road, under 6 in": 189,
+      "Water over the road, 6 in to 1 ft": 54,
+      "Water over the road, over 1 ft": 22
+    },
+    "500": {
+      "Carries the flood": 9,
+      "Water ponds against the road fill": 17,
+      "Water over the road, under 6 in": 160,
+      "Water over the road, 6 in to 1 ft": 92,
+      "Water over the road, over 1 ft": 40
+    },
+    "100_super_la_nina": {
+      "Carries the flood": 11,
+      "Water ponds against the road fill": 17,
+      "Water over the road, under 6 in": 171,
+      "Water over the road, 6 in to 1 ft": 82,
+      "Water over the road, over 1 ft": 37
+    }
+  },
+  "culvert_classes_well_matched": {
+    "10": {
+      "Carries the flood": 40,
+      "Water ponds against the road fill": 58,
+      "Water over the road, under 6 in": 52,
+      "Water over the road, 6 in to 1 ft": 6,
+      "Water over the road, over 1 ft": 2
+    },
+    "100": {
+      "Carries the flood": 10,
+      "Water ponds against the road fill": 24,
+      "Water over the road, under 6 in": 91,
+      "Water over the road, 6 in to 1 ft": 26,
+      "Water over the road, over 1 ft": 7
+    },
+    "500": {
+      "Carries the flood": 4,
+      "Water ponds against the road fill": 10,
+      "Water over the road, under 6 in": 88,
+      "Water over the road, 6 in to 1 ft": 39,
+      "Water over the road, over 1 ft": 17
+    },
+    "100_super_la_nina": {
+      "Carries the flood": 4,
+      "Water ponds against the road fill": 11,
+      "Water over the road, under 6 in": 91,
+      "Water over the road, 6 in to 1 ft": 37,
+      "Water over the road, over 1 ft": 15
+    }
+  },
+  "bridge_classes": {
+    "Low": 110,
+    "Medium: one": 20,
+    "High: both": 1
+  },
+  "bridges_wider_flood_100yr": 97,
+  "bridges_squeeze_2x_100yr": 77,
+  "bridges_power_over_480_100yr": 22,
+  "bridges_penndot_flags": 13,
+  "bridges_model_flags": 9,
+  "culvert_checks": {
+    "pipes_flagged_check_match": 160,
+    "road_direction_from_route": 305,
+    "fill_height_from_penndot": 311,
+    "road_slopes_away": 163,
+    "capacity_under_10yr_peak": 160,
+    "capacity_under_half_10yr_peak": 70,
+    "capacity_under_half_10yr_peak_well_matched": 18,
+    "capacity_under_half_100yr_peak": 187,
+    "median_fill_height_penndot_ft": 5.0,
+    "median_fill_height_terrain_ft": 3.4,
+    "median_capacity_share_of_100yr": 0.4355,
+    "median_capacity_share_of_100yr_well_matched": 0.4925
+  },
+  "squeeze_by_penndot_adequacy": {
+    "6 or below": {
+      "bridges": 13,
+      "median_squeeze_100": 8.8,
+      "median_power_100": 60.0
+    },
+    "7 slight": {
+      "bridges": 24,
+      "median_squeeze_100": 3.55,
+      "median_power_100": 141.0
+    },
+    "9-8 remote": {
+      "bridges": 60,
+      "median_squeeze_100": 2.7,
+      "median_power_100": 95.5
+    }
+  }
+}
