@@ -245,12 +245,14 @@ else:
         if not series:
             continue                                     # no rain gauge reported then
         area = pd.concat(series, axis=1).mean(axis=1)
-        wettest = area.loc[first - pd.Timedelta(days=4):first].idxmax()
+        # Up to the day after the first peak: most co-op gauges are read in the morning, so the rain that
+        # made a flood is logged on the next day's date (August 1955: peaks on the 18th and 19th, Diane's
+        # rain on the 19th; stopping at the 18th picked Connie, a week earlier)
+        wettest = area.loc[first - pd.Timedelta(days=4):first + pd.Timedelta(days=1)].idxmax()
         a, b = wettest, wettest
         while a - pd.Timedelta(days=1) in area.index and area[a - pd.Timedelta(days=1)] >= 0.25:
             a -= pd.Timedelta(days=1)
-        # Up to the day after the peak: most co-op gauges are read in the morning, so a storm's last
-        # afternoon is logged on the next day's date
+        # The storm's end, too, may be logged the day after the peak
         while b + pd.Timedelta(days=1) in area.index and b <= first and area[b + pd.Timedelta(days=1)] >= 0.25:
             b += pd.Timedelta(days=1)
         total = float(area[a:b].sum())

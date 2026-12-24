@@ -33,8 +33,8 @@ enso_flow_gauges = [
 # The one gauge whose whole catchment is in the model, with a flood record and a rain gauge beside it
 check_gauge = { site = "01431680", name = "Mill Brook", rain_station = "USC00366762", rain_name = "Paupack 1 WSW" }
 
-# Pinned as in the pilot (same gauges, checked by hand). Step 00's automatic pick dated the 1955 flood's rain
-# to Connie (Aug 12-15), but the gauges peaked with Diane (Aug 18-19), which misleads the calibration.
+# Pinned as in the pilot (same gauges, checked by hand). Step 00 used to date the 1955 flood's rain
+# to Connie (Aug 12-15) though the gauges peaked with Diane (Aug 18-19); that is fixed, the pins stay.
 # The three historic floods. window: the days looked at (from a few days before the storms, so
 # the ground's wetness is known, to a week or more after, so the whole flood passes the gauges).
 # storm: the days of the rain that made it, as the gauges report it (most read at 7-8 am, so a
