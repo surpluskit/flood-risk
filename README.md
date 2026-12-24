@@ -1392,7 +1392,7 @@ The whole model now runs for any area in the United States from one settings fil
 hand; step 00 (`scripts/00_setup_locale.py`) works out the rest from national data: the watershed
 the terrain must cover (USGS Watershed Boundary Dataset), the map projection, the main lake, the
 rain gauges, the stream gauges for the checks, and the area's three biggest historic rain floods.
-`scripts/run_locale.py <name>` then runs all 34 steps: a first pass with textbook runoff, the
+`scripts/run_locale.py <name>` then runs all 35 steps: a first pass with textbook runoff, the
 calibration against the region's gauges (step 30), and a second pass with the fitted settings.
 The pilot's settings are pinned in `locales/wallenpaupack.toml`, and its results come out
 unchanged.
@@ -1545,6 +1545,7 @@ python scripts/30_calibrate.py          # fits the two settings; if they differ 
 python scripts/31_calibration_figures.py
 python scripts/32_planner_map.py       # Stage 9: docs/map/index.html
 python scripts/33_planner_report.py    # Stage 9: docs/REPORT.md
+python scripts/34_storm_animation.py   # storm animation: docs/animation/index.html
 python scripts/25_add_figure_credits.py  # checks every figure carries its data credits
 ```
 
@@ -1567,7 +1568,7 @@ FLOODRISK_LOCALE=<name> python scripts/33_planner_report.py   # or run any one s
 | `docs/map/` | The planner's interactive map (Stage 9): one self-contained web page; its template is `floodrisk/map_template.html` |
 | `docs/REPORT.md` | The planner's report (Stage 9): the results in plain English |
 | `docs/DATA_SOURCES.md` | Every data source, its terms, and whether it may be copied here |
-| `locales/` | One settings file per study area (Stage 10): `wallenpaupack.toml` (the pilot), `ludlow.toml` |
+| `locales/` | One settings file per study area (Stage 10): `wallenpaupack.toml` (the pilot), `ludlow.toml`, `meadowbrook.toml` |
 | `data/locales/<name>/`, `docs/locales/<name>/` | Another area's data, figures, map and report (Stage 10) |
 
 ## Known limits

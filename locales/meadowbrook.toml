@@ -32,3 +32,30 @@ enso_flow_gauges = [
 ]
 # The one gauge whose whole catchment is in the model, with a flood record and a rain gauge beside it
 check_gauge = { site = "01431680", name = "Mill Brook", rain_station = "USC00366762", rain_name = "Paupack 1 WSW" }
+
+# Pinned as in the pilot (same gauges, checked by hand). Step 00's automatic pick dated the 1955 flood's rain
+# to Connie (Aug 12-15), but the gauges peaked with Diane (Aug 18-19), which misleads the calibration.
+# The three historic floods. window: the days looked at (from a few days before the storms, so
+# the ground's wetness is known, to a week or more after, so the whole flood passes the gauges).
+# storm: the days of the rain that made it, as the gauges report it (most read at 7-8 am, so a
+# day's figure is mostly the previous day's rain).
+[[derived.history_events]]
+id = "1955"
+window = ["1955-08-08", "1955-08-31"]
+story = "Hurricanes Connie (Aug 12-13) and Diane (Aug 18-19)"
+storm = ["1955-08-18", "1955-08-19"]
+storm_story = "Diane, a week after Connie had soaked the ground"
+
+[[derived.history_events]]
+id = "2004"
+window = ["2004-09-05", "2004-09-30"]
+story = "Remnants of Frances (Sep 8-9) and Ivan (Sep 17-18)"
+storm = ["2004-09-17", "2004-09-19"]
+storm_story = "Ivan, nine days after Frances"
+
+[[derived.history_events]]
+id = "2006"
+window = ["2006-06-18", "2006-07-10"]
+story = "Stalled front, June 23-28"
+storm = ["2006-06-24", "2006-06-29"]
+storm_story = "Five days of rain on a stalled front"
