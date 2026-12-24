@@ -1,0 +1,46 @@
+{
+  "states": [
+    "NY",
+    "PA"
+  ],
+  "terrain_bbox": [
+    -75.61,
+    41.15,
+    -74.39,
+    42.2
+  ],
+  "utm": "EPSG:26918",
+  "watershed_huc12_units": 87,
+  "terrain_bbox_capped": true,
+  "main_lake": "Lake Wallenpaupack",
+  "rain_stations": [
+    {
+      "id": "USC00363758",
+      "name": "Hawley 1 E",
+      "lon": -75.1653,
+      "lat": 41.4764
+    },
+    {
+      "id": "USC00366762",
+      "name": "Paupack 1 Wsw",
+      "lon": -75.2333,
+      "lat": 41.4
+    },
+    {
+      "id": "USC00364008",
+      "name": "Hollisterville",
+      "lon": -75.4333,
+      "lat": 41.3833
+    }
+  ],
+  "history_bbox": [
+    -75.6,
+    41.1,
+    -75.0,
+    41.7
+  ],
+  "history_below_dam": [
+    "01432055",
+    "01432110"
+  ]
+}

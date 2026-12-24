@@ -310,7 +310,8 @@ over the road. The 10 deepest:
     lake_communities = ": most are the single entrance to a lake community" if PILOT else ""
     cut_off_who = "some lake communities lose their only road" if PILOT else "some places lose their only road"
     stage_line = ("Stage 9 of the Washout Risk pilot" if PILOT else
-                  f"Washout Risk, Stage 10: {PLACE_LONG}, run from national datasets only")
+                  f"Washout Risk, Stage 10: {PLACE_LONG}, run from national datasets "
+                  + ("only" if SIZE_ASSUMED else "plus PennDOT's culvert and bridge records"))
     if MAIN_LAKE_HOLDS:
         lake_point = f"""5. **{MAIN_LAKE} could rise {lake['100']['lake_rise_ft_best']:.1f} ft in a 100-year storm if the dam released nothing.**
    How the lake is run in a storm decides whether lakeside homes flood: releasing about

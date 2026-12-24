@@ -1,0 +1,13 @@
+buildings,lon,lat,severe,median_depth_ft,max_index,stream,reasons
+8,-75.2781,41.438,0,2.8,39.0,Purdy Creek,"deep or fast water, below a road crossing"
+7,-75.1809,41.4828,0,0.4,198.0,(unnamed),overpowered banks
+5,-75.2695,41.3608,0,0.4,90.0,(unnamed),overpowered banks
+5,-75.2876,41.3927,0,0.4,70.0,(unnamed),overpowered banks
+5,-75.2411,41.4908,0,6.8,63.0,Middle Creek,deep or fast water
+4,-75.2428,41.3796,0,0.8,145.0,(unnamed),overpowered banks
+4,-75.1871,41.4878,0,0.0,89.0,(unnamed),overpowered banks
+4,-75.3075,41.3611,0,0.7,79.0,(unnamed),overpowered banks
+3,-75.1848,41.4771,2,5.3,181.0,Middle Creek,"deep or fast water, overpowered banks"
+3,-75.2392,41.4278,0,0.0,133.0,Swan Creek,overpowered banks
+3,-75.3036,41.3156,0,0.0,95.0,(unnamed),overpowered banks
+3,-75.3132,41.3212,0,11.6,90.0,Wallenpaupack Creek,deep or fast water

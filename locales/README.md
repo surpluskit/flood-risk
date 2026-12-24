@@ -8,6 +8,7 @@ file). Without it, the pilot (`wallenpaupack.toml`) is used.
 |---|---|---|
 | `wallenpaupack.toml` | Lake Wallenpaupack, Pennsylvania (the pilot) | National data, plus PennDOT's culvert and bridge records |
 | `ludlow.toml` | Ludlow, Vermont (upper Black River) | National data only |
+| `meadowbrook.toml` | Meadowbrook Road, Tafton, Pennsylvania (the pilot's region, centred on one road) | National data, plus PennDOT's culvert and bridge records |
 
 ## Run a new area
 

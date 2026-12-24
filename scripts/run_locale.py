@@ -10,7 +10,7 @@ What it does, in order:
               are fetched before step 05, which needs the roads to place culverts outside Pennsylvania.
   30          calibrate the runoff settings against the area's stream gauges
   08-29       again, with the calibrated settings (downloads are not repeated)
-  31-33       calibration figures, the planner's map and report
+  31-34       calibration figures, the planner's map, report and storm animation
 
 The locale file can fix the calibration in a [calibration] table instead; then the first pass already
 uses it and step 30 is only run as a check. Each step runs as its own process with FLOODRISK_LOCALE set,
@@ -31,7 +31,7 @@ FETCH = {1, 2, 3, 7, 14, 17, 22, 26}                  # downloads: not repeated 
 FIRST = [0, 1, 2, 3, 22, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25,
          26, 27, 28, 29]
 SECOND = [s for s in range(8, 30) if s not in FETCH]
-LAST = [31, 32, 33]
+LAST = [31, 32, 33, 34]
 
 
 def run(step, env):

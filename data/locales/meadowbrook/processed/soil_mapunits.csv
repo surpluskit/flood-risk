@@ -1,0 +1,478 @@
+mukey,symbol,soil_name,component,percent,hydgrp,soil_code
+295043,Ad,Alden silt loam,Alden,80.0,C/D,4
+295044,AlC,"Arnot-Lordstown complex, 0 to 15 percent slopes, very rocky",Arnot,41.0,D,4
+295045,AlE,"Arnot-Lordstown complex, 15 to 35 percent slopes, very rocky",Arnot,41.0,D,4
+295046,AoC,"Arnot-Oquaga complex, 0 to 15 percent slopes, very rocky",Arnot,45.0,D,4
+295047,AoE,"Arnot-Oquaga complex, 15 to 35 percent slopes, very rocky",Arnot,50.0,D,4
+295048,ArC,"Arnot-Rock outcrop complex, 0 to 15 percent slopes",Arnot,60.0,D,4
+295049,ArE,"Arnot-Rock outcrop complex, 15 to 35 percent slopes",Arnot,55.0,D,4
+295050,ArF,"Arnot-Rock outcrop complex, 35 to 70 percent slopes",Arnot,45.0,D,4
+295051,Bb,Barbour loam,Barbour,85.0,B,2
+295052,Bs,Bash silt loam,Bash,85.0,B/D,4
+295053,Ca,Carlisle muck,Carlisle,85.0,A/D,4
+295054,Ce,"Carlisle, Palms, and Alden soils, ponded",Carlisle,27.0,A/D,4
+295056,ChB,"Chenango gravelly loam, 3 to 8 percent slopes",Chenango,85.0,A,1
+295057,ChC,"Chenango gravelly loam, 8 to 15 percent slopes",Chenango,85.0,A,1
+295059,CsB,"Cheshire channery loam, 3 to 8 percent slopes, stony",Cheshire,85.0,B,2
+295060,CsC,"Cheshire channery loam, 8 to 15 percent slopes, stony",Cheshire,85.0,B,2
+295061,CsD,"Cheshire channery loam, 15 to 25 percent slopes, stony",Cheshire,85.0,B,2
+295062,CsE,"Cheshire channery loam, 25 to 35 percent slopes, stony",Cheshire,85.0,B,2
+295063,CsF,"Cheshire channery loam, 35 to 60 percent slopes, stony",Cheshire,85.0,B,2
+295069,Fu,"Fluvaquents-Udifluvents complex, frequently flooded",Fluvaquents,45.0,B/D,4
+295074,LaB,"Lackawanna channery loam, 3 to 8 percent slopes",Lackawanna,85.0,C,3
+295075,LaC,"Lackawanna channery loam, 8 to 15 percent slopes",Lackawanna,85.0,C,3
+295076,LaD,"Lackawanna channery loam, 15 to 25 percent slopes",Lackawanna,90.0,C,3
+295082,LoB,"Lordstown channery silt loam, 3 to 8 percent slopes, very stony",Lordstown,90.0,C,3
+295083,LrC,"Lordstown-Arnot complex, 8 to 15 percent slopes, extremely stony",Lordstown,55.0,C,3
+295092,MrA,"Morris loam, 0 to 3 percent slopes",Morris,90.0,D,4
+295093,MrB,"Morris loam, 3 to 8 percent slopes",Morris,90.0,D,4
+295095,Ne,Neversink loam,Neversink,80.0,C/D,4
+295096,Nf,"Neversink and Alden soils, very stony",Neversink,45.0,C/D,4
+295101,OeB,"Oquaga very channery silt loam, 3 to 8 percent slopes",Oquaga,90.0,C,3
+295102,OgC,"Oquaga-Arnot complex, 8 to 15 percent slopes",Oquaga,55.0,C,3
+295103,OgD,"Oquaga-Arnot complex, 15 to 25 percent slopes",Oquaga,50.0,C,3
+295105,OtA,"Otisville gravelly loamy coarse sand, 0 to 3 percent slopes",Otisville,85.0,A,1
+295106,OtB,"Otisville gravelly loamy coarse sand, 3 to 8 percent slopes",Otisville,85.0,A,1
+295107,OtC,"Otisville gravelly loamy sand, 8 to 15 percent slopes",Otisville,85.0,A,1
+295108,OtD,"Otisville gravelly loamy coarse sand, 15 to 25 percent slopes",Otisville,85.0,A,1
+295109,Pa,Palms muck,Palms,85.0,B/D,4
+295110,Pe,Philo silt loam,Philo,85.0,B/D,4
+295111,Pg,"Pits, gravel",,,,4
+295112,Ph,"Pits, quarry",,,,4
+295113,PmA,"Pompton gravelly fine sandy loam, 0 to 3 percent slopes",Pompton,85.0,A/D,4
+295114,PmB,"Pompton gravelly fine sandy loam, 3 to 8 percent slopes",Pompton,85.0,A/D,4
+295115,Po,"Pope silt loam, occasionally flooded",Pope,85.0,B,2
+295116,Pp,"Pope very fine sandy loam, rarely flooded",Pope,85.0,B,2
+295117,Ra,Raynham silt loam,Raynham,50.0,C/D,4
+295118,Re,Red Hook sandy loam,Red Hook,80.0,B/D,4
+295119,RhA,"Riverhead sandy loam, 0 to 3 percent slopes",Riverhead,85.0,A,1
+295120,RhB,"Riverhead sandy loam, 3 to 8 percent slopes",Riverhead,85.0,A,1
+295121,RhC,"Riverhead sandy loam, 8 to 15 percent slopes",Riverhead,85.0,A,1
+295122,SaB,"Scio silt loam, 2 to 6 percent slopes",Scio,80.0,B/D,4
+295123,ScA,"Scriba loam, 0 to 3 percent slopes, stony",Scriba,80.0,D,4
+295124,ScB,"Scriba loam, 3 to 8 percent slopes, stony",Scriba,75.0,D,4
+295125,SeB,"Scriba and Morris loams, gently sloping, rubbly",Scriba,41.0,D,4
+295126,Sn,Suncook fine sandy loam,Suncook,80.0,A,1
+295129,SrB,"Swartswood gravelly loam, 3 to 8 percent slopes, stony",Swartswood,85.0,C/D,4
+295130,SrC,"Swartswood gravelly loam, 8 to 15 percent slopes, stony",Swartswood,85.0,C/D,4
+295131,SrD,"Swartswood gravelly loam, 15 to 25 percent slopes, stony",Swartswood,85.0,C/D,4
+295132,StE,"Swartswood and Lackawanna soils, 25 to 35 percent slopes, very stony",Swartswood,41.0,C/D,4
+295133,SwE,"Swartswood and Lackawanna soils, steep, extremely stony",Swartswood,41.0,C/D,4
+295134,SwF,"Swartswood and Lackawanna soils, very steep, extremely stony",Swartswood,41.0,C/D,4
+295136,TeB,"Tuller-Rock outcrop complex, 1 to 5 percent slopes",Tuller,40.0,D,4
+295137,TkA,"Tunkhannock gravelly loam, 0 to 3 percent slopes",Tunkhannock,85.0,A,1
+295138,TkB,"Tunkhannock gravelly loam, 3 to 8 percent slopes",Tunkhannock,85.0,A,1
+295139,TkC,"Tunkhannock gravelly loam, 8 to 15 percent slopes",Tunkhannock,85.0,A,1
+295141,ToE,"Tunkhannock and Otisville soils, steep",Tunkhannock,45.0,A,1
+295143,Ud,"Udorthents, smoothed",,,,4
+295144,UnA,"Unadilla silt loam, 0 to 2 percent slopes",Unadilla,85.0,B,2
+295145,UnB,"Unadilla silt loam, 2 to 6 percent slopes",Unadilla,85.0,B,2
+295146,VaB,"Valois gravelly sandy loam, 3 to 8 percent slopes",Valois,80.0,B,2
+295147,VaC,"Valois gravelly sandy loam, 8 to 15 percent slopes",Valois,80.0,B,2
+295148,VaD,"Valois gravelly sandy loam, 15 to 25 percent slopes",Valois,80.0,B,2
+295149,VaE,"Valois gravelly sandy loam, 25 to 35 percent slopes",Valois,80.0,B,2
+295150,VaF,"Valois gravelly sandy loam, 35 to 50 percent slopes",Valois,80.0,B,2
+295151,W,Water,,,,4
+295152,Wa,Wallington silt loam,Wallington,85.0,D,4
+295153,Wd,"Wayland soils complex, non-calcareous substratum, 0 to 3 percent slopes, frequently flooded",Wayland,60.0,B/D,4
+295154,WeA,"Wellsboro gravelly loam, 0 to 3 percent slopes",Wellsboro,85.0,D,4
+295155,WeB,"Wellsboro gravelly loam, 3 to 8 percent slopes",Wellsboro,85.0,D,4
+295156,WeC,"Wellsboro gravelly loam, 8 to 15 percent slopes",Wellsboro,85.0,D,4
+295157,WlC,"Wellsboro and Wurtsboro soils, strongly sloping, extremely stony",Wellsboro,41.0,D,4
+295162,WuA,"Wurtsboro loam, 0 to 3 percent slopes, stony",Wurtsboro,85.0,C/D,4
+295163,WuB,"Wurtsboro loam, 3 to 8 pecent slopes, stony",Wurtsboro,85.0,C/D,4
+295164,WuC,"Wurtsboro loam, 8 to 15 percent slopes, stony",Wurtsboro,85.0,C/D,4
+296269,As,Alluvial land,Fluvents,75.0,B/D,4
+296275,BbB,"Bath channery silt loam, 0 to 8 percent slopes, extremely stony",Bath,90.0,C,3
+296280,BrA,"Braceville gravelly loam, 0 to 3 percent slopes",Braceville,90.0,C,3
+296281,BrB,"Braceville gravelly loam, 3 to 8 percent slopes",Braceville,95.0,C,3
+296284,BxC,"Buchanan channery loam, 8 to 25 percent slopes, rubbly",Buchanan,90.0,C/D,4
+296285,ChA,"Chenango gravelly loam, 0 to 3 percent slopes",Chenango,90.0,A,1
+296286,ChB,"Chenango gravelly loam, 3 to 8 percent slopes",Chenango,90.0,A,1
+296287,ChC,"Chenango gravelly loam, 8 to 15 percent slopes",Chenango,93.0,A,1
+296288,CmA,"Chippewa and Norwich silt loams, 0 to 5 percent slopes",Chippewa,41.0,D,4
+296289,CnB,"Chippewa and Norwich soils, 0 to 8 percent slopes, extremely stony",Chippewa,41.0,D,4
+296295,Cy,Cut and fill land,,,,4
+296296,DxB,"Dekalb channery loam, 0 to 8 percent slopes, rubbly",Dekalb,90.0,A,1
+296297,DxC,"Dekalb very channery loam, 8 to 25 percent slopes, extremely stony",Dekalb,90.0,A,1
+296298,DxE,"Dekalb very stony loam, 25 to 100 percent slopes, very stony",Dekalb,90.0,A,1
+296299,ExB,"Empeyville extremely stony sandy loam, 0 to 8 percent slopes",Empeyville,92.0,D,4
+296304,Hy,Holly silt loam,Holly,100.0,B/D,4
+296311,LBE,"Lackawanna and Bath soils, steep, rubbly",Lackawanna,40.0,C,3
+296312,LaB,"Lackawanna channery loam, 2 to 8 percent slopes",Lackawanna,85.0,C,3
+296313,LaC,"Lackawanna channery loam, 8 to 15 percent slopes",Lackawanna,85.0,C,3
+296314,LaD,"Lackawanna channery loam, 15 to 25 percent slopes",Lackawanna,90.0,C,3
+296315,LbB,"Lackawanna channery loam, 0 to 8 percent slopes, extremely stony",Lackawanna,90.0,C,3
+296316,LbC,"Lackawanna channery loam, 8 to 25 percent slopes, rubbly",Lackawanna,90.0,C,3
+296323,LsB,"Lordstown channery silt loam, 3 to 8 percent slopes",Lordstown,90.0,C,3
+296324,LsC,"Lordstown channery silt loam, 8 to 15 percent slopes",Lordstown,90.0,C,3
+296325,LsD,"Lordstown channery silt loam, 15 to 25 percent slopes",Lordstown,85.0,C,3
+296326,LxB,"Lordstown channery silt loam, 0 to 8 percent slopes, rubbly",Lordstown,90.0,C,3
+296327,LxC,"Lordstown channery silt loam, 8 to 25 percent slopes, rubbly",Lordstown,85.0,C,3
+296328,LyE,"Lordstown and Oquaga channery loams, 25 to 70 percent slopes, extremely stony",Lordstown,50.0,C,3
+296329,MaB,"Mardin channery silt loam, 3 to 8 percent slopes",Mardin,85.0,D,4
+296331,MbB,"Mardin very stony silt loam, 0 to 8 percent slopes",Mardin,85.0,D,4
+296332,MbC,"Mardin very stony silt loam, 8 to 25 percent slopes",Mardin,88.0,D,4
+296338,MgB,"Morris channery silt loam, 2 to 10 percent slopes",Morris,90.0,D,4
+296339,MoB,"Morris channery silt loam, 0 to 8 percent slopes, extremely stony",Morris,90.0,D,4
+296340,MoC,"Morris channery silt loam, 8 to 25 percent slopes, extremely stony",Morris,85.0,D,4
+296341,Mp,"Mucky peat, deep",Freetown,100.0,A/D,4
+296342,Ms,"Mucky peat, shallow",Paupack,100.0,B/D,4
+296343,OkB,"Oquaga-Lackawanna channery loams, 3 to 8 percent slopes",Oquaga,50.0,C,3
+296344,OkC,"Oquaga-Lackawanna channery loams, 8 to 15 percent slopes",Oquaga,55.0,C,3
+296345,OkD,"Oquaga-Lackawanna channery loams, 15 to 25 percent slopes",Oquaga,60.0,C,3
+296346,OxB,"Oquaga-Lackawanna complex, 0 to 8 percent slopes, extremely stony",Oquaga,55.0,C,3
+296347,OxC,"Oquaga-Lackawanna complex, 8 to 25 percent slopes, extremely stony",Oquaga,60.0,C,3
+296348,Ph,Philo silt loam,Philo,85.0,C,3
+296349,Po,Pope silt loam,Pope,90.0,B,2
+296350,Pp,"Pope silt loam, high bottom",Pope,90.0,B,2
+296351,ReA,"Rexford gravelly silt loam, 0 to 3 percent slopes",Rexford,50.0,D,4
+296352,ReB,"Rexford gravelly silt loam, 3 to 8 percent slopes",Rexford,50.0,D,4
+296353,RuC,"Rushtown shaly silt loam, 5 to 15 percent slopes",Rushtown,100.0,A,1
+296355,Sh,Sheffield silt loam,Sheffield,100.0,D,4
+296358,SwB,"Swartswood channery sandy loam, 3 to 8 percent slopes",Swartswood,90.0,C,3
+296359,SwC,"Swartswood channery sandy loam, 8 to 15 percent slopes",Swartswood,90.0,C,3
+296360,SxB,"Swartswood extremely stony sandy loam, 0 to 8 percent slopes",Swartswood,90.0,C,3
+296361,SxC,"Swartswood extremely stony sandy loam, 8 to 25 percent slopes",Swartswood,90.0,C,3
+296362,VaC,"Very stony land and Rock outcrops, sloping",Dystrochrepts,95.0,A,1
+296363,VaE,"Very stony land and Rock outcrops, steep",Dystrochrepts,100.0,A,1
+296364,VoA,"Volusia gravelly silt loam, 0 to 3 percent slopes",Volusia,90.0,D,4
+296365,VoB,"Volusia gravelly silt loam, 3 to 8 percent slopes",Volusia,90.0,D,4
+296366,VxB,"Volusia channery silt loam, 0 to 8 percent slopes, rubbly",Volusia,90.0,D,4
+296369,Wb,Wayland silty clay loam,Wayland,100.0,C/D,4
+296376,WmB,"Wellsboro channery loam, 3 to 8 percent slopes",Wellsboro,85.0,D,4
+296377,WmC,"Wellsboro channery loam, 8 to 15 percent slopes",Wellsboro,90.0,D,4
+296378,WpB,"Wellsboro channery loam, 0 to 8 percent slopes, extremely stony",Wellsboro,80.0,D,4
+296379,WpC,"Wellsboro channery loam, 8 to 25 percent slopes, extremely stony",Wellsboro,80.0,D,4
+296380,WrB,"Worth extremely stony sandy loam, 0 to 8 percent slopes",Worth,100.0,C,3
+296381,WrC,"Worth extremely stony sandy loam, 8 to 25 percent slopes",Worth,100.0,C,3
+296382,WsB,"Wurtsboro channery loam, 2 to 12 percent slopes",Wurtsboro,90.0,C/D,4
+296383,WxB,"Wurtsboro extremely stony loam, 0 to 8 percent slopes",Wurtsboro,85.0,C,3
+296384,WxC,"Wurtsboro extremely stony loam, 8 to 25 percent slopes",Wurtsboro,85.0,C,3
+296385,WyA,"Wyoming gravelly sandy loam, 0 to 3 percent slopes",Wyoming,90.0,A,1
+296386,WyB,"Wyoming gravelly sandy loam, 3 to 8 percent slopes",Wyoming,90.0,A,1
+296387,WyC,"Wyoming gravelly sandy loam, 8 to 15 percent slopes",Wyoming,90.0,A,1
+296388,WyD,"Wyoming gravelly sandy loam, 15 to 25 percent slopes",Wyoming,95.0,A,1
+296389,WyE,"Wyoming gravelly sandy loam, 25 to 70 percent slopes",Wyoming,100.0,A,1
+296390,W,Water,,,,4
+296391,7B,"Shohola-Edgemere complex, 0 to 8 percent slopes, very rubbly",Shohola,62.0,C/D,4
+296392,7C,"Shohola-Edgemere complex, 8 to 15 percent slopes, very rubbly",Shohola,62.0,C/D,4
+296393,9B,"Craigsville-Wyoming complex, 0 to 8 percent slopes, extremely stony",Craigsville,50.0,A,1
+296394,11A,"Edgemere extremely stony loam, 0 to 3 percent slopes, very rubbly",Edgemere,75.0,C/D,4
+296395,18,Paupack mucky peat,Paupack,90.0,B/D,4
+296396,20,Freetown mucky peat,Freetown,94.0,A/D,4
+296397,111B,"Edgemere-Shohola complex, 3 to 15 percent slopes, very rubbly",Edgemere,43.0,C/D,4
+296398,239C,"Oquaga very stony loam, 8 to 15 percent slopes, extremely bouldery",Oquaga,80.0,C,3
+296399,240F,"Oquaga-Arnot-Rock outcrop complex, 20 to 60 percent slopes",Oquaga,40.0,C,3
+296588,ArB,"Arnot channery loam, 3 to 8 percent slopes, very rocky",Arnot,90.0,D,4
+296589,ArC,"Arnot channery loam, 8 to 15 percent slopes, very rocky",Arnot,90.0,D,4
+296590,ArD,"Arnot channery loam, 15 to 25 percent slopes, very rocky",Arnot,90.0,D,4
+296591,Ba,Barbour loam,Barbour,73.0,B,2
+296592,Bh,Basher silt loam,Basher,87.0,B/D,4
+296593,FF,"Fluvents and Fluvaquents, cobbly",Fluvents,70.0,C,3
+296594,Ho,Holly silt loam,Holly,95.0,B/D,4
+296595,La,"Linden fine sandy loam, rarely flooded",Linden,85.0,A,1
+296596,LdB,"Lordstown channery loam, 3 to 8 percent slopes",Lordstown,94.0,C,3
+296597,LdC,"Lordstown channery loam, 8 to 15 percent slopes",Lordstown,94.0,C,3
+296598,LdD,"Lordstown channery loam, 15 to 25 percent slopes",Lordstown,85.0,C,3
+296599,LxB,"Lordstown channery loam, 3 to 8 percent slopes, rubbly",Lordstown,80.0,C,3
+296600,LxC,"Lordstown channery loam, 8 to 25 percent slopes, rubbly",Lordstown,90.0,C,3
+296601,ME,Medihemists and Medifibrists,Medihemists,60.0,A/D,4
+296602,MaB,"Mardin channery loam, 3 to 8 percent slopes",Mardin,90.0,D,4
+296603,MaC,"Mardin channery loam, 8 to 15 percent slopes",Mardin,95.0,D,4
+296604,MaD,"Mardin channery loam, 15 to 25 percent slopes",Mardin,90.0,D,4
+296605,MdB,"Mardin extremely stony loam, 3 to 8 percent slopes",Mardin,90.0,D,4
+296606,MdD,"Mardin extremely stony loam, 8 to 25 percent slopes",Mardin,85.0,D,4
+296607,MoA,"Morris channery loam, 0 to 3 percent slopes",Morris,85.0,D,4
+296608,MoB,"Morris channery loam, 3 to 8 percent slopes",Morris,90.0,D,4
+296609,MoC,"Morris channery loam, 8 to 15 percent slopes",Morris,85.0,D,4
+296610,MxB,"Morris channery loam, 0 to 8 percent slopes, rubbly",Morris,90.0,D,4
+296611,MxC,"Morris channery loam, 8 to 15 percent slopes, rubbly",Morris,90.0,D,4
+296612,NcA,"Norwich and Chippewa channery silt loams, 0 to 3 percent slopes",Norwich,45.0,D,4
+296613,NxA,"Norwich and Chippewa channery silt loams, 0 to 3 percent slopes, rubbly",Norwich,50.0,D,4
+296614,OaB,"Oquaga channery loam, 3 to 8 percent slopes",Oquaga,90.0,C,3
+296615,OaC,"Oquaga channery loam, 8 to 15 percent slopes",Oquaga,85.0,C,3
+296616,OaD,"Oquaga channery loam, 15 to 25 percent slopes",Oquaga,85.0,C,3
+296617,OxB,"Oquaga channery loam, 3 to 8 percent slopes, rubbly",Oquaga,90.0,C,3
+296618,OxD,"Oquaga channery loam, 8 to 25 percent slopes, rubbly",Oquaga,85.0,C,3
+296619,OyF,"Oquaga and Lordstown channery loams, 25 to 70 percent slopes, rubbly",Oquaga,50.0,C,3
+296620,Pt,"Pits, borrow",,,,4
+296621,Qu,Quarries,,,,4
+296622,Re,Rexford loam,Rexford,46.0,D,4
+296623,RoD,"Rock outcrop-Arnot complex, 3 to 25 percent slopes",Arnot,20.0,D,4
+296624,SwB,"Swartswood channery sandy loam, 3 to 8 percent slopes",Swartswood,90.0,C,3
+296625,SwC,"Swartswood channery sandy loam, 8 to 15 percent slopes",Swartswood,90.0,C,3
+296626,SwD,"Swartswood channery sandy loam, 15 to 25 percent slopes",Swartswood,90.0,C,3
+296627,SxB,"Swartswood extremely stony sandy loam, 3 to 8 percent slopes",Swartswood,90.0,C,3
+296628,SxD,"Swartswood extremely stony sandy loam, 8 to 25 percent slopes",Swartswood,90.0,C,3
+296629,VoA,"Volusia channery silt loam, 0 to 3 percent slopes",Volusia,90.0,D,4
+296630,VoB,"Volusia channery silt loam, 3 to 8 percent slopes",Volusia,90.0,D,4
+296631,VoC,"Volusia channery silt loam, 8 to 15 percent slopes",Volusia,90.0,D,4
+296632,VxB,"Volusia channery silt loam, 0 to 8 percent slopes, rubbly",Volusia,90.0,D,4
+296633,VxC,"Volusia channery silt loam, 8 to 15 percent slopes, rubbly",Volusia,90.0,D,4
+296634,WeB,"Wellsboro channery loam, 3 to 8 percent slopes",Wellsboro,85.0,D,4
+296635,WeC,"Wellsboro channery loam, 8 to 15 percent slopes",Wellsboro,90.0,D,4
+296636,WeD,"Wellsboro channery loam, 15 to 25 percent slopes",Wellsboro,85.0,D,4
+296637,WoB,"Wellsboro channery loam, 3 to 8 percent slopes, rubbly",Wellsboro,85.0,D,4
+296638,WoD,"Wellsboro channery loam, 8 to 25 percent slopes, rubbly",Wellsboro,85.0,D,4
+296639,WxF,"Wellsboro and Mardin extremely stony loams, 25 to 50 percent slopes",Wellsboro,80.0,D,4
+296640,WyB,"Wyoming gravelly sandy loam, 3 to 8 percent slopes",Wyoming,90.0,A,1
+296641,WyC,"Wyoming gravelly sandy loam, 8 to 15 percent slopes",Wyoming,90.0,A,1
+296642,WyD,"Wyoming gravelly sandy loam, 15 to 25 percent slopes",Wyoming,95.0,A,1
+296643,WyE,"Wyoming gravelly sandy loam, 25 to 45 percent slopes",Wyoming,100.0,A,1
+296644,W,Water,,,,4
+297183,108B,"Wyoming and Chenango soils, 0 to 8 percent slopes",Wyoming,41.0,A,1
+297184,108C,"Wyoming and Chenango soils, 8 to 15 percent slopes",Wyoming,41.0,A,1
+297185,111B,"Edgemere-Shohola complex, 3 to 15 percent slopes, very rubbly",Edgemere,43.0,C/D,4
+297186,11A,"Edgemere extremely stony loam, 0 to 3 percent slopes, very rubbly",Edgemere,75.0,C/D,4
+297187,12,"Gleneyre-Kimbles complex, 0 to 2 percent slopes",Gleneyre,50.0,B/D,4
+297188,121D,"Manlius-Arnot-Rock outcrop complex, 15 to 30 percent slopes",Manlius,40.0,C,3
+297189,121F,"Manlius-Arnot-Rock outcrop complex, 30 to 80 percent slopes",Manlius,40.0,C,3
+297190,14,Braceville fine sandy loam,Braceville,82.0,B/D,4
+297191,143,Wyalusing fine sandy loam,Wyalusing,85.0,A/D,4
+297192,15,Pope fine sandy loam,Pope,95.0,A,1
+297193,18,Paupack mucky peat,Paupack,90.0,B/D,4
+297194,19B,"Morris very channery loam, 0 to 8 percent slopes, very stony",Morris,82.0,D,4
+297195,19C,"Morris very channery loam, 8 to 15 percent slopes, very stony",Morris,86.0,D,4
+297196,20,Freetown mucky peat,Freetown,94.0,A/D,4
+297197,21B,"Manlius very channery silt loam, 3 to 8 percent slopes, very bouldery",Manlius,90.0,C,3
+297198,21C,"Manlius very channery silt loam, 8 to 15 percent slopes, very bouldery",Manlius,86.0,C,3
+297199,239B,"Oquaga very stony loam, 0 to 8 percent slopes, extremely bouldery",Oquaga,80.0,C,3
+297200,239C,"Oquaga very stony loam, 8 to 15 percent slopes, extremely bouldery",Oquaga,80.0,C,3
+297201,239D,"Oquaga very stony loam, 15 to 30 percent slopes, extremely bouldery",Oquaga,80.0,C,3
+297202,240F,"Oquaga-Arnot-Rock outcrop complex, 20 to 60 percent slopes",Oquaga,40.0,C,3
+297203,24A,"Delaware fine sandy loam, 0 to 3 percent slopes",Delaware,93.0,A,1
+297204,24B,"Delaware fine sandy loam, 3 to 8 percent slopes",Delaware,82.0,A,1
+297205,24C,"Delaware fine sandy loam, 8 to 20 percent slopes",Delaware,80.0,A,1
+297206,258F,"Skytop-Wasnot-Rock outcrop complex, 15 to 60 percent slopes, very rubbly",Skytop,45.0,A,1
+297207,25B,"Wurtsboro channery fine sandy loam, 0 to 8 percent slopes, stony",Wurtsboro,92.0,D,4
+297208,25C,"Wurtsboro channery fine sandy loam, 8 to 15 percent slopes, stony",Wurtsboro,92.0,D,4
+297209,26,Philo loam,Philo,85.0,C,3
+297210,27,Barbour fine sandy loam,Barbour,85.0,B,2
+297211,28B,"Wellsboro stony loam, 0 to 8 percent slopes, extremely stony",Wellsboro,89.0,D,4
+297212,28C,"Wellsboro stony loam, 8 to 15 percent slopes, extremely stony",Wellsboro,89.0,D,4
+297213,28D,"Wellsboro stony loam, 15 to 25 percent slopes, very rocky",Wellsboro,82.0,D,4
+297214,29B,"Wellsboro channery loam, 0 to 8 percent slopes, stony",Wellsboro,90.0,D,4
+297215,29C,"Wellsboro channery loam, 8 to 15 percent slopes, stony",Wellsboro,91.0,D,4
+297216,30B,"Wurtsboro stony fine sandy loam, 0 to 8 percent slopes, extremely stony",Wurtsboro,92.0,D,4
+297217,30C,"Wurtsboro stony fine sandy loam, 8 to 15 percent slopes, extremely stony",Wurtsboro,88.0,D,4
+297218,30D,"Wurtsboro stony fine sandy loam, 15 to 25 percent slopes, extremely stony",Wurtsboro,88.0,D,4
+297219,320B,"Lackawanna channery loam, 3 to 8 percent slopes, stony",Lackawanna,85.0,C,3
+297220,320C,"Lackawanna channery loam, 8 to 15 percent slopes, rocky",Lackawanna,83.0,C,3
+297221,321B,"Lackawanna channery loam, 3 to 8 percent slopes, extremely stony",Lackawanna,81.0,C,3
+297222,321C,"Lackawanna channery loam, 8 to 15 percent slopes, extremely stony",Lackawanna,80.0,C,3
+297223,321D,"Lackawanna channery loam, 15 to 30 percent slopes, extremely stony",Lackawanna,75.0,C,3
+297224,38B,"Swartswood stony fine sandy loam, 0 to 8 percent slopes, extremely stony",Swartswood,95.0,C,3
+297225,38C,"Swartswood stony fine sandy loam, 8 to 15 percent slopes, extremely stony",Swartswood,95.0,C,3
+297226,38D,"Swartswood stony fine sandy loam, 15 to 30 percent slopes, extremely stony",Swartswood,90.0,C,3
+297227,402C,"Arnot very channery loam, 3 to 15 percent slopes, very rocky",Arnot,89.0,D,4
+297228,402E,"Arnot very channery loam, 15 to 35 percent slopes, very rocky",Arnot,85.0,D,4
+297229,442B,"Wyoming very cobbly sandy loam, 3 to 8 percent slopes",Wyoming,90.0,A,1
+297230,442C,"Wyoming very cobbly sandy loam, 8 to 15 percent slopes",Wyoming,90.0,A,1
+297231,442D,"Wyoming very cobbly sandy loam, 15 to 30 percent slopes",Wyoming,90.0,A,1
+297232,50C,"Wasnot very flaggy sandy loam, 3 to 15 percent slopes, very rocky",Wasnot,88.0,D,4
+297233,50E,"Wasnot very flaggy sandy loam, 15 to 35 percent slopes, very rocky",Wasnot,86.0,D,4
+297234,58C,"Skytop very flaggy sandy loam, 8 to 15 percent slopes, extremely stony",Skytop,80.0,A,1
+297235,58E,"Skytop very flaggy sandy loam, 15 to 35 percent slopes, extremely stony",Skytop,80.0,A,1
+297236,5B,"Suncook loamy sand, 0 to 8 percent slopes",Suncook,95.0,A,1
+297237,60B,"Mardin channery silt loam, 0 to 8 percent slopes, stony",Mardin,85.0,D,4
+297238,60C,"Mardin channery silt loam, 8 to 15 percent slopes, stony",Mardin,85.0,D,4
+297239,61B,"Mardin stony loam, 0 to 8 percent slopes, extremely stony",Mardin,85.0,D,4
+297240,61C,"Mardin stony loam, 8 to 15 percent slopes, extremely stony",Mardin,85.0,D,4
+297241,75,Unadilla silt loam,Unadilla,90.0,B,2
+297242,7B,"Shohola-Edgemere complex, 0 to 8 percent slopes, very rubbly",Shohola,62.0,C/D,4
+297243,7C,"Shohola-Edgemere complex, 8 to 15 percent slopes, very rubbly",Shohola,62.0,C/D,4
+297244,897B,"Lordstown-Swartswood complex, 0 to 8 percent slopes, extremely stony",Lordstown,40.0,C,3
+297245,897C,"Lordstown-Swartswood complex, 8 to 15 percent slopes, extremely stony",Lordstown,40.0,C,3
+297246,897D,"Lordstown-Swartswood complex, 15 to 30 percent slopes, extremely stony",Lordstown,40.0,C,3
+297247,89B,"Chenango gravelly fine sandy loam, 0 to 8 percent slopes",Chenango,86.0,A,1
+297248,89C,"Chenango gravelly fine sandy loam, 8 to 15 percent slopes",Chenango,85.0,A,1
+297249,89D,"Chenango gravelly fine sandy loam, 15 to 25 percent slopes",Chenango,90.0,A,1
+297250,97B,"Lordstown very channery loam, 3 to 8 percent slopes, very stony",Lordstown,95.0,C,3
+297251,97C,"Lordstown very channery loam, 8 to 15 percent slopes, very stony",Lordstown,86.0,C,3
+297253,9B,"Craigsville-Wyoming complex, 0 to 8 percent slopes, extremely stony",Craigsville,50.0,A,1
+297254,BP,"Pits, Shale, and Gravel",,,,4
+297255,DAMS,Dams and impoundment structures,,,,4
+297256,QA,"Quarry, rock",,,,4
+297257,W,Water,,,,4
+298049,WumBc,"Wurtsboro loam, 0 to 8 percent slopes, extremely stony",Wurtsboro,90.0,C,3
+298075,CorB,"Colonie loamy fine sand, 3 to 8 percent slopes",Colonie,80.0,A,1
+298188,LacDc,"Lackawanna cobbly fine sandy loam, 15 to 35 percent slopes, extremely stony",Lackawanna,85.0,C,3
+298189,LacCc,"Lackawanna cobbly fine sandy loam, 8 to 15 percent slopes, extremely stony",Lackawanna,85.0,C,3
+298222,SwfCc,"Swartswood loam, 8 to 15 percent slopes, extremely stony",Swartswood,90.0,B,2
+298223,SwfDc,"Swartswood loam, 15 to 35 percent slopes, extremely stony",Swartswood,85.0,B,2
+298249,WATER,Water,,,,4
+298255,DefBr,"Delaware fine sandy loam, 3 to 8 percent slopes, rarely flooded",Delaware,80.0,A,1
+298256,DefAr,"Delaware fine sandy loam, 0 to 3 percent slopes, rarely flooded",Delaware,80.0,A,1
+298259,WacBc,"Wallpack silt loam, 3 to 8 percent slopes, extremely stony",Wallpack,85.0,B,2
+298261,WacB,"Wallpack silt loam, 3 to 8 percent slopes",Wallpack,85.0,B,2
+298265,VepBc,"Venango silt loam, 0 to 8 percent slopes, extremely stony",Venango,90.0,D,4
+299274,ArC,"Arnot very channery silt loam, 3 to 15 percent slopes, very rocky",Arnot,75.0,D,4
+299275,AsB,"Arnot-Rock outcrop complex, 0 to 8 percent slopes",Arnot,60.0,D,4
+299276,AsD,"Arnot-Rock outcrop complex, 8 to 25 percent slopes",Arnot,50.0,D,4
+299277,ASE,"Arnot-Rock outcrop complex, steep",Arnot,50.0,D,4
+299278,At,"Atherton loam, ponded",Atherton,90.0,B/D,4
+299279,BaB,"Bath channery silt loam, 3 to 8 percent slopes",Bath,85.0,C,3
+299280,BaC,"Bath channery silt loam, 8 to 15 percent slopes",Bath,90.0,C,3
+299281,BaD,"Bath channery silt loam, 15 to 25 percent slopes",Bath,85.0,C,3
+299282,BbB,"Bath channery silt loam, 3 to 8 percent slopes, rubbly",Bath,85.0,C,3
+299283,BbD,"Bath channery silt loam, 8 to 25 percent slopes, rubbly",Bath,85.0,C,3
+299284,BcB,"Braceville gravelly loam, 2 to 6 percent slopes",Braceville,85.0,C/D,4
+299285,Da,"Dumps, mine",,,,4
+299286,Db,"Dumps, burned mine",,,,4
+299287,DYD,"Dystrochrepts and Rock outcrop, moderately steep",Dystrochrepts,65.0,A,1
+299288,DYE,"Dystrochrepts and Rock outcrop, steep",Dystrochrepts,65.0,A,1
+299289,FA,Fluvents and Fluvaquents,Fluvents,50.0,B,2
+299290,Hm,Holly silt loam,Holly,95.0,B/D,4
+299291,HO,"Holly silt loam, ponded",Holly,100.0,B/D,4
+299292,LaB,"Lackawanna channery loam, 3 to 8 percent slopes",Lackawanna,85.0,C,3
+299293,LaC,"Lackawanna channery loam, 8 to 15 percent slopes",Lackawanna,85.0,C,3
+299294,LaD,"Lackawanna channery loam, 15 to 25 percent slopes",Lackawanna,90.0,C,3
+299295,LbB,"Lackawanna channery loam, 3 to 8 percent slopes, rubbly",Lackawanna,90.0,C,3
+299296,LbD,"Lackawanna channery loam, 8 to 25 percent slopes, rubbly",Lackawanna,90.0,C,3
+299297,LCE,"Lackawanna and Bath soils, steep, rubbly",Lackawanna,40.0,C,3
+299298,LeB,"Lordstown channery silt loam, 3 to 8 percent slopes",Lordstown,90.0,C,3
+299299,LeC,"Lordstown channery silt loam, 8 to 15 percent slopes",Lordstown,90.0,C,3
+299300,LeD,"Lordstown channery silt loam, 15 to 25 percent slopes",Lordstown,85.0,C,3
+299301,LfB,"Lordstown flaggy silt loam, 3 to 8 percent slopes",Lordstown,90.0,C,3
+299302,LfC,"Lordstown flaggy silt loam, 8 to 15 percent slopes",Lordstown,90.0,C,3
+299303,LxB,"Lordstown channery silt loam, 3 to 8 percent slopes, rubbly",Lordstown,90.0,C,3
+299304,LxD,"Lordstown channery silt loam, 8 to 25 percent slopes, rubbly",Lordstown,85.0,C,3
+299305,McB,"Mardin channery silt loam, 3 to 8 percent slopes",Mardin,85.0,D,4
+299306,McC,"Mardin channery silt loam, 8 to 15 percent slopes",Mardin,88.0,D,4
+299307,McD,"Mardin channery silt loam, 15 to 25 percent slopes",Mardin,85.0,D,4
+299308,MfB,"Mardin flaggy silt loam, 3 to 8 percent slopes",Mardin,85.0,D,4
+299309,MfC,"Mardin flaggy silt loam, 8 to 15 percent slopes",Mardin,88.0,D,4
+299310,MhB,"Mardin channery silt loam, 3 to 8 percent slopes, rubbly",Mardin,85.0,D,4
+299311,MhD,"Mardin channery silt loam, 8 to 25 percent slopes, rubbly",Mardin,85.0,D,4
+299312,MK,Medisaprists and Medihemists,Medisaprists,55.0,A/D,4
+299313,MrA,"Morris channery loam, 0 to 3 percent slopes",Morris,85.0,D,4
+299314,MrB,"Morris channery loam, 3 to 8 percent slopes",Morris,90.0,D,4
+299315,MrC,"Morris channery loam, 8 to 15 percent slopes",Morris,85.0,D,4
+299316,MsB,"Morris flaggy loam, 3 to 8 percent slopes",Morris,90.0,D,4
+299317,MsC,"Morris flaggy loam, 8 to 15 percent slopes",Morris,90.0,D,4
+299318,MxB,"Morris channery loam, 0 to 8 percent slopes, rubbly",Morris,90.0,D,4
+299319,MxD,"Morris channery loam, 8 to 25 percent slopes, rubbly",Morris,85.0,D,4
+299320,NcA,"Norwich and Chippewa channery silt loams, 0 to 3 percent slopes",Norwich,45.0,D,4
+299321,NcB,"Norwich and Chippewa channery silt loams, 3 to 8 percent slopes",Norwich,45.0,D,4
+299322,NxB,"Norwich and Chippewa channery silt loams, 0 to 8 percent slopes, rubbly",Norwich,45.0,D,4
+299323,OcB,"Oquaga channery loam, 3 to 8 percent slopes",Oquaga,90.0,C,3
+299324,OcC,"Oquaga channery loam, 8 to 15 percent slopes",Oquaga,85.0,C,3
+299325,OcD,"Oquaga channery loam, 15 to 25 percent slopes",Oquaga,85.0,C,3
+299326,OfB,"Oquaga flaggy loam, 3 to 8 percent slopes",Oquaga,90.0,C,3
+299327,OfC,"Oquaga flaggy loam, 8 to 15 percent slopes",Oquaga,85.0,C,3
+299328,OxB,"Oquaga channery loam, 3 to 8 percent slopes, rubbly",Oquaga,90.0,C,3
+299329,OxD,"Oquaga channery loam, 8 to 25 percent slopes, rubbly",Oquaga,85.0,C,3
+299330,OYE,"Oquaga and Lordstown channery loams, 25 to 70 percent slopes, rubbly",Oquaga,55.0,C,3
+299331,Ph,Philo silt loam,Philo,85.0,C,3
+299332,PK,"Pits, gravel",,,,4
+299333,Po,Pope soils,Pope,92.0,A,1
+299334,Pp,"Pope soils, rarely flooded",Pope,85.0,A,1
+299336,ReA,"Rexford loam, 0 to 5 percent slopes",Rexford,45.0,D,4
+299337,SwB,"Swartswood channery loam, 3 to 8 percent slopes",Swartswood,90.0,C,3
+299338,SwC,"Swartswood channery loam, 8 to 15 percent slopes",Swartswood,90.0,C,3
+299339,SwD,"Swartswood channery loam, 15 to 25 percent slopes",Swartswood,90.0,C,3
+299340,SxB,"Swartswood extremely stony loam, 3 to 8 percent slopes",Swartswood,85.0,C,3
+299341,SxD,"Swartswood extremely stony loam, 8 to 25 percent slopes",Swartswood,85.0,C,3
+299342,UA,"Udorthents, strip mine",Udorthents,90.0,A,1
+299344,Ur,Urban land,,,,4
+299345,Us,"Urban land, occasionally flooded",Holly,5.0,B/D,4
+299346,VcA,"Volusia channery silt loam, 0 to 3 percent slopes",Volusia,90.0,D,4
+299347,VcB,"Volusia channery silt loam, 3 to 8 percent slopes",Volusia,90.0,D,4
+299348,VcC,"Volusia channery silt loam, 8 to 18 percent slopes",Volusia,90.0,D,4
+299349,VfB,"Volusia flaggy silt loam, 3 to 8 percent slopes",Volusia,90.0,D,4
+299350,VfC,"Volusia flaggy silt loam, 8 to 15 percent slopes",Volusia,90.0,D,4
+299351,VxB,"Volusia channery silt loam, 0 to 8 percent slopes, rubbly",Volusia,90.0,D,4
+299352,VxD,"Volusia channery silt loam, 8 to 25 percent slopes, rubbly",Volusia,90.0,D,4
+299353,W,Water,,,,4
+299354,WcB,"Wellsboro channery loam, 3 to 8 percent slopes",Wellsboro,85.0,D,4
+299355,WcC,"Wellsboro channery loam, 8 to 15 percent slopes",Wellsboro,90.0,D,4
+299356,WcD,"Wellsboro channery loam, 15 to 25 percent slopes",Wellsboro,85.0,D,4
+299357,WfB,"Wellsboro flaggy loam, 3 to 8 percent slopes",Wellsboro,85.0,D,4
+299358,WfC,"Wellsboro flaggy loam, 8 to 15 percent slopes",Wellsboro,90.0,D,4
+299359,WgB,"Wellsboro channery loam, 3 to 8 percent slopes, rubbly",Wellsboro,85.0,D,4
+299360,WgD,"Wellsboro channery loam, 8 to 25 percent slopes, rubbly",Wellsboro,85.0,D,4
+299361,WkB,"Wurtsboro channery loam, 3 to 8 percent slopes",Wurtsboro,85.0,C,3
+299362,WkC,"Wurtsboro channery loam, 8 to 15 percent slopes",Wurtsboro,87.0,C,3
+299363,WxB,"Wurtsboro extremely stony loam, 3 to 8 percent slopes",Wurtsboro,85.0,C,3
+299364,WxD,"Wurtsboro extremely stony loam, 8 to 25 percent slopes",Wurtsboro,85.0,C,3
+299366,WyA,"Wyoming gravelly sandy loam, 0 to 3 percent slopes",Wyoming,90.0,A,1
+299367,WyB,"Wyoming gravelly sandy loam, 3 to 8 percent slopes",Wyoming,90.0,A,1
+299368,WyC,"Wyoming gravelly sandy loam, 8 to 15 percent slopes",Wyoming,90.0,A,1
+299369,WyD,"Wyoming gravelly sandy loam, 15 to 25 percent slopes",Wyoming,95.0,A,1
+299370,WyE,"Wyoming gravelly sandy loam, 25 to 45 percent slopes",Wyoming,100.0,A,1
+309433,143,Wyalusing fine sandy loam,Wyalusing,85.0,A/D,4
+309440,111B,"Edgemere-Shohola complex, 3 to 15 percent slopes, very rubbly",Edgemere,43.0,C/D,4
+309442,11A,"Edgemere extremely stony loam, 0 to 3 percent slopes, very rubbly",Edgemere,75.0,C/D,4
+309464,12,"Gleneyre-Kimbles complex, 0 to 2 percent slopes",Gleneyre,50.0,B/D,4
+319783,CatbA,"Catden muck, 0 to 2 percent slopes",Catden,80.0,B/D,4
+319784,FrdAb,"Fredon-Halsey complex, 0 to 3 percent slopes, very stony",Fredon,50.0,B/D,4
+319854,18,Paupack mucky peat,Paupack,90.0,B/D,4
+319861,20,Freetown mucky peat,Freetown,94.0,A/D,4
+319862,239D,"Oquaga very stony loam, 15 to 30 percent slopes, extremely bouldery",Oquaga,80.0,C,3
+319863,240F,"Oquaga-Arnot-Rock outcrop complex, 20 to 60 percent slopes",Oquaga,40.0,C,3
+319864,26,Philo loam,Philo,85.0,C,3
+319865,28B,"Wellsboro stony loam, 0 to 8 percent slopes, extremely stony",Wellsboro,89.0,D,4
+319866,30B,"Wurtsboro stony fine sandy loam, 0 to 8 percent slopes, extremely stony",Wurtsboro,92.0,D,4
+319867,30C,"Wurtsboro stony fine sandy loam, 8 to 15 percent slopes, extremely stony",Wurtsboro,88.0,D,4
+319868,320C,"Lackawanna channery loam, 8 to 15 percent slopes, rocky",Lackawanna,83.0,C,3
+319869,321B,"Lackawanna channery loam, 3 to 8 percent slopes, extremely stony",Lackawanna,81.0,C,3
+319870,321C,"Lackawanna channery loam, 8 to 15 percent slopes, extremely stony",Lackawanna,80.0,C,3
+319871,321D,"Lackawanna channery loam, 15 to 30 percent slopes, extremely stony",Lackawanna,75.0,C,3
+319872,7B,"Shohola-Edgemere complex, 0 to 8 percent slopes, very rubbly",Shohola,62.0,C/D,4
+319873,7C,"Shohola-Edgemere complex, 8 to 15 percent slopes, very rubbly",Shohola,62.0,C/D,4
+319874,9B,"Craigsville-Wyoming complex, 0 to 8 percent slopes, extremely stony",Craigsville,50.0,A,1
+319875,LaB,"Lackawanna channery loam, 3 to 8 percent slopes",Lackawanna,85.0,C,3
+319876,LaD,"Lackawanna channery loam, 15 to 25 percent slopes",Lackawanna,90.0,C,3
+319878,LbD,"Lackawanna channery loam, 8 to 25 percent slopes, rubbly",Lackawanna,90.0,C,3
+319880,WkB,"Wurtsboro channery loam, 3 to 8 percent slopes",Wurtsboro,85.0,C,3
+319881,WkC,"Wurtsboro channery loam, 8 to 15 percent slopes",Wurtsboro,87.0,C,3
+319903,30B,"Wurtsboro stony fine sandy loam, 0 to 8 percent slopes, extremely stony",Wurtsboro,92.0,D,4
+319904,30C,"Wurtsboro stony fine sandy loam, 8 to 15 percent slopes, extremely stony",Wurtsboro,88.0,D,4
+319905,321D,"Lackawanna channery loam, 15 to 30 percent slopes, extremely stony",Lackawanna,75.0,C,3
+319906,239D,"Oquaga very stony loam, 15 to 30 percent slopes, extremely bouldery",Oquaga,80.0,C,3
+319957,DAM,Dams and impoundment structures,,,,4
+319958,11A,"Edgemere extremely stony loam, 0 to 3 percent slopes, very rubbly",Edgemere,75.0,C/D,4
+319959,111B,"Edgemere-Shohola complex, 3 to 15 percent slopes, very rubbly",Edgemere,43.0,C/D,4
+319960,7B,"Shohola-Edgemere complex, 0 to 8 percent slopes, very rubbly",Shohola,62.0,C/D,4
+319961,7C,"Shohola-Edgemere complex, 8 to 15 percent slopes, very rubbly",Shohola,62.0,C/D,4
+319962,FF,"Fluvents and Fluvaquents, cobbly",Fluvents,70.0,C,3
+319963,RoD,"Rock outcrop-Arnot complex, 3 to 25 percent slopes",Arnot,20.0,D,4
+319964,GP,"Pit, Shale, and Gravel",,,,4
+319965,BP,Borrow pit,,,,4
+319966,QA,Quarry,,,,4
+612280,ScoA,"Scio silt loam, 0 to 3 percent slopes",Scio,80.0,B/D,4
+612666,CorA,"Colonie loamy fine sand, 0 to 3 percent slopes",Colonie,80.0,A,1
+612724,LorDh,"Lordstown-Wallpack complex, 15 to 35 percent slopes, very rocky",Lordstown,50.0,C,3
+612732,AtcA,"Atherton mucky silt loam, 0 to 3 percent slopes",Atherton,60.0,B/D,4
+612738,FmhAs,"Fluvaquents, loamy, 0 to 3 percent slopes, occasionally flooded",Fluvaquents,90.0,B/D,4
+612753,WabCb,"Wallpack fine sandy loam, aeolian mantle, 8 to 15 percent slopes, very stony",Wallpack,85.0,B,2
+612757,WabDb,"Wallpack fine sandy loam, aeolian mantle, 15 to 35 percent slopes, very stony",Wallpack,85.0,B,2
+612768,WecBc,"Wellsboro silt loam, 0 to 8 percent slopes, extremely stony",Wellsboro,85.0,C,3
+613393,AhbBc,"Alden silt loam, 0 to 8 percent slopes, extremely stony",Alden,90.0,C/D,4
+613447,UnfA,"Unadilla silt loam, 0 to 3 percent slopes",Unadilla,85.0,B,2
+613448,UnfB,"Unadilla silt loam, 3 to 8 percent slopes",Unadilla,85.0,B,2
+620179,AruCh,"Arnot-Lordstown complex, 0 to 15 percent slopes, very rocky",Arnot,55.0,D,4
+620180,ArvD,"Arnot-Lordstown-Rock outcrop complex, 15 to 35 percent slopes",Arnot,45.0,D,4
+620181,ArvE,"Arnot-Lordstown-Rock outcrop complex, 35 to 60 percent slopes",Arnot,60.0,D,4
+623089,ChwBc,"Chippewa silt loam, 0 to 8 percent slopes, extremely stony",Chippewa,80.0,D,4
+624811,GawEh,"Galway loam, 35 to 60 percent slopes, very rocky",Galway,80.0,C,3
+624816,LorCh,"Lordstown-Wallpack complex, 8 to 15 percent slopes, very rocky",Lordstown,50.0,C,3
+624822,LorD,"Lordstown-Wallpack complex, 15 to 25 percent slopes",Lordstown,50.0,C,3
+624823,LorC,"Lordstown-Wallpack complex, 8 to 15 percent slopes",Lordstown,50.0,C,3
+624824,LorB,"Lordstown-Wallpack complex, 0 to 8 percent slopes",Lordstown,50.0,C,3
+624841,OprE,"Oquaga-Rock outcrop complex, 35 to 60 percent slopes",Oquaga,60.0,C,3
+624845,RnfD,"Rock outcrop-Farmington-Galway complex, 15 to 35 percent slopes",Rock outcrop,45.0,D,4
+626816,UccAs,"Udifluvents, 0 to 3 percent slopes, occasionally flooded",Udifluvents,90.0,A,1
+635458,OpnCh,"Oquaga-Lackawanna complex, 8 to 15 percent slopes, very rocky",Oquaga,55.0,C,3
+635459,OpnDh,"Oquaga-Lackawanna complex, 15 to 35 percent slopes, very rocky",Oquaga,50.0,C,3
+741008,239B,"Oquaga very stony loam, 0 to 8 percent slopes, extremely bouldery",Oquaga,80.0,C,3
+801114,OprC,"Oquaga-Rock outcrop complex, 0 to 15 percent slopes",Oquaga,75.0,C,3
+886543,239B,"Oquaga very stony loam, 0 to 8 percent slopes, extremely bouldery",Oquaga,80.0,C,3
+3001617,HdxpBb,"Hazen-Paulins Kill complex, 3 to 8 percent slopes, very stony",Hazen,60.0,A,1
+3001618,PduaCb,"Paulins Kill-Hazen complex, 8 to 15 percent slopes, very stony",Paulins Kill,60.0,A,1
+3001621,PduoEb,"Paulins Kill-Otisville complex, 25 to 60 percent slopes, very stony",Paulins Kill,50.0,A,1
+3045086,NauB,"Nassau-Manlius very channery silt loams, 0 to 8 percent slopes, rocky",Nassau,50.0,D,4
+3045087,NauC,"Nassau-Manlius very channery silt loams, 8 to 15 percent slopes, rocky",Nassau,50.0,D,4
+3045088,NauD,"Nassau-Manlius very channery silt loams, 15 to 35 percent slopes, rocky",Nassau,50.0,D,4
+3045090,MabEg,"Manlius-Nassau very channery silt loams, 35 to 60 percent slopes, very rocky",Manlius,60.0,C,3

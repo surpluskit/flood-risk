@@ -1392,7 +1392,7 @@ The whole model now runs for any area in the United States from one settings fil
 hand; step 00 (`scripts/00_setup_locale.py`) works out the rest from national data: the watershed
 the terrain must cover (USGS Watershed Boundary Dataset), the map projection, the main lake, the
 rain gauges, the stream gauges for the checks, and the area's three biggest historic rain floods.
-`scripts/run_locale.py <name>` then runs all 34 steps: a first pass with textbook runoff, the
+`scripts/run_locale.py <name>` then runs all 35 steps: a first pass with textbook runoff, the
 calibration against the region's gauges (step 30), and a second pass with the fitted settings.
 The pilot's settings are pinned in `locales/wallenpaupack.toml`, and its results come out
 unchanged.
@@ -1447,6 +1447,29 @@ since 1950 (5.8, 4.1 and 6.9 inches over the storm near Ludlow).
   table.
 - **NOAA Atlas 14 does not cover five north-western states** (ID, MT, OR, WA, WY); the model
   stops there.
+
+### The third area: Meadowbrook Road, Tafton, PA 18464
+
+The pilot's region again, but with the box, rain gauges and design storm centred on one road, a
+0.4-mile residential road crossed by Diamond Creek, and the calibration fitted afresh. It uses
+PennDOT's culvert and bridge records, like the pilot. The pilot's own results are unchanged.
+
+- **Results:** [storm animation](docs/locales/meadowbrook/animation/index.html),
+  [map](docs/locales/meadowbrook/map/index.html), [report](docs/locales/meadowbrook/REPORT.md),
+  figures in `docs/locales/meadowbrook/figures/`, data in `data/locales/meadowbrook/processed/`.
+- **At the road:** Diamond Creek (189 acres) peaks at about 86 cfs in the 100-year storm and 141 in the
+  500-year, about 0.4 and 0.5 ft over the road. That is too shallow to count as closed, but the depth is an
+  estimate (no public record of the pipe), and the stream power there (628 and 1,030 W/m2) is over the
+  480 at which road fills have been lost.
+- **Calibration:** soil storage x1.0, response x7.5 (pilot: x1.25, x6.5). 100-year floods come out at 1.0 to
+  1.1 times the gauges' rain-flood line above 4.84 sq mi, and 1.4 to 1.6 times it on smaller streams, which
+  no gauge covers.
+- **Sensitive to calibration:** whether homes around the road lose every way out in the 500-year storm. The
+  pilot's settings say yes, this fit says no. Treat it as borderline.
+
+**Storm animation (step 34).** Rain, flood and washout risk for the 100- and 500-year storms, one picture per
+half hour and one colour per ~300 m of stream. It reruns the Stage 4 flows through the Stage 5 hydraulics;
+at each flood's peak it matches the published classes (over 98% of reaches, checked on every build).
 
 ## Where the data comes from
 
@@ -1545,6 +1568,7 @@ python scripts/30_calibrate.py          # fits the two settings; if they differ 
 python scripts/31_calibration_figures.py
 python scripts/32_planner_map.py       # Stage 9: docs/map/index.html
 python scripts/33_planner_report.py    # Stage 9: docs/REPORT.md
+python scripts/34_storm_animation.py   # storm animation: docs/animation/index.html
 python scripts/25_add_figure_credits.py  # checks every figure carries its data credits
 ```
 
@@ -1567,7 +1591,7 @@ FLOODRISK_LOCALE=<name> python scripts/33_planner_report.py   # or run any one s
 | `docs/map/` | The planner's interactive map (Stage 9): one self-contained web page; its template is `floodrisk/map_template.html` |
 | `docs/REPORT.md` | The planner's report (Stage 9): the results in plain English |
 | `docs/DATA_SOURCES.md` | Every data source, its terms, and whether it may be copied here |
-| `locales/` | One settings file per study area (Stage 10): `wallenpaupack.toml` (the pilot), `ludlow.toml` |
+| `locales/` | One settings file per study area (Stage 10): `wallenpaupack.toml` (the pilot), `ludlow.toml`, `meadowbrook.toml` |
 | `data/locales/<name>/`, `docs/locales/<name>/` | Another area's data, figures, map and report (Stage 10) |
 
 ## Known limits

@@ -1,0 +1,61 @@
+# Settings for one study area ("locale"): Meadowbrook Road, Tafton, PA 18464.
+#
+# The same region as the pilot (wallenpaupack.toml), but the box, the reference point, the rain
+# gauges and the design storm are centred on Meadowbrook Road, a 0.4-mile residential road near
+# Lake Wallenpaupack that Diamond Creek crosses. The rest is worked out by scripts/00_setup_locale.py and the
+# runoff calibration is fitted afresh (step 30), not copied from the pilot. See locales/README.md.
+
+name = "meadowbrook"
+place = "Meadowbrook Road, Tafton"
+place_long = "Meadowbrook Road, Tafton, PA 18464 (Pike County, by Lake Wallenpaupack)"
+bbox = [-75.347, 41.305, -75.007, 41.525]       # west, south, east, north: the pilot's size, centred on the road
+reference_point = { name = "Meadowbrook Road", state = "PA", lon = -75.1772, lat = 41.4147 }   # the road's middle
+main_lake = "Lake Wallenpaupack"
+main_lake_operator = "Brookfield Renewable (the dam and power plant)"
+
+# Pennsylvania publishes every state-road pipe (PennDOT), as in the pilot
+[state_data]
+source = "penndot"
+
+# Pinned by hand: the box's east edge touches Delaware River units, so step 00 would otherwise pull in
+# the whole upper Delaware (terrain up to 42.2 N, gauges in New York and New Jersey). These keep the
+# model on Lake Wallenpaupack's watershed and the gauges around it, as in the pilot.
+[derived]
+terrain_bbox = [-75.56, 41.13, -74.97, 41.56]
+history_bbox = [-75.60, 41.10, -75.00, 41.70]
+# Gauges below the Lake Wallenpaupack dam and power plant: their floods are set by the operator.
+history_below_dam = ["01432055", "01432110"]
+enso_flow_gauges = [
+    { site = "01431500", name = "Lackawaxen River at Hawley (290 sq mi)", short = "Lackawaxen River at Hawley", chart = "Lackawaxen at Hawley" },
+    { site = "01431000", name = "Middle Creek near Hawley (78 sq mi)", short = "Middle Creek near Hawley" },
+    { site = "01430500", name = "Lackawaxen River at West Hawley (206 sq mi)", short = "Lackawaxen River at West Hawley" },
+]
+# The one gauge whose whole catchment is in the model, with a flood record and a rain gauge beside it
+check_gauge = { site = "01431680", name = "Mill Brook", rain_station = "USC00366762", rain_name = "Paupack 1 WSW" }
+
+# Pinned as in the pilot (same gauges, checked by hand). Step 00 used to date the 1955 flood's rain
+# to Connie (Aug 12-15) though the gauges peaked with Diane (Aug 18-19); that is fixed, the pins stay.
+# The three historic floods. window: the days looked at (from a few days before the storms, so
+# the ground's wetness is known, to a week or more after, so the whole flood passes the gauges).
+# storm: the days of the rain that made it, as the gauges report it (most read at 7-8 am, so a
+# day's figure is mostly the previous day's rain).
+[[derived.history_events]]
+id = "1955"
+window = ["1955-08-08", "1955-08-31"]
+story = "Hurricanes Connie (Aug 12-13) and Diane (Aug 18-19)"
+storm = ["1955-08-18", "1955-08-19"]
+storm_story = "Diane, a week after Connie had soaked the ground"
+
+[[derived.history_events]]
+id = "2004"
+window = ["2004-09-05", "2004-09-30"]
+story = "Remnants of Frances (Sep 8-9) and Ivan (Sep 17-18)"
+storm = ["2004-09-17", "2004-09-19"]
+storm_story = "Ivan, nine days after Frances"
+
+[[derived.history_events]]
+id = "2006"
+window = ["2006-06-18", "2006-07-10"]
+story = "Stalled front, June 23-28"
+storm = ["2006-06-24", "2006-06-29"]
+storm_story = "Five days of rain on a stalled front"
