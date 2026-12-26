@@ -16,22 +16,22 @@ import rasterio
 from rasterio.windows import Window, from_bounds
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import library
 from floodrisk.config import RAW, TERRAIN_BBOX
 
-BASE = "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current"
 OUT = RAW / "dem.tif"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 
 def tile_url(lat_top, lon_left):
     """3DEP tiles are named by their north-west corner, e.g. n42w076 covers 41-42 N, 76-75 W."""
-    return f"{BASE}/n{lat_top:02d}w{-lon_left:03d}/USGS_13_n{lat_top:02d}w{-lon_left:03d}.tif"
+    return library.dem_tile(library.cell_name(lat_top, lon_left))     # the library's copy, or its web address
 
 
 west, south, east, north = TERRAIN_BBOX
 tiles = [(lat, lon) for lat in range(math.floor(south) + 1, math.ceil(north) + 1)
          for lon in range(math.floor(west), math.ceil(east))]
-print(f"Downloading elevation for the whole watershed from {len(tiles)} tile(s) (a minute or two each)...")
+print(f"Reading elevation for the whole watershed from {len(tiles)} tile(s) (a minute or two each)...")
 elevation = None
 for lat_top, lon_left in tiles:
     with rasterio.open(tile_url(lat_top, lon_left)) as src:

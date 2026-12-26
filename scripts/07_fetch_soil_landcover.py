@@ -24,6 +24,7 @@ from shapely import wkt
 from shapely.geometry import mapping
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import library
 from floodrisk.config import PROCESSED, RAW
 from floodrisk.curve_numbers import UNKNOWN_SOIL, soil_code
 
@@ -56,9 +57,7 @@ for x in np.arange(np.floor(west * 10) / 10, east, TILE):
     for y in np.arange(np.floor(south * 10) / 10, north, TILE):
         box = (f"POLYGON(({x:.3f} {y:.3f},{x+TILE:.3f} {y:.3f},{x+TILE:.3f} {y+TILE:.3f},"
                f"{x:.3f} {y+TILE:.3f},{x:.3f} {y:.3f}))")
-        rows = soil_query(
-            "SELECT P.mupolygonkey, P.mukey, P.mupolygongeo.STAsText() FROM mupolygon P "
-            f"WHERE P.mupolygongeo.STIntersects(geometry::STGeomFromText('{box}',4326))=1")
+        rows = library.soil_polygons(x, y, lambda: soil_query(library.SOIL_SQL.format(box=box)))
         for key, mukey, shape in rows:
             polygons[key] = (mukey, shape)
     print(f"  ...{len(polygons):,} polygons so far")
@@ -109,9 +108,7 @@ cover = np.zeros(grid["shape"], dtype="uint8")
 for lat0 in range(int(np.floor(south / 3) * 3), int(np.ceil(north / 3) * 3), 3):
     for lon0 in range(int(np.floor(west / 3) * 3), int(np.ceil(east / 3) * 3), 3):
         tile = f"{'N' if lat0 >= 0 else 'S'}{abs(lat0):02d}{'E' if lon0 >= 0 else 'W'}{abs(lon0):03d}"
-        url = ("https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/"
-               f"ESA_WorldCover_10m_2021_v200_{tile}_Map.tif")
-        with rasterio.open(url) as src:
+        with rasterio.open(library.cover_tile(tile)) as src:
             reproject(rasterio.band(src, 1), cover, dst_transform=grid["transform"], dst_crs=grid["crs"],
                       resampling=Resampling.nearest, src_nodata=0, dst_nodata=0, init_dest_nodata=False)
         print(f"  tile {tile}")

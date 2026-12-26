@@ -29,8 +29,9 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import library
 from floodrisk.arcgis import query_layer
-from floodrisk.config import (BBOX, HISTORY_AREA_RAIN_KM, LAKE_MIN_HA, LOCALE, LOCALE_SETTINGS, MM_PER_INCH, NAME,
+from floodrisk.config import (BBOX, CELL_M, HISTORY_AREA_RAIN_KM, LAKE_MIN_HA, LOCALE, LOCALE_SETTINGS, MM_PER_INCH, NAME,
                               PROCESSED, REF_POINT, _utm_for)
 from floodrisk.names import gauge_name
 
@@ -40,6 +41,10 @@ SITE_URL = "https://waterservices.usgs.gov/nwis/site/"
 PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
 GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 MAX_TERRAIN_DEG = 1.5          # the terrain box is at most this many degrees on a side
+# ...and at most this many 10 m cells, so a run fits an ordinary PC: memory grows with the cells and the
+# storm placement search (step 12) with their square. An area on a big river would otherwise pull in
+# far more. A locale file can set its own (max_terrain_cells), or fix the box ([derived] terrain_bbox).
+MAX_TERRAIN_CELLS = LOCALE.get("max_terrain_cells", 50_000_000)
 SEARCH_DEG = 1.0               # look this far round the area for HUC-12 units upstream of it
 # Room round the watershed: step 5 trims the terrain's edges after turning it onto the UTM grid (up to
 # about 2 km far from a zone's centre), and a catchment that touches the edge is marked "minimum"
@@ -115,10 +120,24 @@ terrain = [round(max(min(shed[0], w), cx - half) - P, 2), round(max(min(shed[1],
            round(min(max(shed[2], e), cx + half) + P, 2), round(min(max(shed[3], n), cy + half) + P, 2)]
 capped = terrain != [round(min(shed[0], w) - P, 2), round(min(shed[1], s) - P, 2),
                      round(max(shed[2], e) + P, 2), round(max(shed[3], n) + P, 2)]
+
+
+
+def n_cells(b):
+    return (b[3] - b[1]) * 111.2e3 / CELL_M * (b[2] - b[0]) * 111.2e3 * np.cos(np.radians(cy)) / CELL_M
+
+
+if n_cells(terrain) > MAX_TERRAIN_CELLS and "terrain_bbox" not in given:
+    # Draw all four sides in towards the study area, in proportion, until it fits
+    least = [w - P, s - P, e + P, n + P]
+    share = next((f for f in np.arange(0.99, 0, -0.01)
+                  if n_cells([a + f * (b - a) for a, b in zip(least, terrain)]) <= MAX_TERRAIN_CELLS), 0.0)
+    terrain = [round(float(a + share * (b - a)), 2) for a, b in zip(least, terrain)]
+    capped = True
 out.update(states=states, terrain_bbox=terrain, utm=_utm_for(cx, cy), watershed_huc12_units=len(up),
            terrain_bbox_capped=bool(capped))
 print(f"     {len(inside_ids)} units in the area, {len(up)} including those upstream; states {states}")
-print(f"     terrain box {terrain}{' (capped: part of the watershed is outside)' if capped else ''}; {out['utm']}")
+print(f"     terrain box {terrain}{' (capped: part of the watershed is outside, so big rivers here are understated)' if capped else ''}; {out['utm']}")
 save()
 
 # ------------------------------------------------------------------ 2. the main lake
@@ -126,7 +145,7 @@ print("2/6  The main lake (USGS NHD)...")
 if LOCALE.get("main_lake"):
     out["main_lake"] = LOCALE["main_lake"]
 else:
-    wb = query_layer(f"{NHD}/12", BBOX, tiles=2)["features"]
+    wb = (library.nhd("NHDWaterbody", BBOX) or query_layer(f"{NHD}/12", BBOX, tiles=2))["features"]
     lakes = [(f["properties"].get("AREASQKM") or 0, f["properties"]["GNIS_NAME"]) for f in wb
              if f["properties"].get("GNIS_NAME") and f["properties"].get("FTYPE") in (390, 436)]
     lakes = sorted(lakes, reverse=True)
@@ -139,8 +158,8 @@ save()
 
 # ------------------------------------------------------------------ 3. rain gauges
 print("3/6  Rain gauges near the reference point (NOAA GHCN-Daily)...")
-names = {l[:11]: l[41:71].strip() for l in get(f"{GHCN}/ghcnd-stations.txt").splitlines()}
-inv = pd.read_csv(io.StringIO(get(f"{GHCN}/ghcnd-inventory.txt")), sep=r"\s+", header=None,
+names = {l[:11]: l[41:71].strip() for l in library.ghcn("ghcnd-stations.txt").splitlines()}
+inv = pd.read_csv(io.StringIO(library.ghcn("ghcnd-inventory.txt")), sep=r"\s+", header=None,
                   names=["id", "lat", "lon", "element", "y0", "y1"])
 prcp = inv[(inv.element == "PRCP") & inv.id.str.startswith("US")].copy()
 prcp["km"] = km(REF_POINT[1], REF_POINT[0], prcp.lat, prcp.lon)
@@ -161,7 +180,9 @@ hb = [round(terrain[0] - HISTORY_PAD_DEG, 2), round(terrain[1] - HISTORY_PAD_DEG
       round(terrain[2] + HISTORY_PAD_DEG, 2), round(terrain[3] + HISTORY_PAD_DEG, 2)]
 out["history_bbox"] = given.get("history_bbox", hb)
 hb = out["history_bbox"]
-cat = rdb(get(SITE_URL, format="rdb", bBox=f"{hb[0]},{hb[1]},{hb[2]},{hb[3]}", siteType="ST", siteStatus="all",
+saved = library.gauge_list("peaks_daily", hb)
+cat = rdb(saved if saved is not None else
+          get(SITE_URL, format="rdb", bBox=f"{hb[0]},{hb[1]},{hb[2]},{hb[3]}", siteType="ST", siteStatus="all",
               seriesCatalogOutput="true", outputDataTypeCd="pk,dv"))
 if cat.empty:
     print("     NOTE: no stream gauges with a flood record here: Stage 8 and the calibration cannot run")
@@ -172,9 +193,11 @@ pk_sites = cat[cat.data_type_cd == "pk"].drop_duplicates("site_no")
 dv = cat[(cat.data_type_cd == "dv") & (cat.parm_cd == "00060")].copy()
 dv["count_nu"] = pd.to_numeric(dv.count_nu, errors="coerce")
 dv = dv.sort_values("count_nu").drop_duplicates("site_no", keep="last").set_index("site_no")
-info = rdb(get(SITE_URL, format="rdb", sites=",".join(pk_sites.site_no), siteOutput="expanded", siteStatus="all"))
+info = rdb(library.gauge_rows("details", pk_sites.site_no) or
+           get(SITE_URL, format="rdb", sites=",".join(pk_sites.site_no), siteOutput="expanded", siteStatus="all"))
 info = info.set_index("site_no")
-pk = rdb(get(PEAK_URL, site_no=list(pk_sites.site_no), agency_cd="USGS", format="rdb"))
+pk = rdb(library.gauge_rows("peaks", pk_sites.site_no) or
+         get(PEAK_URL, site_no=list(pk_sites.site_no), agency_cd="USGS", format="rdb"))
 pk["peak_cfs"] = pd.to_numeric(pk.peak_va, errors="coerce")
 pk["date"] = pd.to_datetime(pk.peak_dt.str.replace("-00", "-01"), errors="coerce")
 codes = pk.peak_cd.fillna("").str.replace(" ", "")
@@ -224,7 +247,7 @@ else:
 
     def rain_of(sid):
         if sid not in rain_cache:
-            text = get(f"{GHCN}/csv/by_station/{sid}.csv")
+            text = library.ghcn(f"csv/by_station/{sid}.csv")
             cols = ["id", "date", "element", "value", "mflag", "qflag", "sflag", "obstime"]
             df = pd.read_csv(io.StringIO(text), dtype=str, **({} if text.startswith("ID") else {"names": cols}))
             df.columns = cols

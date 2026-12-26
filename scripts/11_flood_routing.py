@@ -213,13 +213,16 @@ for stream, idx in T.groupby("stream").groups.items():
         row[f"peak_cfs_{y}"] = round(float(q.max()), -1)
         row[f"hours_to_peak_{y}"] = round(float(hours[q.argmax()]) - HOURS / 2, 1)
     rows.append(row)
-T = pd.DataFrame(rows).sort_values("volume_acft_100", ascending=False)
+# (a small headwater lake can have no stream flowing in at all: then only the rain on it is listed)
+T = pd.DataFrame(rows, columns=["stream", "entry_points", "catchment_sq_mi"]
+                 + [f"{c}_{y}" for y in (100, 500) for c in ("volume_acft", "peak_cfs", "hours_to_peak")])
+T = T.sort_values("volume_acft_100", ascending=False)
 direct_row = {"stream": "Rain on the lake and its shoreline", "entry_points": 0,
               "catchment_sq_mi": round(catchment_sq_mi - T.catchment_sq_mi.sum(), 1)}
 for storm in ("100yr", "500yr"):
     y = storm[:-2]
     direct_row[f"volume_acft_{y}"] = summary["storms"][storm]["volume_rain_on_lake_acft"]
-T = pd.concat([T, pd.DataFrame([direct_row])], ignore_index=True)
+T = pd.concat([T, pd.DataFrame([direct_row])], ignore_index=True) if len(T) else pd.DataFrame([direct_row], columns=T.columns)
 for y in (100, 500):
     T[f"share_of_volume_{y}"] = (T[f"volume_acft_{y}"] / T[f"volume_acft_{y}"].sum() * 100).round(1)
 T.to_csv(OUT / "lake_inflow_by_stream.csv", index=False)

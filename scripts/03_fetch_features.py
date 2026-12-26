@@ -21,6 +21,7 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import library
 from floodrisk.arcgis import query_layer, save_geojson
 from floodrisk.bridges import fetch_nbi
 from floodrisk.config import BBOX, NBI_YEAR, PILOT, PROCESSED, record_setting, STATE_DATA, STATES, TERRAIN_BBOX
@@ -34,16 +35,18 @@ PENNDOT = "https://gis.penndot.pa.gov/arcgis/rest/services/opendata"
 print("Downloading streams and lakes (USGS)...")
 # Big areas are fetched in tiles so the server does not time out (the pilot's box: 4 x 4 and 2 x 2)
 span = max(BBOX[2] - BBOX[0], BBOX[3] - BBOX[1])
-save_geojson(query_layer(f"{NHD}/6", BBOX, tiles=max(4, math.ceil(span / 0.085 - 0.01))), OUT / "streams.geojson")
-save_geojson(query_layer(f"{NHD}/12", BBOX, tiles=max(2, math.ceil(span / 0.17 - 0.01))), OUT / "waterbodies.geojson")
+save_geojson(library.nhd("NHDFlowline", BBOX) or
+             query_layer(f"{NHD}/6", BBOX, tiles=max(4, math.ceil(span / 0.085 - 0.01))), OUT / "streams.geojson")
+save_geojson(library.nhd("NHDWaterbody", BBOX) or
+             query_layer(f"{NHD}/12", BBOX, tiles=max(2, math.ceil(span / 0.17 - 0.01))), OUT / "waterbodies.geojson")
 
 if STATE_DATA == "penndot":
     print("Downloading culverts and bridges (PennDOT)...")
-    save_geojson(query_layer(f"{PENNDOT}/rmspipe/MapServer/0", BBOX), OUT / "culverts.geojson")
-    save_geojson(query_layer(f"{PENNDOT}/pennsylvaniastatebridges/MapServer/0", BBOX),
-                 OUT / "bridges_state.geojson")
-    save_geojson(query_layer(f"{PENNDOT}/pennsylvanialocalbridges/MapServer/0", BBOX),
-                 OUT / "bridges_local.geojson")
+    for name, service, out in (("penndot_pipes", "rmspipe", "culverts"),
+                               ("penndot_state_bridges", "pennsylvaniastatebridges", "bridges_state"),
+                               ("penndot_local_bridges", "pennsylvanialocalbridges", "bridges_local")):
+        save_geojson(library.layer(name, BBOX) or query_layer(f"{PENNDOT}/{service}/MapServer/0", BBOX),
+                     OUT / f"{out}.geojson")
 else:
     print(f"Downloading bridges (National Bridge Inventory: {', '.join(STATES)})...")
     years = [NBI_YEAR] if NBI_YEAR else range(date.today().year, date.today().year - 4, -1)
@@ -56,11 +59,15 @@ else:
 print("Downloading stream gauge list (USGS)...")
 # The pilot looked in its own box; elsewhere the whole terrain grid, so gauges just downstream count too
 w, s, e, n = BBOX if PILOT else TERRAIN_BBOX
-r = requests.get("https://waterservices.usgs.gov/nwis/site/", timeout=120, params={
-    "format": "rdb", "bBox": f"{w},{s},{e},{n}", "siteType": "ST,LK",
-    "hasDataTypeCd": "dv,iv,pk"})
-lines = [l for l in r.text.splitlines() if not l.startswith("#")]
-if r.status_code == 404 or not lines:                  # USGS answers 404 when the box has no gauges
+text = library.gauge_list("active", (w, s, e, n))
+if text is None:
+    r = requests.get(library.SITE_URL, timeout=120, params={
+        "format": "rdb", "bBox": f"{w},{s},{e},{n}", **library.CATALOGUES["active"]})
+    if r.status_code != 404:                           # USGS answers 404 when the box has no gauges
+        r.raise_for_status()
+    text = "" if r.status_code == 404 else r.text
+lines = [l for l in text.splitlines() if not l.startswith("#")]
+if not lines:
     lines = ["agency_cd\tsite_no\tstation_nm\tdec_lat_va\tdec_long_va", "5s\t15s\t50s\t16s\t16s"]
 gauges = pd.read_csv(io.StringIO("\n".join(lines[:1] + lines[2:])), sep="\t", dtype=str)
 gauges = gauges[["site_no", "station_nm", "dec_lat_va", "dec_long_va"]]

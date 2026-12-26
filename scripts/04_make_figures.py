@@ -124,7 +124,7 @@ def terrain_map():
 def rain_history():
     atlas = pd.read_csv(DATA / f"{ATLAS14}.csv").set_index("duration")
     # Keep only gauges with a long record: at least 30 nearly complete years
-    records = {}
+    records, short = {}, {}
     for sid, (name, _, _) in RAIN_STATIONS.items():
         rain = pd.read_csv(DATA / f"daily_rain_{sid}.csv", parse_dates=["date"])
         yearly = rain.groupby(rain.date.dt.year).agg(top=("rain_in", "max"), n=("rain_in", "size"))
@@ -132,9 +132,15 @@ def rain_history():
         if len(yearly) >= 30:
             records[name] = (rain, yearly)
         else:
+            short[name] = (rain, yearly)
             print(f"  (leaving {name} off the chart: only {len(yearly)} complete years)")
+    if not records:                             # better the longest short record than no chart
+        name = max(short, key=lambda n: len(short[n][1]))
+        print(f"  (no gauge has 30 complete years: showing {name})")
+        records[name] = short[name]
     fig, axes = plt.subplots(len(records), 1, figsize=(12, 3.2 * len(records) + 0.8),
-                             sharex=True, sharey=True)
+                             sharex=True, sharey=True, squeeze=False)
+    axes = axes[:, 0]
     for ax, (name, (rain, yearly)) in zip(axes, records.items()):
         ax.bar(yearly.index, yearly.top, color=BLUE, width=0.8)
         for label in ("2yr", "10yr", "100yr"):

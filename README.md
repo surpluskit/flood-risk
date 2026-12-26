@@ -12,6 +12,9 @@ that a local planning group can run for any populated area in the US.
 > help planners decide where to look closer. It is not an engineering study
 > and must not be used on its own for safety or construction decisions.
 
+**Run it on your own PC**, for any area in PA, NY, NJ or CT, from a double-click menu:
+[`docs/RUN_ON_YOUR_PC.md`](docs/RUN_ON_YOUR_PC.md).
+
 ## What the finished pilot should tell a planning group
 
 1. **How much water**: the volume a 100-year or 500-year storm delivers to each stream, and the running total as streams join and flow into larger water bodies.
@@ -1523,7 +1526,7 @@ or so of daily flows as provisional; rerunning `scripts/17_fetch_enso.py` fetche
 | How much a culvert carries | US Federal Highway Administration, HDS-5 (2012) | `floodrisk/structures.py` |
 | Pipe size, length, depth below the road | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
 | Bridge inspection ratings (waterway adequacy, scour, channel) | PennDOT open data (National Bridge Inventory items 61, 71, 113) | `data/processed/bridges_*.geojson` |
-| Building outlines and all roads, with junctions | Overture Maps Foundation, release 2026-11-18.0 (OpenStreetMap, Microsoft and Google buildings; ODbL / CDLA-Permissive) | `data/raw/overture_*.parquet` (re-downloaded) |
+| Building outlines and all roads, with junctions | Overture Maps Foundation, release 2026-11-18.0, or the newest once that is offline; each area records the one it used (OpenStreetMap, Microsoft and Google buildings; ODbL / CDLA-Permissive) | `data/raw/overture_*.parquet` (re-downloaded) |
 | Flood peaks, daily flows and catchment areas at 17 gauges, 1909-2025 | USGS peak-flow file and Water Services | `data/processed/history_peaks.csv`, `history_daily_flow.csv`, `history_gauges.csv` |
 | Daily rain during the 1955, 2004 and 2006 floods, 28 gauges | NOAA GHCN-Daily | `data/processed/history_rain.csv`, `history_rain_stations.csv` |
 | Flood-frequency method | Interagency Advisory Committee on Water Data (1982), Bulletin 17B | `floodrisk/history.py` |

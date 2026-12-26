@@ -38,7 +38,7 @@ with rasterio.open(RAW / "dem_utm.tif") as src:
 soil = rasterio.open(RAW / "soil_group.tif").read(1)
 cover = rasterio.open(RAW / "land_cover.tif").read(1)
 z, down, step, order = route(dem, CELL_M)
-ncol = dem.shape[1]
+del z                                            # whole-map grids are big: each goes as soon as it is done with
 
 
 def upstream_sum(grid):
@@ -47,6 +47,24 @@ def upstream_sum(grid):
 
 
 cells_up = upstream_sum(np.ones(dem.shape))
+
+# The cells whose results are wanted: every stream reach, every culvert, and the main lake's outlet.
+# Everything after the upstream sums is worked out at these alone, not over the whole map.
+R = pd.read_csv(OUT / "reach_ranking.csv")
+C = pd.read_csv(OUT / "culvert_catchments.csv")
+lake = [f for f in json.load(open(OUT / "waterbodies.geojson"))["features"]
+        if f["properties"].get("GNIS_NAME") == MAIN_LAKE]
+lake_mask = rasterize([(transform_geom("EPSG:4326", UTM, f["geometry"]), 1) for f in lake],
+                      out_shape=dem.shape, transform=tf, dtype="uint8").astype(bool).ravel()
+outlet = np.flatnonzero(lake_mask)[np.argmax(cells_up[lake_mask])]     # the dam
+lake_acres = float(lake_mask.sum() * CELL_ACRES)
+wanted = np.unique(np.concatenate([R.cell.to_numpy(), C.cell.to_numpy(), [outlet]]).astype("int64"))
+cells_up = cells_up[wanted]
+
+
+def at(cells):
+    """Where these cells sit among the wanted ones."""
+    return np.searchsorted(wanted, np.asarray(cells))
 
 # 24-hour storm depths at Tafton: best estimate plus NOAA's 90% confidence range
 rain = {}
@@ -60,28 +78,30 @@ cn = np.full(dem.shape, 79.0)                    # fallback: forest on soil D
 for code, (_, a, b, c, d) in CURVE_NUMBERS.items():
     for soil_code, value in zip((1, 2, 3, 4), (a, b, c, d)):
         cn[(cover == code) & (soil == soil_code)] = value
+path_ft = (longest_path(down, step, order)[wanted] + CELL_M) * FT_PER_M
+del step
+pond_pct = upstream_sum(np.isin(cover, (80, 90)))[wanted] / cells_up * 100      # open water and wetland
+del cover, soil
+cn_avg = upstream_sum(cn)[wanted] / cells_up
 gy, gx = np.gradient(dem.astype("float64"), CELL_M)
 land_slope = np.hypot(gx, gy) * 100              # percent
-holds_water = np.isin(cover, (80, 90))           # open water and wetland
-
-cn_avg = upstream_sum(cn) / cells_up
-slope_avg = upstream_sum(land_slope) / cells_up
-pond_pct = upstream_sum(holds_water) / cells_up * 100
-path_ft = (longest_path(down, step, order) + CELL_M) * FT_PER_M
+del gy, gx, dem
+slope_avg = upstream_sum(land_slope)[wanted] / cells_up
+del land_slope
 area_sqmi = cells_up * CELL_SQMI
 tc = runoff.time_of_concentration(path_ft, cn_avg, slope_avg)
 arf = runoff.areal_reduction(area_sqmi)
 
 # ------------------------------------------------------------------ runoff and peaks
 print("3/5  Running the storms...")
-results = {}                                     # (storm, kind) -> dict of flat grids
+results = {}                                     # (storm, kind) -> results at the wanted cells
 for storm in STORMS:
     for kind in ("best", "low", "high"):
         p = rain[kind][storm]
         # Runoff worked out cell by cell, then averaged over the catchment.
         # (More faithful than one average CN: wet patches run off far more.)
         q_cells = runoff.runoff_depth(p, cn)
-        q_avg = upstream_sum(q_cells) / cells_up
+        q_avg = upstream_sum(q_cells)[wanted] / cells_up
         # Large catchments get slightly less rain on average than a single point
         thin = runoff.runoff_depth(p * arf, cn_avg) / np.maximum(runoff.runoff_depth(p, cn_avg), 1e-9)
         q_avg = q_avg * thin
@@ -97,7 +117,7 @@ with rasterio.open(RAW / "curve_number.tif", "w", **{**profile, "dtype": "float3
 
 def table_for(cells):
     """Collect every result at the given grid cells into a table."""
-    cells = np.asarray(cells)
+    cells = at(cells)
     t = pd.DataFrame({
         "curve_number": cn_avg[cells].round(1),
         "tc_hours": tc[cells].round(2),
@@ -117,7 +137,6 @@ def table_for(cells):
 
 
 print("4/5  Reading off results at every stream reach and culvert...")
-R = pd.read_csv(OUT / "reach_ranking.csv")
 R = pd.concat([R, table_for(R.cell)], axis=1)
 R["area_sq_mi"] = (R.area_km2 / 2.58999).round(3)
 R.to_csv(OUT / "reach_flows.csv", index=False)
@@ -132,18 +151,12 @@ for f in reaches["features"]:
         f["properties"][k] = bool(v) if k == "peak_method_ok" else float(v)
 json.dump(reaches, open(OUT / "stream_reaches.geojson", "w"))
 
-C = pd.read_csv(OUT / "culvert_catchments.csv")
 C = pd.concat([C, table_for(C.cell)], axis=1)
 C.to_csv(OUT / "culvert_flows.csv", index=False)
 
 # ------------------------------------------------------------------ the lake
 print(f"5/5  Adding up what flows into {MAIN_LAKE}...")
-lake = [f for f in json.load(open(OUT / "waterbodies.geojson"))["features"]
-        if f["properties"].get("GNIS_NAME") == MAIN_LAKE]
-lake_mask = rasterize([(transform_geom("EPSG:4326", UTM, f["geometry"]), 1) for f in lake],
-                      out_shape=dem.shape, transform=tf, dtype="uint8").astype(bool).ravel()
-outlet = np.flatnonzero(lake_mask)[np.argmax(cells_up[lake_mask])]     # the dam
-lake_acres = float(lake_mask.sum() * CELL_ACRES)
+outlet = int(at(outlet))
 summary = {"lake_surface_acres": round(lake_acres), "catchment_sq_mi": round(float(area_sqmi[outlet]), 1),
            "catchment_curve_number": round(float(cn_avg[outlet]), 1), "storms": {}}
 for storm in STORMS:

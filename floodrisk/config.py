@@ -32,7 +32,7 @@ def locale_path(name=None):
 
 
 LOCALE_FILE = locale_path()
-LOCALE = tomllib.loads(LOCALE_FILE.read_text())
+LOCALE = tomllib.loads(LOCALE_FILE.read_text(encoding="utf-8"))
 NAME = LOCALE["name"]
 assert re.fullmatch(r"[a-z0-9_]+", NAME), "a locale name is lower-case letters, digits and _ only"
 PLACE = LOCALE["place"]                                  # "Lake Wallenpaupack"
@@ -257,7 +257,10 @@ BRIDGE_SQUEEZE = 2.0
 
 # ---------------------------------------------------------------- Stage 7 settings: roads and houses
 # Buildings and roads: Overture Maps (national open data on Amazon S3). Pin the release for repeatability.
-OVERTURE_RELEASE = "2026-11-18.0"
+# Overture keeps only its last two or so releases online: step 22 uses this one while it can, else the
+# newest, and records which it used.
+OVERTURE_PINNED = "2026-11-18.0"
+OVERTURE_RELEASE = _derived.get("overture_release", OVERTURE_PINNED)
 STAGE7_STORMS = (100, 500)    # lakes were routed for these two (Stage 4)
 STREAM_MIN_KM2 = 0.10         # a channel "starts" once 0.10 km2 (25 acres) drains to it (as in Stage 2)
 MIN_BUILDING_M2 = 50          # outlines smaller than this (540 sq ft: sheds, small garages) are not counted
