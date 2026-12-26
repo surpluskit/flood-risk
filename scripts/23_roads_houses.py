@@ -248,6 +248,10 @@ levels = {y: np.nan_to_num(G[f"level_m_{y}"], nan=-1e9) for y in YEARS}
 BK = bank_check(geo, np.nan_to_num(G["hand_m"], nan=1e9), levels)
 bld["nearest_reach_rank"] = np.where(BK["near_reach"] >= 0, ranks[np.maximum(BK["near_reach"], 0)], -1)
 bld["distance_to_stream_ft"] = (BK["near_reach_m"] * FT).round(0)
+# Every building, reached or not, for the comparison with FEMA's flood maps (step 35)
+pd.DataFrame({"building_id": Bt.id, "reach_rank": bld.reach_rank, "lake": G["lake"] >= 0, "by_main_lake": bld.by_main_lake,
+              **{f"assessed_{y}": ~np.isnan(G[f"level_m_{y}"]) for y in YEARS},
+              **{f"wet_{y}": np.nan_to_num(G[f"depth_m_{y}"]) > 0 for y in YEARS}}).to_parquet(RAW / "buildings_all.parquet")
 # The stream power thresholds were set on channels under 3% slope (Stage 5); steeper beds are armoured
 # by boulders. At a steep stream the bank test can raise a building to "High", not to "Severe".
 steep_near = E.steep_channel.to_numpy()[np.maximum(BK["near_reach"], 0)] & (BK["near_reach"] >= 0)

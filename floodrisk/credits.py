@@ -35,6 +35,7 @@ SOURCES = {
             "sizes assumed from a design rule (no national culvert records)."),
     "overture": ("Buildings and roads: © OpenStreetMap contributors (ODbL), Overture Maps "
                  "Foundation; some building outlines from Microsoft and Google."),
+    "fema": "Flood zones: FEMA National Flood Hazard Layer.",
 }
 
 # Everything from Stage 3 on rests on runoff worked out from soils and land cover.
@@ -74,6 +75,7 @@ FIGURE_SOURCES = {
     "27_runoff_check.png": ["nwis", "ghcn"] + _RUNOFF,
     "28_flood_types.png": ["nwis", "ghcn"],
     "29_calibration.png": ["nwis", "ghcn"] + _RUNOFF,
+    "30_fema_check.png": ["fema", "overture", STRUCTURES] + _RUNOFF,
 }
 
 _KEY = "Data-Credit"   # PNG text field marking a figure that already carries its credit strip

@@ -1,0 +1,893 @@
+building_id,fema_zone,place,wet_100,high_or_severe_100,wet_500,high_or_severe_500
+073fce4d-e9e8-4bdd-9783-848a54cebf4b,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+cd7ba00b-14c6-4141-8b6a-b271aa46d820,0.2% zone (500-year),streams draining 1 sq mi or more,True,False,True,True
+f2b8e03f-4e50-424c-a895-dd7a0d102f6e,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+2e006ab8-1d24-4486-a14c-498242f3e03b,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+4737a602-b411-437d-bd3b-87e21974ae1a,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+72b81655-619c-4674-9882-054d1fc3e920,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+d7ad180e-0611-4db6-af17-0fa7cf539a23,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+ab9a472e-6c20-4b6c-85ae-8c86815365f1,outside both zones,streams draining under 1 sq mi,True,False,True,False
+7634d8f4-b2f8-4c55-9a2a-f3264738dcbc,outside both zones,streams draining under 1 sq mi,True,False,True,False
+e0b05f6f-0a04-43f0-9aa2-7601d58e680a,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+3c7bf84f-772f-4283-95e6-638b1e15bdca,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+b7be431b-c471-4ebf-a947-696c14d2ad01,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+1ef021e0-64fe-48ec-8da6-6b3845ef2e9f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+d370f45f-6e3d-470e-94bc-98500ccd7a26,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+0852fa35-9727-4425-9f84-5724185ccff9,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+f7c25d16-d6a0-4d96-a3c2-c6ecf1b2c48e,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+8c5eddd4-5458-409d-84e8-fa05c79365fd,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+6bae3133-9461-4231-8e86-2f80f1a391c5,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+cec0ce7d-5610-4660-9cd0-ea01c467bbdc,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+68a6e28f-3763-4c75-82c0-f54dbc72d332,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+e7c95b12-5340-4919-a4ff-958c6f34d7f0,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+294d321c-7d48-4b78-b2e4-e56077a4edc1,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+443a05ab-c0fe-4e5c-9d7c-c0344436d80c,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+cf3ae68c-b88d-4a93-828e-f715129eba9f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+9bbef590-252e-460a-8e75-7958913782c2,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+28dfd6b2-0ad5-4b03-968c-de77d488c958,outside both zones,streams draining under 1 sq mi,True,False,True,False
+38b1b2f0-332c-4ffe-a89d-8dd2fa908634,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+3b5d55d4-b207-444a-af13-dbf463715fd8,1% zone (100-year),streams draining 1 sq mi or more,False,True,False,True
+d654135f-84f8-45b1-9ef5-70caf7ba5d55,outside both zones,streams draining under 1 sq mi,True,False,True,False
+b7973638-570f-4d58-8b52-5c13c7379d93,outside both zones,streams draining under 1 sq mi,True,False,True,False
+6d89f7a5-86f1-4e20-9bd5-8e76855f0214,outside both zones,streams draining under 1 sq mi,True,False,True,False
+00ffcf04-25f9-4240-ae97-3baa4ce72778,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+5c60b0be-b3c1-4385-a8b0-73e5fec94484,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+dd7d1329-7d01-48e0-b1f3-cfdc9abbaef0,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+e8f8ffc9-2957-41ce-ab04-5f0f73ae63b2,0.2% zone (500-year),streams draining 1 sq mi or more,True,True,True,True
+a136349b-b2a6-41e9-994a-a16c20a660ff,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+5b8f16aa-09ad-44ee-a64e-ea214b975396,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+da55c167-d1b1-4947-b17c-bc6dfe83ba77,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+81d03197-8ebc-4575-ac13-690b521626c6,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+95168cc1-c1ba-4d8c-995c-4df3d5475831,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+0b750e95-80fb-4d87-967a-64bd058871da,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+aef7848f-7a48-472a-8762-21a13723589b,outside both zones,streams draining under 1 sq mi,True,False,True,False
+9114ed22-18f7-46ef-bd06-a074a363cfbf,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+3dbeb19e-61d2-4510-9939-1824771d3efc,outside both zones,streams draining under 1 sq mi,True,False,True,False
+d935c9bb-de28-424e-b3cd-48004405a3f7,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+3f485c98-ebae-47a1-b420-f0ad51c5e9bd,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+d260dc5c-30e2-4011-ac42-5f25b535abaa,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+b643e1a7-c3d0-43b9-a69b-71a273983ef7,outside both zones,streams draining under 1 sq mi,True,True,True,True
+c643e79d-1bd3-4977-8761-21e2a32b5b53,outside both zones,streams draining under 1 sq mi,True,True,True,True
+61ef42f9-c462-439c-8061-fa99c4e38f29,1% zone (100-year),streams draining 1 sq mi or more,False,True,False,True
+b98ace76-c6cc-4fa8-b565-8ec9e66cfc24,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+20e4c4a4-0eba-4392-a0ca-d6a65150655d,outside both zones,streams draining under 1 sq mi,False,True,False,True
+12686ae9-aa8a-4ed8-b014-a73e72a181ee,outside both zones,streams draining under 1 sq mi,True,True,True,True
+40ff951e-7185-4a7d-90ae-04d509ca0aa3,outside both zones,streams draining under 1 sq mi,True,True,True,True
+0b4579b9-7424-4b4a-b3ad-b440b471cb29,outside both zones,streams draining under 1 sq mi,False,True,False,True
+198c31e2-aa28-4f32-bc27-74440e92534e,1% zone (100-year),streams draining 1 sq mi or more,False,True,False,True
+79ca35c1-1db3-46e3-8a8a-3ee493fc315b,1% zone (100-year),streams draining 1 sq mi or more,False,True,False,True
+bf492756-5da1-42fa-93da-3a0ed40f79ec,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+c9d76bdd-a2ff-4d75-a743-8dd66c078710,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+8472576d-4951-47e4-9688-37fc18f8f3d3,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+9f2a10fa-d907-47e7-b8d2-45d1dca7ed96,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+a8010684-1563-45b9-807e-3bd0ff1a0032,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+6878a8f1-2e81-4c87-82c1-499d3a89820e,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+2685af4e-6602-402c-b310-2cc62889e205,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+8264960a-ebf8-4ed3-b564-f78b76b7acc6,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+c232a692-08b1-4e04-83b5-f82b466e2be5,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+6eb166a4-9ead-45fc-a20e-b65c83b1b671,outside both zones,streams draining under 1 sq mi,True,True,True,True
+06612eb3-e688-4c1c-adef-6f3342398c05,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+5ea91851-7042-421c-ab8c-23fc770a2685,outside both zones,streams draining under 1 sq mi,False,False,False,True
+33994aca-ff88-47fc-bdbb-fe286daa82f4,outside both zones,streams draining under 1 sq mi,False,False,True,False
+ac7a3731-31e4-46f7-bc59-729ebfe145bd,outside both zones,streams draining under 1 sq mi,True,False,True,False
+c3cc46f9-5843-4500-a622-323d353b84bf,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+bfb7a6b6-70a5-426e-81e5-62378fff0b98,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+601b337d-6cde-4881-bca7-18fc658a5dcf,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+3157f5b8-4a78-4aa2-a9a6-a04fd12a1a84,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,True,True
+1a99570d-8bca-437c-b7e7-66ba3b7f575f,outside both zones,streams draining 1 sq mi or more,False,True,True,True
+db131c10-4e97-4254-a665-f2c72905ce1a,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+3f225fa0-4811-4209-a578-c750145065fa,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+dc014e5c-a351-42de-8665-cbecad86320b,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+92ca296f-3465-4e9a-82db-bf357b3cf17f,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+65168aef-6e8e-4d08-8de1-a31e93358452,outside both zones,streams draining under 1 sq mi,True,False,True,False
+4729f6ea-a484-4005-a820-91df1c5b5636,outside both zones,streams draining under 1 sq mi,True,False,True,False
+25342563-9380-4454-b31f-30f4235d9040,outside both zones,streams draining under 1 sq mi,True,False,True,False
+04b99fb9-50ad-40b3-85f0-4d81bd1298e4,outside both zones,streams draining under 1 sq mi,False,False,True,False
+561a5439-da24-4f7e-b19d-0f0952686c4f,outside both zones,streams draining under 1 sq mi,True,False,True,False
+6dc0ddca-3c54-463f-8dc2-1e3f8d9cc26b,outside both zones,streams draining under 1 sq mi,False,False,True,False
+f6626f4b-da54-4430-8b37-0152d092c796,outside both zones,streams draining under 1 sq mi,True,False,True,False
+58270fca-1c35-4c0e-b237-4d4cc91ed491,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+a509a7c3-feb2-4992-bde1-b39237e18f45,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+55eb07d2-d5bc-481a-a0f7-5240f6175f75,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+ccaa940a-6bbc-4972-afdc-29a3fb727575,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+6a864d80-7805-4991-a8cf-7ff6f9352b6f,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+661fc5d1-207e-4fdb-9591-9b05be831593,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+9eb95f2b-a31a-4076-821b-3d1fd7a70c60,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+98776f89-7ff6-49db-b834-6b4e6d302dcc,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+505d617c-ab8b-4561-b8a2-7fd0d26661c1,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+c67db9c1-5f50-4cc6-8aa2-5c56b31237c5,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+c040f4d6-807b-4cac-b1a1-e2707003d62b,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+b1b0f92d-f6c5-4d95-8144-40c31175c5f2,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+90ded2ce-2cd6-4ff2-a720-112c6336daae,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+eb66fd5a-eaa8-4762-afac-a2402df7a93a,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+dc1c445e-f7f0-4907-a63c-5bd5d6aa3e36,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+b05dc0bb-2bb5-4b51-8b84-e60b93f9d7fb,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+7b11adad-24af-4836-9ec5-9ceb4c058dbe,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+1e8dc7b9-4813-4e77-9544-25c10ce60175,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+49a6672d-f197-4480-90e3-93f21bdc46cd,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+a6157f2c-66ac-4082-b143-f34ed3d09d41,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+ea724696-baee-45e3-836c-c91fb9081880,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+d753469f-e8d0-4978-81b9-50a54d648bab,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+1013820f-4503-40e2-9de0-6c910176beb3,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+4ac79d0d-1c47-4c3b-8197-9b8df7e47459,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+31d42bbe-1662-41f6-bd97-dcb581157817,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+5c6be35e-e533-41e1-9354-defefa58bb92,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+6542293d-7b4f-4dbb-ac55-f2d351275ed0,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+f67136d2-599c-47ff-beac-e14e44ad2587,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+9eaa931f-f68a-4c09-bf51-afe74659ad0e,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+7981db68-fce0-40dc-9d01-4e24a1d8797a,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+546d6cc0-60c0-411c-9348-9315d2afb38a,outside both zones,streams draining 1 sq mi or more,True,False,True,True
+5ba8f352-27ab-4267-aa27-d6d852b5a056,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+c153bff3-44d9-4a50-ae54-c61da3f40f54,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+70c87d0c-7379-4a78-9176-2213316979e8,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+b36131eb-c42d-4322-aad8-f92f25468a13,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+52791666-ee85-4914-80ee-e405a113a7ff,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+a3c2299e-9c22-4459-9a26-f4bf3a601aa2,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+0a941603-03e0-4563-8e14-995ea7dc6290,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+faf104e1-fde9-4665-92b2-311c5a693c42,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+45cd3f7d-ccf8-4773-8674-5b8916a06ba5,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+91834273-66ec-4741-93ed-a5e91eb8b93e,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+35faa2b3-05c1-45ea-954d-391cc144b55c,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+66bc7654-5421-4b37-8d74-38aa33fdf674,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+a84049e5-b8a9-4042-b0f6-e62c48099b3d,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+099bdae6-f720-411e-bcc5-3995c977d8f8,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+eb1b8294-2492-4792-ad7d-3a9ebcbcd3c6,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+3bf26386-af76-48ef-b2a1-a755796f37cf,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+e3216ce8-373e-4152-a420-5036e347e189,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+434d1dbe-b5f3-4cb5-aa19-e801ec22b270,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+2aa6fea2-8e7b-487f-b7a2-5483145fe9a7,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+60bd31d7-d8f5-427a-98f8-6eaabcc5fd26,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+84b9105f-805e-4d70-8c6d-ca1beeb75408,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+71ef9f3d-fe48-45e3-ba2a-e905c71a8f8b,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+b54d20f4-6643-4755-9651-db8ad6d13b70,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+ec191573-9a09-4b1c-a269-7c7082155d04,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+597704b0-1a67-4cfe-90ca-cbd18390ef0d,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+73e0672b-37a2-44a7-9315-35acc35c0773,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+e5db5bd2-3da4-4f94-887e-b8aa7d11eaf6,1% zone (100-year),not judged by the model,False,False,False,False
+ac152bbd-6814-460f-a5aa-a414013acfaa,0.2% zone (500-year),not judged by the model,False,False,False,False
+cc3320ee-da44-4fcb-97dd-a0f7901adfce,0.2% zone (500-year),not judged by the model,False,False,False,False
+30f6ba77-345a-480e-be0c-4b3dbceeed7a,0.2% zone (500-year),not judged by the model,False,False,False,False
+4fcbcd72-b364-4333-af2b-ace4003f1939,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+c54c226b-3f96-486c-bb09-e291966ef7fe,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+09f969aa-599c-401f-82cb-d2e1f503df66,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+79828657-b362-4373-8752-132b09056780,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+5915b525-1562-48a3-b3c4-be61684a7430,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+4291c990-8918-4b97-b43d-0ac193f99863,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+033fd1d0-43b2-4c04-a35a-a3673ec556ec,0.2% zone (500-year),streams draining under 1 sq mi,False,False,True,False
+7b116161-1067-44c5-b0b2-45f8b5a3da74,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+61a9bdc6-a0cc-43be-9bcd-c1def0439a04,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+91d7f6e9-0901-4316-b6fa-e37fafb8cf03,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+f27960b7-ccbe-4918-86e4-620840bf8753,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+2ad06ac8-ba8d-4f5b-918a-f21019978247,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+7db5e90f-620f-4620-9781-490d6ac2048e,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+10835612-0199-47ad-bb69-2a242a468b81,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+fb072af2-4e46-423b-ab91-d9630e652e01,outside both zones,streams draining under 1 sq mi,True,False,True,False
+b223c420-cb2b-41a2-b01e-050c607e0aa9,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+d64ae2e9-bfdb-40b2-9d6b-c3fd0d6f1d57,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+6becc8c3-1f35-4a8d-ac61-f4234c700b23,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+b61da034-67e4-4dd0-8e57-8076aaacf0e4,0.2% zone (500-year),not judged by the model,False,False,False,False
+09bbb004-0860-44b5-a4b8-ba9c99f49735,0.2% zone (500-year),not judged by the model,False,False,False,False
+8984bbd3-ed75-46ce-913c-5e03d7e1a470,0.2% zone (500-year),not judged by the model,False,False,False,False
+b50f3670-ef9a-4fdb-b973-6fd44ad30048,0.2% zone (500-year),not judged by the model,False,False,False,False
+7d4186c8-4cd4-4ade-8540-ec39c34881d8,0.2% zone (500-year),not judged by the model,False,False,False,False
+f4fa8618-93e9-462c-a1c7-6943e2f5688f,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+f796dfd5-e214-4dc2-9ee8-24ebe82a7fa9,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+8c4ba06d-1555-40b7-abf9-18a88362935e,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+eb9f1fb9-f8f3-4af8-aae2-f01a7f778372,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+a71d8cd1-ac79-4516-ae88-274a2bd0dd18,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+6031ca29-e9fe-455d-8c4a-157f1229dc1c,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+a5babf15-2efe-4818-a096-b6c9eb7debcb,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+e33dcfdc-9ccf-4b82-8f1e-0bbcdfc3b9e6,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+88679e2e-47b7-488d-99d6-dcf30fcdc7de,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+8ae7e55a-c7fe-4323-856c-263c0de52f0e,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+bdb6cc14-0276-4b1a-8493-dd6a63a2c539,0.2% zone (500-year),not judged by the model,False,False,False,False
+2e0d3a7b-9a3d-42c4-b039-a1230aaaf03d,outside both zones,streams draining 1 sq mi or more,True,False,True,True
+a3d2246e-056f-45b4-8dd6-503ee8da5a77,outside both zones,streams draining 1 sq mi or more,False,False,True,True
+c68ecdff-b4d4-465a-aca1-69346bf34b1e,outside both zones,streams draining 1 sq mi or more,True,False,True,True
+4a9f7b86-212f-4779-a374-f58c6333308b,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+8c544aa3-e7dd-40ac-9e31-73d2a7d67b76,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+8155565d-c090-40ad-af77-1aca5acfddae,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+0b940393-830f-4a84-8dd4-952d073ba89b,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+4f06a4f3-ab34-4606-b0d6-8b7198436c03,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,True
+ef8b1c0a-1c03-456f-8ead-29962050994a,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+47ea9ef7-9dd4-433b-9b88-af040c287dad,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+7a830bc2-ba26-4bee-b2c7-80f138e4f85f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+9b9ddc8b-2456-484c-a139-b7b390f1ec8e,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+348374fa-b771-4f05-9342-873edd445c3f,outside both zones,streams draining under 1 sq mi,True,False,True,True
+5cd8b35d-23ee-4b48-8481-77e650a81176,outside both zones,streams draining under 1 sq mi,True,False,True,False
+5819ad24-0927-47ba-ac18-d89b2d3123eb,outside both zones,streams draining under 1 sq mi,True,False,True,False
+ae098b00-d93f-4bf1-a484-bf00595544de,outside both zones,streams draining under 1 sq mi,True,False,True,False
+f38ac9a8-b2b1-42a8-a32b-d9ad3d3d4122,outside both zones,streams draining under 1 sq mi,True,False,True,False
+156212d9-c166-4018-ae9d-08bc41579364,outside both zones,streams draining 1 sq mi or more,False,True,True,True
+c6f9aa45-9b3f-486f-ba22-0b9b5997267b,outside both zones,streams draining under 1 sq mi,False,True,True,True
+1d891b0a-cf66-41f1-b5c8-9877f1361b64,outside both zones,streams draining under 1 sq mi,False,True,True,True
+fb212fe9-b03a-4636-bfca-40d5339d85ed,outside both zones,streams draining under 1 sq mi,True,False,True,True
+4384b631-3a86-4cbd-b80d-21cc24703929,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+fd3b29d6-5b1f-4c2d-9255-ae456f8b3eb4,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,True,True
+82c49e29-d3a3-4e36-8e34-32c470c60905,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+7d53c21d-4bed-453b-94d1-974bb7288074,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+85b319ca-322a-4776-ae53-bc7deda249ba,outside both zones,streams draining under 1 sq mi,True,False,True,False
+d6b719ff-c015-411e-a9b7-ebccc513a0b6,outside both zones,streams draining under 1 sq mi,True,True,True,True
+1c0a5886-25dc-4de5-9bdd-4a6bf4d61e4a,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+dabda8ac-5663-4607-99ce-406049a2a468,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+09668d6f-301b-462c-9c4a-f8c1ef91b36b,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+75afc362-63c3-4de6-9100-b93db550c371,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+c9838e99-729a-439f-beef-6777cd890087,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+3260cad6-767a-4c16-8b98-c689cb35d955,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+88665941-ac6c-4006-bee9-abb1a4f68332,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+f2ac9b6c-d448-4fe4-821e-fdc371a471da,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+e2a60baa-2d68-4a9f-9329-79f972866f0c,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+826bc4cd-d85d-40f3-a831-5b2702cc0676,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+103716af-5846-445b-ae66-78b25b46b822,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+6b23887c-bdc8-4080-9ae0-37a6026f808a,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+16c65b1b-abee-45c8-974d-6252c7ab8825,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+e1e6727e-1a9e-4baf-a6da-af854d9ee964,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+6ce0ac3e-3011-4567-a407-9ad60179570a,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+a768a7c1-acd9-4cce-b45f-d50198451e7f,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+548f50b3-ee32-4de9-82e2-9748b6004d6a,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+05728264-d10d-4ca7-9029-470dae731955,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+995cf091-1c4e-4ba8-b8a9-d0e46e7c660c,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+ef2d862b-f375-4cb8-82a0-45215a524d96,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+619bb016-9c04-419b-be84-07f20191740a,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+6b67a517-d0c6-4cca-bf6c-1bec237709b1,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+ee251f17-7cb5-44f9-9a40-6355c023f147,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+74a7500f-526c-45d4-8859-52d5fec3a914,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+67158185-0bd9-41e4-b7a5-7d2b0c800a3c,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+b7a99674-c93c-46d9-82d8-9531f152f0b9,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+f19b3b50-101a-4db0-9d06-ae039eb6ef9e,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+c4cc9e79-a08d-47ac-bd13-cd4468cc9e75,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+db0ac608-52c9-42a7-8494-91a402e1b874,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+d9c29cbf-8420-4974-9400-b01ceb9d76ca,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+4b021726-4492-401b-92a4-ee1eb861349e,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+8a9612ab-c064-43f9-9d66-991911cf8b78,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+d3fefd0c-9fb0-4a98-b3a7-9237fa4899ed,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+24630067-d8be-4eed-9140-2902eeac1bd3,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+d2c33894-eb12-4a24-ba5e-6d52980588d3,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+1a0f8f58-2ca1-48a0-9976-42226a26e1dd,1% zone (100-year),streams draining under 1 sq mi,True,True,True,True
+7a11276f-92b7-4084-86b7-0f016bf62e22,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+e73099b2-208c-4318-964f-348b5b6820d6,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+1c052361-17df-4c04-92e1-22217fc75d8f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+ae9f2636-1751-4dc0-bfab-eb6e5df3e07c,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+57325bac-29bd-43a9-a81b-22f7d2c30ac5,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+06ff72f3-aac6-40ee-b8b7-f334d11d2079,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+04c28c3a-8116-4b6b-bb13-47191e139b40,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+4fc417ff-0a2b-47e6-8991-306b9b915b06,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+f56542fb-0a7d-4e9d-934c-7ad55e3ecd1f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+67c1e526-5d3a-47e6-8d17-38310c7fe386,outside both zones,streams draining under 1 sq mi,False,False,False,True
+76a30200-ef39-46a1-ad0c-1ebe51a686f6,outside both zones,streams draining 1 sq mi or more,True,False,True,True
+e2ec0f3b-a820-4a55-bbf9-5bd7e4c806a3,outside both zones,streams draining under 1 sq mi,True,False,True,True
+ef592fef-27a5-47f0-a1ec-baa574cad978,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+1a472663-e65f-4f02-864c-42e49f969ced,1% zone (100-year),main lake,False,False,True,False
+c614ae4d-917c-412f-ab33-ac8505c7305c,1% zone (100-year),main lake,True,False,True,True
+55b1fb8c-a86d-44f1-ac47-47af3fa950d0,1% zone (100-year),main lake,True,False,True,True
+a85451f1-c696-4e23-9d51-9576a5530d20,1% zone (100-year),main lake,False,False,True,False
+141c5471-1894-4dd2-b1db-0e450c383094,1% zone (100-year),main lake,False,False,False,False
+2ae9ce50-746c-4fdd-a25d-2e7adf3849bc,1% zone (100-year),main lake,False,False,True,False
+5b07c3c3-d680-4212-83b6-0a6e9e339f54,1% zone (100-year),main lake,True,True,True,True
+17f2fc26-86da-4753-8094-80e5322b2fe8,1% zone (100-year),main lake,True,False,True,True
+88cc28f5-394c-480b-8101-8ef942e38c02,1% zone (100-year),main lake,False,False,False,False
+e85cdfd7-fdd2-453e-82ac-4e5ac73899af,1% zone (100-year),main lake,True,False,True,True
+ea8d2136-0fd3-4f6e-91eb-4a6ead730d60,1% zone (100-year),main lake,True,False,True,True
+d0990132-6553-4560-a6a7-6ca69537337f,1% zone (100-year),main lake,False,False,True,False
+c5472ffb-1f01-4693-aeab-889fbe612d22,1% zone (100-year),main lake,False,False,True,False
+d0f23190-6f92-466c-becb-00805ad6cf31,1% zone (100-year),main lake,False,False,False,False
+8c0cc266-5b2c-45e0-94ca-16a81bef8c39,0.2% zone (500-year),main lake,False,False,False,False
+4cb1ab43-3a92-4aae-850d-12551bc7564d,1% zone (100-year),main lake,False,False,False,False
+296289cf-f04f-4868-92d1-4c24719bae3e,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+2c59649d-6d6b-41cf-b4d5-da40e69b0b2d,1% zone (100-year),main lake,True,False,True,True
+2e0cb36f-9e39-4d5e-aa8e-47f708bf2b94,1% zone (100-year),main lake,False,False,False,False
+7eda4f1f-9654-49cf-bd9f-c961c489cee9,outside both zones,main lake,False,False,True,False
+5b520966-eb1a-4d1e-b3fb-35237f92f365,1% zone (100-year),main lake,True,False,True,True
+c2ae7e5e-96e5-4653-9ae4-6cbf6a6bf763,1% zone (100-year),main lake,False,False,False,False
+79b78a3d-3aa4-45a4-b896-7a605f84de78,1% zone (100-year),main lake,True,False,True,True
+f5faa74d-96b0-45af-aad9-d7001452d625,1% zone (100-year),main lake,False,False,False,False
+596cb6fb-be90-4bf8-a07e-66e02816e69e,outside both zones,main lake,True,True,True,True
+2c38a269-1b62-4ba8-b1bf-6a1be72b2f14,1% zone (100-year),main lake,True,False,True,True
+a435ebb1-1a19-45c7-b6ed-9ec12e9ab1ae,1% zone (100-year),main lake,True,False,True,True
+a477f791-dd84-430a-8c32-51994c4b6d03,1% zone (100-year),main lake,True,True,True,True
+73f64bd8-992c-4164-bcd4-0fab44ede1ba,1% zone (100-year),main lake,True,True,True,True
+55bf3cab-8b8c-465e-93ac-cd086649733e,1% zone (100-year),main lake,True,False,True,False
+b26912ec-0f03-4a72-9591-2711c478c0db,1% zone (100-year),main lake,True,True,True,True
+8a020f3a-e4c9-47fa-8e00-389a49b29b82,1% zone (100-year),main lake,True,False,True,True
+7ef984cd-bc9a-4988-84f3-19752a8eabc2,outside both zones,main lake,True,False,True,True
+eddb30ef-121e-4941-8912-b3eca1189f26,outside both zones,main lake,True,False,True,False
+f385026d-7e98-4b8e-bc98-1008926a5220,1% zone (100-year),main lake,False,False,True,False
+980e5a4b-f509-4375-95e5-45f18b01a3a2,outside both zones,main lake,True,False,True,False
+2ce57944-9b1e-4fa1-ad56-a0d462e8d39b,1% zone (100-year),main lake,True,True,True,True
+1d806fa2-ac17-4500-b4d7-97ab99a7d087,outside both zones,main lake,True,True,True,True
+3dc74695-0d63-4aab-afeb-6bfb7a72a9e7,outside both zones,main lake,True,False,True,False
+4476ec87-4d93-4cc2-91a4-c831c5a127a6,1% zone (100-year),main lake,True,True,True,True
+7f9bc5d0-1d91-48a8-b4ef-7db5cd9bdbdd,1% zone (100-year),main lake,True,True,True,True
+b9d0d33d-b159-4bc4-b8af-77a533c6fc40,1% zone (100-year),main lake,True,False,True,True
+252d8dd9-e743-4bcc-91ba-c206eb2910fa,outside both zones,main lake,False,False,True,False
+b5987bf1-1835-4470-8aab-a800e21fd308,1% zone (100-year),main lake,True,False,True,False
+63c05f76-9e7d-4f75-a162-5bc771143071,1% zone (100-year),main lake,True,True,True,True
+43674cb4-3904-43e4-a461-1033e52a85b8,1% zone (100-year),main lake,True,True,True,True
+ccf373d2-d5dc-405f-990c-cae8e8f722d4,1% zone (100-year),main lake,True,True,True,True
+22e8b8ef-ceb3-46c6-9fd0-92f7f2c7ea59,1% zone (100-year),main lake,False,False,True,False
+b793cf09-0057-4422-ae6a-18ee3cc72178,outside both zones,streams draining under 1 sq mi,False,True,True,True
+febb48bb-e6ab-4a6e-bb2e-810f2dec2d6f,1% zone (100-year),not judged by the model,False,False,False,False
+1adcd255-2b0a-4208-b8bd-451dee5c8418,1% zone (100-year),main lake,True,False,True,False
+4fae0438-256f-4062-ab71-d2895245962f,1% zone (100-year),main lake,False,False,True,False
+94d0740c-7b94-4ece-af06-e247f5add983,1% zone (100-year),main lake,False,False,False,False
+d17ada4f-2bb4-4175-a34d-1a39d7ed3797,1% zone (100-year),main lake,True,True,True,True
+7e728c93-77a8-456b-9457-4887930ab4e5,1% zone (100-year),main lake,True,True,True,True
+b0f0b244-9d6c-4a82-909f-0798c1f38669,outside both zones,streams draining under 1 sq mi,True,False,True,False
+a1985ad6-944c-4f26-807a-ac5458862f91,outside both zones,streams draining under 1 sq mi,True,False,True,False
+7e6d5631-019a-4903-9edb-22a765411379,1% zone (100-year),main lake,True,False,True,True
+bcad7b56-655a-4f28-97f9-2f8e490ec2f6,outside both zones,streams draining under 1 sq mi,False,False,True,True
+a4f2fe2c-d6e2-4a37-b968-8abbe0b3e170,outside both zones,main lake,True,False,True,True
+f4426a65-52c3-4f0b-8286-ac3d0639eae4,1% zone (100-year),main lake,True,True,True,True
+3fed267d-fab2-4bcf-9fea-39214c06b2fc,outside both zones,main lake,False,False,True,False
+df437bb4-bd84-49eb-af36-70ea9de10fdb,outside both zones,main lake,False,False,True,False
+a04fb0f4-d895-44c5-9bc3-693556e5458f,outside both zones,main lake,False,False,True,False
+a1ce5b75-74f9-4735-aeb0-0e71e1083f7f,1% zone (100-year),main lake,True,False,True,True
+8ea575d3-7fb7-47d9-a65e-fa1162a7031d,1% zone (100-year),main lake,False,False,True,False
+5267a446-ca98-4695-9ffa-259825c10ffd,1% zone (100-year),main lake,False,False,False,False
+24223671-d84f-4cd9-9c1f-4ce721454cc8,1% zone (100-year),not judged by the model,False,False,False,False
+ba32c562-a25c-46ba-b50a-e78a118cae7a,1% zone (100-year),main lake,True,True,True,True
+f1f4cb2a-3755-44d5-a4d4-5999ccdd9d3b,outside both zones,main lake,True,False,True,False
+cd79e235-f365-4fca-b05c-d6b80f9dadce,outside both zones,main lake,False,False,True,False
+39f7bb58-0e2a-480b-8c1c-84caf3bec846,1% zone (100-year),main lake,True,True,True,True
+792d5406-bdcb-48d9-9e21-4b277a6de888,outside both zones,main lake,True,False,True,True
+16f14cf9-a227-49cd-83b7-03f4ecda17f3,outside both zones,main lake,False,False,True,False
+f82068b7-6e10-4c48-be0d-d9830afd2321,outside both zones,main lake,True,False,True,False
+8b00ffeb-3c83-49f0-bb14-67fe5de3035b,1% zone (100-year),main lake,True,False,True,True
+8ae50f55-ef28-4a45-b46f-17113c15951a,1% zone (100-year),main lake,False,False,True,False
+34cb3b31-e12f-43a4-bfe2-2747b8704961,1% zone (100-year),main lake,True,True,True,True
+28984d5e-e184-428b-84e0-fadf3ba81b0f,1% zone (100-year),main lake,True,False,True,True
+87d2a89b-b55f-4d9a-a5c0-85cb69d8da0d,1% zone (100-year),main lake,True,False,True,True
+368c008e-80b3-48ab-b9b0-058b2e3c0437,1% zone (100-year),main lake,True,True,True,True
+a4755648-4fd6-4808-b1f7-647999e28abf,1% zone (100-year),main lake,True,False,True,True
+0b7c317b-f110-4949-b440-042e13a784e5,1% zone (100-year),main lake,True,True,True,True
+f9e3eea3-6e3f-4866-a1a7-e42e2ddfd15d,1% zone (100-year),main lake,True,False,True,False
+09a30a12-7708-4eee-a99a-a8e312626488,1% zone (100-year),main lake,True,True,True,True
+56674b54-d722-4377-a9be-4ceb01aa6189,1% zone (100-year),main lake,False,False,False,False
+22531c3c-1423-4951-9cc7-7883abc34e28,1% zone (100-year),main lake,False,False,False,False
+e7d23d9c-807f-445c-b81e-04dcde596505,1% zone (100-year),main lake,False,False,True,False
+c23b222c-6b02-4f95-a4e0-a17200bebeb4,outside both zones,main lake,True,False,True,False
+91956631-2906-4050-96f1-b65e5c537472,1% zone (100-year),main lake,True,False,True,False
+116eac5d-5554-4931-a856-b0660a8be1e4,1% zone (100-year),main lake,True,False,True,True
+6868457f-ea53-4728-8291-6477b1b43891,1% zone (100-year),main lake,True,False,True,True
+bb45da13-7bbb-4a2e-9c80-fb6bd3ecc4fd,1% zone (100-year),main lake,False,False,False,False
+c5b61a84-d481-4b05-979a-7de96c93d1c4,1% zone (100-year),main lake,True,True,True,True
+7debf728-d9c1-4c26-a8b7-0e7bcce33ae4,1% zone (100-year),main lake,False,False,False,False
+6761a58e-4ce7-4eed-9d2e-86bd6b94c63a,1% zone (100-year),main lake,False,False,False,False
+ad713383-159c-4886-8207-8750b3cdf12e,1% zone (100-year),main lake,True,False,True,True
+7df04851-7a26-43b0-a49c-d9bc5650090e,1% zone (100-year),main lake,True,True,True,True
+6b2ce866-f955-4979-b050-914736bb42ec,outside both zones,main lake,True,False,True,False
+226852b5-f65b-42ee-a87f-43c9d511c474,1% zone (100-year),main lake,True,True,True,True
+03d18601-6123-45b3-81e4-e453cb41e8a6,outside both zones,main lake,True,False,True,False
+88ccbcb0-2db4-402a-a9cf-28ca68c38b57,outside both zones,main lake,True,False,True,True
+c5dd9614-f488-48a2-97b8-5d0dab24cac1,1% zone (100-year),main lake,True,True,True,True
+6c126a67-1940-412b-afce-1e6287081185,outside both zones,main lake,False,False,True,False
+62c24870-f0a4-48e9-86f5-715fbe686e08,1% zone (100-year),main lake,False,False,False,False
+fe4396fe-bd75-4222-9ac0-de04e55b81ec,1% zone (100-year),main lake,True,False,True,True
+a941f7de-ea19-410b-b0d1-178c448cb4ee,1% zone (100-year),streams draining under 1 sq mi,False,False,False,True
+ca17f8af-b874-407b-9598-9501f6fdf818,outside both zones,main lake,False,False,True,False
+39e1908b-1b68-4f70-8a62-7e1f691c4a15,1% zone (100-year),main lake,False,False,True,True
+1310f4c1-f65d-4bde-825b-d29a2f4d575f,1% zone (100-year),main lake,True,True,True,True
+66050aa8-239d-4f27-b4e0-73e72cffa2ea,1% zone (100-year),main lake,False,False,False,False
+611f834e-3ae6-4101-a39d-06d3cc474650,1% zone (100-year),main lake,False,False,True,False
+5d2d0bfa-54e9-4140-9d88-3f9bff560b41,outside both zones,streams draining 1 sq mi or more,False,False,False,True
+31917497-86a1-4bbc-9852-223e1b416cbf,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+cd0af119-db36-41ec-9637-f471520513b1,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+da312998-d78a-427d-bd12-b322499454b7,1% zone (100-year),main lake,True,False,True,True
+12f40c1b-c43e-4f5e-a6a7-1ee735ac4362,0.2% zone (500-year),main lake,False,False,False,False
+23cee32d-2f4b-4704-ba7f-016b66207f41,1% zone (100-year),main lake,True,False,True,True
+ce8c35e8-375c-42af-b706-b489831745e2,0.2% zone (500-year),main lake,False,False,False,False
+2cb4452d-c7cb-4449-a93d-7584df3ebfe9,outside both zones,main lake,True,False,True,True
+17511a06-0646-495b-9dc1-867f4c6dc37e,0.2% zone (500-year),main lake,True,False,True,False
+32e564dd-291f-49f4-a897-a1260cd10328,0.2% zone (500-year),main lake,False,False,True,False
+76f40810-d3d7-4d0a-8e06-80ff82a62487,0.2% zone (500-year),main lake,False,False,True,False
+8f6ec3fe-f106-4577-beec-875ddbce2c75,0.2% zone (500-year),main lake,True,False,True,False
+bcdb337d-b058-42db-bd10-ffb576c471a5,1% zone (100-year),main lake,True,False,True,True
+016bfdb8-a301-4e51-94a7-22860e33ba56,outside both zones,main lake,True,False,True,False
+422a2628-cb18-40d7-a40c-b77806baa325,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+98747b39-2277-4b41-a2b1-44c80154fd90,outside both zones,main lake,True,False,True,False
+6458dac9-d531-442b-aadd-3f48a56d4961,1% zone (100-year),main lake,True,False,True,True
+2a5c79b9-ce2d-4f74-9851-9c07ef7b253b,0.2% zone (500-year),main lake,False,False,False,False
+16368128-9e10-4450-b501-c128c4491b07,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+053cbcc2-82e1-485d-8824-449fbe378644,1% zone (100-year),main lake,True,False,True,True
+5955df89-f1cd-4790-8457-35999198c30c,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+bcfecac5-01db-4cd7-a02b-eb949833bb08,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+6e228d83-1b6b-4f29-91d1-386cec09b1a5,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+57303acd-930c-4ef8-9ba3-fe4c2256e473,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+86336ef0-7658-48d8-9dbb-50deb6e4752f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+3c63c2fc-1cb3-4076-91ab-1fe4630017f0,outside both zones,streams draining 1 sq mi or more,True,False,True,True
+4dcc51a8-ac8a-43a7-a869-895181560e64,outside both zones,streams draining 1 sq mi or more,False,False,True,True
+786a7fee-785a-45d3-824d-2c494be8a22b,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+e7fc1c21-2b98-4b10-91fb-39a44bf243f3,outside both zones,streams draining under 1 sq mi,True,False,True,True
+b9916592-9449-4745-8fdc-d2ea91c4f6c1,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+f66c6862-a67c-4c2c-8472-2170b2296a35,1% zone (100-year),main lake,True,False,True,True
+6c603f17-e8de-48eb-9e19-21a2f1417be8,0.2% zone (500-year),main lake,True,False,True,True
+6835ceec-fff6-47f7-b0cc-7a08eade6c72,0.2% zone (500-year),not judged by the model,False,False,False,False
+c6d02f44-8828-4b0e-8963-fc1f032415cb,1% zone (100-year),main lake,True,False,True,True
+1082c9fb-1b37-4592-a407-05e0d1293428,1% zone (100-year),main lake,True,True,True,True
+cfcea674-d577-4f78-8125-bbae7e942f7d,0.2% zone (500-year),main lake,True,False,True,False
+a97b6a60-264a-495c-a6ba-6e6f4cc68aa6,0.2% zone (500-year),main lake,True,False,True,False
+32762206-faa4-4b72-a125-328c36dcecc3,0.2% zone (500-year),main lake,False,False,False,False
+d1658382-dce7-4b20-aebd-38d10ba03cbd,1% zone (100-year),main lake,False,False,True,False
+e3b71277-1757-45f8-9a20-a829289bac3a,1% zone (100-year),main lake,False,False,True,False
+1be6538a-e069-469c-a772-282878954533,0.2% zone (500-year),main lake,False,False,True,False
+9395d4fb-0e85-4f29-9609-bb271ade4762,0.2% zone (500-year),main lake,False,False,False,False
+b4740959-54b6-46b4-ad22-9259cfb3c59a,outside both zones,streams draining under 1 sq mi,True,True,True,True
+00a9ebe5-8733-4056-9b08-4a945fb47801,0.2% zone (500-year),main lake,False,False,False,False
+1753faa7-e00b-42c5-acc5-f67dc029cb5c,outside both zones,streams draining under 1 sq mi,True,True,True,True
+4e3db409-1515-4cb9-8b03-6399d7db2f85,outside both zones,streams draining under 1 sq mi,True,True,True,True
+7bfe1ebe-74de-44b6-9360-f16f1d4fde26,1% zone (100-year),main lake,True,False,True,True
+c4c135d3-9222-4ee4-bdc3-25b4c512778b,outside both zones,streams draining under 1 sq mi,True,True,True,True
+8c5093c0-9969-4f21-bb55-acb5df1b13a9,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+d7f858b4-458a-4faf-88d4-7e216484ba50,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+2d7ec0b7-ac56-4b64-a9f0-8e7c85abaefd,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+6a8a373f-e88b-452c-9ac1-6a8c7f72f9fa,outside both zones,streams draining 1 sq mi or more,False,True,False,True
+e9a7aa9a-e20c-4993-9964-d99d99ec97b6,outside both zones,streams draining under 1 sq mi,False,True,True,True
+eda85120-1e62-4969-a20e-f7cc606fa316,outside both zones,streams draining under 1 sq mi,False,True,False,True
+6a0b1131-fba9-48c9-800b-14b238f04667,outside both zones,streams draining under 1 sq mi,True,False,True,False
+5e02055e-f455-4d19-beef-9039c6c88d17,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+72fbe9a7-ac5d-4c2e-b9e7-2f28def7b2bd,outside both zones,streams draining under 1 sq mi,True,False,True,False
+ed4bbce1-ae7b-4a72-9d96-d56e0cfa4746,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+4a091e9e-590a-4cc5-8e90-296076c00f40,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+505b9fa2-e31e-447c-b1b8-ec60d0744ce3,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+7ed67ad1-0250-4862-b0c9-1645f1081013,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+d2d444c1-f709-4d53-bd20-ed68299b6de6,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+44fcdaa5-1300-488f-a649-bae0a187305b,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+33094890-b90a-40da-8598-a4da49c6c956,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+c8482094-94df-449a-9f5f-f1c71266f3f0,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+5a8954b4-5fc7-4a73-8c6a-94567c9e6d1f,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+69df4959-6fc8-4f30-9949-cb5d806725f3,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+d3cae91a-47f9-40b9-aaf8-99634b5259a8,outside both zones,streams draining under 1 sq mi,False,True,False,True
+a8591e23-af50-48d6-ada4-192854c5e138,outside both zones,streams draining under 1 sq mi,True,False,True,False
+381abbc0-b48c-42a9-a4b1-493ea2914370,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+1f0fc4e9-4f17-40c8-904b-01ed0942ac6d,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+ff3c26cb-dd83-4cdf-aa21-7033fb184c9e,outside both zones,streams draining 1 sq mi or more,False,True,False,True
+57ee9bce-6f1d-4c19-a061-9730f7ec5a7d,outside both zones,streams draining 1 sq mi or more,False,False,False,True
+67695df4-6b3b-45d1-a630-6ba48e3130d9,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+9a37f50f-8b00-4f11-b128-c8762649f86c,outside both zones,streams draining 1 sq mi or more,False,True,True,True
+09366b5b-4b21-4b16-ac65-4edc552f83af,outside both zones,streams draining under 1 sq mi,False,False,True,False
+cc2a60c7-4ce0-426f-badb-ea12e3a75322,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+ef8aaebd-5564-4a82-87ac-83d6353d2169,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+db76778e-b893-4193-8717-3045e2f9e18b,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+43c50286-ba0e-494a-82c1-efc5783a759b,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+d3b9d928-f344-4b0c-804b-37c7e219baf0,outside both zones,streams draining under 1 sq mi,True,False,True,False
+6a5c0356-3804-4ba5-929a-96ff87df93db,outside both zones,streams draining under 1 sq mi,False,True,False,True
+87a62081-3ee3-4987-8ede-d9f1d0cd60d1,outside both zones,streams draining under 1 sq mi,False,False,False,True
+5cad4d23-ddfe-4d19-82fb-0ca63940c99a,outside both zones,streams draining under 1 sq mi,True,False,True,False
+60eded3f-f16f-422e-8d00-38b37aee390a,outside both zones,streams draining under 1 sq mi,True,False,True,False
+2f87ff8d-f026-4d7a-be04-4dba8ab9754a,outside both zones,streams draining under 1 sq mi,True,True,True,True
+b1c68058-11ad-43e4-bb8d-3e744957ae23,outside both zones,streams draining under 1 sq mi,False,True,False,True
+45778bec-8ac6-4288-89f3-0afbd59a9c81,outside both zones,streams draining under 1 sq mi,True,True,True,True
+49e1dab2-5f0d-445b-b47b-59f62025a3f1,outside both zones,streams draining under 1 sq mi,True,False,True,True
+f246f4cc-9c4f-4c86-88e8-d755029b7d54,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+695ced9f-c439-4895-9588-cdbff89158e6,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+5bfcf6d5-3869-4a35-8ca9-1e2c1147df28,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+ac405f85-dda1-48fa-b6ba-525a14acca2d,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+c5bb502b-a5d3-4c15-8c8a-4dbdcac73bfc,outside both zones,streams draining under 1 sq mi,True,False,True,True
+1bfe8eed-c751-460b-bc62-3191bee4bba9,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+84490c2b-316b-4071-8db5-f6f5fbcd6630,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+ff2e1cd9-59b3-4397-9f4a-9370156c8ee7,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+3aa1b822-0f5d-4958-ae40-a0054089e1fc,outside both zones,streams draining under 1 sq mi,False,False,True,False
+7f182784-9657-487f-a27c-c918947bd653,outside both zones,streams draining under 1 sq mi,True,True,True,True
+5d2e835f-def4-4d5a-9ccf-6926f23d94b9,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+65fec19e-d535-4760-8752-5b706d1a9334,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+e28bd022-8f85-4490-a15d-e2954695fa81,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+9dfb9571-405f-41ef-b7a6-3d6b314b3b9f,outside both zones,streams draining 1 sq mi or more,False,True,False,True
+6d40acee-8329-4f30-a2dc-72121cf8ad69,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+b4029ef4-12f3-4dcf-a0c5-444db7f3641c,outside both zones,streams draining under 1 sq mi,True,False,True,False
+b4074106-1d3e-4dc5-a01d-ede5b98c2f0c,outside both zones,streams draining 1 sq mi or more,True,False,True,True
+55d85f43-6c00-44b7-b376-549b422af4d0,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+f4b9632c-9e93-4201-ba7e-aa91a5c24216,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+010b630e-9e20-47b9-9cfb-93763949545b,outside both zones,streams draining 1 sq mi or more,False,True,False,True
+f44edd6f-ef84-4acf-925a-546457701e21,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,True
+ceab05cc-a7dc-46b0-b5e9-c21efc1079e0,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+e38fbd5c-f64d-47ff-b762-69005a23b56d,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+3f048351-8aff-4815-b07c-c43072175d0f,outside both zones,streams draining under 1 sq mi,True,True,True,True
+082f0807-1dcc-4b2f-b488-641c1e7eb657,outside both zones,streams draining under 1 sq mi,True,True,True,True
+97c0b364-ef70-4d8a-a4e9-e632a6701152,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+7512e1cd-962e-4170-83d8-42f5c9282613,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+b04c8f54-f5a0-47d5-bb44-512377df2378,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+596c17c9-c29c-49ae-aa5a-b550c57f60e0,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+17fae9b7-4e6f-4fdb-888f-896ddc0c2966,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+4547ed4b-53ee-4b87-86ff-aeee67dd0952,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+4c22bb41-0fb0-4077-8639-9ef657f016e5,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+a3d3d0dd-5327-4c72-8813-71a7d4e37236,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+36aa4978-7995-4086-a24e-a4bf989beac8,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+2222d835-0fc0-4edd-8f6e-a7cada79af5d,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,True
+d4223149-f27e-40ee-8c50-9d7813f05c36,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+c803480b-1080-4fc3-aa17-a45e28f9c764,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+15ba290c-c922-4c1d-ae04-d44d490fc986,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+c129d986-a600-4731-9fce-8b26baa87fe0,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,True
+299db159-56e8-49b1-8596-338832c2b31b,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+465a4c0c-a415-4814-80db-c49d93125d5b,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+19dc627d-e668-4532-8212-193673ed2b0f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+10662d46-8fec-4f02-935d-944952c0f61c,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+55e5f6d0-f380-419c-9f61-28453b798909,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+6e549bc4-6869-42a7-8520-f1edad1d46fe,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+f38d596f-5474-452a-989c-67061a87069c,outside both zones,streams draining under 1 sq mi,True,True,True,True
+5ff73db9-2c83-4060-9503-711040f0d448,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+35310e10-0cd7-4e71-bc27-5a56258bd73a,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+0a2b5720-fb00-4c2e-9159-f27c23e826c4,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,True,True
+01cac235-841f-41f8-96bc-34268bbbf619,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+e626767e-c925-462a-a70a-b0cbf7692235,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+32b9221e-4c78-44dd-8e93-608c0067c434,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+572ffa5b-5879-454a-b09f-995bcc716662,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,True,True
+919bdcb3-512e-48cc-a2ca-ea3ef2427847,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+93464cd4-1fba-4136-9d38-8badb82535b7,0.2% zone (500-year),streams draining 1 sq mi or more,True,True,True,True
+3217edbe-5d5c-4fa8-9aec-30928a2054b1,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+1c11cc25-c314-4009-ab03-c732c1cf910b,0.2% zone (500-year),streams draining under 1 sq mi,False,True,False,True
+e9a537b1-cfe7-47b8-a4f4-a5a0ca57f4c3,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+927af9b5-5dd5-479d-9b67-1cbf90a4c9fa,outside both zones,streams draining under 1 sq mi,False,False,True,False
+d7f9fa9f-7d62-4e19-b312-ce949ddee2bc,outside both zones,streams draining under 1 sq mi,False,False,True,False
+92e37fe3-59a4-4f6f-acb3-c3dc17577b34,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+7fbee7d1-5651-465a-ad51-69830c0d98d4,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+8c4276dd-6709-474d-84d0-24db3e0a10bd,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+fe90ba22-9dd3-47f9-8a74-6eb4d8e46e8c,0.2% zone (500-year),streams draining 1 sq mi or more,False,True,False,True
+3d3cce97-e368-4cf5-a667-815885e9a9cd,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+349fbc98-df1b-419d-85b1-9a31fbc7e1d8,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+5db186c7-e7cf-4cd6-890b-e2cc7de14026,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+e6dd340c-af6a-4fda-b8ed-febef69273d5,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+953e6d2f-eeb3-485d-b9ce-8cb023be48ec,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+08dcb697-d74f-4969-84a2-869d1d26836c,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+7dbfa46e-574b-41c1-9723-db4e5cdc0293,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+de3bcbf3-3c15-4df3-984c-557eb3335021,outside both zones,streams draining under 1 sq mi,True,True,True,True
+64c666ce-8688-4375-af7e-a358953846f5,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+de978ac7-2173-4a5a-bb05-dfadf23c4a9b,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+87a4933d-b223-4b43-88d2-1ca321d3ce5a,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+db780c56-7e3c-4e9a-96a7-e8cc4990ff38,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+f2cf37f6-51ab-435b-8a2a-247a3cd3ccb1,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+6570f177-69d6-49d2-9046-f620ded72f4c,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+cf0dc5f8-7fb0-464b-bee9-81fa11926543,outside both zones,streams draining under 1 sq mi,True,False,True,False
+041bea83-9824-4dbe-9996-8671ea588b57,outside both zones,streams draining under 1 sq mi,True,False,True,False
+156453b6-356f-43b4-a4fa-86578f0dbdb7,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+80a33c97-cf0b-4487-bf9e-c879e86a3332,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+bb271a42-6e28-4520-9fe4-178cc73d884a,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+66f8d4d6-ebd4-4536-a4e6-edd2d0d63eee,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+a360b13e-1b0b-4cc1-8ec1-70fe3f47d43e,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+f41861b7-f218-48cb-bbbc-033a7dd37294,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+fa49e9aa-d75d-4bc1-bbd3-fae53fb56761,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+061dd3b0-f706-4e03-9ad2-891c46880ff8,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+66d8682a-7dc0-4bc3-855e-6e171c3e9af5,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+c8d3b504-b830-43f0-a3a4-40afa362485c,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+86dd1de8-465b-41b5-902f-7b3e86839ec4,outside both zones,streams draining under 1 sq mi,True,False,True,False
+4c9ce265-70d8-4780-944f-8cce10845460,outside both zones,streams draining 1 sq mi or more,False,False,True,True
+526f779c-6688-45b9-b4c5-9c933d355a42,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+e1197833-01dd-4ecf-addd-d7f3c0498c4b,outside both zones,streams draining under 1 sq mi,True,True,True,True
+06ddccce-3cda-46ae-ab70-2a27c98636c5,outside both zones,streams draining under 1 sq mi,False,False,True,False
+3908b694-2c65-46db-a82b-5ecf8855a0f1,outside both zones,streams draining under 1 sq mi,True,True,True,True
+d67363b5-2aad-4f3e-9a6a-65280abf3549,outside both zones,streams draining under 1 sq mi,True,True,True,True
+e068d1f4-0c61-4179-9305-aee8fad40580,outside both zones,streams draining under 1 sq mi,True,True,True,True
+64b206ba-241e-4f59-99b5-c8fef81bcf06,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+8be6364e-4d53-4f73-b42a-e5e3dae4c118,0.2% zone (500-year),streams draining under 1 sq mi,True,True,True,True
+e4ddb0cc-7363-4166-a12c-e4e79ee453d0,outside both zones,streams draining under 1 sq mi,True,True,True,True
+9f9db8e5-17d9-4785-b0bd-333bc3544e76,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+55663e5d-1832-430f-a261-73adf121cce1,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+6b0ea22a-6900-4e3a-ac60-153aa8046e3f,0.2% zone (500-year),streams draining 1 sq mi or more,True,False,True,True
+a2ca7462-4e6f-4843-a9be-12550e877f7b,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+4355d12a-6be3-434b-a4c5-c43cc46667ae,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+16d87722-fcd5-4c03-8907-5fb5eb720897,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+f42a7af6-6be4-4fd0-8d72-49bff62d1b78,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+a67731e1-0509-4368-87ba-e80e86b2fd38,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+4e677613-0254-444a-b142-eaa56d0b3add,outside both zones,streams draining under 1 sq mi,True,False,True,False
+4c051821-c1fe-4232-a6ca-77cdf1db502b,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+5c8f0aca-aa11-4255-9159-5291c0996c06,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+8fd45f1e-28b1-4f08-b90d-f0cee109d6ce,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+7426745d-457f-4b27-834c-78448a9ad028,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+beac11b1-c691-439b-9826-d573aca95931,outside both zones,streams draining under 1 sq mi,True,False,True,False
+d3c2033d-0b19-46ef-ac4f-538cf7ff416d,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+50fc86ee-09ef-4d9a-b1dd-73e46ab9047d,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+3c2146ed-c6b9-4ab1-8035-3f53d5c7011c,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+f9d6569f-172c-4546-a955-f34187bd0f93,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+9b3a14a0-629a-40e6-a31d-355b9132487d,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+05bcc5f0-aa30-4bfa-8191-6561e3a0ee46,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+d6f66a3c-d166-4065-863b-efae4823e480,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+6fa048a7-fad2-4926-a8c7-c1f7ec6b3cef,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+ad82cc35-1d46-4400-8036-97349b2126a8,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+e1569107-d1bc-4637-b8da-c6ec4a35ffc0,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+b33d0a1b-5eb6-4a36-b797-081164815e66,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+c6638ff4-aa02-4a4b-9a28-aed14eac76d3,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+ff167dc8-9e6b-4190-835d-5ef7b22335fb,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+e7fdeb18-4c8d-4699-b14a-bd2170f9b4f6,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+93d7fae2-8783-422a-a7f9-ce6a60cf07e2,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+8b8c404c-c888-4b3f-830d-8af96c50227f,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+29d0ec16-aec4-4e99-b53a-bc8c76323184,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+a277a5fc-af08-4b36-9e05-68da2d3d2dea,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+2e2d7a5b-074d-4916-9f07-e9508acb59a6,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+27e6ff20-aff5-41ef-accf-1c2f2e09023b,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+38d64ce9-1da7-4907-ab0b-1217a76660f7,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+f0e27654-e1ed-4f77-9de4-d256d9e9bc3a,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+c6b6baf9-c41d-4091-bd4d-6262b6b88177,0.2% zone (500-year),streams draining 1 sq mi or more,True,False,True,False
+bb73c475-40e1-406e-962a-1833db107c48,0.2% zone (500-year),streams draining 1 sq mi or more,True,False,True,False
+0fde2b72-43ae-4d58-88a4-d37c7e0c4242,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+fb869c34-4174-44d7-bd74-d4be55d39fd5,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,False
+4e7b58d1-2de7-4280-9007-cfada4901bb1,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+cb1de163-6c4d-43d7-a57e-62f98aff091d,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+ea40b6e6-3b3e-4bad-b126-94d39b2414f0,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+b9409bfd-4f26-46b3-9668-8f453a7043b0,0.2% zone (500-year),streams draining under 1 sq mi,False,False,True,False
+9c76dd80-b543-472a-8940-a839a546903e,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+97ddc828-ae2b-40d3-a091-699f9426ea3c,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+f55a4d2c-65c7-46b1-9413-e1350a0a3f43,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+1270ecd9-bb26-46d7-ba6c-d5da278cd764,0.2% zone (500-year),streams draining under 1 sq mi,False,False,True,False
+7cef54a4-9e06-4a24-86c4-052747a85d3e,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+4a6211be-514b-4c5b-bdcd-95ff153198a0,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+33bb5a1f-b4cd-435a-988a-670d7caae7b9,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+54eeb55d-18f3-4845-bdcf-fb430d548739,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+dbb2ac85-a2ac-4d96-967b-7f5f378e46d0,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+8d1067e4-d6e0-4e1e-8252-2da2affb0c76,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+53dcaa33-cf88-4edf-a6ab-59ea4fb6e4cf,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+59da48bd-8e3d-4c2f-8204-c4a2f54df64f,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+6e317d76-fd88-4a21-a78d-33e921723c13,0.2% zone (500-year),streams draining under 1 sq mi,True,False,True,False
+e43649b9-9593-4360-affa-703a61f40e4c,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+f0c58875-f6bf-46da-ad5b-84c961215e6f,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+1f73f7c9-6446-441c-ab21-a4bbe5ba10f6,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+b25d6a73-69e6-4974-81d5-a8c6c0d8cbb9,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+155248b0-e182-4f76-af48-7319f9f7a108,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+8fbe62f1-5e59-45b2-810c-fcd22e6fd0b7,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+6a87761c-df21-4b49-9300-56d7b3cba96e,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+86bd52ff-041f-4ce9-9793-10e78665e7a3,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+d7938cfe-3db1-4390-907e-1b8dce285be2,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+3f93b9c4-885c-4967-b890-eeb595a63fbd,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+d3ffb3a0-282e-45ad-b8fa-78acbf8121ca,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+0c312a4c-9c4c-4317-a075-57df38a6fd6e,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+bfc62125-f3e2-4b68-a8f1-fdcca835e24f,0.2% zone (500-year),streams draining 1 sq mi or more,True,False,True,True
+565f6711-660c-4894-91d4-deae83b9afb2,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+cfec97a6-9428-4051-841d-68a76728f5b7,0.2% zone (500-year),streams draining 1 sq mi or more,True,True,True,True
+fe4d89f4-163f-421f-9256-6dd89a64724f,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+f35db5ec-0f2c-45c7-a8b2-0c679672f743,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+5e02b776-136a-4f5a-b708-40a79ed0b2ec,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+791d4b4e-bbbb-4791-9cc0-54eb8fec4ea9,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+064d5e72-e992-408f-903e-3446c00a2eda,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+5add01e9-c409-4b4f-a7c8-055b1555e5ba,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+45081a6f-13ba-44a4-a770-60bf97e32ff7,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+5b11cbd3-cb8b-4ad3-97b3-e7965380a0e2,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+eb3d841f-3769-4213-b70d-eb8bf3b64c7b,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+fdf518dd-3fa0-4578-8932-08d0c1c94fe4,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+0c01cc5d-fb28-44ec-8ffc-ff859ede8dbb,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+51df4b94-c37f-46d5-8fa7-6d0a6d3b44dc,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+a6820ef1-928d-414a-9a45-a7da0cbdda4f,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+530d24f4-1096-48cb-aef4-d64a902f8200,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+9053e3ae-18a7-489d-adcc-3ac7a8e923bc,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+30780772-9a2b-47c8-95d0-56c6159237dc,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+e3b093f9-a335-4acb-b88e-2f710a98b1bb,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+311ff443-7bec-438c-8d54-8f3ffcaeff57,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+a9ca2857-4814-4b85-8f0f-4a4c376608ca,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,True
+041677ff-dd25-4900-ba4e-4766a4fa50a4,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+c2c1d30d-71be-437a-a614-7825e69b4ac2,0.2% zone (500-year),streams draining 1 sq mi or more,True,True,True,True
+cf81b510-bb54-4141-a269-f049f801b1ab,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+7d382b5f-63fa-43b6-aac9-377df8efac35,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+e5710002-ceee-454d-bb64-cec9b1b0e569,outside both zones,streams draining under 1 sq mi,True,False,True,False
+05744ea5-d30a-488f-a7d3-970368c6f512,outside both zones,streams draining under 1 sq mi,True,True,True,True
+ee74e7ec-2ffc-4b51-a6d3-65b36e483372,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+960210fe-f328-4ea8-8590-7f4666890a2c,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+2099b471-d2e4-41ec-9928-6925cab43796,outside both zones,streams draining 1 sq mi or more,False,False,False,True
+17e0b18d-1c28-4597-88c7-ddde513ce26f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+6c35c30b-540e-4c9a-b2bd-2e15e5106d56,outside both zones,streams draining under 1 sq mi,True,True,True,True
+81c1738d-9744-4910-9609-e38966d9d669,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+bf4a15cb-aaeb-4dd2-88ec-5054fa709456,outside both zones,streams draining under 1 sq mi,False,False,False,True
+80729fbd-a8c6-4f96-ba59-9b1572776776,outside both zones,streams draining under 1 sq mi,True,False,True,True
+bac7aa0c-0c9a-4cb5-b232-7ed1507a4f54,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,False
+339562e1-3c63-4da0-8edc-6df1c72514e5,0.2% zone (500-year),streams draining under 1 sq mi,False,True,False,True
+fc372876-d4da-4b6c-9c29-ee8e8da40097,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,False
+675378ec-4db1-4709-82d0-f41cc9ccb935,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+d32a43c8-f3ab-4c30-8b55-a13ef01119cb,outside both zones,streams draining under 1 sq mi,True,False,True,True
+e6c1dd4d-d539-4b7c-8a4a-697db94c091d,outside both zones,streams draining under 1 sq mi,True,False,True,False
+3139f4d5-f32d-4861-b4d9-a1a378f6151e,outside both zones,streams draining under 1 sq mi,True,False,True,True
+84e3f3f7-657f-41e6-89ba-c1acbd1c1da1,outside both zones,streams draining under 1 sq mi,True,False,True,False
+f6e22f70-99b6-4707-b1f6-cce067eadd34,outside both zones,streams draining under 1 sq mi,True,True,True,True
+a8d63941-d8b1-4f1a-834a-6bb5ba298cbf,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+f5801bea-4601-4c4e-b5cc-8eb03392669e,outside both zones,streams draining under 1 sq mi,True,True,True,True
+15399716-b257-4fba-95e4-c17ed2fda16e,outside both zones,streams draining under 1 sq mi,True,True,True,True
+911fdfe4-2d30-472d-88a2-44337ad2b152,outside both zones,streams draining under 1 sq mi,True,True,True,True
+7fb360ae-860a-4c9a-8d80-43cf763c2ef9,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+aa45ef38-2c57-41ab-881f-7e7d7ca2b8e2,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+fd4144d0-1443-4d85-bd97-1309c2868ae0,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+987d1fc3-63c2-41d7-b78a-6954398818df,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+152fe502-9137-4120-946b-314a0b271694,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+b602d439-fa33-4077-8dce-f9be2fbb3ef0,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+ba686fbf-c916-4412-bb14-6a192dda93b1,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+72412112-23f6-4490-b703-dd5883343158,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+f3ee2178-35de-40dc-a4ee-aab41269cdbd,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+d563e06d-15a8-4f69-af7f-877b74527acd,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+c9aa31f5-ec3b-4ca2-814a-853695747c6a,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+1793c04d-930e-4fa3-8fbc-f2eaa0b2875e,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+59af7fb9-eda5-4158-b0ab-f1381f55244b,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+96b52419-3184-463a-9629-74f7f98a0097,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+a7450e3c-f6b3-4400-b3f7-b85bb682a9ec,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+fe2db57c-3af6-4d82-9dab-33f5349521df,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+5dfe7ec5-5493-4369-a04d-1a3005bc6c5c,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+57c9c839-7a2b-46ca-b8a1-a45183467c09,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+788527ec-bc0d-4d94-8bfc-94be888cb7c5,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+c14f04c8-5a25-4493-ae66-cd0d6b357260,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+38139bcc-cfcd-4182-a8db-ea89c0a9ae94,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+da82a7e3-f0a6-47dc-b043-8657297c8b5b,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+d21d73ce-7988-470b-ae14-a264c610710f,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+4e3bd481-47bd-4b4c-9eb8-d8fcb29fe4ff,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+5bc4fb2e-5278-4af8-897a-b87e434e1ca0,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+87270132-d6fb-491d-80dc-7d426b9fea0f,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+a9b42b71-468a-430b-85f3-089b0ba9e6e3,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+5858640d-40ab-494c-a1c1-2e1213db8c18,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+1a4bb9ca-05a5-4d79-b7b7-37e6b827b422,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+d18e70fd-2a1d-4144-832b-5fc069a26de8,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+f0affc01-fbe8-4be8-9135-680a3560ce73,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+4f548597-4c95-4875-acc1-34aba355aeca,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+3782a59b-c4b6-4061-9227-ab605fbc8278,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+c4f1cb0c-b4fc-48b9-82a9-8fb07c4efefb,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+6bc0aef5-e7fe-49e2-bb91-4b4ed622fe35,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+2ec8990a-5dda-4e19-becb-f8ca57adc544,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+848376c8-213b-4029-a168-897a6afbc35f,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+a533b7a7-582a-48b9-a20b-3b2775da8eaa,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+102dba24-f0d2-4d2c-9491-816ea628e31c,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+e9ce16ec-f0b6-4f32-8c83-d0fb814bc3f5,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+38327a4a-c0ee-4fc0-8c03-112602df8be6,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+a78c4420-59a7-4dae-9212-5b394504fe73,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+c3c282db-81d3-458c-8dbb-fcb5185f07f9,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+15f4a30b-5686-483a-8b6b-f8936b55f1bb,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+fa8272d2-9095-4a55-ad03-b1a28847f378,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+01845c29-e6f9-4113-aaee-5f28b8913169,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+c58a6424-1672-486d-8dc0-663a7baddd55,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+e1b5bf8b-fc4c-4442-8b41-81e9c54f328d,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+a3edc4a1-dcee-4bec-8ef4-f161a831759b,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+94416ffe-329d-4a33-8843-b0099d22c187,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+f59e2691-83cb-494d-b5ff-9730f0d4cde3,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+26d7e656-f0bb-4636-81fe-2fe0b0096c32,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+536cd06c-afb0-47c9-89f6-380c37dacc98,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+7d2325fb-d30a-4887-9ed4-d9f30d5ce282,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+90a7eb12-f75c-40c1-b113-68285e571e36,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+3dc2b3d1-42b8-4761-84b9-a1a7fefd37b2,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+fbbe53db-4cbd-409e-904f-faec640753b3,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+107c74ae-d702-4365-b426-00c762bc91eb,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+2765345e-398f-4d27-83e3-c7064068fadf,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+9078f8b2-6b7b-4dd1-ae17-6a098c39ec8b,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+6c67a1a7-ef47-475f-b53d-506958c91403,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+b934574d-33a1-469f-a21b-729791f406d9,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+63ab6294-7f44-4071-abb0-4add985e0366,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+afb6436c-12e1-4b80-bf9d-5fcc9f651810,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+8df07017-ddb3-47fe-9520-33da9c8eac55,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+ea46d0dd-c263-4b9a-b6f2-b48a7e738070,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+067cf3ac-6ff7-43bc-8805-2cb786dfe628,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+7a759885-6aeb-4881-9659-0e479dd0fd4d,1% zone (100-year),streams draining under 1 sq mi,True,False,True,True
+572f28e5-65c6-4c73-9ac2-d44aedaeedb9,1% zone (100-year),streams draining under 1 sq mi,False,False,True,True
+ee29eb5a-9402-4926-a8b2-9fda3bd32b62,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+6e36dbdc-6062-47c8-b23e-9f11a47d62ac,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+b43cbea3-894a-47ab-b8a1-aed35da2b5e1,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+24e4144c-3523-4be9-8570-c252c4cfb089,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+19ada858-0ef2-4905-b99a-19c3e06da15f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+6134b8e9-8b30-420e-b38b-11d5cd479ed4,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+18774e15-b2d8-4690-9f9f-0bccf7111be3,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+fde5078d-de70-40cb-b935-0999743f38ed,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+ecfcfcaf-b26e-4139-8edc-888514f9879f,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+f74d1fdb-93ed-4bad-8dfb-ff4ccfbff8b0,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+e18d1ffd-8a7d-4757-81e7-dc21861f1454,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+9dd2b0ff-1336-43cf-b5fc-e4663e4ae277,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,False
+72684cbd-8504-4707-b642-8963e0a24d12,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+fcb9ebfa-2ae4-43eb-8ce6-c4f12591f20a,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+c6107ade-d868-4360-944a-ad08cc80a0e7,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+5eb1e9d0-b2a6-4ca0-bf4e-a8b85a73bd47,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+07cc274e-bbf5-48fa-b0e4-7e4155c4ed27,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+14772a9d-fa1b-4028-b8df-73868baa5e9f,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+39478077-ede7-4434-aeea-73e99e836fe6,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,False
+f1e50fe9-53b3-43c9-8fd3-cd7ead2c7b08,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,True,False
+155477c0-c9a2-4030-836c-c4b62d6f44d3,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+1a3a03ba-ac6a-45d4-bc99-2757466d52bd,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+067b91fb-bb22-466d-a450-bc65c9e4acc9,1% zone (100-year),streams draining under 1 sq mi,False,False,True,False
+664d82cc-ee84-41ef-a37b-67793eb6a1a3,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,True
+aa2527b4-93e6-4322-a642-086e01ace125,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+334db9d7-205b-4630-b393-0796e92f65fe,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+5e8dd4e4-54b8-4ee8-b457-779ff2f6036f,0.2% zone (500-year),streams draining under 1 sq mi,False,False,False,False
+85acafdc-f72d-4440-9de1-3f8634d8315c,outside both zones,streams draining under 1 sq mi,True,False,True,False
+76884167-b8f3-4612-a6d9-f7c886cd94f7,outside both zones,streams draining under 1 sq mi,True,False,True,False
+87d6b114-df5c-44a2-b907-3c397b74d89b,outside both zones,streams draining under 1 sq mi,True,False,True,False
+decaa527-d95f-4056-9e51-b78f7130750c,outside both zones,streams draining under 1 sq mi,False,False,False,True
+a090a668-21ba-4877-8090-289e1d85fec5,outside both zones,streams draining under 1 sq mi,False,False,False,True
+577bd17c-eee8-4487-9d59-f295136c722b,outside both zones,streams draining under 1 sq mi,True,False,True,True
+31a12c43-1d55-4165-990a-72bcb9d33e05,outside both zones,streams draining under 1 sq mi,True,False,True,False
+5d7bcd2a-fcc2-4cb0-9ec7-bc60dfe1a032,outside both zones,streams draining under 1 sq mi,True,False,True,False
+7c4782ed-b02f-444f-b961-7d7173f6f0ac,outside both zones,streams draining under 1 sq mi,True,False,True,False
+b7378af7-e7fd-4a8f-bf24-617b5b5ed87d,outside both zones,streams draining under 1 sq mi,True,False,True,False
+094fd8ef-4990-4fdc-a725-0dfd58e1607f,outside both zones,streams draining under 1 sq mi,False,False,False,True
+6ff34964-ffc8-48d8-a6d1-51d2f5dd47aa,outside both zones,streams draining under 1 sq mi,False,False,False,True
+842930b7-7732-4314-9ea6-f9e366e441df,outside both zones,streams draining under 1 sq mi,True,False,True,True
+faee7934-e356-4e01-9afa-4acd46074211,1% zone (100-year),streams draining under 1 sq mi,False,False,False,True
+f5d20d8a-1f0d-4c22-b81d-d0bfb9c48b2c,outside both zones,streams draining under 1 sq mi,True,False,True,False
+ddfe9ccb-a303-441d-9459-772331718a1f,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+cdebb231-cc7f-4661-b958-2d1a7f78bbab,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+8067a814-d5de-4ef5-8e92-99b9ea8f02c2,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+a716c93c-5892-4964-85c5-7cc8fba1a9b4,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+85bfab7c-11ad-4f4e-aab2-b3cb5c42eea8,outside both zones,streams draining under 1 sq mi,False,False,True,False
+6b7dd2f3-61df-497d-9c60-e6da54b88d18,outside both zones,streams draining 1 sq mi or more,False,False,False,True
+68f8d864-83a7-49e8-9b8e-8ce5baa60278,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+428f2609-7b46-4214-b33f-4ec7013d7760,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+9d387756-37e0-4c36-b25a-3a1b40ce8998,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+775e98d9-95af-4bf7-9981-5a04fd3278f9,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+502a89e1-bf1f-44b1-8b50-5bceabec769a,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+942c529e-32f7-491c-922c-e0eea3740d58,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+a74b6b72-4e91-434e-b561-7f68a08a2843,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+3f0762fb-576e-4c31-a836-ad9d2dafa0b9,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+dc69646f-c64c-4ede-a929-9767e96546dc,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+a8e00d6c-690e-4bac-8a3b-e757d088068b,0.2% zone (500-year),streams draining 1 sq mi or more,False,False,False,False
+6c1cc403-3878-4e6c-aa9a-3c6522089605,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+2f26787c-f021-450d-903e-279241581198,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+74abd87a-59de-4f17-8e97-02517928e06e,1% zone (100-year),streams draining 1 sq mi or more,False,False,True,False
+7be8bb49-9a70-4cc8-bb1f-44fb9f07420f,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+1971fc34-a0c5-43d5-8eef-13bc563c07cd,outside both zones,streams draining under 1 sq mi,False,False,True,False
+8d3e3588-e622-4aaf-9fd5-11514ee20eb1,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+52ec5e1e-a025-4ae6-bf92-5d4ae17a7edb,outside both zones,streams draining under 1 sq mi,True,False,True,False
+ce0e1e20-c185-44d8-9e06-f77433f45c1d,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+78e97254-1c88-4dcf-9798-f6c997853d4b,outside both zones,streams draining under 1 sq mi,True,False,True,False
+8fb44292-19d6-4ebc-8bdc-35d7c8be0e86,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+b584af6f-2106-449e-92f0-460101c25025,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+6419d407-3f6b-4331-b07c-d7301a6098e3,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+ee9c00fb-4778-400e-9223-a810c8c096cb,1% zone (100-year),streams draining 1 sq mi or more,True,False,True,False
+1baaab5b-3f58-406d-bc89-8e5ee7545e25,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+159e5429-e860-400f-9b44-2205078c99d2,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+35012c28-67ca-41ea-9259-716058b139aa,1% zone (100-year),streams draining 1 sq mi or more,False,False,False,False
+3c011ab8-456c-4d59-adb4-df2d3038218f,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+df0fbc0b-f329-48fc-b2a7-e86523e229fa,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+ef296776-447a-4912-9eb5-0b648a1ef50d,1% zone (100-year),main lake,True,False,True,True
+f9d43cad-4ebd-4dfb-8125-97a33dab8e84,outside both zones,main lake,True,False,True,False
+ff878f25-fc36-4f56-827a-0b5b31812f2b,1% zone (100-year),main lake,False,False,True,False
+06ca381d-2fc4-42e7-8c45-5eb198ae77a8,1% zone (100-year),main lake,False,False,False,False
+e3886e3c-a565-44a1-a11c-2d3c19ff0888,1% zone (100-year),main lake,False,False,False,False
+0f7ce86b-01d7-4b52-a322-cd14eb2a1c3a,1% zone (100-year),main lake,False,False,False,False
+8991391b-315d-4d9c-9bf8-2842c508090f,1% zone (100-year),main lake,False,False,False,False
+816ab3a3-d172-4306-9aad-f53b32130061,1% zone (100-year),main lake,False,False,False,False
+fbfa5fad-97e2-43f7-9756-633b569de6ce,1% zone (100-year),main lake,False,False,False,False
+fd83559e-5990-4171-ad50-7dfbaea8a2cc,outside both zones,other lakes,False,False,True,False
+dc7fea29-077d-4835-8367-3f6359808e2d,1% zone (100-year),other lakes,False,False,True,False
+5fc96f69-d70c-4451-a606-e142c6a3b95b,outside both zones,streams draining 1 sq mi or more,False,True,False,True
+fb2b45a7-fb79-4455-9571-3e19edb13d86,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+34d95fe6-44a7-44e1-ae21-c36d7cacec5c,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+7426fa83-e4f4-4108-8d5f-8fe8633fb675,outside both zones,streams draining 1 sq mi or more,True,True,True,True
+cc9c8edb-3dde-4ac1-9510-5f6f690c8b5a,outside both zones,streams draining under 1 sq mi,True,False,True,False
+1356a330-28b9-4b24-9f4e-be97979eb592,outside both zones,streams draining under 1 sq mi,True,False,True,False
+80453c9b-adee-405d-94f9-3843510a558e,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+7fbf225b-e04b-4abf-b83d-a9bd3fb7ec19,outside both zones,streams draining 1 sq mi or more,False,False,True,False
+da37bae3-a2bc-4a72-a30c-e6515312eb96,outside both zones,other lakes,True,True,True,True
+19bff4d3-64fa-4205-9058-bf22bdce40f8,1% zone (100-year),other lakes,True,True,True,True
+25b36201-3691-48d4-8161-d288c6e80392,outside both zones,other lakes,False,False,True,False
+714e5c55-8c30-435e-8618-ac1646d86d9f,1% zone (100-year),other lakes,True,False,True,True
+5248f925-e885-4062-bede-9b7c7d8eb210,1% zone (100-year),other lakes,True,False,True,True
+8c500def-2efc-4cf6-b407-eb1743cc74c3,1% zone (100-year),other lakes,True,False,True,True
+c3fe01fb-a6e8-4eee-9e0e-339fedc2e4f6,outside both zones,other lakes,False,False,True,False
+0b786bdc-6dbe-459a-ae34-21d179d9c2d1,1% zone (100-year),other lakes,True,False,True,True
+0b1b8da2-0610-4913-a8ee-ec52fae9a7fc,1% zone (100-year),other lakes,False,False,False,False
+cfabea17-5ef5-4af1-9541-18c0c854ce1c,1% zone (100-year),other lakes,True,False,True,False
+7c83cf88-a7e5-48d4-9d4f-ee7ad33b6550,1% zone (100-year),other lakes,True,False,True,False
+dc33c655-8e57-48c7-8f51-df67cbe5d109,1% zone (100-year),other lakes,False,False,True,False
+f15d0bcd-64ee-4773-b5a8-35d5ec32bc79,1% zone (100-year),other lakes,True,False,True,False
+d360720f-1ccd-42dd-874b-5bc4a3380c39,1% zone (100-year),other lakes,True,False,True,False
+4848bbb8-d662-426a-b005-211865f04cd2,1% zone (100-year),other lakes,True,False,True,False
+d89e38bc-b212-4aea-884a-60768efe85cf,1% zone (100-year),not judged by the model,False,False,False,False
+37cf229d-3bb3-4095-95a2-4edf65824c75,1% zone (100-year),other lakes,True,False,True,True
+798060f8-f7b4-4468-ad57-7a07fe9f9c19,1% zone (100-year),other lakes,True,False,True,True
+0266e0ea-8b07-46c3-bab7-c22e4e6a3cc9,outside both zones,other lakes,True,False,True,True
+2baaf84e-463a-4832-b5aa-43b2897298eb,outside both zones,other lakes,True,False,True,True
+f5cc8981-b538-4530-a1d5-edf79db43841,1% zone (100-year),other lakes,True,False,True,False
+5a5c3031-b292-4582-8554-51b4348e4b4b,outside both zones,streams draining under 1 sq mi,True,True,True,True
+e8a4df99-4ce4-44dc-bd51-236f6666000b,outside both zones,other lakes,False,False,True,False
+0cafca68-29da-4ebb-ad43-aa313f5fdd5e,1% zone (100-year),streams draining under 1 sq mi,True,False,True,False
+97b8ec12-b968-4875-a0b7-b26056394997,outside both zones,streams draining under 1 sq mi,False,False,True,False
+80837a6e-b40d-4fe0-b643-4ae805624fb3,outside both zones,streams draining under 1 sq mi,False,False,True,False
+6420a6d0-80d4-4e50-85e4-8e53f4612e8e,outside both zones,streams draining under 1 sq mi,True,False,True,True
+e636734c-5b7b-4ebc-beae-de4c250c76cf,outside both zones,other lakes,True,False,True,False
+00e8e084-b034-4464-b88b-783eba1564be,outside both zones,other lakes,True,False,True,True
+cf0fbadb-dd8b-4fb7-a63b-d55bb89f204c,outside both zones,streams draining under 1 sq mi,False,True,False,True
+a6f3c9b0-a767-49a8-bc4f-5395dc86636e,outside both zones,streams draining under 1 sq mi,False,False,True,False
+5917420f-3812-4471-9173-c0b772b67a22,outside both zones,streams draining 1 sq mi or more,False,True,False,True
+23da2e98-cd71-4735-b9f7-975aba57f593,1% zone (100-year),other lakes,True,False,True,True
+d24b80f7-0e36-40d5-82fe-6d96a853f7fc,1% zone (100-year),other lakes,False,False,True,False
+1437ddf7-2456-487a-9691-93e6a9d1aa10,outside both zones,streams draining under 1 sq mi,True,False,True,False
+e91ce284-ed03-486f-bac7-f1db7f95cfff,outside both zones,streams draining 1 sq mi or more,True,False,True,False
+d7efe974-347b-45cb-81f8-3fcb667cfb2c,1% zone (100-year),other lakes,True,False,True,False
+3d184592-bdf8-4a4a-8b7d-0c9f69d7acb8,1% zone (100-year),other lakes,True,False,True,True
+8509ade5-0f8b-4c04-8bcd-84898da119aa,1% zone (100-year),other lakes,True,False,True,True
+4b83143d-78d0-43bd-acc4-6d732c2f202a,1% zone (100-year),not judged by the model,False,False,False,False
+5f931754-3271-457f-8a72-d88db758db53,1% zone (100-year),not judged by the model,False,False,False,False
+10a6da16-6da0-4227-bab0-e76bf7efddf1,outside both zones,streams draining 1 sq mi or more,False,True,False,True
+a55443e9-4811-4417-9eb4-0f0758b1b69a,outside both zones,streams draining 1 sq mi or more,False,True,False,True
+45474ce1-f2c0-44ce-9743-b9c4357f8200,outside both zones,streams draining 1 sq mi or more,False,True,True,True
+4c1aaa9d-6f19-4336-b3a5-df76656cba6d,outside both zones,streams draining under 1 sq mi,True,False,True,True
+14a488aa-54bf-4792-b25d-a1ef51cd75e6,1% zone (100-year),streams draining 1 sq mi or more,True,True,True,True
+4e6b5255-ce5b-451f-882d-1149f24d7d31,outside both zones,streams draining under 1 sq mi,False,False,True,True
+f9c5081b-2a87-4661-9518-f4d2c098c797,outside both zones,streams draining under 1 sq mi,False,False,True,True
+efc0db38-ca99-45a5-8357-400f45918498,1% zone (100-year),streams draining under 1 sq mi,False,False,False,False
+4f34dac1-0940-4431-bf4c-1fcbb716be98,outside both zones,streams draining 1 sq mi or more,True,True,True,True

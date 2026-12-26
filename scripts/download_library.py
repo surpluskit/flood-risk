@@ -243,7 +243,8 @@ def bridges(region):
     def job(cell):
         path = lib.DIR / "bridges" / f"{cell}.csv"
         if not path.exists():
-            lib.write(path, fetch_nbi_ntad(lib.cell_box(cell)).to_csv(index=False).encode("utf-8"))
+            table, year = fetch_nbi_ntad(lib.cell_box(cell))
+            lib.write(path, table.assign(nbi_year=year).to_csv(index=False).encode("utf-8"))
     return each("bridges", region.cells(), job, 2)
 
 

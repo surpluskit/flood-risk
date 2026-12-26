@@ -53,7 +53,7 @@ else:
     nbi, year = fetch_nbi(STATES, BBOX, years)
     nbi.to_csv(OUT / "bridges_nbi.csv", index=False)
     print(f"  saved {len(nbi):>5} bridges and large culverts (NBI {year}) -> {OUT / 'bridges_nbi.csv'}")
-    if not NBI_YEAR:
+    if year != NBI_YEAR:
         record_setting("nbi_year", year)
 
 print("Downloading stream gauge list (USGS)...")

@@ -1,0 +1,93 @@
+{
+ "available": true,
+ "buildings": 6348,
+ "mapped": 6348,
+ "in_fema_zone": {
+  "1% zone (100-year)": 454,
+  "0.2% zone (500-year)": 216,
+  "outside both zones": 5678,
+  "not mapped": 0
+ },
+ "not_judged_but_in_1pct_zone": 6,
+ "storms": {
+  "100yr": {
+   "both": 173,
+   "model_only": 168,
+   "fema_only": 275,
+   "neither": 5514,
+   "by_place": {
+    "streams draining under 1 sq mi": {
+     "both": 13,
+     "model_only": 103,
+     "fema_only": 131,
+     "neither": 4100
+    },
+    "streams draining 1 sq mi or more": {
+     "both": 82,
+     "model_only": 37,
+     "fema_only": 102,
+     "neither": 1173
+    },
+    "other lakes": {
+     "both": 17,
+     "model_only": 5,
+     "fema_only": 4,
+     "neither": 115
+    },
+    "main lake": {
+     "both": 61,
+     "model_only": 23,
+     "fema_only": 38,
+     "neither": 126
+    }
+   }
+  },
+  "500yr": {
+   "both": 279,
+   "model_only": 195,
+   "fema_only": 375,
+   "neither": 5281,
+   "by_place": {
+    "streams draining under 1 sq mi": {
+     "both": 40,
+     "model_only": 112,
+     "fema_only": 185,
+     "neither": 4010
+    },
+    "streams draining 1 sq mi or more": {
+     "both": 134,
+     "model_only": 47,
+     "fema_only": 160,
+     "neither": 1053
+    },
+    "other lakes": {
+     "both": 20,
+     "model_only": 9,
+     "fema_only": 1,
+     "neither": 111
+    },
+    "main lake": {
+     "both": 85,
+     "model_only": 27,
+     "fema_only": 29,
+     "neither": 107
+    }
+   }
+  }
+ },
+ "high_or_severe": {
+  "100yr": {
+   "1% zone (100-year)": 24,
+   "0.2% zone (500-year)": 22,
+   "outside both zones": 66,
+   "not mapped": 0
+  },
+  "500yr": {
+   "1% zone (100-year)": 75,
+   "0.2% zone (500-year)": 35,
+   "outside both zones": 106,
+   "not mapped": 0
+  }
+ },
+ "main_lake_level": null
+}

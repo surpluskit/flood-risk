@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import (ATLAS14, ENSO_MAIN_SHORT, ENSO_MAIN_SLUG, INSPECTORS, MAIN_LAKE, MAIN_LAKE_HOLDS, MAP_DIR,
+from floodrisk.config import (ATLAS14, ENSO_MAIN_SHORT, ENSO_MAIN_SLUG, FIGURES, INSPECTORS, MAIN_LAKE, MAIN_LAKE_HOLDS, MAP_DIR,
                               PILOT, PLACE, PLACE_LONG, PROCESSED, REPORT, ROOT, SIZE_ASSUMED)
 from floodrisk.credits import SOURCES, STRUCTURES
 from floodrisk.history import band_label, gauged_bands
@@ -201,6 +201,61 @@ def streams_most_at_risk(k=8):
     rows = [f"| {name} | {x.miles:.1f} | {x.power:,.0f} |" for name, x in g.iterrows()]
     return ("| Stream | Miles in the Major or Severe classes, 100-year | Highest stream power (W/m²) |\n"
             "|---|---|---|\n" + "\n".join(rows))
+
+
+def fema_section():
+    """The check against FEMA's flood maps (step 35), in words."""
+    path = DATA / "fema_summary.json"
+    F = json.load(open(path)) if path.exists() else {"available": False, "why": "the check has not been run"}
+    head = "### Check against FEMA's flood maps\n\n"
+    if not F["available"]:
+        return head + (f"Not included: {F['why']}. FEMA's maps are at msc.fema.gov. "
+                       "Rerun `scripts/35_fema_check.py`, then this report, to add the check.")
+    s, risk = F["storms"]["100yr"], F["high_or_severe"]["100yr"]
+    p = s["by_place"]
+    small, large, lake = p["streams draining under 1 sq mi"], p["streams draining 1 sq mi or more"], p["main lake"]
+    total, out = sum(risk.values()), risk["outside both zones"]
+    fema = lambda c: c["both"] + c["fema_only"]
+    model = lambda c: c["both"] + c["model_only"]
+    unmapped = F["buildings"] - F["mapped"]
+    text = head + f"""FEMA's maps are the official answer to "is this building in the 100-year flood zone?", and the ones
+that count for insurance and permits. The model does not use them, so they are an independent check.
+
+| Buildings in the 100-year flood | Both agree | Model only | FEMA only |
+|---|---|---|---|
+""" + "\n".join(f"| {k[0].upper() + k[1:] if k != 'main lake' else MAIN_LAKE} | {n(c['both'])} | {n(c['model_only'])} | {n(c['fema_only'])} |"
+                 for k, c in p.items()) + f"""
+| **All** | **{n(s['both'])}** | **{n(s['model_only'])}** | **{n(s['fema_only'])}** |
+
+Both leave the other {n(s['neither'])} buildings dry."""
+    if unmapped:
+        text += f" FEMA has not mapped the ground under {n(unmapped)} building{'s' if unmapped != 1 else ''}."
+    text += f"""
+
+![FEMA check]({link(FIGURES / '30_fema_check.png')})
+
+- **{n(out)} of the {n(total)} buildings by streams at High or Severe risk are outside both of FEMA's flood zones** (the
+  100- and 500-year). FEMA maps where water goes, not banks that tear out, and leaves out most of the
+  smallest streams. FEMA's map would not warn these owners; the model may also be wrong about some.
+- **On streams draining a square mile or more, FEMA puts {n(fema(large))} buildings in the 100-year flood and the
+  model {n(model(large))}; they agree on {n(large['both'])}.** """
+    text += ("The model's flood is narrower than FEMA's here, so do not read a building it leaves dry as safe."
+             if model(large) < 0.9 * fema(large) else
+             "The model's flood is wider than FEMA's here." if model(large) > 1.1 * fema(large) else
+             "The totals are close, but which buildings differ shows how uncertain a flood's edge is.")
+    text += f"""
+- **On smaller streams the model puts {n(model(small))} buildings in the flood and FEMA {n(fema(small))}.** Neither is well tested there.
+"""
+    L = F["main_lake_level"]
+    if L:
+        text += (f"- **{MAIN_LAKE}.** FEMA's 100-year level is {n(L['fema_level_ft_navd88'])} ft above sea level, {ft(L['fema_rise_ft'])} ft above the lake on "
+                 f"the terrain map;\n  the model's rise is {ft(LAKE['storms']['100yr']['lake_rise_ft_best'])} ft.")
+        shore = L["shore"]
+        if shore and shore["standing_above_fema_level"] > 0.5 * shore["buildings_in_1pct_zone"]:
+            text += (f" Yet {shore['standing_above_fema_level']} of the {shore['buildings_in_1pct_zone']} lakeside buildings in FEMA's zone stand on "
+                     f"ground above that level\n  (typically {shore['median_height_above_it_ft']:.0f} ft above), so there FEMA's drawn edge and the terrain disagree.")
+        text += "\n"
+    return text + f"\nAny building in a FEMA zone is in it officially, whatever this model says. Building by building: `{rel(DATA)}/fema_check.csv`."
 
 
 def scenario(key):
@@ -506,6 +561,8 @@ deserves extra preparation.
   failures, a warming climate (NOAA's storm statistics assume the past climate holds), and how
   long water stays over a road (the model gives the depth at the peak only).
 
+{fema_section()}
+
 ## Suggested next steps for a planning group
 
 1. **Check what is under the roads in the single-points-of-failure table.** A site visit and a
@@ -526,7 +583,7 @@ The method, every step and every caveat are in the project [README]({link(ROOT /
 and the calibration. Result files are in `{rel(DATA)}/`; the map is built by
 `scripts/32_planner_map.py` and this report by `scripts/33_planner_report.py`.
 
-**Data credits.** {' '.join(SOURCES[k] for k in ('3dep', 'nhd', 'atlas14', 'ghcn', 'ssurgo', 'esa', 'nwis', 'oni', 'hadisst', STRUCTURES, 'overture'))}
+**Data credits.** {' '.join(SOURCES[k] for k in ('3dep', 'nhd', 'atlas14', 'ghcn', 'ssurgo', 'esa', 'nwis', 'oni', 'hadisst', STRUCTURES, 'overture', 'fema'))}
 Flood hazard curves: Australian Institute for Disaster Resilience (2017), Guideline 7-3.
 Full terms in [DATA_SOURCES.md]({link(ROOT / 'docs' / 'DATA_SOURCES.md')}).
 

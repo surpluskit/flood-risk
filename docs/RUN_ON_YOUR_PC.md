@@ -37,6 +37,7 @@ Open `C:\Automation\flood-risk` and double-click **START-HERE.bat**. (If Windows
 | 2. Add a new area | Asks for a town and state, and sets up a box about 28 by 24 km round it | A minute |
 | 3. Run or finish an area | Runs every stage. Stopped halfway? The same choice carries on | 1 to 3 hours |
 | 4. Open an area's map and report | Opens the results | Seconds |
+| 5. Check that the online data sources are working | Tests every source for all four states, and says what happens without any that is down | About a minute |
 
 You can close the window during a download or a run and carry on later. You don't have to finish
 choice 1 before running an area: whatever is not in the library yet is fetched for that area alone.
@@ -74,7 +75,7 @@ The data is not put on GitHub: it is far too big, and GitHub is public.
 ## If something goes wrong
 
 - **"Docker is installed but not running."** Open Docker Desktop, wait, try again.
-- **A government website is down.** It happens. Wait an hour or a day, then choose 3 again; it carries
+- **A government website is down.** It happens. Choice 5 shows which one. Wait an hour or a day, then choose 3 again; it carries
   on from the step that failed.
 - **Memory.** If a run stops with `exit 137` or `exit -9`, Docker ran out of memory. Open
   Notepad, paste the two lines below, and save as `C:\Users\<you>\.wslconfig` (choose *All files*,

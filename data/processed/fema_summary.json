@@ -1,0 +1,102 @@
+{
+ "available": true,
+ "buildings": 22136,
+ "mapped": 22133,
+ "in_fema_zone": {
+  "1% zone (100-year)": 486,
+  "0.2% zone (500-year)": 103,
+  "outside both zones": 21544,
+  "not mapped": 3
+ },
+ "not_judged_but_in_1pct_zone": 45,
+ "storms": {
+  "100yr": {
+   "both": 117,
+   "model_only": 292,
+   "fema_only": 324,
+   "neither": 19838,
+   "by_place": {
+    "streams draining under 1 sq mi": {
+     "both": 19,
+     "model_only": 205,
+     "fema_only": 61,
+     "neither": 12240
+    },
+    "streams draining 1 sq mi or more": {
+     "both": 82,
+     "model_only": 42,
+     "fema_only": 112,
+     "neither": 2802
+    },
+    "other lakes": {
+     "both": 13,
+     "model_only": 37,
+     "fema_only": 39,
+     "neither": 2385
+    },
+    "main lake": {
+     "both": 3,
+     "model_only": 8,
+     "fema_only": 112,
+     "neither": 2411
+    }
+   }
+  },
+  "500yr": {
+   "both": 187,
+   "model_only": 429,
+   "fema_only": 344,
+   "neither": 19611,
+   "by_place": {
+    "streams draining under 1 sq mi": {
+     "both": 30,
+     "model_only": 232,
+     "fema_only": 101,
+     "neither": 12162
+    },
+    "streams draining 1 sq mi or more": {
+     "both": 111,
+     "model_only": 81,
+     "fema_only": 104,
+     "neither": 2742
+    },
+    "other lakes": {
+     "both": 25,
+     "model_only": 64,
+     "fema_only": 44,
+     "neither": 2341
+    },
+    "main lake": {
+     "both": 21,
+     "model_only": 52,
+     "fema_only": 95,
+     "neither": 2366
+    }
+   }
+  }
+ },
+ "high_or_severe": {
+  "100yr": {
+   "1% zone (100-year)": 27,
+   "0.2% zone (500-year)": 3,
+   "outside both zones": 75,
+   "not mapped": 0
+  },
+  "500yr": {
+   "1% zone (100-year)": 58,
+   "0.2% zone (500-year)": 4,
+   "outside both zones": 123,
+   "not mapped": 0
+  }
+ },
+ "main_lake_level": {
+  "fema_level_ft_navd88": 1191.0,
+  "surface_on_terrain_map_ft": 1184.1,
+  "fema_rise_ft": 6.9,
+  "shore": {
+   "buildings_in_1pct_zone": 115,
+   "standing_above_fema_level": 112,
+   "median_height_above_it_ft": 16.2
+  }
+ }
+}

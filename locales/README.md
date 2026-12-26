@@ -67,7 +67,8 @@ Everything an area needs comes from national datasets, the same everywhere in th
 3DEP elevation, NHD streams and lakes, WBD watersheds, NWIS stream gauges; NOAA Atlas 14 design
 storms and GHCN-Daily rain gauges; USDA SSURGO soils; ESA WorldCover land cover; Overture Maps
 buildings and roads; NOAA's El Niño indices; and FHWA's National Bridge Inventory (read from
-the US DOT's National Transportation Atlas Database, geo.dot.gov).
+the US DOT's National Transportation Atlas Database, June 2025). FEMA's flood maps are used only to
+check the result (step 35). `python scripts/check_feeds.py` tests that every source is up and current.
 
 Two things differ from the pilot, which used PennDOT's records:
 

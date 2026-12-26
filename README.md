@@ -1388,6 +1388,32 @@ behaviour are in `floodrisk/map_template.html`.
 - **A planner reading one building or crossing on the map is reading a screening result.**
   Both the map and the report say so on their first screen.
 
+### Check against FEMA's flood maps
+
+FEMA's National Flood Hazard Layer is the official answer to "which buildings are in the 100-year
+flood". The model never uses it, so it is an independent check (`scripts/35_fema_check.py`; a
+building counts as in a FEMA zone if any part of its outline is):
+
+![FEMA check](docs/figures/30_fema_check.png)
+
+| Buildings in the 100-year flood (pilot) | Both agree | Model only | FEMA only |
+|---|---|---|---|
+| Streams draining under 1 sq mi | 19 | 205 | 61 |
+| Streams draining 1 sq mi or more | 82 | 42 | 112 |
+| Other lakes | 13 | 37 | 39 |
+| Lake Wallenpaupack | 3 | 8 | 112 |
+| **All** | **117** | **292** | **324** |
+
+- **75 of the 105 buildings by streams at High or Severe risk are outside both FEMA zones.** FEMA maps
+  water, not banks that tear out, and leaves out most of the smallest streams.
+- **On streams draining a square mile or more, FEMA's flood takes in more buildings than the
+  model's** (194 against 124). A building the model leaves dry is not thereby safe.
+- **Lake Wallenpaupack.** FEMA's 100-year level is 1,191 ft, 6.9 ft above the lake on the terrain map; the
+  model's rise is 7.8 ft. But 112 of the 115 lakeside buildings in FEMA's zone stand on ground above that
+  level (typically 16 ft above), so along the shore FEMA's drawn edge and the terrain disagree.
+- For insurance and permits FEMA's maps are the ones that count. Each area's report has its own version
+  of this check. If FEMA can't be reached, the run carries on and the report says the check is missing.
+
 ## Stage 10: any locale
 
 The whole model now runs for any area in the United States from one settings file in
@@ -1395,7 +1421,7 @@ The whole model now runs for any area in the United States from one settings fil
 hand; step 00 (`scripts/00_setup_locale.py`) works out the rest from national data: the watershed
 the terrain must cover (USGS Watershed Boundary Dataset), the map projection, the main lake, the
 rain gauges, the stream gauges for the checks, and the area's three biggest historic rain floods.
-`scripts/run_locale.py <name>` then runs all 35 steps: a first pass with textbook runoff, the
+`scripts/run_locale.py <name>` then runs all 36 steps: a first pass with textbook runoff, the
 calibration against the region's gauges (step 30), and a second pass with the fitted settings.
 The pilot's settings are pinned in `locales/wallenpaupack.toml`, and its results come out
 unchanged.
@@ -1403,7 +1429,8 @@ unchanged.
 **National data only.** Outside Pennsylvania there are no PennDOT records, so two things change:
 
 - **Bridges** come from the FHWA National Bridge Inventory (via the US DOT's National
-  Transportation Atlas Database), with the same three inspection ratings.
+  Transportation Atlas Database, June 2025 edition; the saved Ludlow results used June 2023), with
+  the same three inspection ratings.
 - **Culverts.** No national dataset records the pipes under roads. One is placed wherever a road
   crosses a modelled stream draining up to about 4 sq mi, sized the way an engineer would design
   it for that road (10- to 100-year flood, by road class). Every culvert result is marked as
@@ -1422,7 +1449,7 @@ since 1950 (5.8, 4.1 and 6.9 inches over the storm near Ludlow).
 
 - **Results:** [`docs/locales/ludlow/map/index.html`](docs/locales/ludlow/map/index.html),
   [`docs/locales/ludlow/REPORT.md`](docs/locales/ludlow/REPORT.md),
-  [storm animation](docs/locales/ludlow/animation/index.html), 29 figures in
+  [storm animation](docs/locales/ludlow/animation/index.html), 30 figures in
   `docs/locales/ludlow/figures/`, data in `data/locales/ludlow/processed/`.
 - **Catchments** match USGS at the Black and Williams River gauges within 0 to 7%.
 - **Calibration.** As in the pilot, textbook runoff made floods too big: 1.5x on large streams,
@@ -1537,6 +1564,7 @@ or so of daily flows as provisional; rerunning `scripts/17_fetch_enso.py` fetche
 | Flood-frequency method | Interagency Advisory Committee on Water Data (1982), Bulletin 17B | `floodrisk/history.py` |
 | Snow on the ground at 91 weather stations, for typing floods as rain or snowmelt | NOAA GHCN-Daily (snow depth, SNWD) | `data/processed/snow_stations.csv`, `flood_types.csv`; `data/raw/ghcn_snow/` (re-downloaded) |
 | Joining rain and snowmelt flood curves (mixed populations) | England et al. (2019), Bulletin 17C, USGS Techniques and Methods 4-B5; Barth et al. (2019), J. Hydrologic Engineering 24(3) | `scripts/29_flood_types.py` |
+| Official flood zones, to check the model against | FEMA National Flood Hazard Layer | `data/processed/fema_check.csv`, `fema_summary.json` |
 | Flood hazard to people, vehicles and buildings | Australian Institute for Disaster Resilience (2017), Guideline 7-3 "Flood Hazard" | `floodrisk/exposure.py` |
 
 ## How to run it
@@ -1574,6 +1602,7 @@ python scripts/29_flood_types.py        # rain or snowmelt: types every yearly f
 python scripts/30_calibrate.py          # fits the two settings; if they differ from config.py, set them there
                                         # and rerun steps 08-28 (the committed results use the fitted values)
 python scripts/31_calibration_figures.py
+python scripts/35_fema_check.py        # compares the floods with FEMA's flood maps (needs step 23)
 python scripts/32_planner_map.py       # Stage 9: docs/map/index.html
 python scripts/33_planner_report.py    # Stage 9: docs/REPORT.md
 python scripts/34_storm_animation.py   # storm animation: docs/animation/index.html

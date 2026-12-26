@@ -158,8 +158,9 @@ while ($true) {
     Say "  2. Add a new area"
     Say "  3. Run or finish an area"
     Say "  4. Open an area's map and report"
-    Say "  5. Quit"
-    $c = Read-Host "Choose 1-5"
+    Say "  5. Check that the online data sources are working"
+    Say "  6. Quit"
+    $c = Read-Host "Choose 1-6"
     switch ($c) {
         "1" { Start-Download }
         "2" { New-Area }
@@ -173,7 +174,8 @@ while ($true) {
             }
         }
         "4" { $a = Select-Area "Which one? (number)"; if ($a) { Open-Results $a.Name } }
-        "5" { exit 0 }
+        "5" { Invoke-Model @("scripts/check_feeds.py") }
+        "6" { exit 0 }
         "" { exit 0 }
     }
 }

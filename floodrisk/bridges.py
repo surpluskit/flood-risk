@@ -2,10 +2,10 @@
 
 NATIONAL (every area but the pilot): the National Bridge Inventory (NBI), FHWA's yearly record of
 every public road bridge of more than 20 ft, which every state reports to the same coding guide
-(FHWA Recording and Coding Guide, 1995). Read for the area's box from the copy in the US DOT's
-National Transportation Atlas Database (geo.dot.gov, NBI as of June 2023); if that can't be reached,
-from FHWA's own state files (fhwa.dot.gov), newest year first. Large culverts (over 20 ft) are in
-it too, coded as culverts (item 62).
+(FHWA Recording and Coding Guide, 1995). Read for the area's box from the US DOT's National
+Transportation Atlas Database (NTAD, NBI as of June 2025); if that can't be reached, from NTAD's
+older copy on geo.dot.gov (June 2023), then from FHWA's own state files (fhwa.dot.gov), newest year
+first. Large culverts (over 20 ft) are in it too, coded as culverts (item 62).
 
 STATE (the pilot): PennDOT's open data, which carries the same NBI items under its own field names.
 
@@ -21,14 +21,21 @@ import requests
 
 from . import library
 
-NTAD_URL = "https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0/query"
-NTAD_YEAR = 2023                      # the NTAD layer's NBI release (June 15, 2023)
-# NTAD's shortened field names -> the NBI item names of FHWA's delimited files
-NTAD_FIELDS = {"structure_": "STRUCTURE_NUMBER_008", "facility_c": "FACILITY_CARRIED_007",
+NTAD_URL = ("https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/"
+            "NTAD_National_Bridge_Inventory/FeatureServer/0/query")
+NTAD_OLD_URL = "https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0/query"
+# Each copy's field names -> the NBI item names of FHWA's delimited files. The older copy shortens them.
+NTAD_FIELDS = {k: k for k in ("STRUCTURE_NUMBER_008", "FACILITY_CARRIED_007", "FEATURES_DESC_006A", "OWNER_022",
+                              "YEAR_BUILT_027", "STRUCTURE_LEN_MT_049", "MAX_SPAN_LEN_MT_048", "SERVICE_UND_042B",
+                              "WATERWAY_EVAL_071", "SCOUR_CRITICAL_113", "CHANNEL_COND_061",
+                              "CULVERT_COND_062")} | {"LATDD": "lat", "LONGDD": "lon"}
+NTAD_OLD_FIELDS = {"structure_": "STRUCTURE_NUMBER_008", "facility_c": "FACILITY_CARRIED_007",
                "features_d": "FEATURES_DESC_006A", "owner_022": "OWNER_022", "year_built": "YEAR_BUILT_027",
                "structur_3": "STRUCTURE_LEN_MT_049", "max_span_l": "MAX_SPAN_LEN_MT_048",
                "service_un": "SERVICE_UND_042B", "waterway_e": "WATERWAY_EVAL_071", "scour_crit": "SCOUR_CRITICAL_113",
                "channel_co": "CHANNEL_COND_061", "culvert_co": "CULVERT_COND_062", "latdd": "lat", "longdd": "lon"}
+NTAD = [(2025, NTAD_URL, NTAD_FIELDS, "OBJECTID"),           # NBI year, address, fields, order: newest first
+        (2023, NTAD_OLD_URL, NTAD_OLD_FIELDS, "structure_")]
 NBI_URL = "https://www.fhwa.dot.gov/bridge/nbi/{year}/delimited/{state}{yy}.txt"
 FT_PER_M = 3.28084
 # NBI item 22 (owner) and 21 (maintenance), the commonest codes
@@ -59,13 +66,23 @@ def _dms(value, deg_digits):
 
 
 def fetch_nbi_ntad(bbox):
-    """Every NBI record in the box, from the NTAD map service, in the common form."""
+    """Every NBI record in the box from the first NTAD copy that answers, in the common form, and its NBI year."""
+    for i, (year, url, fields, order) in enumerate(NTAD):
+        try:
+            return _read_ntad(url, fields, order, bbox), year
+        except (requests.RequestException, ValueError, KeyError) as e:
+            if i == len(NTAD) - 1:
+                raise
+            print(f"  NBI {year} (NTAD): {e}; trying the older copy")
+
+
+def _read_ntad(url, fields, order, bbox):
     rows, offset = [], 0
     while True:
-        r = requests.get(NTAD_URL, params=dict(
+        r = requests.get(url, params=dict(
             where="1=1", geometry=",".join(map(str, bbox)), geometryType="esriGeometryEnvelope", inSR=4326,
-            spatialRel="esriSpatialRelIntersects", outFields=",".join(NTAD_FIELDS), returnGeometry="false",
-            orderByFields="structure_", resultOffset=offset, resultRecordCount=1000, f="json"), timeout=300)
+            spatialRel="esriSpatialRelIntersects", outFields=",".join(fields), returnGeometry="false",
+            orderByFields=order, resultOffset=offset, resultRecordCount=1000, f="json"), timeout=300)
         r.raise_for_status()
         page = r.json()
         if "error" in page:
@@ -74,7 +91,7 @@ def fetch_nbi_ntad(bbox):
         offset += len(page["features"])
         if not page.get("exceededTransferLimit") or not page["features"]:
             break
-    raw = pd.DataFrame(rows, columns=list(NTAD_FIELDS)).rename(columns=NTAD_FIELDS)
+    raw = pd.DataFrame(rows, columns=list(fields)).rename(columns=fields)
     return normalise_nbi(raw)
 
 
@@ -83,14 +100,15 @@ def fetch_nbi(states, bbox, years):
 
     Returns (table in the common form, the NBI year used)."""
     files = library.cell_files("bridges", bbox, ".csv")
-    if files:                                            # the data library's copy (all from NTAD)
+    if files:                                            # the data library's copy
         B = pd.concat([read_bridges(p) for p in files], ignore_index=True)
         w, s, e, n = bbox
-        return B[B.lon.between(w, e) & B.lat.between(s, n)].drop_duplicates().reset_index(drop=True), NTAD_YEAR
+        year = int(B.pop("nbi_year").min())
+        return B[B.lon.between(w, e) & B.lat.between(s, n)].drop_duplicates().reset_index(drop=True), year
     try:
-        return fetch_nbi_ntad(bbox), NTAD_YEAR
+        return fetch_nbi_ntad(bbox)
     except (requests.RequestException, ValueError, KeyError) as e:
-        print(f"  NTAD bridge service: {e}; trying FHWA's files")
+        print(f"  NBI (NTAD): {e}; trying FHWA's files")
     west, south, east, north = bbox
     for year in years:
         frames = []

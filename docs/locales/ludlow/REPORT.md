@@ -224,6 +224,32 @@ deserves extra preparation.
   failures, a warming climate (NOAA's storm statistics assume the past climate holds), and how
   long water stays over a road (the model gives the depth at the peak only).
 
+### Check against FEMA's flood maps
+
+FEMA's maps are the official answer to "is this building in the 100-year flood zone?", and the ones
+that count for insurance and permits. The model does not use them, so they are an independent check.
+
+| Buildings in the 100-year flood | Both agree | Model only | FEMA only |
+|---|---|---|---|
+| Streams draining under 1 sq mi | 13 | 103 | 131 |
+| Streams draining 1 sq mi or more | 82 | 37 | 102 |
+| Other lakes | 17 | 5 | 4 |
+| Lake Rescue | 61 | 23 | 38 |
+| **All** | **173** | **168** | **275** |
+
+Both leave the other 5,514 buildings dry.
+
+![FEMA check](figures/30_fema_check.png)
+
+- **66 of the 112 buildings by streams at High or Severe risk are outside both of FEMA's flood zones** (the
+  100- and 500-year). FEMA maps where water goes, not banks that tear out, and leaves out most of the
+  smallest streams. FEMA's map would not warn these owners; the model may also be wrong about some.
+- **On streams draining a square mile or more, FEMA puts 184 buildings in the 100-year flood and the
+  model 119; they agree on 82.** The model's flood is narrower than FEMA's here, so do not read a building it leaves dry as safe.
+- **On smaller streams the model puts 116 buildings in the flood and FEMA 144.** Neither is well tested there.
+
+Any building in a FEMA zone is in it officially, whatever this model says. Building by building: `data/locales/ludlow/processed/fema_check.csv`.
+
 ## Suggested next steps for a planning group
 
 1. **Check what is under the roads in the single-points-of-failure table.** A site visit and a
@@ -244,7 +270,7 @@ The method, every step and every caveat are in the project [README](../../../REA
 and the calibration. Result files are in `data/locales/ludlow/processed/`; the map is built by
 `scripts/32_planner_map.py` and this report by `scripts/33_planner_report.py`.
 
-**Data credits.** Elevation: USGS 3DEP. Streams and lakes: USGS National Hydrography Dataset. Design storms: NOAA Atlas 14. Rain gauges: NOAA NCEI GHCN-Daily. Soils: USDA NRCS SSURGO. Land cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0; reclassified for this project. Stream gauges and flows: USGS NWIS (recent values may be provisional). El Niño index 1950 onward: NOAA CPC Oceanic Niño Index. Niño 3.4 before 1950: HadISST1 © British Crown Copyright, Met Office, Non-Commercial Government Licence (metoffice.gov.uk/hadobs); index computed by NOAA PSL. Non-commercial use only. Bridges: FHWA National Bridge Inventory. Culverts: placed where roads cross streams, sizes assumed from a design rule (no national culvert records). Buildings and roads: © OpenStreetMap contributors (ODbL), Overture Maps Foundation; some building outlines from Microsoft and Google.
+**Data credits.** Elevation: USGS 3DEP. Streams and lakes: USGS National Hydrography Dataset. Design storms: NOAA Atlas 14. Rain gauges: NOAA NCEI GHCN-Daily. Soils: USDA NRCS SSURGO. Land cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0; reclassified for this project. Stream gauges and flows: USGS NWIS (recent values may be provisional). El Niño index 1950 onward: NOAA CPC Oceanic Niño Index. Niño 3.4 before 1950: HadISST1 © British Crown Copyright, Met Office, Non-Commercial Government Licence (metoffice.gov.uk/hadobs); index computed by NOAA PSL. Non-commercial use only. Bridges: FHWA National Bridge Inventory. Culverts: placed where roads cross streams, sizes assumed from a design rule (no national culvert records). Buildings and roads: © OpenStreetMap contributors (ODbL), Overture Maps Foundation; some building outlines from Microsoft and Google. Flood zones: FEMA National Flood Hazard Layer.
 Flood hazard curves: Australian Institute for Disaster Resilience (2017), Guideline 7-3.
 Full terms in [DATA_SOURCES.md](../../DATA_SOURCES.md).
 
