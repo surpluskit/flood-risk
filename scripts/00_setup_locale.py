@@ -26,7 +26,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import library
@@ -37,8 +36,6 @@ from floodrisk.names import gauge_name
 
 WBD = "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/6"      # HUC-12 units
 NHD = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer"
-SITE_URL = "https://waterservices.usgs.gov/nwis/site/"
-PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
 GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 MAX_TERRAIN_DEG = 1.5          # the terrain box is at most this many degrees on a side
 # ...and at most this many 10 m cells, so a run fits an ordinary PC: memory grows with the cells and the
@@ -62,12 +59,6 @@ PROCESSED.mkdir(parents=True, exist_ok=True)
 
 def save():
     LOCALE_SETTINGS.write_text(json.dumps(out, indent=2) + "\n")
-
-
-def get(url, **params):
-    r = requests.get(url, params=params, timeout=300)
-    r.raise_for_status()
-    return r.text
 
 
 def rdb(text):
@@ -175,15 +166,12 @@ if "rain_stations" not in given:
 save()
 
 # ------------------------------------------------------------------ 4. stream gauges and their floods
-print("4/6  Stream gauges with a flood record (USGS NWIS)...")
+print("4/6  Stream gauges with a flood record (USGS)...")
 hb = [round(terrain[0] - HISTORY_PAD_DEG, 2), round(terrain[1] - HISTORY_PAD_DEG, 2),
       round(terrain[2] + HISTORY_PAD_DEG, 2), round(terrain[3] + HISTORY_PAD_DEG, 2)]
 out["history_bbox"] = given.get("history_bbox", hb)
 hb = out["history_bbox"]
-saved = library.gauge_list("peaks_daily", hb)
-cat = rdb(saved if saved is not None else
-          get(SITE_URL, format="rdb", bBox=f"{hb[0]},{hb[1]},{hb[2]},{hb[3]}", siteType="ST", siteStatus="all",
-              seriesCatalogOutput="true", outputDataTypeCd="pk,dv"))
+cat = rdb(library.gauge_list("peaks_daily", hb))
 if cat.empty:
     print("     NOTE: no stream gauges with a flood record here: Stage 8 and the calibration cannot run")
     out.update(history_below_dam=[], enso_flow_gauges=[], history_events=[])
@@ -193,11 +181,9 @@ pk_sites = cat[cat.data_type_cd == "pk"].drop_duplicates("site_no")
 dv = cat[(cat.data_type_cd == "dv") & (cat.parm_cd == "00060")].copy()
 dv["count_nu"] = pd.to_numeric(dv.count_nu, errors="coerce")
 dv = dv.sort_values("count_nu").drop_duplicates("site_no", keep="last").set_index("site_no")
-info = rdb(library.gauge_rows("details", pk_sites.site_no) or
-           get(SITE_URL, format="rdb", sites=",".join(pk_sites.site_no), siteOutput="expanded", siteStatus="all"))
+info = rdb(library.gauge_rows("details", pk_sites.site_no))
 info = info.set_index("site_no")
-pk = rdb(library.gauge_rows("peaks", pk_sites.site_no) or
-         get(PEAK_URL, site_no=list(pk_sites.site_no), agency_cd="USGS", format="rdb"))
+pk = rdb(library.gauge_rows("peaks", pk_sites.site_no))
 pk["peak_cfs"] = pd.to_numeric(pk.peak_va, errors="coerce")
 pk["date"] = pd.to_datetime(pk.peak_dt.str.replace("-00", "-01"), errors="coerce")
 codes = pk.peak_cd.fillna("").str.replace(" ", "")
@@ -213,7 +199,14 @@ print(f"     {len(pk_sites)} gauges, {len(below)} mostly dam-controlled, "
 
 if "enso_flow_gauges" not in given:
     c = years[years >= 30].index.intersection(dv.index)
-    c = sorted(c, key=lambda st: -dv.loc[st, "count_nu"])[:3]
+    # The list gives the days from a record's first to its last. Records have gaps, so count the real days,
+    # longest span first, until no gauge left could beat the third best
+    counted = {}
+    for st in sorted(c, key=lambda st: -dv.loc[st, "count_nu"]):
+        if len(counted) >= 3 and dv.loc[st, "count_nu"] <= sorted(counted.values())[-3]:
+            break
+        counted[st] = len(library.rdb_rows(library.gauge_daily(st, "1900-01-01"))[2])
+    c = sorted(counted, key=lambda st: -counted[st])[:3]
     out["enso_flow_gauges"] = []
     for st in c:
         nm, area = gauge_name(info.loc[st, "station_nm"]), pd.to_numeric(info.loc[st, "drain_area_va"], errors="coerce")

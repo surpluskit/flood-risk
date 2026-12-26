@@ -18,7 +18,6 @@ from datetime import date
 from pathlib import Path
 
 import pandas as pd
-import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import library
@@ -60,12 +59,6 @@ print("Downloading stream gauge list (USGS)...")
 # The pilot looked in its own box; elsewhere the whole terrain grid, so gauges just downstream count too
 w, s, e, n = BBOX if PILOT else TERRAIN_BBOX
 text = library.gauge_list("active", (w, s, e, n))
-if text is None:
-    r = requests.get(library.SITE_URL, timeout=120, params={
-        "format": "rdb", "bBox": f"{w},{s},{e},{n}", **library.CATALOGUES["active"]})
-    if r.status_code != 404:                           # USGS answers 404 when the box has no gauges
-        r.raise_for_status()
-    text = "" if r.status_code == 404 else r.text
 lines = [l for l in text.splitlines() if not l.startswith("#")]
 if not lines:
     lines = ["agency_cd\tsite_no\tstation_nm\tdec_lat_va\tdec_long_va", "5s\t15s\t50s\t16s\t16s"]

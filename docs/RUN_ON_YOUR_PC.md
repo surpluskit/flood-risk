@@ -51,7 +51,7 @@ Results go to `docs\locales\<area>` (map, report, figures) and `data\locales\<ar
 |---|---|
 | Terrain (by far the biggest), land cover, streams and lakes, state, county and township outlines | Yes |
 | Daily rain and snow, every NOAA gauge with 10 or more years | Yes |
-| Stream gauges: yearly floods and daily flows | Yes. **Download before 22 February 2027**, when USGS switches this service off |
+| Stream gauges: yearly floods and daily flows | Yes. USGS limits requests per hour, so this part may pause for some minutes and then carry on by itself |
 | Buildings and roads (Overture Maps) | Yes |
 | Bridges, with year built and inspection ratings | Yes |
 | Pennsylvania's state-road culverts: size, condition, install date where known (about 1 in 4) | Yes |

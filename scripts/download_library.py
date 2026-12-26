@@ -42,6 +42,7 @@ import shapely
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import library as lib
+from floodrisk import usgs
 
 STATES = {"PA": "Pennsylvania", "NY": "New_York", "NJ": "New_Jersey", "CT": "Connecticut"}
 TNM = "https://prd-tnm.s3.amazonaws.com/StagedProducts"
@@ -169,17 +170,6 @@ class Region:
                 if area.intersects(shapely.box(i / 10, j / 10, (i + 1) / 10, (j + 1) / 10))]
 
 
-def usgs(url, **params):
-    """A USGS rdb answer; "" where USGS says there is nothing (404)."""
-    r = requests.get(url, params=params, timeout=300)
-    if r.status_code == 404:
-        return ""
-    r.raise_for_status()
-    if r.text.lstrip().startswith("<"):                  # a web page, not data: the service is down or gone
-        raise OSError("USGS answered with a web page instead of data")
-    return r.text
-
-
 def split_rows(text, sites):
     """One rdb answer for many gauges -> {site: its own rdb text}, empty for a gauge with no rows."""
     head, widths, lines = lib.rdb_rows(text)
@@ -201,8 +191,8 @@ def gauges(region):
         path = base / which / f"{cell}.rdb.gz"
         if not path.exists():
             w, s, e, n = lib.cell_box(cell)
-            lib.write_gz(path, usgs(lib.SITE_URL, format="rdb", bBox=f"{w},{s},{e},{n}", **lib.CATALOGUES[which]))
-    ok = each("gauge lists", [(w, c) for w in lib.CATALOGUES for c in cells], lists, 2)
+            lib.write_gz(path, usgs.gauge_list(which, (w, s, e, n)))
+    ok = each("gauge lists", [(w, c) for w in ("peaks_daily", "active") for c in cells], lists, 2)
 
     peaks, daily = set(), set()
     for c in cells:
@@ -218,9 +208,7 @@ def gauges(region):
 
     def group(item):
         which, sites = item
-        text = (usgs(lib.SITE_URL, format="rdb", sites=",".join(sites), siteOutput="expanded", siteStatus="all")
-                if which == "details" else usgs(lib.PEAK_URL, site_no=sites, agency_cd="USGS", format="rdb"))
-        for s, t in split_rows(text, sites).items():
+        for s, t in split_rows((usgs.details if which == "details" else usgs.peaks)(sites), sites).items():
             if s in peaks:
                 lib.write_gz(base / which / f"{s}.rdb.gz", t)
     todo = []
@@ -229,12 +217,15 @@ def gauges(region):
         todo += [(which, need[i:i + 50]) for i in range(0, len(need), 50)]
     ok &= each("gauge floods", todo, group, 2)
 
-    def flows(site):
-        lib.write_gz(base / "daily" / f"{site}.rdb.gz", "" if site not in daily else
-                     usgs(lib.DV_URL, format="rdb", sites=site, parameterCd="00060", statCd="00003",
-                          startDT="1900-01-01"))
-    return ok & each("gauge daily flows", sorted(s for s in peaks if not (base / "daily" / f"{s}.rdb.gz").exists()),
-                     flows, 3)
+    def flows(sites):
+        for s, t in usgs.daily(sites).items():
+            lib.write_gz(base / "daily" / f"{s}.rdb.gz", t)
+    need = sorted(s for s in peaks if not (base / "daily" / f"{s}.rdb.gz").exists())
+    for s in need:
+        if s not in daily:                               # known to have none
+            lib.write_gz(base / "daily" / f"{s}.rdb.gz", "")
+    need = [s for s in need if s in daily]
+    return ok & each("gauge daily flows (tens of gauges)", [tuple(need[i:i + 10]) for i in range(0, len(need), 10)], flows, 2)
 
 
 def bridges(region):

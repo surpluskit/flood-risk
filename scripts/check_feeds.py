@@ -7,7 +7,6 @@ to keep. OK: it answered as expected. OLD: it answered, but its newest data is o
 be. FAILED: no usable answer; the last column says what the model does without it.
 Exit code 1 if any source failed or is old, back-ups aside.
 """
-import json
 import re
 import sys
 import time
@@ -19,6 +18,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import library as lib
+from floodrisk import usgs
 from floodrisk.bridges import NBI_URL, NTAD_OLD_URL, NTAD_URL
 from floodrisk.config import OVERTURE_PINNED
 
@@ -84,8 +84,7 @@ def cells():
     return sorted({lib.cells_of((x, y, x + 1e-6, y + 1e-6))[0] for x, y in TOWNS.values()})
 
 
-def rdb(url, **params):
-    text = get(url, params=params).text
+def rdb(text):
     head, _, rows = lib.rdb_rows(text)
     if not head or not rows:
         raise OSError("no data rows in the answer")
@@ -95,31 +94,21 @@ def rdb(url, **params):
 def gauge_list():
     out = []
     for s, (x, y) in TOWNS.items():
-        _, rows = rdb(lib.SITE_URL, format="rdb", bBox=f"{x - .3:.3f},{y - .3:.3f},{x + .3:.3f},{y + .3:.3f}",
-                      **lib.CATALOGUES["active"])
+        _, rows = rdb(usgs.gauge_list("active", (x - .3, y - .3, x + .3, y + .3)))
         out.append(f"{s} {len(rows)}")
     return ", ".join(out) + " gauges"
 
 
 def daily_flow():
-    head, rows = rdb(lib.DV_URL, format="rdb", sites=LONG_GAUGE, parameterCd="00060", statCd="00003",
-                     startDT=str(TODAY - timedelta(days=60)))
+    head, rows = rdb(usgs.daily([LONG_GAUGE], TODAY - timedelta(days=60))[LONG_GAUGE])
     return fresh(date.fromisoformat(rows[-1][head.index("datetime")][:10]), 10)
 
 
 def peaks():
-    newest = []                                          # a gauge or two can lag years behind the rest
-    for site in ("01431500", "01413500", "01403060", "01208500"):                     # one in each state
-        head, rows = rdb(lib.PEAK_URL, site_no=site, agency_cd="USGS", format="rdb")
-        newest.append(date.fromisoformat(rows[-1][head.index("peak_dt")].replace("-00", "-01")))
-    return fresh(max(newest), 900)
-
-
-def usgs_new():
-    j = get("https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items", params=dict(
-        f="json", monitoring_location_id=f"USGS-{LONG_GAUGE}", parameter_code="00060", statistic_id="00003",
-        limit=1, sortby="-time")).json()
-    return fresh(date.fromisoformat(j["features"][0]["properties"]["time"]), 10)
+    # One gauge in each state, and the newest of them: a gauge or two can lag years behind the rest
+    head, rows = rdb(usgs.peaks(["01431500", "01413500", "01403060", "01208500"]))
+    newest = max(r[head.index("peak_dt")] for r in rows).replace("-00", "-01")
+    return f"{len(rows)} floods, " + fresh(date.fromisoformat(newest), 900)
 
 
 def rain():
@@ -214,7 +203,6 @@ FEEDS = [  # stage, name, check, what happens without it
     ("5", "El Nino index since 1950 (NOAA CPC)", oni, "the run stops and can be resumed"),
     ("5", "El Nino index since 1870 (NOAA PSL)", nino34, "the run stops and can be resumed"),
     ("5, 8", "Daily river flows (USGS)", daily_flow, IN_LIBRARY),
-    ("5, 8", "River flows, USGS's new service", usgs_new, "not used yet: it replaces the one above in February 2027"),
     ("7", "Buildings and roads (Overture)", overture, IN_LIBRARY),
     ("7", "Flood maps (FEMA NFHL)", fema, "the FEMA comparison is left out; everything else runs"),
     ("8", "Yearly flood peaks (USGS)", peaks, IN_LIBRARY),

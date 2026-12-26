@@ -19,12 +19,10 @@ import io
 import json
 import math
 import sys
-import time
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import library
@@ -37,39 +35,16 @@ OUT = PROCESSED
 CACHE = RAW / "history_dv"
 CACHE.mkdir(parents=True, exist_ok=True)
 CHECK_RAIN_KM = 15             # the check gauge's rain gauge: at most this far away
-SITE_URL = "https://waterservices.usgs.gov/nwis/site/"
-PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
-DV_URL = "https://waterservices.usgs.gov/nwis/dv/"
 
 
-def cached(name, url, **params):
-    """get(), kept in RAW/history_dv so a rerun does not download again. A 'no data' answer is kept too."""
-    path = CACHE / name
-    if path.exists():
-        text = path.read_text()
-        if text == "NO DATA":
-            raise FileNotFoundError(name)
-        return text
-    try:
-        text = get(url, **params)
-    except requests.HTTPError:
-        path.write_text("NO DATA")
-        raise
-    path.write_text(text)
-    return text
-
-
-def get(url, **params):
-    for attempt in range(5):                     # USGS sometimes drops a connection: try again
-        try:
-            r = requests.get(url, params=params, timeout=180)
-            break
-        except (requests.ConnectionError, requests.Timeout):
-            if attempt == 4:
-                raise
-            time.sleep(5 * 2 ** attempt)
-    r.raise_for_status()
-    return r.text
+def daily_flows(sites, start, end):
+    """These gauges' flows between two dates, as {gauge: text}, kept in RAW/history_dv so a rerun does not
+    download again. "" (no flows then) is kept too."""
+    paths = {s: CACHE / f"dv_{s}_{start}_{end}.rdb" for s in sites}
+    for s, text in library.gauges_daily([s for s in sites if not paths[s].exists()], start, end).items():
+        paths[s].write_text(text)
+    texts = {s: p.read_text() for s, p in paths.items()}
+    return {s: "" if t == "NO DATA" else t for s, t in texts.items()}
 
 
 def rdb(text):
@@ -79,14 +54,13 @@ def rdb(text):
 
 
 print("1/4  USGS gauges with a flood-peak record...")
-w, s, e, n = HISTORY_BBOX
-saved = library.gauge_list("peaks_daily", HISTORY_BBOX)
-cat = rdb(saved if saved is not None else
-          get(SITE_URL, format="rdb", bBox=f"{w},{s},{e},{n}", siteType="ST", siteStatus="all",
-              seriesCatalogOutput="true", outputDataTypeCd="pk"))
+cat = rdb(library.gauge_list("peaks_daily", HISTORY_BBOX))
 cat = cat[cat.data_type_cd == "pk"].drop_duplicates("site_no")
-info = rdb(library.gauge_rows("details", cat.site_no) or
-           get(SITE_URL, format="rdb", sites=",".join(cat.site_no), siteOutput="expanded", siteStatus="all"))
+info = rdb(library.gauge_rows("details", cat.site_no))
+pk = rdb(library.gauge_rows("peaks", cat.site_no))
+by_site = pk.assign(day=pk.peak_dt.str.replace("-00", "-01")).groupby("site_no").day
+cat["begin_date"], cat["end_date"] = cat.site_no.map(by_site.min()), cat.site_no.map(by_site.max())
+cat["count_nu"] = cat.site_no.map(by_site.size()).fillna(0).astype(int)
 g = info[["site_no", "station_nm", "dec_lat_va", "dec_long_va", "drain_area_va"]].merge(
     cat[["site_no", "begin_date", "end_date", "count_nu"]], on="site_no")
 g.columns = ["site_no", "name", "lat", "lon", "usgs_sq_mi", "first_peak", "last_peak", "n_peaks"]
@@ -94,8 +68,6 @@ g.to_csv(OUT / "history_gauges.csv", index=False)
 print(f"     {len(g)} gauges")
 
 print("2/4  Their yearly flood peaks...")
-pk = rdb(library.gauge_rows("peaks", g.site_no) or
-         get(PEAK_URL, site_no=list(g.site_no), agency_cd="USGS", format="rdb"))
 pk = pk[["site_no", "peak_dt", "peak_va", "peak_cd", "gage_ht"]].rename(
     columns={"peak_dt": "date", "peak_va": "peak_cfs", "peak_cd": "codes", "gage_ht": "stage_ft"})
 pk["peak_cfs"] = pd.to_numeric(pk.peak_cfs, errors="coerce")
@@ -104,20 +76,13 @@ print(f"     {len(pk)} peaks")
 
 print("3/4  Daily flows around the historic floods...")
 frames = []
+flows = {ev: daily_flows(list(g.site_no), start, end) for ev, (start, end, _) in HISTORY_EVENTS.items()}
 for site in g.site_no:
-    for ev, (start, end, _) in HISTORY_EVENTS.items():
-        try:
-            text = library.gauge_daily(site, start, end)
-            if text is None:
-                text = cached(f"dv_{site}_{start}_{end}.rdb", DV_URL, format="rdb", sites=site, parameterCd="00060",
-                              statCd="00003", startDT=start, endDT=end)
-            if not text:
-                continue                                 # the library knows of no daily flows then
-            dv = rdb(text)
-        except requests.HTTPError:
+    for ev in HISTORY_EVENTS:
+        text = flows[ev][site]
+        if not text:
             continue                                     # no daily flows at this gauge then
-        except FileNotFoundError:
-            continue
+        dv = rdb(text)
         cols = [c for c in dv.columns if c.endswith("_00060_00003")]
         if dv.empty or not cols:
             continue

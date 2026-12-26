@@ -33,8 +33,6 @@ RAIN_DIR = RAW / "enso_rain"
 RAIN_DIR.mkdir(parents=True, exist_ok=True)
 ONI_URL = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 LONG_URL = "https://psl.noaa.gov/data/timeseries/month/data/nino34.long.anom.data"
-PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
-DV_URL = "https://waterservices.usgs.gov/nwis/dv/"
 SEASON_MID = {"DJF": 1, "JFM": 2, "FMA": 3, "MAM": 4, "AMJ": 5, "MJJ": 6,
               "JJA": 7, "JAS": 8, "ASO": 9, "SON": 10, "OND": 11, "NDJ": 12}
 
@@ -92,7 +90,7 @@ pd.DataFrame(recs, columns=["year", "month", "anom_c"]).to_csv(OUT / "enso_nino3
 print(f"     {len(recs)} months, {first}-{last}")
 
 print("3/5  USGS annual flood peaks...")
-text = library.gauge_rows("peaks", ENSO_FLOW_GAUGES) or get(PEAK_URL, site_no=list(ENSO_FLOW_GAUGES), agency_cd="USGS", format="rdb")
+text = library.gauge_rows("peaks", ENSO_FLOW_GAUGES)
 body = "\n".join(l for l in text.splitlines() if not l.startswith("#"))
 pk = pd.read_csv(io.StringIO(body), sep="\t", dtype=str).iloc[1:]       # row 2 is column widths
 pk = pk[["site_no", "peak_dt", "peak_va", "peak_cd"]].rename(columns={"peak_dt": "date", "peak_va": "peak_cfs",
@@ -103,8 +101,7 @@ print(f"     {len(pk)} annual peaks: " + ", ".join(f"{s} {n}" for s, n in pk.sit
 
 print("4/5  USGS daily flows...")
 for site in ENSO_FLOW_GAUGES:
-    text = (library.gauge_daily(site, "1900-01-01") or
-            get(DV_URL, format="rdb", sites=site, parameterCd="00060", statCd="00003", startDT="1900-01-01"))
+    text = library.gauge_daily(site, "1900-01-01")
     body = "\n".join(l for l in text.splitlines() if not l.startswith("#"))
     dv = pd.read_csv(io.StringIO(body), sep="\t", dtype=str).iloc[1:]
     col = [c for c in dv.columns if c.endswith("_00060_00003")][0]

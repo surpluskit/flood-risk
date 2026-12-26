@@ -95,8 +95,11 @@ Wyoming). Step 01 stops there: those areas need another source of design storms.
 what is missing. Without it nothing changes: each area downloads what it needs. `floodrisk/library.py`
 explains how it is filed.
 
-It also outlives two sources. Overture keeps only its last two or so releases online, and USGS switches
-off the stream-gauge service the model reads (`waterservices.usgs.gov`) on 22 February 2027, with the NWIS
-peak-flow page expected to go at about the same time ([USGS notice](https://waterdata.usgs.gov/blog/api-waterservices-decom)). After that date,
-an area outside the library cannot get its gauge records until the steps are moved to USGS's new
-service (`api.waterdata.usgs.gov`).
+It also outlives Overture's releases: only the last two or so stay online.
+
+River gauges come from USGS's Water Data API (`api.waterdata.usgs.gov`), read by `floodrisk/usgs.py`. It
+replaces the services USGS switches off in February 2027 ([USGS notice](https://waterdata.usgs.gov/blog/api-waterservices-decom)).
+USGS limits how many requests an address may make in an hour; the steps wait when told to. A free key from
+USGS raises the limit: put it in the `USGS_API_KEY` environment variable. It is optional. Some floods and notes
+on floods did not make it into the new service, so `data/usgs_peaks_saved.csv` keeps them for the four states
+and their neighbours. They are used only where the new service has nothing.

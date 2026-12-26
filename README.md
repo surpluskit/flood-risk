@@ -1543,7 +1543,7 @@ or so of daily flows as provisional; rerunning `scripts/17_fetch_enso.py` fetche
 | Streams and lakes | USGS National Hydrography Dataset | `data/processed/streams.geojson`, `waterbodies.geojson` |
 | Culverts and pipes | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
 | Bridges | PennDOT open data | `data/processed/bridges_*.geojson` |
-| Stream gauges | USGS Water Services | `data/processed/stream_gauges.csv` |
+| Stream gauges | USGS Water Data API | `data/processed/stream_gauges.csv` |
 | Soil types | USDA soil survey (SSURGO) | `data/processed/soil_mapunits.csv`, `data/raw/soil_group.tif` |
 | Land cover (10 m) | ESA WorldCover 2021 (global) | `data/raw/land_cover.tif` |
 | Stream reaches and ranking | Calculated in Stage 2 | `data/processed/stream_reaches.geojson`, `reach_ranking.csv` |
@@ -1554,12 +1554,12 @@ or so of daily flows as provisional; rerunning `scripts/17_fetch_enso.py` fetche
 | El Niño / La Niña index, 1950-today | NOAA Climate Prediction Center, Oceanic Niño Index | `data/processed/enso_oni.csv` |
 | Niño 3.4 sea temperature, 1870-today | HadISST, via NOAA Physical Sciences Laboratory | `data/processed/enso_nino34_long.csv` |
 | Daily rain, 31 regional gauges | NOAA GHCN-Daily | `data/raw/enso_rain/` (re-downloaded), `data/processed/enso_rain_stations.csv` |
-| Yearly flood peaks and daily flows | USGS peak-flow file and Water Services | `data/processed/usgs_annual_peaks.csv`, `usgs_daily_flow_*.csv` |
+| Yearly flood peaks and daily flows | USGS Water Data API | `data/processed/usgs_annual_peaks.csv`, `usgs_daily_flow_*.csv` |
 | How much a culvert carries | US Federal Highway Administration, HDS-5 (2012) | `floodrisk/structures.py` |
 | Pipe size, length, depth below the road | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
 | Bridge inspection ratings (waterway adequacy, scour, channel) | PennDOT open data (National Bridge Inventory items 61, 71, 113) | `data/processed/bridges_*.geojson` |
 | Building outlines and all roads, with junctions | Overture Maps Foundation, release 2026-11-18.0, or the newest once that is offline; each area records the one it used (OpenStreetMap, Microsoft and Google buildings; ODbL / CDLA-Permissive) | `data/raw/overture_*.parquet` (re-downloaded) |
-| Flood peaks, daily flows and catchment areas at 17 gauges, 1909-2025 | USGS peak-flow file and Water Services | `data/processed/history_peaks.csv`, `history_daily_flow.csv`, `history_gauges.csv` |
+| Flood peaks, daily flows and catchment areas at 17 gauges, 1909-2025 | USGS Water Data API | `data/processed/history_peaks.csv`, `history_daily_flow.csv`, `history_gauges.csv` |
 | Daily rain during the 1955, 2004 and 2006 floods, 28 gauges | NOAA GHCN-Daily | `data/processed/history_rain.csv`, `history_rain_stations.csv` |
 | Flood-frequency method | Interagency Advisory Committee on Water Data (1982), Bulletin 17B | `floodrisk/history.py` |
 | Snow on the ground at 91 weather stations, for typing floods as rain or snowmelt | NOAA GHCN-Daily (snow depth, SNWD) | `data/processed/snow_stations.csv`, `flood_types.csv`; `data/raw/ghcn_snow/` (re-downloaded) |

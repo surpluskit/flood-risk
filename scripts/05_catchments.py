@@ -21,13 +21,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import rasterio
-import requests
 
 from rasterio.features import rasterize
 from rasterio.warp import Resampling, calculate_default_transform, reproject, transform, transform_geom
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import library
 from floodrisk.config import BBOX, CELL_M, CROSSING_SNAP_M, NOT_DRIVABLE, PROCESSED, RAW, STATE_DATA, UTM
 from floodrisk.hydro import accumulate, fill_dips, flow_pointers, trace_branches
 
@@ -292,9 +292,8 @@ print(f"     {len(C):,} culverts; {int((C.area_acres >= 25).sum())} sit on a rea
 print("6/6  Checking our catchment sizes against USGS's published ones...")
 g = pd.read_csv(OUT / "stream_gauges.csv", dtype={"site_no": str})
 g = g[~g.name.str.contains(" Div ")]        # a power-plant pipe, not a natural stream
-txt = requests.get("https://waterservices.usgs.gov/nwis/site/", timeout=180, params={
-    "format": "rdb", "sites": ",".join(g.site_no), "siteOutput": "expanded"}).text if len(g) else ""
-if not len(g):                                   # no gauges in the area: an empty table
+txt = library.gauge_rows("details", g.site_no) if len(g) else ""
+if not txt:                                   # no gauges in the area: an empty table
     txt = "site_no\tdrain_area_va\n5s\t8s"
 lines = [l for l in txt.splitlines() if not l.startswith("#")]
 usgs = pd.read_csv(io.StringIO("\n".join(lines[:1] + lines[2:])), sep="\t", dtype=str)

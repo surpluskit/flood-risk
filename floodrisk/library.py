@@ -24,6 +24,8 @@ from pathlib import Path
 import requests
 import shapely
 
+from . import usgs
+
 ROOT = Path(__file__).resolve().parents[1]
 DIR = Path(os.environ.get("FLOODRISK_LIBRARY") or ROOT / "data" / "library")
 
@@ -227,18 +229,8 @@ def nhd(kind, bbox):
 
 
 # ------------------------------------------------------------------ USGS stream gauges
-# USGS has announced it will switch off waterservices.usgs.gov on 22 February 2027, and the NWIS
-# peak-flow page at about the same time. The library keeps their answers in the same "rdb" text form, so the
-# steps read either.
-SITE_URL = "https://waterservices.usgs.gov/nwis/site/"
-PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
-DV_URL = "https://waterservices.usgs.gov/nwis/dv/"
-CATALOGUES = {                                           # the three site lists the steps ask for
-    "peaks_daily": dict(siteType="ST", siteStatus="all", seriesCatalogOutput="true", outputDataTypeCd="pk,dv"),
-    "active": dict(siteType="ST,LK", hasDataTypeCd="dv,iv,pk"),
-}
-
-
+# Kept as the "rdb" text floodrisk/usgs.py gives. Each function answers from the library where it can, else
+# from USGS. (USGS switches the services this first read, waterservices.usgs.gov, off in February 2027.)
 def rdb_rows(text):
     """rdb text -> (header line, width line, data lines)."""
     lines = [l for l in text.splitlines() if l.strip() and not l.startswith("#")]
@@ -261,10 +253,10 @@ def _in_box(header, lines, bbox):
 
 
 def gauge_list(which, bbox):
-    """The gauges in the box as rdb text, or None if the library does not cover it."""
+    """The gauges in the box as rdb text ("" if there are none); which: see usgs.gauge_list."""
     files = cell_files(f"gauges/{which}", bbox, ".rdb.gz")
     if files is None:
-        return None
+        return usgs.gauge_list(which, bbox)
     head, body = None, []
     for p in files:
         h, widths, lines = rdb_rows(read_gz(p))
@@ -275,11 +267,11 @@ def gauge_list(which, bbox):
 
 
 def gauge_rows(which, sites):
-    """The details ("details") or yearly floods ("peaks") of these gauges as rdb text, or None if
-    the library lacks any of them. A gauge known to have no record has an empty file."""
-    files = [DIR / "gauges" / which / f"{s}.rdb.gz" for s in sites]
+    """The details ("details") or yearly floods ("peaks") of these gauges as rdb text. In the library, a
+    gauge known to have no record has an empty file."""
+    files = [DIR / "gauges" / which / f"{s}.rdb.gz" for s in sorted(sites)]
     if not files or not all(p.exists() for p in files):
-        return None
+        return {"details": usgs.details, "peaks": usgs.peaks}[which](sites)
     head, body = None, []
     for p in files:
         h, widths, lines = rdb_rows(read_gz(p))
@@ -289,17 +281,24 @@ def gauge_rows(which, sites):
     return "\n".join([*head, *body]) + "\n" if head else ""
 
 
+def gauges_daily(sites, start, end=None):
+    """These gauges' daily flows between two dates, as {gauge: rdb text}, "" for a gauge with none.
+    Those the library lacks are asked for together: USGS limits the number of requests in an hour."""
+    paths = {s: DIR / "gauges" / "daily" / f"{s}.rdb.gz" for s in sites}
+    out = usgs.daily([s for s in sites if not paths[s].exists()], start, end)
+    for s in sites:
+        if s in out:
+            continue
+        head, widths, lines = rdb_rows(read_gz(paths[s]))
+        d = head.split("\t").index("datetime") if head else 0
+        keep = [l for l in lines if start <= l.split("\t")[d][:10] <= (end or "9999")]
+        out[s] = "\n".join([head, widths, *keep]) + "\n" if keep else ""
+    return out
+
+
 def gauge_daily(site, start, end=None):
-    """A gauge's daily flows between two dates as rdb text; "" if it has none; None if not in the library."""
-    path = DIR / "gauges" / "daily" / f"{site}.rdb.gz"
-    if not path.exists():
-        return None
-    head, widths, lines = rdb_rows(read_gz(path))
-    if not head:
-        return ""
-    d = head.split("\t").index("datetime")
-    keep = [l for l in lines if start <= l.split("\t")[d][:10] <= (end or "9999")]
-    return "\n".join([head, widths, *keep]) + "\n" if keep else ""
+    """One gauge's daily flows between two dates as rdb text; "" if it has none."""
+    return gauges_daily([site], start, end)[site]
 
 
 # ------------------------------------------------------------------ Overture buildings and roads
