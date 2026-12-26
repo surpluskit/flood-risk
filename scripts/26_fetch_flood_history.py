@@ -109,7 +109,7 @@ for site in g.site_no:
         try:
             text = library.gauge_daily(site, start, end)
             if text is None:
-                text = cached(f"dv_{site}_{ev}.rdb", DV_URL, format="rdb", sites=site, parameterCd="00060",
+                text = cached(f"dv_{site}_{start}_{end}.rdb", DV_URL, format="rdb", sites=site, parameterCd="00060",
                               statCd="00003", startDT=start, endDT=end)
             if not text:
                 continue                                 # the library knows of no daily flows then

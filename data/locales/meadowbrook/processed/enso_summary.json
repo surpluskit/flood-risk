@@ -719,8 +719,8 @@
       "peak_index": -0.4
     }
   ],
-  "reaches_up_to_major_or_severe_super_la_nina_100yr": 156,
-  "miles_up_to_major_or_severe_super_la_nina_100yr": 25.7,
+  "reaches_up_to_major_or_severe_super_la_nina_100yr": 121,
+  "miles_up_to_major_or_severe_super_la_nina_100yr": 20.3,
   "design_storm_odds_by_phase": {
     "Super La Niña": {
       "10yr": {
@@ -853,115 +853,115 @@
           "rain_in_24hr": 4.06,
           "median_peak_change_pct": 0.0,
           "miles_by_class_best": {
-            "Low": 531.2,
-            "Widening likely": 94.5,
-            "Major: road fills at risk": 26.5,
-            "Severe: banks very likely torn out": 16.7
+            "Low": 519.2,
+            "Widening likely": 99.3,
+            "Major: road fills at risk": 30.5,
+            "Severe: banks very likely torn out": 19.9
           },
-          "miles_major_or_severe_best": 43.2,
+          "miles_major_or_severe_best": 50.4,
           "miles_by_class_low": {
-            "Low": 531.2,
-            "Widening likely": 94.5,
-            "Major: road fills at risk": 26.5,
-            "Severe: banks very likely torn out": 16.7
+            "Low": 519.2,
+            "Widening likely": 99.3,
+            "Major: road fills at risk": 30.5,
+            "Severe: banks very likely torn out": 19.9
           },
-          "miles_major_or_severe_low": 43.2,
+          "miles_major_or_severe_low": 50.4,
           "miles_by_class_high": {
-            "Low": 531.2,
-            "Widening likely": 94.5,
-            "Major: road fills at risk": 26.5,
-            "Severe: banks very likely torn out": 16.7
+            "Low": 519.2,
+            "Widening likely": 99.3,
+            "Major: road fills at risk": 30.5,
+            "Severe: banks very likely torn out": 19.9
           },
-          "miles_major_or_severe_high": 43.2,
+          "miles_major_or_severe_high": 50.4,
           "miles_by_class_steep": {
-            "Low": 148.5,
-            "Widening likely": 79.8,
-            "Major: road fills at risk": 24.0,
-            "Severe: banks very likely torn out": 15.8
+            "Low": 135.8,
+            "Widening likely": 84.5,
+            "Major: road fills at risk": 28.5,
+            "Severe: banks very likely torn out": 19.2
           },
           "miles_by_class_gentle": {
-            "Low": 382.8,
-            "Widening likely": 14.6,
-            "Major: road fills at risk": 2.5,
-            "Severe: banks very likely torn out": 1.0
+            "Low": 383.4,
+            "Widening likely": 14.8,
+            "Major: road fills at risk": 2.0,
+            "Severe: banks very likely torn out": 0.7
           },
-          "share_banks_overpowered": 0.715
+          "share_banks_overpowered": 0.719
         },
         "100yr": {
           "rain_in_24hr": 6.81,
           "median_peak_change_pct": 0.0,
           "miles_by_class_best": {
-            "Low": 465.8,
-            "Widening likely": 92.0,
-            "Major: road fills at risk": 44.0,
-            "Severe: banks very likely torn out": 67.0
+            "Low": 456.2,
+            "Widening likely": 88.1,
+            "Major: road fills at risk": 44.3,
+            "Severe: banks very likely torn out": 80.3
           },
-          "miles_major_or_severe_best": 111.0,
+          "miles_major_or_severe_best": 124.6,
           "miles_by_class_low": {
-            "Low": 465.8,
-            "Widening likely": 92.0,
-            "Major: road fills at risk": 44.0,
-            "Severe: banks very likely torn out": 67.0
+            "Low": 456.2,
+            "Widening likely": 88.1,
+            "Major: road fills at risk": 44.3,
+            "Severe: banks very likely torn out": 80.3
           },
-          "miles_major_or_severe_low": 111.0,
+          "miles_major_or_severe_low": 124.6,
           "miles_by_class_high": {
-            "Low": 465.8,
-            "Widening likely": 92.0,
-            "Major: road fills at risk": 44.0,
-            "Severe: banks very likely torn out": 67.0
+            "Low": 456.2,
+            "Widening likely": 88.1,
+            "Major: road fills at risk": 44.3,
+            "Severe: banks very likely torn out": 80.3
           },
-          "miles_major_or_severe_high": 111.0,
+          "miles_major_or_severe_high": 124.6,
           "miles_by_class_steep": {
-            "Low": 91.9,
-            "Widening likely": 73.2,
-            "Major: road fills at risk": 38.8,
-            "Severe: banks very likely torn out": 64.2
+            "Low": 83.3,
+            "Widening likely": 67.4,
+            "Major: road fills at risk": 39.7,
+            "Severe: banks very likely torn out": 77.5
           },
           "miles_by_class_gentle": {
-            "Low": 374.0,
-            "Widening likely": 18.9,
-            "Major: road fills at risk": 5.1,
+            "Low": 372.8,
+            "Widening likely": 20.6,
+            "Major: road fills at risk": 4.6,
             "Severe: banks very likely torn out": 2.9
           },
-          "share_banks_overpowered": 0.767
+          "share_banks_overpowered": 0.774
         },
         "500yr": {
           "rain_in_24hr": 9.86,
           "median_peak_change_pct": 0.0,
           "miles_by_class_best": {
-            "Low": 443.8,
-            "Widening likely": 81.3,
-            "Major: road fills at risk": 43.2,
-            "Severe: banks very likely torn out": 100.5
+            "Low": 439.2,
+            "Widening likely": 80.4,
+            "Major: road fills at risk": 40.8,
+            "Severe: banks very likely torn out": 108.5
           },
-          "miles_major_or_severe_best": 143.8,
+          "miles_major_or_severe_best": 149.3,
           "miles_by_class_low": {
-            "Low": 443.8,
-            "Widening likely": 81.3,
-            "Major: road fills at risk": 43.2,
-            "Severe: banks very likely torn out": 100.5
+            "Low": 439.2,
+            "Widening likely": 80.4,
+            "Major: road fills at risk": 40.8,
+            "Severe: banks very likely torn out": 108.5
           },
-          "miles_major_or_severe_low": 143.8,
+          "miles_major_or_severe_low": 149.3,
           "miles_by_class_high": {
-            "Low": 443.8,
-            "Widening likely": 81.3,
-            "Major: road fills at risk": 43.2,
-            "Severe: banks very likely torn out": 100.5
+            "Low": 439.2,
+            "Widening likely": 80.4,
+            "Major: road fills at risk": 40.8,
+            "Severe: banks very likely torn out": 108.5
           },
-          "miles_major_or_severe_high": 143.8,
+          "miles_major_or_severe_high": 149.3,
           "miles_by_class_steep": {
-            "Low": 77.8,
-            "Widening likely": 58.4,
-            "Major: road fills at risk": 37.2,
-            "Severe: banks very likely torn out": 94.7
+            "Low": 75.8,
+            "Widening likely": 55.7,
+            "Major: road fills at risk": 34.3,
+            "Severe: banks very likely torn out": 102.2
           },
           "miles_by_class_gentle": {
-            "Low": 366.0,
-            "Widening likely": 23.0,
-            "Major: road fills at risk": 6.1,
-            "Severe: banks very likely torn out": 5.8
+            "Low": 363.4,
+            "Widening likely": 24.7,
+            "Major: road fills at risk": 6.5,
+            "Severe: banks very likely torn out": 6.2
           },
-          "share_banks_overpowered": 0.792
+          "share_banks_overpowered": 0.799
         }
       }
     },
@@ -977,117 +977,117 @@
       "storms": {
         "10yr": {
           "rain_in_24hr": 5.31,
-          "median_peak_change_pct": 55.5,
+          "median_peak_change_pct": 60.3,
           "miles_by_class_best": {
-            "Low": 494.1,
-            "Widening likely": 98.0,
-            "Major: road fills at risk": 40.0,
-            "Severe: banks very likely torn out": 36.8
+            "Low": 483.7,
+            "Widening likely": 95.9,
+            "Major: road fills at risk": 44.0,
+            "Severe: banks very likely torn out": 45.2
           },
-          "miles_major_or_severe_best": 76.9,
+          "miles_major_or_severe_best": 89.3,
           "miles_by_class_low": {
-            "Low": 515.1,
-            "Widening likely": 99.0,
-            "Major: road fills at risk": 31.9,
-            "Severe: banks very likely torn out": 22.8
+            "Low": 504.6,
+            "Widening likely": 100.9,
+            "Major: road fills at risk": 35.5,
+            "Severe: banks very likely torn out": 27.8
           },
-          "miles_major_or_severe_low": 54.7,
+          "miles_major_or_severe_low": 63.3,
           "miles_by_class_high": {
-            "Low": 475.9,
-            "Widening likely": 94.3,
-            "Major: road fills at risk": 44.4,
-            "Severe: banks very likely torn out": 54.3
+            "Low": 469.0,
+            "Widening likely": 89.6,
+            "Major: road fills at risk": 46.1,
+            "Severe: banks very likely torn out": 64.2
           },
-          "miles_major_or_severe_high": 98.7,
+          "miles_major_or_severe_high": 110.3,
           "miles_by_class_steep": {
-            "Low": 113.6,
-            "Widening likely": 82.4,
-            "Major: road fills at risk": 37.0,
-            "Severe: banks very likely torn out": 35.0
+            "Low": 103.4,
+            "Widening likely": 80.1,
+            "Major: road fills at risk": 41.2,
+            "Severe: banks very likely torn out": 43.4
           },
           "miles_by_class_gentle": {
             "Low": 380.4,
-            "Widening likely": 15.5,
-            "Major: road fills at risk": 3.1,
+            "Widening likely": 15.8,
+            "Major: road fills at risk": 2.9,
             "Severe: banks very likely torn out": 1.8
           },
-          "share_banks_overpowered": 0.75
+          "share_banks_overpowered": 0.755
         },
         "100yr": {
           "rain_in_24hr": 8.91,
-          "median_peak_change_pct": 45.9,
+          "median_peak_change_pct": 48.7,
           "miles_by_class_best": {
-            "Low": 450.3,
-            "Widening likely": 82.9,
-            "Major: road fills at risk": 44.6,
-            "Severe: banks very likely torn out": 91.1
+            "Low": 444.5,
+            "Widening likely": 80.7,
+            "Major: road fills at risk": 40.4,
+            "Severe: banks very likely torn out": 103.2
           },
-          "miles_major_or_severe_best": 135.6,
+          "miles_major_or_severe_best": 143.7,
           "miles_by_class_low": {
-            "Low": 458.0,
-            "Widening likely": 88.7,
-            "Major: road fills at risk": 45.3,
-            "Severe: banks very likely torn out": 76.9
+            "Low": 453.1,
+            "Widening likely": 84.1,
+            "Major: road fills at risk": 42.8,
+            "Severe: banks very likely torn out": 88.9
           },
-          "miles_major_or_severe_low": 122.2,
+          "miles_major_or_severe_low": 131.7,
           "miles_by_class_high": {
-            "Low": 439.8,
-            "Widening likely": 82.2,
-            "Major: road fills at risk": 40.0,
-            "Severe: banks very likely torn out": 106.8
+            "Low": 436.7,
+            "Widening likely": 79.6,
+            "Major: road fills at risk": 36.5,
+            "Severe: banks very likely torn out": 116.1
           },
-          "miles_major_or_severe_high": 146.9,
+          "miles_major_or_severe_high": 152.6,
           "miles_by_class_steep": {
-            "Low": 80.4,
-            "Widening likely": 62.8,
-            "Major: road fills at risk": 39.0,
-            "Severe: banks very likely torn out": 85.9
+            "Low": 76.7,
+            "Widening likely": 58.9,
+            "Major: road fills at risk": 34.4,
+            "Severe: banks very likely torn out": 98.1
           },
           "miles_by_class_gentle": {
-            "Low": 369.9,
-            "Widening likely": 20.2,
-            "Major: road fills at risk": 5.6,
-            "Severe: banks very likely torn out": 5.2
+            "Low": 367.8,
+            "Widening likely": 21.8,
+            "Major: road fills at risk": 6.1,
+            "Severe: banks very likely torn out": 5.1
           },
-          "share_banks_overpowered": 0.792
+          "share_banks_overpowered": 0.799
         },
         "500yr": {
           "rain_in_24hr": 12.9,
-          "median_peak_change_pct": 41.4,
+          "median_peak_change_pct": 43.4,
           "miles_by_class_best": {
-            "Low": 424.2,
-            "Widening likely": 76.3,
-            "Major: road fills at risk": 37.0,
-            "Severe: banks very likely torn out": 131.3
-          },
-          "miles_major_or_severe_best": 168.3,
-          "miles_by_class_low": {
-            "Low": 437.6,
-            "Widening likely": 82.7,
-            "Major: road fills at risk": 40.1,
-            "Severe: banks very likely torn out": 108.5
-          },
-          "miles_major_or_severe_low": 148.6,
-          "miles_by_class_high": {
             "Low": 419.2,
-            "Widening likely": 71.3,
-            "Major: road fills at risk": 38.3,
-            "Severe: banks very likely torn out": 140.0
+            "Widening likely": 75.7,
+            "Major: road fills at risk": 36.2,
+            "Severe: banks very likely torn out": 137.8
           },
-          "miles_major_or_severe_high": 178.3,
+          "miles_major_or_severe_best": 174.0,
+          "miles_by_class_low": {
+            "Low": 434.8,
+            "Widening likely": 78.3,
+            "Major: road fills at risk": 37.6,
+            "Severe: banks very likely torn out": 118.1
+          },
+          "miles_major_or_severe_low": 155.7,
+          "miles_by_class_high": {
+            "Low": 412.1,
+            "Widening likely": 75.3,
+            "Major: road fills at risk": 36.9,
+            "Severe: banks very likely torn out": 144.5
+          },
+          "miles_major_or_severe_high": 181.5,
           "miles_by_class_steep": {
-            "Low": 73.5,
-            "Widening likely": 50.0,
-            "Major: road fills at risk": 29.5,
-            "Severe: banks very likely torn out": 115.0
+            "Low": 72.4,
+            "Widening likely": 48.4,
+            "Major: road fills at risk": 28.5,
+            "Severe: banks very likely torn out": 118.7
           },
           "miles_by_class_gentle": {
-            "Low": 350.7,
-            "Widening likely": 26.3,
-            "Major: road fills at risk": 7.5,
-            "Severe: banks very likely torn out": 16.3
+            "Low": 346.8,
+            "Widening likely": 27.3,
+            "Major: road fills at risk": 7.7,
+            "Severe: banks very likely torn out": 19.1
           },
-          "share_banks_overpowered": 0.811
+          "share_banks_overpowered": 0.821
         }
       }
     },
@@ -1103,117 +1103,117 @@
       "storms": {
         "10yr": {
           "rain_in_24hr": 4.23,
-          "median_peak_change_pct": 7.3,
+          "median_peak_change_pct": 7.8,
           "miles_by_class_best": {
-            "Low": 526.1,
-            "Widening likely": 95.5,
-            "Major: road fills at risk": 28.0,
-            "Severe: banks very likely torn out": 19.2
+            "Low": 511.9,
+            "Widening likely": 102.8,
+            "Major: road fills at risk": 31.6,
+            "Severe: banks very likely torn out": 22.5
           },
-          "miles_major_or_severe_best": 47.2,
+          "miles_major_or_severe_best": 54.1,
           "miles_by_class_low": {
-            "Low": 534.1,
-            "Widening likely": 94.1,
-            "Major: road fills at risk": 24.8,
-            "Severe: banks very likely torn out": 15.9
-          },
-          "miles_major_or_severe_low": 40.7,
-          "miles_by_class_high": {
-            "Low": 512.8,
-            "Widening likely": 100.3,
-            "Major: road fills at risk": 32.2,
-            "Severe: banks very likely torn out": 23.6
-          },
-          "miles_major_or_severe_high": 55.8,
-          "miles_by_class_steep": {
-            "Low": 143.8,
-            "Widening likely": 80.2,
-            "Major: road fills at risk": 25.7,
+            "Low": 524.3,
+            "Widening likely": 97.8,
+            "Major: road fills at risk": 28.5,
             "Severe: banks very likely torn out": 18.3
           },
+          "miles_major_or_severe_low": 46.8,
+          "miles_by_class_high": {
+            "Low": 503.3,
+            "Widening likely": 100.9,
+            "Major: road fills at risk": 35.5,
+            "Severe: banks very likely torn out": 29.1
+          },
+          "miles_major_or_severe_high": 64.7,
+          "miles_by_class_steep": {
+            "Low": 129.0,
+            "Widening likely": 87.5,
+            "Major: road fills at risk": 29.9,
+            "Severe: banks very likely torn out": 21.5
+          },
           "miles_by_class_gentle": {
-            "Low": 382.3,
+            "Low": 382.9,
             "Widening likely": 15.3,
-            "Major: road fills at risk": 2.3,
+            "Major: road fills at risk": 1.7,
             "Severe: banks very likely torn out": 1.0
           },
-          "share_banks_overpowered": 0.73
+          "share_banks_overpowered": 0.735
         },
         "100yr": {
           "rain_in_24hr": 7.1,
-          "median_peak_change_pct": 6.1,
+          "median_peak_change_pct": 6.5,
           "miles_by_class_best": {
-            "Low": 461.8,
-            "Widening likely": 91.7,
-            "Major: road fills at risk": 44.1,
-            "Severe: banks very likely torn out": 71.3
+            "Low": 455.5,
+            "Widening likely": 86.1,
+            "Major: road fills at risk": 42.3,
+            "Severe: banks very likely torn out": 85.1
           },
-          "miles_major_or_severe_best": 115.4,
+          "miles_major_or_severe_best": 127.4,
           "miles_by_class_low": {
-            "Low": 469.3,
-            "Widening likely": 92.4,
-            "Major: road fills at risk": 43.6,
-            "Severe: banks very likely torn out": 63.6
+            "Low": 458.8,
+            "Widening likely": 88.3,
+            "Major: road fills at risk": 43.4,
+            "Severe: banks very likely torn out": 78.3
           },
-          "miles_major_or_severe_low": 107.2,
+          "miles_major_or_severe_low": 121.7,
           "miles_by_class_high": {
-            "Low": 457.6,
-            "Widening likely": 88.7,
-            "Major: road fills at risk": 45.0,
-            "Severe: banks very likely torn out": 77.6
+            "Low": 452.5,
+            "Widening likely": 83.4,
+            "Major: road fills at risk": 43.7,
+            "Severe: banks very likely torn out": 89.3
           },
-          "miles_major_or_severe_high": 122.6,
+          "miles_major_or_severe_high": 133.0,
           "miles_by_class_steep": {
-            "Low": 88.8,
-            "Widening likely": 72.1,
-            "Major: road fills at risk": 38.9,
-            "Severe: banks very likely torn out": 68.2
+            "Low": 83.4,
+            "Widening likely": 65.6,
+            "Major: road fills at risk": 36.8,
+            "Severe: banks very likely torn out": 82.1
           },
           "miles_by_class_gentle": {
-            "Low": 373.0,
-            "Widening likely": 19.6,
-            "Major: road fills at risk": 5.3,
+            "Low": 372.0,
+            "Widening likely": 20.4,
+            "Major: road fills at risk": 5.4,
             "Severe: banks very likely torn out": 3.0
           },
-          "share_banks_overpowered": 0.781
+          "share_banks_overpowered": 0.788
         },
         "500yr": {
           "rain_in_24hr": 10.27,
-          "median_peak_change_pct": 5.6,
+          "median_peak_change_pct": 5.8,
           "miles_by_class_best": {
-            "Low": 440.9,
-            "Widening likely": 82.7,
-            "Major: road fills at risk": 40.4,
-            "Severe: banks very likely torn out": 104.9
+            "Low": 437.0,
+            "Widening likely": 80.7,
+            "Major: road fills at risk": 38.3,
+            "Severe: banks very likely torn out": 112.9
           },
-          "miles_major_or_severe_best": 145.3,
+          "miles_major_or_severe_best": 151.2,
           "miles_by_class_low": {
-            "Low": 444.8,
-            "Widening likely": 82.1,
-            "Major: road fills at risk": 44.2,
-            "Severe: banks very likely torn out": 97.8
+            "Low": 440.0,
+            "Widening likely": 80.8,
+            "Major: road fills at risk": 42.2,
+            "Severe: banks very likely torn out": 105.9
           },
-          "miles_major_or_severe_low": 142.0,
+          "miles_major_or_severe_low": 148.1,
           "miles_by_class_high": {
-            "Low": 437.3,
-            "Widening likely": 82.6,
-            "Major: road fills at risk": 39.6,
-            "Severe: banks very likely torn out": 109.4
+            "Low": 434.6,
+            "Widening likely": 78.4,
+            "Major: road fills at risk": 37.7,
+            "Severe: banks very likely torn out": 118.2
           },
-          "miles_major_or_severe_high": 149.0,
+          "miles_major_or_severe_high": 155.9,
           "miles_by_class_steep": {
-            "Low": 76.1,
-            "Widening likely": 58.7,
-            "Major: road fills at risk": 34.9,
-            "Severe: banks very likely torn out": 98.3
+            "Low": 74.8,
+            "Widening likely": 55.2,
+            "Major: road fills at risk": 31.8,
+            "Severe: banks very likely torn out": 106.3
           },
           "miles_by_class_gentle": {
-            "Low": 364.8,
-            "Widening likely": 24.0,
-            "Major: road fills at risk": 5.5,
+            "Low": 362.2,
+            "Widening likely": 25.5,
+            "Major: road fills at risk": 6.5,
             "Severe: banks very likely torn out": 6.6
           },
-          "share_banks_overpowered": 0.802
+          "share_banks_overpowered": 0.81
         }
       }
     },
@@ -1229,117 +1229,117 @@
       "storms": {
         "10yr": {
           "rain_in_24hr": 3.91,
-          "median_peak_change_pct": -6.5,
+          "median_peak_change_pct": -7.0,
           "miles_by_class_best": {
-            "Low": 536.7,
-            "Widening likely": 93.3,
-            "Major: road fills at risk": 23.7,
-            "Severe: banks very likely torn out": 15.2
+            "Low": 526.6,
+            "Widening likely": 97.0,
+            "Major: road fills at risk": 27.3,
+            "Severe: banks very likely torn out": 17.9
           },
-          "miles_major_or_severe_best": 38.9,
+          "miles_major_or_severe_best": 45.2,
           "miles_by_class_low": {
-            "Low": 544.9,
-            "Widening likely": 89.0,
-            "Major: road fills at risk": 21.5,
-            "Severe: banks very likely torn out": 13.4
+            "Low": 533.1,
+            "Widening likely": 95.4,
+            "Major: road fills at risk": 25.3,
+            "Severe: banks very likely torn out": 15.0
           },
-          "miles_major_or_severe_low": 34.9,
+          "miles_major_or_severe_low": 40.3,
           "miles_by_class_high": {
-            "Low": 531.0,
-            "Widening likely": 94.9,
-            "Major: road fills at risk": 26.3,
-            "Severe: banks very likely torn out": 16.7
+            "Low": 519.0,
+            "Widening likely": 99.0,
+            "Major: road fills at risk": 30.9,
+            "Severe: banks very likely torn out": 20.1
           },
-          "miles_major_or_severe_high": 43.0,
+          "miles_major_or_severe_high": 50.9,
           "miles_by_class_steep": {
-            "Low": 152.9,
-            "Widening likely": 79.3,
-            "Major: road fills at risk": 21.6,
-            "Severe: banks very likely torn out": 14.2
+            "Low": 142.0,
+            "Widening likely": 83.3,
+            "Major: road fills at risk": 25.6,
+            "Severe: banks very likely torn out": 17.2
           },
           "miles_by_class_gentle": {
-            "Low": 383.8,
-            "Widening likely": 14.0,
-            "Major: road fills at risk": 2.1,
-            "Severe: banks very likely torn out": 1.0
+            "Low": 384.7,
+            "Widening likely": 13.7,
+            "Major: road fills at risk": 1.7,
+            "Severe: banks very likely torn out": 0.7
           },
-          "share_banks_overpowered": 0.715
+          "share_banks_overpowered": 0.719
         },
         "100yr": {
           "rain_in_24hr": 6.55,
-          "median_peak_change_pct": -5.5,
+          "median_peak_change_pct": -5.8,
           "miles_by_class_best": {
-            "Low": 470.6,
-            "Widening likely": 93.5,
-            "Major: road fills at risk": 42.5,
-            "Severe: banks very likely torn out": 62.4
+            "Low": 460.3,
+            "Widening likely": 88.1,
+            "Major: road fills at risk": 45.2,
+            "Severe: banks very likely torn out": 75.2
           },
-          "miles_major_or_severe_best": 104.9,
+          "miles_major_or_severe_best": 120.4,
           "miles_by_class_low": {
-            "Low": 474.1,
-            "Widening likely": 93.6,
-            "Major: road fills at risk": 42.7,
-            "Severe: banks very likely torn out": 58.4
+            "Low": 465.2,
+            "Widening likely": 88.5,
+            "Major: road fills at risk": 46.0,
+            "Severe: banks very likely torn out": 69.2
           },
-          "miles_major_or_severe_low": 101.2,
+          "miles_major_or_severe_low": 115.2,
           "miles_by_class_high": {
-            "Low": 466.1,
-            "Widening likely": 91.9,
-            "Major: road fills at risk": 43.4,
-            "Severe: banks very likely torn out": 67.5
+            "Low": 456.7,
+            "Widening likely": 86.9,
+            "Major: road fills at risk": 44.6,
+            "Severe: banks very likely torn out": 80.7
           },
-          "miles_major_or_severe_high": 111.0,
+          "miles_major_or_severe_high": 125.3,
           "miles_by_class_steep": {
-            "Low": 95.5,
-            "Widening likely": 74.7,
-            "Major: road fills at risk": 38.1,
-            "Severe: banks very likely torn out": 59.7
+            "Low": 86.2,
+            "Widening likely": 68.7,
+            "Major: road fills at risk": 40.6,
+            "Severe: banks very likely torn out": 72.5
           },
           "miles_by_class_gentle": {
-            "Low": 375.1,
-            "Widening likely": 18.7,
-            "Major: road fills at risk": 4.4,
+            "Low": 374.2,
+            "Widening likely": 19.5,
+            "Major: road fills at risk": 4.6,
             "Severe: banks very likely torn out": 2.7
           },
-          "share_banks_overpowered": 0.767
+          "share_banks_overpowered": 0.774
         },
         "500yr": {
           "rain_in_24hr": 9.49,
-          "median_peak_change_pct": -5.0,
+          "median_peak_change_pct": -5.3,
           "miles_by_class_best": {
-            "Low": 445.7,
-            "Widening likely": 83.0,
-            "Major: road fills at risk": 44.2,
-            "Severe: banks very likely torn out": 96.0
+            "Low": 440.9,
+            "Widening likely": 81.1,
+            "Major: road fills at risk": 41.8,
+            "Severe: banks very likely torn out": 105.0
           },
-          "miles_major_or_severe_best": 140.2,
+          "miles_major_or_severe_best": 146.8,
           "miles_by_class_low": {
-            "Low": 448.5,
-            "Widening likely": 84.0,
-            "Major: road fills at risk": 44.6,
-            "Severe: banks very likely torn out": 91.7
+            "Low": 442.6,
+            "Widening likely": 81.5,
+            "Major: road fills at risk": 41.1,
+            "Severe: banks very likely torn out": 103.8
           },
-          "miles_major_or_severe_low": 136.4,
+          "miles_major_or_severe_low": 144.9,
           "miles_by_class_high": {
-            "Low": 443.8,
-            "Widening likely": 81.3,
-            "Major: road fills at risk": 42.9,
-            "Severe: banks very likely torn out": 100.8
+            "Low": 439.2,
+            "Widening likely": 80.4,
+            "Major: road fills at risk": 40.2,
+            "Severe: banks very likely torn out": 109.0
           },
-          "miles_major_or_severe_high": 143.8,
+          "miles_major_or_severe_high": 149.3,
           "miles_by_class_steep": {
-            "Low": 79.2,
-            "Widening likely": 60.5,
-            "Major: road fills at risk": 38.1,
-            "Severe: banks very likely torn out": 90.2
+            "Low": 76.5,
+            "Widening likely": 57.0,
+            "Major: road fills at risk": 35.3,
+            "Severe: banks very likely torn out": 99.2
           },
           "miles_by_class_gentle": {
-            "Low": 366.5,
-            "Widening likely": 22.5,
-            "Major: road fills at risk": 6.0,
+            "Low": 364.4,
+            "Widening likely": 24.1,
+            "Major: road fills at risk": 6.6,
             "Severe: banks very likely torn out": 5.8
           },
-          "share_banks_overpowered": 0.792
+          "share_banks_overpowered": 0.799
         }
       }
     },
@@ -1355,117 +1355,117 @@
       "storms": {
         "10yr": {
           "rain_in_24hr": 3.82,
-          "median_peak_change_pct": -9.9,
+          "median_peak_change_pct": -10.6,
           "miles_by_class_best": {
-            "Low": 539.7,
-            "Widening likely": 92.7,
-            "Major: road fills at risk": 22.3,
-            "Severe: banks very likely torn out": 14.2
+            "Low": 529.7,
+            "Widening likely": 95.9,
+            "Major: road fills at risk": 27.0,
+            "Severe: banks very likely torn out": 16.2
           },
-          "miles_major_or_severe_best": 36.5,
+          "miles_major_or_severe_best": 43.2,
           "miles_by_class_low": {
-            "Low": 547.7,
-            "Widening likely": 89.4,
-            "Major: road fills at risk": 19.5,
-            "Severe: banks very likely torn out": 12.3
+            "Low": 536.1,
+            "Widening likely": 94.5,
+            "Major: road fills at risk": 23.9,
+            "Severe: banks very likely torn out": 14.4
           },
-          "miles_major_or_severe_low": 31.8,
+          "miles_major_or_severe_low": 38.3,
           "miles_by_class_high": {
-            "Low": 533.3,
-            "Widening likely": 94.1,
-            "Major: road fills at risk": 25.2,
-            "Severe: banks very likely torn out": 16.3
+            "Low": 522.9,
+            "Widening likely": 98.1,
+            "Major: road fills at risk": 29.2,
+            "Severe: banks very likely torn out": 18.7
           },
-          "miles_major_or_severe_high": 41.5,
+          "miles_major_or_severe_high": 48.0,
           "miles_by_class_steep": {
-            "Low": 155.2,
-            "Widening likely": 79.4,
-            "Major: road fills at risk": 19.9,
-            "Severe: banks very likely torn out": 13.5
+            "Low": 145.1,
+            "Widening likely": 82.2,
+            "Major: road fills at risk": 24.8,
+            "Severe: banks very likely torn out": 15.9
           },
           "miles_by_class_gentle": {
-            "Low": 384.5,
-            "Widening likely": 13.3,
-            "Major: road fills at risk": 2.3,
-            "Severe: banks very likely torn out": 0.7
+            "Low": 384.7,
+            "Widening likely": 13.7,
+            "Major: road fills at risk": 2.2,
+            "Severe: banks very likely torn out": 0.3
           },
-          "share_banks_overpowered": 0.715
+          "share_banks_overpowered": 0.719
         },
         "100yr": {
           "rain_in_24hr": 6.42,
-          "median_peak_change_pct": -8.4,
+          "median_peak_change_pct": -8.9,
           "miles_by_class_best": {
-            "Low": 471.8,
-            "Widening likely": 93.6,
-            "Major: road fills at risk": 43.1,
-            "Severe: banks very likely torn out": 60.4
+            "Low": 462.7,
+            "Widening likely": 87.8,
+            "Major: road fills at risk": 47.0,
+            "Severe: banks very likely torn out": 71.4
           },
-          "miles_major_or_severe_best": 103.5,
+          "miles_major_or_severe_best": 118.4,
           "miles_by_class_low": {
-            "Low": 475.5,
-            "Widening likely": 94.6,
-            "Major: road fills at risk": 43.0,
-            "Severe: banks very likely torn out": 55.8
+            "Low": 467.6,
+            "Widening likely": 90.0,
+            "Major: road fills at risk": 45.0,
+            "Severe: banks very likely torn out": 66.3
           },
-          "miles_major_or_severe_low": 98.8,
+          "miles_major_or_severe_low": 111.3,
           "miles_by_class_high": {
-            "Low": 468.6,
-            "Widening likely": 92.1,
-            "Major: road fills at risk": 42.3,
-            "Severe: banks very likely torn out": 65.9
+            "Low": 458.0,
+            "Widening likely": 88.0,
+            "Major: road fills at risk": 43.5,
+            "Severe: banks very likely torn out": 79.3
           },
-          "miles_major_or_severe_high": 108.2,
+          "miles_major_or_severe_high": 122.8,
           "miles_by_class_steep": {
-            "Low": 96.4,
-            "Widening likely": 75.0,
-            "Major: road fills at risk": 38.9,
-            "Severe: banks very likely torn out": 57.8
+            "Low": 87.9,
+            "Widening likely": 68.8,
+            "Major: road fills at risk": 42.4,
+            "Severe: banks very likely torn out": 69.0
           },
           "miles_by_class_gentle": {
-            "Low": 375.3,
-            "Widening likely": 18.6,
-            "Major: road fills at risk": 4.3,
-            "Severe: banks very likely torn out": 2.6
+            "Low": 374.8,
+            "Widening likely": 19.0,
+            "Major: road fills at risk": 4.6,
+            "Severe: banks very likely torn out": 2.4
           },
-          "share_banks_overpowered": 0.767
+          "share_banks_overpowered": 0.774
         },
         "500yr": {
           "rain_in_24hr": 9.29,
-          "median_peak_change_pct": -7.7,
+          "median_peak_change_pct": -8.0,
           "miles_by_class_best": {
-            "Low": 447.0,
-            "Widening likely": 83.7,
-            "Major: road fills at risk": 44.6,
-            "Severe: banks very likely torn out": 93.6
+            "Low": 441.6,
+            "Widening likely": 82.0,
+            "Major: road fills at risk": 40.9,
+            "Severe: banks very likely torn out": 104.4
           },
-          "miles_major_or_severe_best": 138.2,
+          "miles_major_or_severe_best": 145.3,
           "miles_by_class_low": {
-            "Low": 450.1,
-            "Widening likely": 84.6,
-            "Major: road fills at risk": 43.9,
-            "Severe: banks very likely torn out": 90.3
+            "Low": 444.0,
+            "Widening likely": 81.6,
+            "Major: road fills at risk": 41.2,
+            "Severe: banks very likely torn out": 102.1
           },
-          "miles_major_or_severe_low": 134.2,
+          "miles_major_or_severe_low": 143.3,
           "miles_by_class_high": {
-            "Low": 444.3,
-            "Widening likely": 82.4,
-            "Major: road fills at risk": 43.5,
-            "Severe: banks very likely torn out": 98.7
+            "Low": 440.0,
+            "Widening likely": 80.4,
+            "Major: road fills at risk": 41.8,
+            "Severe: banks very likely torn out": 106.6
           },
-          "miles_major_or_severe_high": 142.2,
+          "miles_major_or_severe_high": 148.4,
           "miles_by_class_steep": {
-            "Low": 79.4,
-            "Widening likely": 62.1,
-            "Major: road fills at risk": 38.6,
-            "Severe: banks very likely torn out": 87.9
+            "Low": 76.6,
+            "Widening likely": 58.3,
+            "Major: road fills at risk": 34.6,
+            "Severe: banks very likely torn out": 98.6
           },
           "miles_by_class_gentle": {
-            "Low": 367.6,
-            "Widening likely": 21.5,
-            "Major: road fills at risk": 6.1,
-            "Severe: banks very likely torn out": 5.7
+            "Low": 365.0,
+            "Widening likely": 23.7,
+            "Major: road fills at risk": 6.3,
+            "Severe: banks very likely torn out": 5.8
           },
-          "share_banks_overpowered": 0.792
+          "share_banks_overpowered": 0.799
         }
       }
     },
@@ -1481,117 +1481,117 @@
       "storms": {
         "10yr": {
           "rain_in_24hr": 4.03,
-          "median_peak_change_pct": -1.2,
+          "median_peak_change_pct": -1.3,
           "miles_by_class_best": {
-            "Low": 532.8,
-            "Widening likely": 94.1,
-            "Major: road fills at risk": 25.4,
-            "Severe: banks very likely torn out": 16.5
+            "Low": 520.7,
+            "Widening likely": 98.6,
+            "Major: road fills at risk": 30.3,
+            "Severe: banks very likely torn out": 19.4
           },
-          "miles_major_or_severe_best": 42.0,
+          "miles_major_or_severe_best": 49.7,
           "miles_by_class_low": {
-            "Low": 551.9,
-            "Widening likely": 87.1,
-            "Major: road fills at risk": 18.8,
-            "Severe: banks very likely torn out": 11.1
+            "Low": 541.5,
+            "Widening likely": 91.9,
+            "Major: road fills at risk": 23.0,
+            "Severe: banks very likely torn out": 12.5
           },
-          "miles_major_or_severe_low": 29.9,
+          "miles_major_or_severe_low": 35.4,
           "miles_by_class_high": {
-            "Low": 517.4,
-            "Widening likely": 97.9,
-            "Major: road fills at risk": 31.2,
-            "Severe: banks very likely torn out": 22.3
+            "Low": 506.6,
+            "Widening likely": 99.9,
+            "Major: road fills at risk": 35.9,
+            "Severe: banks very likely torn out": 26.5
           },
-          "miles_major_or_severe_high": 53.5,
+          "miles_major_or_severe_high": 62.4,
           "miles_by_class_steep": {
-            "Low": 150.0,
-            "Widening likely": 79.5,
-            "Major: road fills at risk": 22.9,
-            "Severe: banks very likely torn out": 15.6
+            "Low": 136.5,
+            "Widening likely": 84.5,
+            "Major: road fills at risk": 28.3,
+            "Severe: banks very likely torn out": 18.6
           },
           "miles_by_class_gentle": {
-            "Low": 382.8,
-            "Widening likely": 14.6,
-            "Major: road fills at risk": 2.5,
-            "Severe: banks very likely torn out": 1.0
+            "Low": 384.1,
+            "Widening likely": 14.0,
+            "Major: road fills at risk": 2.0,
+            "Severe: banks very likely torn out": 0.7
           },
-          "share_banks_overpowered": 0.715
+          "share_banks_overpowered": 0.719
         },
         "100yr": {
           "rain_in_24hr": 6.76,
-          "median_peak_change_pct": -1.0,
+          "median_peak_change_pct": -1.1,
           "miles_by_class_best": {
-            "Low": 467.7,
-            "Widening likely": 91.1,
-            "Major: road fills at risk": 43.4,
-            "Severe: banks very likely torn out": 66.6
+            "Low": 456.9,
+            "Widening likely": 88.1,
+            "Major: road fills at risk": 44.2,
+            "Severe: banks very likely torn out": 79.7
           },
-          "miles_major_or_severe_best": 110.0,
+          "miles_major_or_severe_best": 123.9,
           "miles_by_class_low": {
-            "Low": 479.6,
-            "Widening likely": 95.6,
-            "Major: road fills at risk": 40.9,
-            "Severe: banks very likely torn out": 52.8
+            "Low": 471.7,
+            "Widening likely": 91.4,
+            "Major: road fills at risk": 43.3,
+            "Severe: banks very likely torn out": 62.5
           },
-          "miles_major_or_severe_low": 93.7,
+          "miles_major_or_severe_low": 105.8,
           "miles_by_class_high": {
-            "Low": 458.5,
-            "Widening likely": 89.5,
-            "Major: road fills at risk": 45.1,
-            "Severe: banks very likely torn out": 75.8
+            "Low": 453.8,
+            "Widening likely": 84.0,
+            "Major: road fills at risk": 43.0,
+            "Severe: banks very likely torn out": 88.1
           },
-          "miles_major_or_severe_high": 120.9,
+          "miles_major_or_severe_high": 131.1,
           "miles_by_class_steep": {
-            "Low": 93.5,
-            "Widening likely": 72.2,
-            "Major: road fills at risk": 38.4,
-            "Severe: banks very likely torn out": 63.8
+            "Low": 83.6,
+            "Widening likely": 67.9,
+            "Major: road fills at risk": 39.6,
+            "Severe: banks very likely torn out": 76.8
           },
           "miles_by_class_gentle": {
-            "Low": 374.2,
-            "Widening likely": 18.9,
-            "Major: road fills at risk": 4.9,
+            "Low": 373.2,
+            "Widening likely": 20.2,
+            "Major: road fills at risk": 4.6,
             "Severe: banks very likely torn out": 2.9
           },
-          "share_banks_overpowered": 0.767
+          "share_banks_overpowered": 0.774
         },
         "500yr": {
           "rain_in_24hr": 9.79,
-          "median_peak_change_pct": -0.9,
+          "median_peak_change_pct": -1.0,
           "miles_by_class_best": {
-            "Low": 443.9,
-            "Widening likely": 81.8,
-            "Major: road fills at risk": 43.2,
-            "Severe: banks very likely torn out": 100.0
+            "Low": 440.0,
+            "Widening likely": 80.0,
+            "Major: road fills at risk": 40.5,
+            "Severe: banks very likely torn out": 108.4
           },
-          "miles_major_or_severe_best": 143.2,
+          "miles_major_or_severe_best": 148.9,
           "miles_by_class_low": {
-            "Low": 452.1,
-            "Widening likely": 84.9,
-            "Major: road fills at risk": 43.6,
-            "Severe: banks very likely torn out": 88.3
+            "Low": 446.6,
+            "Widening likely": 80.5,
+            "Major: road fills at risk": 43.1,
+            "Severe: banks very likely torn out": 98.7
           },
-          "miles_major_or_severe_low": 131.9,
+          "miles_major_or_severe_low": 141.8,
           "miles_by_class_high": {
-            "Low": 437.7,
-            "Widening likely": 83.0,
-            "Major: road fills at risk": 39.7,
-            "Severe: banks very likely torn out": 108.5
+            "Low": 434.7,
+            "Widening likely": 80.1,
+            "Major: road fills at risk": 36.4,
+            "Severe: banks very likely torn out": 117.7
           },
-          "miles_major_or_severe_high": 148.2,
+          "miles_major_or_severe_high": 154.1,
           "miles_by_class_steep": {
-            "Low": 77.9,
-            "Widening likely": 58.8,
-            "Major: road fills at risk": 37.1,
-            "Severe: banks very likely torn out": 94.2
+            "Low": 76.3,
+            "Widening likely": 55.4,
+            "Major: road fills at risk": 34.2,
+            "Severe: banks very likely torn out": 102.1
           },
           "miles_by_class_gentle": {
-            "Low": 366.0,
-            "Widening likely": 23.0,
-            "Major: road fills at risk": 6.1,
-            "Severe: banks very likely torn out": 5.8
+            "Low": 363.7,
+            "Widening likely": 24.7,
+            "Major: road fills at risk": 6.3,
+            "Severe: banks very likely torn out": 6.2
           },
-          "share_banks_overpowered": 0.792
+          "share_banks_overpowered": 0.799
         }
       }
     },
@@ -1607,117 +1607,117 @@
       "storms": {
         "10yr": {
           "rain_in_24hr": 3.51,
-          "median_peak_change_pct": 25.5,
+          "median_peak_change_pct": 34.0,
           "miles_by_class_best": {
-            "Low": 509.2,
-            "Widening likely": 99.8,
-            "Major: road fills at risk": 34.8,
-            "Severe: banks very likely torn out": 25.0
+            "Low": 495.7,
+            "Widening likely": 101.1,
+            "Major: road fills at risk": 37.6,
+            "Severe: banks very likely torn out": 34.5
           },
-          "miles_major_or_severe_best": 59.9,
+          "miles_major_or_severe_best": 72.1,
           "miles_by_class_low": {
-            "Low": 545.7,
-            "Widening likely": 89.8,
-            "Major: road fills at risk": 20.5,
-            "Severe: banks very likely torn out": 12.8
+            "Low": 529.5,
+            "Widening likely": 96.5,
+            "Major: road fills at risk": 26.6,
+            "Severe: banks very likely torn out": 16.3
           },
-          "miles_major_or_severe_low": 33.4,
+          "miles_major_or_severe_low": 42.9,
           "miles_by_class_high": {
-            "Low": 493.4,
-            "Widening likely": 97.6,
-            "Major: road fills at risk": 40.3,
-            "Severe: banks very likely torn out": 37.5
+            "Low": 479.7,
+            "Widening likely": 94.5,
+            "Major: road fills at risk": 44.6,
+            "Severe: banks very likely torn out": 50.2
           },
-          "miles_major_or_severe_high": 77.8,
+          "miles_major_or_severe_high": 94.8,
           "miles_by_class_steep": {
-            "Low": 128.1,
-            "Widening likely": 83.7,
-            "Major: road fills at risk": 32.5,
-            "Severe: banks very likely torn out": 23.7
+            "Low": 114.8,
+            "Widening likely": 84.3,
+            "Major: road fills at risk": 35.7,
+            "Severe: banks very likely torn out": 33.1
           },
           "miles_by_class_gentle": {
-            "Low": 381.1,
-            "Widening likely": 16.1,
-            "Major: road fills at risk": 2.3,
+            "Low": 380.9,
+            "Widening likely": 16.7,
+            "Major: road fills at risk": 1.9,
             "Severe: banks very likely torn out": 1.4
           },
-          "share_banks_overpowered": 0.738
+          "share_banks_overpowered": 0.747
         },
         "100yr": {
           "rain_in_24hr": 5.89,
-          "median_peak_change_pct": 9.3,
+          "median_peak_change_pct": 14.0,
           "miles_by_class_best": {
-            "Low": 460.3,
-            "Widening likely": 91.3,
-            "Major: road fills at risk": 44.4,
-            "Severe: banks very likely torn out": 72.9
+            "Low": 453.7,
+            "Widening likely": 84.1,
+            "Major: road fills at risk": 42.4,
+            "Severe: banks very likely torn out": 88.6
           },
-          "miles_major_or_severe_best": 117.3,
+          "miles_major_or_severe_best": 131.0,
           "miles_by_class_low": {
-            "Low": 482.1,
-            "Widening likely": 98.0,
-            "Major: road fills at risk": 40.1,
-            "Severe: banks very likely torn out": 48.7
+            "Low": 471.5,
+            "Widening likely": 92.0,
+            "Major: road fills at risk": 44.1,
+            "Severe: banks very likely torn out": 61.3
           },
-          "miles_major_or_severe_low": 88.8,
+          "miles_major_or_severe_low": 105.4,
           "miles_by_class_high": {
-            "Low": 453.5,
-            "Widening likely": 84.4,
-            "Major: road fills at risk": 44.9,
-            "Severe: banks very likely torn out": 86.1
+            "Low": 447.1,
+            "Widening likely": 80.5,
+            "Major: road fills at risk": 40.9,
+            "Severe: banks very likely torn out": 100.4
           },
-          "miles_major_or_severe_high": 131.0,
+          "miles_major_or_severe_high": 141.3,
           "miles_by_class_steep": {
-            "Low": 87.4,
-            "Widening likely": 71.8,
-            "Major: road fills at risk": 39.0,
-            "Severe: banks very likely torn out": 69.8
+            "Low": 81.8,
+            "Widening likely": 64.3,
+            "Major: road fills at risk": 36.7,
+            "Severe: banks very likely torn out": 85.2
           },
           "miles_by_class_gentle": {
-            "Low": 372.9,
-            "Widening likely": 19.5,
-            "Major: road fills at risk": 5.4,
-            "Severe: banks very likely torn out": 3.0
+            "Low": 372.0,
+            "Widening likely": 19.8,
+            "Major: road fills at risk": 5.7,
+            "Severe: banks very likely torn out": 3.4
           },
-          "share_banks_overpowered": 0.782
+          "share_banks_overpowered": 0.789
         },
         "500yr": {
           "rain_in_24hr": 8.53,
-          "median_peak_change_pct": 2.2,
+          "median_peak_change_pct": 5.4,
           "miles_by_class_best": {
-            "Low": 442.6,
-            "Widening likely": 81.9,
-            "Major: road fills at risk": 41.5,
-            "Severe: banks very likely torn out": 102.8
+            "Low": 437.0,
+            "Widening likely": 80.3,
+            "Major: road fills at risk": 38.7,
+            "Severe: banks very likely torn out": 112.9
           },
-          "miles_major_or_severe_best": 144.4,
+          "miles_major_or_severe_best": 151.5,
           "miles_by_class_low": {
-            "Low": 454.4,
-            "Widening likely": 88.5,
-            "Major: road fills at risk": 45.8,
-            "Severe: banks very likely torn out": 80.1
+            "Low": 450.6,
+            "Widening likely": 81.2,
+            "Major: road fills at risk": 43.8,
+            "Severe: banks very likely torn out": 93.3
           },
-          "miles_major_or_severe_low": 125.9,
+          "miles_major_or_severe_low": 137.1,
           "miles_by_class_high": {
-            "Low": 426.9,
-            "Widening likely": 84.6,
-            "Major: road fills at risk": 43.1,
-            "Severe: banks very likely torn out": 114.3
+            "Low": 420.2,
+            "Widening likely": 79.6,
+            "Major: road fills at risk": 39.6,
+            "Severe: banks very likely torn out": 129.6
           },
-          "miles_major_or_severe_high": 157.4,
+          "miles_major_or_severe_high": 169.2,
           "miles_by_class_steep": {
-            "Low": 77.4,
-            "Widening likely": 58.1,
-            "Major: road fills at risk": 35.6,
-            "Severe: banks very likely torn out": 96.8
+            "Low": 75.0,
+            "Widening likely": 55.2,
+            "Major: road fills at risk": 31.7,
+            "Severe: banks very likely torn out": 106.1
           },
           "miles_by_class_gentle": {
-            "Low": 365.1,
-            "Widening likely": 23.8,
-            "Major: road fills at risk": 5.9,
-            "Severe: banks very likely torn out": 6.0
+            "Low": 362.0,
+            "Widening likely": 25.1,
+            "Major: road fills at risk": 6.9,
+            "Severe: banks very likely torn out": 6.8
           },
-          "share_banks_overpowered": 0.802
+          "share_banks_overpowered": 0.811
         }
       }
     }

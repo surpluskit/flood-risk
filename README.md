@@ -1460,15 +1460,18 @@ PennDOT's culvert and bridge records, like the pilot. The pilot's own results ar
 - **Results:** [storm animation](docs/locales/meadowbrook/animation/index.html),
   [map](docs/locales/meadowbrook/map/index.html), [report](docs/locales/meadowbrook/REPORT.md),
   figures in `docs/locales/meadowbrook/figures/`, data in `data/locales/meadowbrook/processed/`.
-- **At the road:** Diamond Creek (189 acres) peaks at about 86 cfs in the 100-year storm and 141 in the
-  500-year, about 0.4 and 0.5 ft over the road. That is too shallow to count as closed, but the depth is an
-  estimate (no public record of the pipe), and the stream power there (628 and 1,030 W/m2) is over the
+- **At the road:** Diamond Creek (189 acres) peaks at about 102 cfs in the 100-year storm and 172 in the
+  500-year, about 0.4 and 0.6 ft over the road. That is too shallow to count as closed, but the depth is an
+  estimate (no public record of the pipe), and the stream power there (745 and 1,256 W/m2) is over the
   480 at which road fills have been lost.
-- **Calibration:** soil storage x1.0, response x7.5 (pilot: x1.25, x6.5). 100-year floods come out at 1.0 to
-  1.1 times the gauges' rain-flood line above 4.84 sq mi, and 1.4 to 1.6 times it on smaller streams, which
-  no gauge covers.
-- **Sensitive to calibration:** whether homes around the road lose every way out in the 500-year storm. The
-  pilot's settings say yes, this fit says no. Treat it as borderline.
+- **Calibration:** soil storage x1.2, response x5.0 (pilot: x1.25, x6.5). 100-year floods come out at 1.1
+  times the gauges' rain-flood line above 4.84 sq mi, and 1.5 to 1.9 times it on smaller streams, which
+  no gauge covers. (Until 26 December 2026 this read x1.0 and x7.5: the 1955 flood's river flows had been
+  downloaded for the wrong dates, so that flood was left out of the fit. Rerun from scratch with it in.)
+- **Sensitive to calibration:** whether homes around the road lose every way out in the 500-year storm. This
+  fit and the pilot's settings both say they could (67 buildings within 500 m of the road's middle), even
+  leaving out crossings whose pipe had to be guessed. Several of the closures are only just past the 1 ft mark
+  (PA 390 at 1.3 ft), so it is still sensitive to the calibration.
 
 **Storm animation (step 34).** Rain, flood and washout risk for the 100- and 500-year storms, one picture per
 half hour and one colour per ~300 m of stream. It reruns the Stage 4 flows through the Stage 5 hydraulics;
