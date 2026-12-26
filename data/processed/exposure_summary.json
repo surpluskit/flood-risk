@@ -1,0 +1,342 @@
+{
+  "buildings": 23940,
+  "buildings_house_sized": 22852,
+  "buildings_assessed": 17893,
+  "road_segments": 7279,
+  "road_miles": 1198.0,
+  "crossings": 1134,
+  "crossings_by_structure": {
+    "Not in PennDOT data": 788,
+    "PennDOT culvert": 219,
+    "PennDOT bridge": 108,
+    "Bridge (map only)": 19
+  },
+  "level_names": [
+    "No harm expected",
+    "Water reaches it",
+    "Flooded",
+    "Damage likely",
+    "May be washed out"
+  ],
+  "risk_bands": [
+    [
+      0,
+      "None"
+    ],
+    [
+      1,
+      "Low"
+    ],
+    [
+      25,
+      "Moderate"
+    ],
+    [
+      50,
+      "High"
+    ],
+    [
+      70,
+      "Very high"
+    ]
+  ],
+  "storm_weights": {
+    "10": 1.0,
+    "100": 0.7,
+    "500": 0.4,
+    "100_super_la_nina": 0.7
+  },
+  "lake_level_ft": 1184.1,
+  "storms": {
+    "10": {
+      "buildings_by_level": {
+        "No harm expected": 22382,
+        "Water reaches it": 256,
+        "Flooded": 96,
+        "Damage likely": 54,
+        "May be washed out": 64
+      },
+      "buildings_reached": 420,
+      "buildings_on_eroding_bank": 103,
+      "buildings_below_cut_road": 34,
+      "crossings_by_level": {
+        "No harm expected": 29,
+        "Water reaches it": 47,
+        "Flooded": 722,
+        "Damage likely": 148,
+        "May be washed out": 188
+      },
+      "crossings_by_level_and_structure": {
+        "Not in PennDOT data": {
+          "No harm expected": 0,
+          "Water reaches it": 0,
+          "Flooded": 566,
+          "Damage likely": 69,
+          "May be washed out": 153
+        },
+        "PennDOT culvert": {
+          "No harm expected": 8,
+          "Water reaches it": 13,
+          "Flooded": 101,
+          "Damage likely": 69,
+          "May be washed out": 28
+        },
+        "PennDOT bridge": {
+          "No harm expected": 12,
+          "Water reaches it": 26,
+          "Flooded": 53,
+          "Damage likely": 10,
+          "May be washed out": 7
+        },
+        "Bridge (map only)": {
+          "No harm expected": 9,
+          "Water reaches it": 8,
+          "Flooded": 2,
+          "Damage likely": 0,
+          "May be washed out": 0
+        }
+      },
+      "road_miles_flooded": 15.4,
+      "road_miles_damaged": 2.4,
+      "road_segments_by_level": {
+        "No harm expected": 6294,
+        "Water reaches it": 130,
+        "Flooded": 528,
+        "Damage likely": 144,
+        "May be washed out": 183
+      }
+    },
+    "100": {
+      "buildings_by_level": {
+        "No harm expected": 22138,
+        "Water reaches it": 248,
+        "Flooded": 189,
+        "Damage likely": 163,
+        "May be washed out": 114
+      },
+      "buildings_reached": 656,
+      "buildings_on_eroding_bank": 153,
+      "buildings_below_cut_road": 93,
+      "crossings_by_level": {
+        "No harm expected": 16,
+        "Water reaches it": 19,
+        "Flooded": 651,
+        "Damage likely": 180,
+        "May be washed out": 268
+      },
+      "crossings_by_level_and_structure": {
+        "Not in PennDOT data": {
+          "No harm expected": 0,
+          "Water reaches it": 0,
+          "Flooded": 539,
+          "Damage likely": 60,
+          "May be washed out": 189
+        },
+        "PennDOT culvert": {
+          "No harm expected": 0,
+          "Water reaches it": 3,
+          "Flooded": 46,
+          "Damage likely": 100,
+          "May be washed out": 70
+        },
+        "PennDOT bridge": {
+          "No harm expected": 8,
+          "Water reaches it": 10,
+          "Flooded": 61,
+          "Damage likely": 20,
+          "May be washed out": 9
+        },
+        "Bridge (map only)": {
+          "No harm expected": 8,
+          "Water reaches it": 6,
+          "Flooded": 5,
+          "Damage likely": 0,
+          "May be washed out": 0
+        }
+      },
+      "road_miles_flooded": 26.5,
+      "road_miles_damaged": 9.6,
+      "road_segments_by_level": {
+        "No harm expected": 6213,
+        "Water reaches it": 104,
+        "Flooded": 476,
+        "Damage likely": 213,
+        "May be washed out": 273
+      }
+    },
+    "500": {
+      "buildings_by_level": {
+        "No harm expected": 21973,
+        "Water reaches it": 220,
+        "Flooded": 226,
+        "Damage likely": 228,
+        "May be washed out": 205
+      },
+      "buildings_reached": 827,
+      "buildings_on_eroding_bank": 177,
+      "buildings_below_cut_road": 179,
+      "crossings_by_level": {
+        "No harm expected": 13,
+        "Water reaches it": 12,
+        "Flooded": 605,
+        "Damage likely": 172,
+        "May be washed out": 332
+      },
+      "crossings_by_level_and_structure": {
+        "Not in PennDOT data": {
+          "No harm expected": 0,
+          "Water reaches it": 0,
+          "Flooded": 519,
+          "Damage likely": 53,
+          "May be washed out": 216
+        },
+        "PennDOT culvert": {
+          "No harm expected": 0,
+          "Water reaches it": 0,
+          "Flooded": 22,
+          "Damage likely": 90,
+          "May be washed out": 107
+        },
+        "PennDOT bridge": {
+          "No harm expected": 5,
+          "Water reaches it": 7,
+          "Flooded": 58,
+          "Damage likely": 29,
+          "May be washed out": 9
+        },
+        "Bridge (map only)": {
+          "No harm expected": 8,
+          "Water reaches it": 5,
+          "Flooded": 6,
+          "Damage likely": 0,
+          "May be washed out": 0
+        }
+      },
+      "road_miles_flooded": 35.8,
+      "road_miles_damaged": 17.3,
+      "road_segments_by_level": {
+        "No harm expected": 6134,
+        "Water reaches it": 118,
+        "Flooded": 417,
+        "Damage likely": 252,
+        "May be washed out": 358
+      }
+    },
+    "100_super_la_nina": {
+      "buildings_by_level": {
+        "No harm expected": 22024,
+        "Water reaches it": 222,
+        "Flooded": 209,
+        "Damage likely": 217,
+        "May be washed out": 180
+      },
+      "buildings_reached": 776,
+      "buildings_on_eroding_bank": 168,
+      "buildings_below_cut_road": 168,
+      "crossings_by_level": {
+        "No harm expected": 15,
+        "Water reaches it": 16,
+        "Flooded": 606,
+        "Damage likely": 169,
+        "May be washed out": 328
+      },
+      "crossings_by_level_and_structure": {
+        "Not in PennDOT data": {
+          "No harm expected": 0,
+          "Water reaches it": 0,
+          "Flooded": 524,
+          "Damage likely": 50,
+          "May be washed out": 214
+        },
+        "PennDOT culvert": {
+          "No harm expected": 0,
+          "Water reaches it": 1,
+          "Flooded": 20,
+          "Damage likely": 93,
+          "May be washed out": 105
+        },
+        "PennDOT bridge": {
+          "No harm expected": 7,
+          "Water reaches it": 10,
+          "Flooded": 56,
+          "Damage likely": 26,
+          "May be washed out": 9
+        },
+        "Bridge (map only)": {
+          "No harm expected": 8,
+          "Water reaches it": 5,
+          "Flooded": 6,
+          "Damage likely": 0,
+          "May be washed out": 0
+        }
+      },
+      "road_miles_flooded": 33.1,
+      "road_miles_damaged": 14.8,
+      "road_segments_by_level": {
+        "No harm expected": 6153,
+        "Water reaches it": 119,
+        "Flooded": 429,
+        "Damage likely": 234,
+        "May be washed out": 344
+      }
+    }
+  },
+  "buildings_on_flat_reaches_deeper_than_10ft_100yr": 15,
+  "very_high_on_steep_streams": 119,
+  "buildings_by_risk": {
+    "None": 21973,
+    "Low": 247,
+    "Moderate": 313,
+    "High": 174,
+    "Very high": 145
+  },
+  "buildings_by_risk_super_la_nina": {
+    "None": 21973,
+    "Low": 197,
+    "Moderate": 254,
+    "High": 230,
+    "Very high": 198
+  },
+  "crossings_by_risk": {
+    "None": 13,
+    "Low": 10,
+    "Moderate": 36,
+    "High": 729,
+    "Very high": 346
+  },
+  "road_segments_by_risk": {
+    "None": 6134,
+    "Low": 101,
+    "Moderate": 144,
+    "High": 559,
+    "Very high": 341
+  },
+  "lakeshore": {
+    "within_1_ft": 0,
+    "within_2_ft": 1,
+    "within_3_ft": 2,
+    "within_5_ft": 2,
+    "fema_100yr_level_ft": 1191,
+    "fema_100yr_rise_ft": 6.9,
+    "below_fema_100yr_level": 4,
+    "within_2ft_of_fema_100yr_level": 11,
+    "near_lake": 2194
+  },
+  "fema_check": {
+    "buildings_in_mapped_area": 22849,
+    "100yr": {
+      "both": 158,
+      "model_only": 498,
+      "fema_only": 345,
+      "neither": 21848
+    },
+    "500yr": {
+      "both": 237,
+      "model_only": 590,
+      "fema_only": 372,
+      "neither": 21650
+    },
+    "fema_only_near_lake": 121,
+    "fema_only_not_assessed": 188
+  }
+}

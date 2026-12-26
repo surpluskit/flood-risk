@@ -133,3 +133,23 @@ OVERTOP_DEPTHS_FT = (0.5, 1.0)  # the boundaries between the last three classes
 # Bridges: the model flags a bridge where the 100-year flood is at least this many times wider
 # than the bridge and carries the power that took out road fills in Colorado (480 W/m2, Stage 5).
 BRIDGE_SQUEEZE = 2.0
+
+# ---------------------------------------------------------------- Stage 7 settings: roads and houses at risk
+# Buildings and roads come from Overture Maps (national, from OpenStreetMap, Microsoft and Google
+# footprints). Pinning a release keeps results reproducible; Overture keeps releases for some months.
+OVERTURE_RELEASE = "2026-12-16.0"
+MIN_BUILDING_M2 = 40          # footprints smaller than this (sheds, carports) are kept but not counted as houses
+ROAD_CLASSES_SKIPPED = ("path", "footway", "steps", "cycleway", "pedestrian", "bridleway")
+ROAD_SAMPLE_M = 10            # roads are checked every 10 m along their length
+CROSSING_SNAP_M = 40          # a PennDOT culvert or bridge this close to a road-stream crossing is taken to be it
+CROSSING_ZONE_M = 30          # road within this distance of a crossing is judged as part of the crossing
+BANK_REACH_ABOVE_M = 2.0      # a bank top counts as "on the bank" if the flood reaches within 2 m below it
+BREACH_DOWNSTREAM_M = 500     # how far below a cut road fill the release surge is taken to matter
+# Washout-risk score (floodrisk/exposure.py): weight of each storm, and the bands of the score.
+STORM_WEIGHTS = {"10": 1.0, "100": 0.7, "500": 0.4}
+RISK_BANDS = [(0, "None"), (1, "Low"), (25, "Moderate"), (50, "High"), (70, "Very high")]
+LAKESHORE_RISES_FT = (1, 2, 3, 5)   # Lake Wallenpaupack rises tested (the operator decides the real rise; Stage 4)
+# FEMA's 100-year flood level for Lake Wallenpaupack ("base flood elevation" on the Wayne County flood map,
+# NAVD88, the terrain's datum; Pike County's map gives 1191 ft on the older NGVD29 datum).
+LAKESHORE_FEMA_LEVEL_FT = 1191
+BACKWATER_M = 500             # a tributary floods to the level of the stream it joins over its last 500 m

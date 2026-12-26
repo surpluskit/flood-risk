@@ -35,7 +35,7 @@ that a local planning group can run for any populated area in the US.
 - [x] **Stage 4: Volumes downstream.** The flood followed hour by hour through the stream network and into the lakes; when each stream peaks; rise in lake level; and what changes when a storm sits over one valley instead of the whole region
 - [x] **Stage 5: Erosive force.** Water depth, speed, and force on the channel vs. what each soil and material can resist; how El Niño and La Niña years (regular and super) change it
 - [x] **Stage 6: Structures.** Flow vs. culvert and bridge capacity; where roads are overtopped and embankments cut
-- [ ] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
+- [x] **Stage 7: Roads and houses at risk.** Buildings and road segments in the path of those failures, with a washout-risk score
 - [ ] **Stage 8: Check against history.** Compare with recorded floods (1955, 2004, 2006) at the USGS gauges
 - [ ] **Stage 9: Planner's map and report.** An interactive map and a plain-English summary
 - [ ] **Stage 10: Any locale.** Run the same steps for another area from a single settings file, using national datasets only
@@ -751,6 +751,268 @@ over the road, length of road under water, and class), `bridge_check.csv`
 (every bridge over water: flood width, power, squeeze, PennDOT ratings decoded,
 flags), `structures_summary.json`.
 
+## Stage 7 results
+
+Stages 4 to 6 said where the flood is deep, fast and forceful, and which road
+crossings give way. Stage 7 asks **what is standing there**: every building
+footprint and every road in the study area, judged against the flood in the
+10-, 100- and 500-year storms and the 100-year storm in a super La Niña year.
+The method is in `floodrisk/exposure.py`.
+
+**What is in the way.** 23,940 building footprints, 22,852 of them 40 m²
+(430 sq ft) or more, which is house-sized. They come from Overture Maps:
+Microsoft's footprints traced from aerial photos, plus OpenStreetMap. There
+are also 7,279 road segments, which, unlike PennDOT's data, include township,
+private and forest roads and long driveways. Footprints do not say what a
+building is, so "buildings" below means all house-sized buildings: homes,
+garages, barns and shops alike.
+
+**Three ways a flood washes out a house or a road:**
+
+1. **Deep, fast water.** How far a building sits above the stream it drains
+   to says whether the flood reaches it. This is the same "height above
+   nearest drainage" method Stage 4 used to measure each valley. Near a
+   confluence, a small side channel floods to the level of the larger stream
+   it joins (backwater), so each point is judged against the highest water
+   surface on the first 500 m of channel below it. Depth times speed then
+   gives the hazard. The Australian Disaster Resilience guideline (AIDR 2017,
+   Guideline 7-3) grades flood water from H1 (safe for most) to H6 (any
+   building may fail), using laboratory tests on people, cars and buildings.
+2. **The bank gives way.** A building on a bank that the flood is tearing out
+   falls in, however far above the water it sits. "On the bank" means within
+   15 m of the stream, with the flood reaching to within 2 m below. Stage 5
+   gives the force on the bank against what the soil resists, and the stream
+   power. Over 480 W/m², floods have torn out banks and moved channels
+   (Yochum et al. 2017); over 700, banks are very likely torn out.
+3. **A road fill bursts upstream.** Where Stage 6 says a road fill is cut,
+   the water ponded behind it is let go in a surge. A flooded building within
+   500 m below such a fill moves up one level.
+
+Each building and each stretch of road gets a **washout level** in each storm:
+
+| Level | Meaning |
+|---|---|
+| 0 No harm expected | dry |
+| 1 Water reaches it | shallow and slow (AIDR H1-H2) |
+| 2 Flooded | deep enough to float a car or knock a person over (H3-H4) |
+| 3 Damage likely | buildings damaged, light ones fail (H5), or on an eroding bank (over 480 W/m²) |
+| 4 May be washed out | H6, or on a bank the flood is very likely to tear out (over 700 W/m²) |
+
+The **washout-risk score (0-100)** weighs each storm's level by how often
+that storm comes. A level reached in a 10-year storm counts in full, in a
+100-year storm at 0.7, and in a 500-year storm at 0.4:
+`score = 100 x highest of (level / 4 x weight)`. So "may be washed out in a
+10-year storm" scores 100, the same only in a 100-year storm scores 70, and
+"flooded in a 10-year storm" scores 50. The bands are: Low 1-24, Moderate
+25-49, High 50-69, Very high 70 and up. The weights are my screening choice,
+set so that a likely event outranks a rare one of the same severity; they
+are settings in `floodrisk/config.py`.
+
+![Washout risk map](docs/figures/22_washout_risk_map.png)
+
+### Buildings
+
+![Washout by storm](docs/figures/23_washout_by_storm.png)
+
+| Storm | Buildings the flood reaches | Water reaches it | Flooded | Damage likely | May be washed out | On an eroding bank | Below a road fill likely to be cut |
+|---|---|---|---|---|---|---|---|
+| 10-year | 420 | 256 | 96 | 54 | 64 | 103 | 34 |
+| 100-year | 656 | 248 | 189 | 163 | 114 | 153 | 93 |
+| 500-year | 827 | 220 | 226 | 228 | 205 | 177 | 179 |
+| **100-year, super La Niña** | 776 | 222 | 209 | 217 | 180 | 168 | 168 |
+
+(House-sized buildings. A building on an eroding bank can be above the water,
+so the level columns can include buildings the flood does not reach.)
+
+| Washout-risk score | Buildings | Same, with the super La Niña 100-year storm |
+|---|---|---|
+| Very high (70+) | 145 | 198 |
+| High (50-69) | 174 | 230 |
+| Moderate (25-49) | 313 | 254 |
+| Low (1-24) | 247 | 197 |
+
+- **About 320 buildings score High or Very high**, out of 17,893 house-sized
+  buildings the stream model can judge (1.8%). In a super La Niña year the
+  number of Very high buildings rises by a third.
+- **The Very high buildings are mostly on banks, not in deep water.** 121 of
+  the 145 stand on a bank the 100-year flood is likely to tear out, and 119
+  are beside steep streams (over 3%). Stage 5 noted that boulder beds make
+  steep streams resist more than its thresholds credit, so treat these as the
+  upper end of the risk.
+- **The High buildings are mostly in deep water on the larger creeks.** The
+  biggest cluster is **Newfoundland**: 81 High or Very high buildings between
+  41.30 and 41.32 N, -75.31 and -75.33 W, 53 on Wallenpaupack Creek and 28 on
+  the small streams joining it there. 15 of them are below road crossings the
+  flood is likely to cut. Next come Middle Creek (14) and Ariel Creek (10).
+- **The scattering of small clusters matters as much.** 202 of the 319 High
+  and Very high buildings sit on unnamed tributaries: two or three houses
+  beside a small, steep stream, often where a road crosses it.
+
+### Where the at-risk buildings cluster (High or Very high, 100-year storm)
+
+| Stream | Catchment (sq mi) | Slope | Buildings | Very high | Main hazard | Inside FEMA's 1% zone | Location (lat, lon) |
+|---|---|---|---|---|---|---|---|
+| Wallenpaupack Creek (Newfoundland) | 28.0 | 0.2% | 16 | 0 | deep water (median 5.8 ft) | 9 | 41.3069, -75.3194 |
+| Unnamed tributary (Newfoundland) | 2.0 | flat | 13 | 0 | deep water (4.1 ft) | 0 | 41.3095, -75.3210 |
+| Wallenpaupack Creek (above Newfoundland) | 65.0 | flat | 12 | 5 | deep water; see the flat-reach caveat | 6 | 41.3191, -75.3130 |
+| Wallenpaupack Creek (Newfoundland) | 30.1 | 0.3% | 10 | 6 | below a road fill likely to be cut | 3 | 41.3093, -75.3186 |
+| Ariel Creek | 1.1 | 0.3% | 7 | 3 | below a road fill likely to be cut | 3 | 41.4544, -75.3822 |
+| Wallenpaupack Creek (Newfoundland) | 27.1 | 0.4% | 7 | 0 | deep water (4.4 ft) | 7 | 41.3045, -75.3213 |
+| Unnamed tributary | 0.6 | 0.4% | 6 | 1 | below a road fill likely to be cut | 0 | 41.4044, -75.4141 |
+| Unnamed tributary | 0.12 | 5.9% | 5 | 5 | eroding bank (575 W/m²) | 0 | 41.3611, -75.3072 |
+| Unnamed tributary | 0.06 | 6.5% | 5 | 0 | eroding bank (521 W/m²) | 0 | 41.4576, -75.3365 |
+| Unnamed tributary | 1.2 | 4.6% | 4 | 4 | eroding bank (603 W/m²) | 4 | 41.4225, -75.3587 |
+
+The full list, one row per building, is in `building_risk.csv`.
+
+### Around Lake Wallenpaupack
+
+The lake's level is the dam operator's decision (Stage 4), so the 2,194
+house-sized buildings within 200 m of the lake are judged on how high they
+sit above it, not by the stream model. In the terrain data the lake stands at
+1,184 ft. FEMA's 100-year flood level for the lake is **1,191 ft** (NAVD88,
+Wayne County flood map), 6.9 ft higher. Only **4 buildings have ground below
+FEMA's 100-year lake level**, and 11 are within 2 ft of it. A 5 ft rise above
+the surveyed level reaches 2. The shore is steep: the typical lakeside building
+sits 41 ft above the water. The lake is not where the washout risk is.
+
+### Road crossings
+
+The roads cross streams at **1,134 places**. Stage 6 covered the 219 with a
+PennDOT culvert and 108 with a PennDOT bridge. 19 more are bridges in the map
+data that PennDOT does not list. **788 crossings are not in PennDOT's data at
+all**: 416 on residential streets, 149 on driveways and private roads, 83 on
+I-84 (whose large culverts sit too far from the stream line to match), and
+the rest on forest and township roads.
+
+For these 788, nothing is known about the pipe. Stage 6 found 388 of 425
+state-road pipes (91%) overtopped even in a 10-year storm, and local pipes are
+usually smaller, so the model takes the road as overtopped (level 2). The
+flood's power decides whether the fill is likely damaged (over 480 W/m²,
+level 3) or cut (over 700, level 4).
+
+| Structure | Crossings | Very high | High | Moderate | Low |
+|---|---|---|---|---|---|
+| Not in PennDOT data | 788 | 228 | 560 | 0 | 0 |
+| PennDOT culvert (Stage 6) | 219 | 99 | 107 | 11 | 2 |
+| PennDOT bridge (Stage 6) | 103 | 19 | 60 | 17 | 7 |
+| Bridge, in map data only | 11 | 0 | 2 | 8 | 1 |
+
+(13 crossings score zero and are not shown.)
+
+Every unrecorded crossing scores at least High, because of the assumption
+that its road goes under in a 10-year storm. **The useful ranking is inside
+that group**: the 228 Very high crossings are where a cut road is likely,
+not just a closed one.
+
+### Top 10 unrecorded crossings on named roads (100-year storm)
+
+| # | Road | Stream | Catchment (acres) | Steep stream | Stream power (W/m²) | Level 10-yr / 100-yr | Location (lat, lon) |
+|---|---|---|---|---|---|---|---|
+| 1 | Glen Eyre Road | Blooming Grove Creek | 17,649 | | 1,987 | 4 / 4 | 41.4587, -75.0902 |
+| 2 | Schoolhouse Road | Unnamed tributary | 1,124 | yes | 2,506 | 4 / 4 | 41.4851, -75.0941 |
+| 3 | Perry Hollow Road | Unnamed tributary | 1,072 | yes | 1,547 | 4 / 4 | 41.4910, -75.0901 |
+| 4 | Lake Wallenpaupack Road | Unnamed tributary | 1,068 | yes | 2,257 | 4 / 4 | 41.3414, -75.3135 |
+| 5 | New Foundland Drive | Unnamed tributary | 939 | yes | 2,398 | 4 / 4 | 41.3059, -75.3283 |
+| 6 | Terrace Drive | Swan Creek | 795 | yes | 1,373 | 4 / 4 | 41.4292, -75.2407 |
+| 7 | Lake Court | Unnamed tributary | 582 | yes | 1,589 | 4 / 4 | 41.3207, -75.2927 |
+| 8 | Glen Eyre Road | Hooper Creek | 539 | yes | 1,542 | 4 / 4 | 41.4524, -75.0896 |
+| 9 | Hickory Lane | Unnamed tributary | 526 | yes | 1,314 | 4 / 4 | 41.4784, -75.1648 |
+| 10 | Nevin Road | Nevin Creek | 432 | yes | 1,348 | 4 / 4 | 41.2903, -75.3553 |
+
+The Glen Eyre Road crossing of Blooming Grove Creek (18,000 acres) is almost
+certainly a bridge that neither PennDOT's lists nor the map data mark as one.
+That is the kind of gap a site visit closes.
+
+### Roads along streams
+
+Away from crossings, roads that run along a valley floor or a stream bank
+flood and can be undermined:
+
+| Storm | Miles of road under water | Miles where damage is likely (level 3 or 4) |
+|---|---|---|
+| 10-year | 15.4 | 2.4 |
+| 100-year | 26.5 | 9.6 |
+| 500-year | 35.8 | 17.3 |
+| 100-year, super La Niña | 33.1 | 14.8 |
+
+341 road segments score Very high and 559 High. The road's score includes its
+crossings. The worst named stretches along a stream: Pond Road (1.4 km under
+water in a 100-year storm, 0.9 km likely damaged), Mountain View Road, Creamery
+Road, Creek Road, Easton Turnpike and Sawmill Road. Every segment is in
+`road_risk.csv`, with the at-risk ones as map lines in `road_risk.geojson`.
+
+### Check against FEMA's flood maps
+
+FEMA's maps (the National Flood Hazard Layer) are the official answer to
+"which buildings are in the 100-year flood". They were not used to build
+Stage 7, so they are a fair check:
+
+![FEMA check](docs/figures/24_fema_check.png)
+
+| | In FEMA's 1% (100-year) zone | Not in it |
+|---|---|---|
+| **Model: the 100-year flood reaches it** | 158 | 498 |
+| **Model: it stays dry** | 345 | 21,848 |
+
+(House-sized buildings in the area FEMA has mapped: 22,849.)
+
+The two agree on most buildings and disagree on the margins. The
+disagreement is mostly explained:
+
+- **Small streams.** FEMA studies streams draining about a square mile or
+  more. On smaller streams the model puts 306 buildings in the flood and FEMA
+  33. On larger ones the two are closer: 148 in both, 174 model only, 120 FEMA
+  only.
+- **The lake and ponds.** 121 of FEMA's 345 are lakeshore buildings that the
+  stream model does not judge (above), and 188 drain to ponds, to lakes or to
+  the river below the dam, which are not assessed.
+- **Erosion.** FEMA maps water, not banks. **119 of the 145 Very high
+  buildings are outside every FEMA zone**, most of them on steep banks above
+  the water. A homeowner there would not be told by FEMA's map that they are
+  at risk.
+- **The flows.** The model's flows are probably high (Stages 3 to 5), which
+  pushes the flood edge outward and adds "model only" buildings. Stage 8 will
+  check.
+
+### Read these numbers with care
+
+- **Everything inherits uncalibrated flows** that look high for small streams
+  (Stages 3 to 6). Use the scores to rank, not as predictions.
+- **The 10 m terrain** cannot see a house's floor height, basements, flood
+  walls or fill pads, and it smooths small banks. A building's height above
+  the stream is taken at its lowest corner on the ground.
+- **Flat reaches give unreliable depths.** Where the terrain shows a reach as
+  flat (often a road fill or pond the 10 m grid treats as a dam), Stage 5's
+  water can stand very deep and slow. 15 buildings with more than 10 ft of
+  water in the 100-year flood sit on such reaches, most of them on Wallenpaupack
+  Creek above Newfoundland. `stream_slope_pct` in `building_risk.csv` flags them
+  (under 0.1%).
+- **Steep streams are an upper bound** for bank erosion (Stage 5), and 82% of
+  the Very high buildings are beside them. `steep_stream` flags them.
+- **Footprints are not houses.** Barns, garages and sheds of 40 m² or more are
+  counted; homes in the woods that the aerial tracing missed are not.
+- **Unrecorded crossings are assumed overtopped.** It is a reasonable default
+  given Stage 6, but a township with a recent culvert programme will have
+  crossings that carry the flood. Local culvert records would replace the
+  assumption.
+- **Not assessed:** about 3,000 house-sized buildings that drain to ponds,
+  lakes, or the Lackawaxen River below the dam, beyond the lakeshore check.
+  Below the dam needs the dam's release (Stage 8 and Stage 10).
+- **Cut-off roads are not yet counted**: a house that stays dry but whose only
+  road is cut is isolated. That needs the road network's connections (Stage 9).
+
+Results: `building_risk.csv` (every building: size, the stream that floods
+it, height above it, distance from it, FEMA zone, height above Lake
+Wallenpaupack where near it, and for each storm the depth, AIDR hazard class,
+whether it is on an eroding bank or below a cut road, its washout level, and
+the score with and without super La Niña), `crossing_risk.csv` (every
+road-stream crossing: road, stream, structure and its PennDOT id, levels,
+power, score), `road_risk.csv` and `road_risk.geojson` (every road segment:
+length under water and likely damaged, levels, score), `exposure_summary.json`.
+Downloads: `roads.geojson`; `data/raw/buildings.geojson` and
+`data/raw/fema_flood_zones.geojson` (re-downloaded, not stored on GitHub).
+
 ## Where the data comes from
 
 All sources are public and need no account.
@@ -778,6 +1040,10 @@ All sources are public and need no account.
 | How much a culvert carries | US Federal Highway Administration, HDS-5 (2012) | `floodrisk/structures.py` |
 | Pipe size, length, depth below the road | PennDOT open data (state roads) | `data/processed/culverts.geojson` |
 | Bridge inspection ratings (waterway adequacy, scour, channel) | PennDOT open data (National Bridge Inventory items 61, 71, 113) | `data/processed/bridges_*.geojson` |
+| Building footprints | Overture Maps Foundation, buildings theme (Microsoft ML Buildings and OpenStreetMap), release 2026-12-16 | `data/raw/buildings.geojson` (re-downloaded) |
+| Roads, including township and private roads, and which parts are bridges | Overture Maps Foundation, transportation theme (OpenStreetMap) | `data/processed/roads.geojson` |
+| Official flood zones and Lake Wallenpaupack's 100-year flood level (check only) | FEMA National Flood Hazard Layer | `data/raw/fema_flood_zones.geojson` (re-downloaded) |
+| Flood hazard to people, cars and buildings (depth x speed) | Australian Institute for Disaster Resilience (2017), Guideline 7-3 | `floodrisk/exposure.py` |
 
 ## How to run it
 
@@ -804,13 +1070,16 @@ python scripts/18_enso_analysis.py
 python scripts/19_enso_figures.py
 python scripts/20_structures.py
 python scripts/21_stage6_figures.py
+python scripts/22_fetch_buildings_roads.py
+python scripts/23_washout_risk.py      # a few minutes
+python scripts/24_stage7_figures.py
 ```
 
 ## Folder guide
 
 | Folder | What's in it |
 |---|---|
-| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`) |
+| `floodrisk/` | Reusable code: settings, download helper, and the water-routing maths (`hydro.py`), runoff maths (`runoff.py`), Curve Number table (`curve_numbers.py`), storm timing and footprint (`storms.py`), flood routing through the network (`network.py`), erosive force and material strength (`erosion.py`), El Niño and La Niña phases and storm multipliers (`enso.py`), culvert and road-overtopping hydraulics and bridge rating codes (`structures.py`), flood hazard classes and the washout-risk score (`exposure.py`) |
 | `scripts/` | Numbered steps, run in order |
 | `data/processed/` | Small, cleaned data files |
 | `docs/figures/` | Maps and charts the scripts produce |
