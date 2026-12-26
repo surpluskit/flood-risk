@@ -1421,14 +1421,16 @@ flooded it. Step 00 picked those two, plus June 1973, as the area's three bigges
 since 1950 (5.8, 4.1 and 6.9 inches over the storm near Ludlow).
 
 - **Results:** [`docs/locales/ludlow/map/index.html`](docs/locales/ludlow/map/index.html),
-  [`docs/locales/ludlow/REPORT.md`](docs/locales/ludlow/REPORT.md), 29 figures in
+  [`docs/locales/ludlow/REPORT.md`](docs/locales/ludlow/REPORT.md),
+  [storm animation](docs/locales/ludlow/animation/index.html), 29 figures in
   `docs/locales/ludlow/figures/`, data in `data/locales/ludlow/processed/`.
 - **Catchments** match USGS at the Black and Williams River gauges within 0 to 7%.
 - **Calibration.** As in the pilot, textbook runoff made floods too big: 1.5x on large streams,
   4 to 6x on small ones. The fit (soil storage x1.15, response x12) brings the 10- and 100-year
-  floods to 0.8 to 1.3 times the gauges' rain-flood line at every size. The check gauge (Middle
-  Branch Williams River Tributary at Chester, 3.16 sq mi) comes out at 1.05x its 10-year flood and
-  0.88x its 100-year. The response factor sits at the top of the range allowed (x12); several
+  floods to 0.8 to 1.3 times the gauges' rain-flood line at every size. The check gauge is
+  the Williams River at Brockways Mills (44 flood years with rain measured nearby), which the fit does not use:
+  the model comes out too big there, at 1.46x its 10-year flood and 1.61x its 100-year. (An earlier run used a
+  3.16 sq mi tributary at Chester instead, which came out at 1.05x and 0.88x.) The response factor sits at the top of the range allowed (x12); several
   settings fit almost equally well (`calibration_summary.json`).
 - **A 100-year storm** (6.5 in in 24 hours) reaches 252 of 6,348 buildings, 112 of them at High or
   Severe risk; closes 24 road crossings; and cuts 313 to 379 buildings off from their own road.
