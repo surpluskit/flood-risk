@@ -49,8 +49,8 @@ function Get-Areas {
 function Show-Memory {
     $bytes = [double](docker info --format "{{.MemTotal}}")
     $gb = [math]::Round($bytes / 1GB, 1)
-    if ($gb -lt 11) {
-        Say "Note: Docker may use $gb GB of memory. Areas with a large upstream watershed need up to 12 GB." Yellow
+    if ($gb -lt 7.5) {
+        Say "Note: Docker may use $gb GB of memory. The largest areas need about 8 GB." Yellow
         Say "If a run stops with 'exit 137' or -9, it ran out: see docs/RUN_ON_YOUR_PC.md, 'Memory'." Yellow
     }
 }
@@ -81,7 +81,7 @@ function Start-Download {
 
 function Start-Area([string]$Name, [bool]$Resume) {
     Show-Memory
-    Say "Running all stages for '$Name'. Allow one and a half to three hours. Leave this window open." White
+    Say "Running all stages for '$Name'. Allow one to three hours. Leave this window open." White
     Set-Awake $true
     $cmd = @("scripts/run_locale.py", $Name)
     if ($Resume) { $cmd += "--resume" }

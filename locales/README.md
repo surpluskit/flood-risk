@@ -35,7 +35,7 @@ Anywhere in the US, by hand:
    python scripts/run_locale.py <name>
    ```
 
-   It takes about an hour and a half. Results go to `data/locales/<name>/processed/`, figures to
+   It takes one to three hours. Results go to `data/locales/<name>/processed/`, figures to
    `docs/locales/<name>/figures/`, and the map and report to `docs/locales/<name>/`. Downloads go
    to `data/locales/<name>/raw/`, which is not stored on GitHub. If a step fails, fix it and
    carry on with `--resume`, or from a chosen step with `--from <step>` (add `--pass second` for the calibrated pass).

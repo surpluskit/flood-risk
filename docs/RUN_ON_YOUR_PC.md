@@ -35,7 +35,7 @@ Open `C:\Automation\flood-risk` and double-click **START-HERE.bat**. (If Windows
 |---|---|---|
 | 1. Download the data | Fetches the four states' source data into `data\library` | Most of a day, once |
 | 2. Add a new area | Asks for a town and state, and sets up a box about 28 by 24 km round it | A minute |
-| 3. Run or finish an area | Runs every stage. Stopped halfway? The same choice carries on | 1.5 to 3 hours |
+| 3. Run or finish an area | Runs every stage. Stopped halfway? The same choice carries on | 1 to 3 hours |
 | 4. Open an area's map and report | Opens the results | Seconds |
 
 You can close the window during a download or a run and carry on later. You don't have to finish
@@ -84,7 +84,7 @@ The data is not put on GitHub: it is far too big, and GitHub is public.
 
   ```ini
   [wsl2]
-  memory=12GB
+  memory=10GB
   ```
 
 - **Get the latest version of the model:**
