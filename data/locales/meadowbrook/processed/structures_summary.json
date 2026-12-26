@@ -13,103 +13,103 @@
   "bridges_assessed": 112,
   "culvert_classes": {
     "10": {
-      "Carries the flood": 60,
-      "Water ponds against the road fill": 96,
-      "Water over the road, under 6 in": 133,
+      "Carries the flood": 48,
+      "Water ponds against the road fill": 84,
+      "Water over the road, under 6 in": 155,
       "Water over the road, 6 in to 1 ft": 22,
-      "Water over the road, over 1 ft": 7
+      "Water over the road, over 1 ft": 9
     },
     "100": {
-      "Carries the flood": 21,
-      "Water ponds against the road fill": 32,
-      "Water over the road, under 6 in": 189,
-      "Water over the road, 6 in to 1 ft": 54,
-      "Water over the road, over 1 ft": 22
+      "Carries the flood": 17,
+      "Water ponds against the road fill": 24,
+      "Water over the road, under 6 in": 180,
+      "Water over the road, 6 in to 1 ft": 70,
+      "Water over the road, over 1 ft": 27
     },
     "500": {
-      "Carries the flood": 9,
-      "Water ponds against the road fill": 17,
-      "Water over the road, under 6 in": 160,
-      "Water over the road, 6 in to 1 ft": 92,
-      "Water over the road, over 1 ft": 40
+      "Carries the flood": 5,
+      "Water ponds against the road fill": 13,
+      "Water over the road, under 6 in": 130,
+      "Water over the road, 6 in to 1 ft": 116,
+      "Water over the road, over 1 ft": 54
     },
     "100_super_la_nina": {
-      "Carries the flood": 11,
-      "Water ponds against the road fill": 17,
-      "Water over the road, under 6 in": 171,
-      "Water over the road, 6 in to 1 ft": 82,
-      "Water over the road, over 1 ft": 37
+      "Carries the flood": 7,
+      "Water ponds against the road fill": 12,
+      "Water over the road, under 6 in": 148,
+      "Water over the road, 6 in to 1 ft": 105,
+      "Water over the road, over 1 ft": 46
     }
   },
   "culvert_classes_well_matched": {
     "10": {
-      "Carries the flood": 40,
-      "Water ponds against the road fill": 58,
-      "Water over the road, under 6 in": 52,
+      "Carries the flood": 31,
+      "Water ponds against the road fill": 50,
+      "Water over the road, under 6 in": 68,
       "Water over the road, 6 in to 1 ft": 6,
-      "Water over the road, over 1 ft": 2
+      "Water over the road, over 1 ft": 3
     },
     "100": {
-      "Carries the flood": 10,
-      "Water ponds against the road fill": 24,
-      "Water over the road, under 6 in": 91,
-      "Water over the road, 6 in to 1 ft": 26,
-      "Water over the road, over 1 ft": 7
+      "Carries the flood": 7,
+      "Water ponds against the road fill": 18,
+      "Water over the road, under 6 in": 92,
+      "Water over the road, 6 in to 1 ft": 31,
+      "Water over the road, over 1 ft": 10
     },
     "500": {
-      "Carries the flood": 4,
-      "Water ponds against the road fill": 10,
-      "Water over the road, under 6 in": 88,
-      "Water over the road, 6 in to 1 ft": 39,
-      "Water over the road, over 1 ft": 17
+      "Carries the flood": 2,
+      "Water ponds against the road fill": 6,
+      "Water over the road, under 6 in": 78,
+      "Water over the road, 6 in to 1 ft": 49,
+      "Water over the road, over 1 ft": 23
     },
     "100_super_la_nina": {
-      "Carries the flood": 4,
-      "Water ponds against the road fill": 11,
-      "Water over the road, under 6 in": 91,
-      "Water over the road, 6 in to 1 ft": 37,
-      "Water over the road, over 1 ft": 15
+      "Carries the flood": 3,
+      "Water ponds against the road fill": 6,
+      "Water over the road, under 6 in": 88,
+      "Water over the road, 6 in to 1 ft": 42,
+      "Water over the road, over 1 ft": 19
     }
   },
   "bridge_classes": {
-    "Low": 110,
-    "Medium: one": 20,
+    "Low": 107,
+    "Medium: one": 23,
     "High: both": 1
   },
-  "bridges_wider_flood_100yr": 97,
-  "bridges_squeeze_2x_100yr": 77,
-  "bridges_power_over_480_100yr": 22,
+  "bridges_wider_flood_100yr": 96,
+  "bridges_squeeze_2x_100yr": 78,
+  "bridges_power_over_480_100yr": 24,
   "bridges_penndot_flags": 13,
-  "bridges_model_flags": 9,
+  "bridges_model_flags": 12,
   "culvert_checks": {
     "pipes_flagged_check_match": 160,
     "road_direction_from_route": 305,
     "fill_height_from_penndot": 311,
     "road_slopes_away": 163,
-    "capacity_under_10yr_peak": 160,
-    "capacity_under_half_10yr_peak": 70,
-    "capacity_under_half_10yr_peak_well_matched": 18,
-    "capacity_under_half_100yr_peak": 187,
+    "capacity_under_10yr_peak": 185,
+    "capacity_under_half_10yr_peak": 82,
+    "capacity_under_half_10yr_peak_well_matched": 21,
+    "capacity_under_half_100yr_peak": 210,
     "median_fill_height_penndot_ft": 5.0,
     "median_fill_height_terrain_ft": 3.4,
-    "median_capacity_share_of_100yr": 0.4355,
-    "median_capacity_share_of_100yr_well_matched": 0.4925
+    "median_capacity_share_of_100yr": 0.359,
+    "median_capacity_share_of_100yr_well_matched": 0.4125
   },
   "squeeze_by_penndot_adequacy": {
     "6 or below": {
       "bridges": 13,
-      "median_squeeze_100": 8.8,
-      "median_power_100": 60.0
+      "median_squeeze_100": 8.9,
+      "median_power_100": 66.0
     },
     "7 slight": {
       "bridges": 24,
-      "median_squeeze_100": 3.55,
-      "median_power_100": 141.0
+      "median_squeeze_100": 3.6500000000000004,
+      "median_power_100": 152.5
     },
     "9-8 remote": {
       "bridges": 60,
-      "median_squeeze_100": 2.7,
-      "median_power_100": 95.5
+      "median_squeeze_100": 2.65,
+      "median_power_100": 96.0
     }
   }
 }

@@ -1,0 +1,6 @@
+setting,model_10yr_cfs,gauge_10yr_cfs,ratio_10yr,model_100yr_cfs,gauge_100yr_cfs,ratio_100yr,median_ratio_rain_floods
+as built,9147,7320.0,1.25,19530,12790.0,1.53,0.49
+response 2x slower,6561,7320.0,0.9,13657,12790.0,1.07,0.35
+response 4x slower,4272,7320.0,0.58,8773,12790.0,0.69,0.24
+half the runoff,4666,7320.0,0.64,9648,12790.0,0.75,0.24
+"half the runoff, response 2x slower",3285,7320.0,0.45,6837,12790.0,0.53,0.17

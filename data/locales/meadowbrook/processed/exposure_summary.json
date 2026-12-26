@@ -24,125 +24,125 @@
   "buildings_by_main_lake_band": {
     "under 2 ft": 2,
     "2 to 5 ft": 2,
-    "5 to 10 ft": 30,
-    "10 to 15 ft": 76
+    "5 to 10 ft": 31,
+    "10 to 15 ft": 75
   },
   "road_miles_checked": 1128.9,
   "road_miles_not_judged_stream_line_along_road": 9.3,
   "road_miles_on_bridges": 1.9,
-  "crossings": 1042,
+  "crossings": 1043,
   "crossings_dropped_road_beside_stream": 82,
   "crossings_by_structure": {
-    "Pipe or ford (no data)": 725,
+    "Pipe or ford (no data)": 726,
     "PennDOT culvert": 192,
     "PennDOT bridge": 105,
     "Bridge (no inspection data)": 20
   },
   "typical_over_road_ft_by_catchment": {
     "100": {
-      "under 50 acres": 0.15,
-      "50 to 200 acres": 0.36,
-      "200 to 1,000 acres": 0.65,
-      "over 1,000 acres": 1.6
+      "under 50 acres": 0.18,
+      "50 to 200 acres": 0.44,
+      "200 to 1,000 acres": 0.76,
+      "over 1,000 acres": 1.68
     },
     "500": {
-      "under 50 acres": 0.26,
-      "50 to 200 acres": 0.54,
-      "200 to 1,000 acres": 0.92,
-      "over 1,000 acres": 2.14
+      "under 50 acres": 0.32,
+      "50 to 200 acres": 0.62,
+      "200 to 1,000 acres": 1.04,
+      "over 1,000 acres": 2.29
     }
   },
   "storms": {
     "100yr": {
       "buildings_by_class_streams": {
-        "Not reached": 19404,
-        "At the flood's edge": 143,
-        "Flooded": 339,
-        "High: structural damage possible": 88,
+        "Not reached": 19394,
+        "At the flood's edge": 140,
+        "Flooded": 333,
+        "High: structural damage possible": 107,
         "Severe: could be destroyed or undermined": 3
       },
       "buildings_by_class_main_lake": {
-        "Not reached": 2510,
-        "At the flood's edge": 9,
-        "Flooded": 14,
+        "Not reached": 2511,
+        "At the flood's edge": 10,
+        "Flooded": 12,
         "High: structural damage possible": 2,
         "Severe: could be destroyed or undermined": 0
       },
       "buildings_by_hazard_streams": {
-        "H1 generally safe": 244,
-        "H3 unsafe for all vehicles": 56,
-        "H2 unsafe for small cars": 53,
-        "H5 buildings can be damaged": 24,
-        "H4 unsafe for vehicles and people": 23,
+        "H1 generally safe": 237,
+        "H2 unsafe for small cars": 70,
+        "H3 unsafe for all vehicles": 50,
+        "H4 unsafe for vehicles and people": 32,
+        "H5 buildings can be damaged": 22,
         "H6 any building can fail": 1
       },
-      "buildings_at_overpowered_bank": 375,
-      "buildings_below_road_breach": 7,
-      "buildings_cut_off": 673,
-      "buildings_cut_off_firm_closures_only": 478,
-      "buildings_whose_own_road_closes_firm": 400,
-      "buildings_whose_own_road_closes": 429,
-      "road_miles_flooded": 9.4,
+      "buildings_at_overpowered_bank": 383,
+      "buildings_below_road_breach": 11,
+      "buildings_cut_off": 735,
+      "buildings_cut_off_firm_closures_only": 540,
+      "buildings_whose_own_road_closes_firm": 456,
+      "buildings_whose_own_road_closes": 485,
+      "road_miles_flooded": 9.5,
       "road_miles_hazard_h2_plus": 6.0,
-      "road_miles_at_overpowered_bank": 3.3,
-      "road_miles_at_bank_over_480": 0.4,
-      "stretches_closed": 250,
-      "stretches_that_alone_cut_off_buildings": 130,
-      "buildings_any_one_closure_would_cut_off": 656,
+      "road_miles_at_overpowered_bank": 3.5,
+      "road_miles_at_bank_over_480": 0.5,
+      "stretches_closed": 258,
+      "stretches_that_alone_cut_off_buildings": 137,
+      "buildings_any_one_closure_would_cut_off": 712,
       "crossings_closed_by_structure": {
         "Pipe or ford (no data)": 36,
-        "PennDOT culvert": 16
+        "PennDOT culvert": 19
       },
       "crossings_index_100_plus_by_structure": {
         "Pipe or ford (no data)": 36,
-        "PennDOT culvert": 17,
-        "PennDOT bridge": 9
+        "PennDOT culvert": 20,
+        "PennDOT bridge": 11
       }
     },
     "500yr": {
       "buildings_by_class_streams": {
-        "Not reached": 19205,
-        "At the flood's edge": 162,
-        "Flooded": 426,
-        "High: structural damage possible": 169,
-        "Severe: could be destroyed or undermined": 15
+        "Not reached": 19192,
+        "At the flood's edge": 159,
+        "Flooded": 425,
+        "High: structural damage possible": 187,
+        "Severe: could be destroyed or undermined": 14
       },
       "buildings_by_class_main_lake": {
-        "Not reached": 2413,
-        "At the flood's edge": 34,
-        "Flooded": 79,
-        "High: structural damage possible": 7,
+        "Not reached": 2443,
+        "At the flood's edge": 25,
+        "Flooded": 59,
+        "High: structural damage possible": 6,
         "Severe: could be destroyed or undermined": 2
       },
       "buildings_by_hazard_streams": {
-        "H1 generally safe": 231,
-        "H2 unsafe for small cars": 120,
-        "H3 unsafe for all vehicles": 92,
-        "H5 buildings can be damaged": 57,
-        "H4 unsafe for vehicles and people": 57,
+        "H1 generally safe": 207,
+        "H2 unsafe for small cars": 134,
+        "H3 unsafe for all vehicles": 100,
+        "H5 buildings can be damaged": 75,
+        "H4 unsafe for vehicles and people": 56,
         "H6 any building can fail": 8
       },
-      "buildings_at_overpowered_bank": 405,
-      "buildings_below_road_breach": 28,
-      "buildings_cut_off": 1320,
-      "buildings_cut_off_firm_closures_only": 1130,
-      "buildings_whose_own_road_closes_firm": 900,
-      "buildings_whose_own_road_closes": 927,
-      "road_miles_flooded": 16.5,
-      "road_miles_hazard_h2_plus": 12.5,
-      "road_miles_at_overpowered_bank": 3.8,
-      "road_miles_at_bank_over_480": 1.0,
-      "stretches_closed": 404,
-      "stretches_that_alone_cut_off_buildings": 226,
-      "buildings_any_one_closure_would_cut_off": 1171,
+      "buildings_at_overpowered_bank": 406,
+      "buildings_below_road_breach": 38,
+      "buildings_cut_off": 4197,
+      "buildings_cut_off_firm_closures_only": 2221,
+      "buildings_whose_own_road_closes_firm": 971,
+      "buildings_whose_own_road_closes": 1282,
+      "road_miles_flooded": 17.1,
+      "road_miles_hazard_h2_plus": 12.9,
+      "road_miles_at_overpowered_bank": 3.9,
+      "road_miles_at_bank_over_480": 1.1,
+      "stretches_closed": 515,
+      "stretches_that_alone_cut_off_buildings": 310,
+      "buildings_any_one_closure_would_cut_off": 1683,
       "crossings_closed_by_structure": {
-        "Pipe or ford (no data)": 36,
-        "PennDOT culvert": 25
+        "Pipe or ford (no data)": 149,
+        "PennDOT culvert": 33
       },
       "crossings_index_100_plus_by_structure": {
-        "Pipe or ford (no data)": 36,
-        "PennDOT culvert": 28,
-        "PennDOT bridge": 17
+        "Pipe or ford (no data)": 149,
+        "PennDOT culvert": 34,
+        "PennDOT bridge": 19
       }
     }
   }

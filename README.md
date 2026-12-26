@@ -1421,14 +1421,16 @@ flooded it. Step 00 picked those two, plus June 1973, as the area's three bigges
 since 1950 (5.8, 4.1 and 6.9 inches over the storm near Ludlow).
 
 - **Results:** [`docs/locales/ludlow/map/index.html`](docs/locales/ludlow/map/index.html),
-  [`docs/locales/ludlow/REPORT.md`](docs/locales/ludlow/REPORT.md), 29 figures in
+  [`docs/locales/ludlow/REPORT.md`](docs/locales/ludlow/REPORT.md),
+  [storm animation](docs/locales/ludlow/animation/index.html), 29 figures in
   `docs/locales/ludlow/figures/`, data in `data/locales/ludlow/processed/`.
 - **Catchments** match USGS at the Black and Williams River gauges within 0 to 7%.
 - **Calibration.** As in the pilot, textbook runoff made floods too big: 1.5x on large streams,
   4 to 6x on small ones. The fit (soil storage x1.15, response x12) brings the 10- and 100-year
-  floods to 0.8 to 1.3 times the gauges' rain-flood line at every size. The check gauge (Middle
-  Branch Williams River Tributary at Chester, 3.16 sq mi) comes out at 1.05x its 10-year flood and
-  0.88x its 100-year. The response factor sits at the top of the range allowed (x12); several
+  floods to 0.8 to 1.3 times the gauges' rain-flood line at every size. The check gauge is
+  the Williams River at Brockways Mills (44 flood years with rain measured nearby), which the fit does not use:
+  the model comes out too big there, at 1.46x its 10-year flood and 1.61x its 100-year. (An earlier run used a
+  3.16 sq mi tributary at Chester instead, which came out at 1.05x and 0.88x.) The response factor sits at the top of the range allowed (x12); several
   settings fit almost equally well (`calibration_summary.json`).
 - **A 100-year storm** (6.5 in in 24 hours) reaches 252 of 6,348 buildings, 112 of them at High or
   Severe risk; closes 24 road crossings; and cuts 313 to 379 buildings off from their own road.
@@ -1460,15 +1462,18 @@ PennDOT's culvert and bridge records, like the pilot. The pilot's own results ar
 - **Results:** [storm animation](docs/locales/meadowbrook/animation/index.html),
   [map](docs/locales/meadowbrook/map/index.html), [report](docs/locales/meadowbrook/REPORT.md),
   figures in `docs/locales/meadowbrook/figures/`, data in `data/locales/meadowbrook/processed/`.
-- **At the road:** Diamond Creek (189 acres) peaks at about 86 cfs in the 100-year storm and 141 in the
-  500-year, about 0.4 and 0.5 ft over the road. That is too shallow to count as closed, but the depth is an
-  estimate (no public record of the pipe), and the stream power there (628 and 1,030 W/m2) is over the
+- **At the road:** Diamond Creek (189 acres) peaks at about 102 cfs in the 100-year storm and 172 in the
+  500-year, about 0.4 and 0.6 ft over the road. That is too shallow to count as closed, but the depth is an
+  estimate (no public record of the pipe), and the stream power there (745 and 1,256 W/m2) is over the
   480 at which road fills have been lost.
-- **Calibration:** soil storage x1.0, response x7.5 (pilot: x1.25, x6.5). 100-year floods come out at 1.0 to
-  1.1 times the gauges' rain-flood line above 4.84 sq mi, and 1.4 to 1.6 times it on smaller streams, which
-  no gauge covers.
-- **Sensitive to calibration:** whether homes around the road lose every way out in the 500-year storm. The
-  pilot's settings say yes, this fit says no. Treat it as borderline.
+- **Calibration:** soil storage x1.2, response x5.0 (pilot: x1.25, x6.5). 100-year floods come out at 1.1
+  times the gauges' rain-flood line above 4.84 sq mi, and 1.5 to 1.9 times it on smaller streams, which
+  no gauge covers. (Until 26 December 2026 this read x1.0 and x7.5: the 1955 flood's river flows had been
+  downloaded for the wrong dates, so that flood was left out of the fit. Rerun from scratch with it in.)
+- **Sensitive to calibration:** whether homes around the road lose every way out in the 500-year storm. This
+  fit and the pilot's settings both say they could (67 buildings within 500 m of the road's middle), even
+  leaving out crossings whose pipe had to be guessed. Several of the closures are only just past the 1 ft mark
+  (PA 390 at 1.3 ft), so it is still sensitive to the calibration.
 
 **Storm animation (step 34).** Rain, flood and washout risk for the 100- and 500-year storms, one picture per
 half hour and one colour per ~300 m of stream. It reruns the Stage 4 flows through the Stage 5 hydraulics;
