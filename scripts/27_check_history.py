@@ -300,13 +300,14 @@ for ev, (start, end, story) in HISTORY_EVENTS.items():
         if before is not None and q_d.index.max() >= pd.Timestamp(end) - pd.Timedelta(days=1):
             excess = (q_d[q_d.index >= pd.Timestamp(s0)] - before).clip(lower=0).sum()
             row["measured_runoff_in"] = round(float(excess * 86400 / (info.usgs_sq_mi * 2.58999e6) / 0.0254 * 0.0283168), 2)
+            rained = row.get("basin_rain_in", 0) > 0
             row["measured_runoff_share_of_rain"] = (round(row["measured_runoff_in"] / row["basin_rain_in"], 2)
-                                                    if "basin_rain_in" in row else None)
+                                                    if rained else None)
             row["model_runoff_share_of_rain"] = (round(row["model_runoff_in"] / row["basin_rain_in"], 2)
-                                                 if "basin_rain_in" in row else None)
+                                                 if rained else None)
             # more water past the gauge than the rain gauges caught: the heaviest rain missed them
-            row["rain_gauges_missed_storm"] = bool(row["measured_runoff_share_of_rain"] is not None
-                                                   and row["measured_runoff_share_of_rain"] > 0.95)
+            row["rain_gauges_missed_storm"] = bool("basin_rain_in" in row and row["measured_runoff_in"] > 0
+                                                   and (not rained or row["measured_runoff_share_of_rain"] > 0.95))
             row["flow_changed_by_dam"] = bool(P[(P.site_no == site) & (P.water_year == int(ev))].codes
                                               .fillna("").str.contains("6|5").any()) or site in HISTORY_BELOW_DAM
         if site in GU.index:
