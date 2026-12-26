@@ -41,7 +41,7 @@ from scipy import optimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import history, runoff, storms
-from floodrisk.config import (ATLAS14, CHECK_KEY, CHECK_NAME, CHECK_SITE, PROCESSED, RAW, RESPONSE_TIME_FACTOR,
+from floodrisk.config import (ATLAS14, CHECK_KEY, CHECK_NAME, CHECK_SITE, HISTORY_EVENTS, PROCESSED, RAW, RESPONSE_TIME_FACTOR,
                               ROUTE_STEP_MIN, RUNOFF_STORAGE_FACTOR, WEIR_COEF)
 from floodrisk.network import Network
 
@@ -95,6 +95,8 @@ def runoff_table(storage_factor):
 
 def volume_ratio(storage_factor):
     """Median over the historic floods of model runoff / measured runoff."""
+    if H.empty:
+        return float("nan")
     curve = np.average(runoff_table(storage_factor)[land], axis=0, weights=net.area_m2[land])
     return float(np.median(np.interp(H.basin_rain_in, net.rain_axis, curve) / H.measured_runoff_in))
 
@@ -118,9 +120,19 @@ def evaluate(storage_factor, response_factor, years=(10, 100), keep=None):
                 row[f"{CHECK_KEY}_{T}yr_ratio"] = round(float(peak[mb_unit] / MB[f"rain_q{T}_cfs"]), 3)
     scores = [row[f"ratio_{T}yr_{lo:g}-{hi:g}"] for T in (10, 100) for lo, hi in FIT_BANDS]
     scores += [row["volume_ratio"]]
+    scores = [x for x in scores if np.isfinite(x) and x > 0]    # an area can lack floods or streams of some size
+    if not scores:
+        raise SystemExit("There is nothing to calibrate against: no usable historic flood and no stream of a gauged size. "
+                         "Give the runoff settings in a [calibration] table in the locale file (see locales/README.md).")
     row["score"] = round(float(np.mean(np.log10(scores) ** 2)), 5)
     return row
 
+
+used = H.event.astype(str).value_counts()
+print("Historic floods in the fit: " + (", ".join(f"{ev} ({used[ev]} gauges)" for ev in HISTORY_EVENTS if ev in used) or "none"))
+for ev in HISTORY_EVENTS:
+    if ev not in used:
+        print(f"  NOTE: the {ev} flood is NOT in the fit: no gauge has a usable runoff volume for it (see historic_floods.csv)")
 
 print("1/3  Every combination on the grid...")
 grid = [evaluate(s, r) for s in STORAGE_GRID for r in RESPONSE_GRID]
