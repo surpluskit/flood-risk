@@ -301,6 +301,9 @@ usgs = pd.read_csv(io.StringIO("\n".join(lines[:1] + lines[2:])), sep="\t", dtyp
 g = g.merge(usgs[["site_no", "drain_area_va"]], on="site_no")
 gx, gy = lonlat_to_utm(g.lon, g.lat)
 gr, gc = to_cell(gx, gy)
+# The list comes from a longitude-latitude box; the grid is slightly tilted against it, so a gauge in a corner can be off it
+on_grid = (gr >= 0) & (gr < nrow) & (gc >= 0) & (gc < ncol)
+g, gr, gc = g[on_grid].reset_index(drop=True), gr[on_grid], gc[on_grid]
 ours, minimum = [], []
 for r, c in zip(gr, gc):
     sr, sc = snap(r, c, radius=15)                        # gauge positions are rough: look within 150 m

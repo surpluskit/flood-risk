@@ -100,6 +100,8 @@ is_pour[C.cell[C.area_km2 >= STREAM_MIN_KM2].to_numpy()] = True     # culverts o
 G = pd.read_csv(OUT / "stream_gauges.csv", dtype={"site_no": str})
 gx, gy = transform("EPSG:4326", UTM, list(G.lon), list(G.lat))
 gc, gr = ~tf * (np.array(gx), np.array(gy))
+on_grid = (gr >= 0) & (gr < z.shape[0]) & (gc >= 0) & (gc < ncol)       # a gauge in a corner can be off the grid
+G, gr, gc = G[on_grid].reset_index(drop=True), gr[on_grid], gc[on_grid]
 acc2 = acc.reshape(z.shape)
 gauge_cell = []
 for r, c in zip(np.floor(gr).astype(int), np.floor(gc).astype(int)):
