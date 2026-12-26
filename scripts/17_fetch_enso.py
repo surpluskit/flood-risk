@@ -23,6 +23,7 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import library
 from floodrisk.config import (ENSO_FLOW_GAUGES, ENSO_RAIN_MIN_YEARS, ENSO_RAIN_RADIUS_KM, KM_FROM_REF,
                               MM_PER_INCH, PILOT, PROCESSED, RAW, REF_POINT, ROOT)
 
@@ -30,7 +31,6 @@ OUT = PROCESSED
 OUT.mkdir(parents=True, exist_ok=True)
 RAIN_DIR = RAW / "enso_rain"
 RAIN_DIR.mkdir(parents=True, exist_ok=True)
-GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 ONI_URL = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 LONG_URL = "https://psl.noaa.gov/data/timeseries/month/data/nino34.long.anom.data"
 PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
@@ -92,7 +92,7 @@ pd.DataFrame(recs, columns=["year", "month", "anom_c"]).to_csv(OUT / "enso_nino3
 print(f"     {len(recs)} months, {first}-{last}")
 
 print("3/5  USGS annual flood peaks...")
-text = get(PEAK_URL, site_no=list(ENSO_FLOW_GAUGES), agency_cd="USGS", format="rdb")
+text = library.gauge_rows("peaks", ENSO_FLOW_GAUGES) or get(PEAK_URL, site_no=list(ENSO_FLOW_GAUGES), agency_cd="USGS", format="rdb")
 body = "\n".join(l for l in text.splitlines() if not l.startswith("#"))
 pk = pd.read_csv(io.StringIO(body), sep="\t", dtype=str).iloc[1:]       # row 2 is column widths
 pk = pk[["site_no", "peak_dt", "peak_va", "peak_cd"]].rename(columns={"peak_dt": "date", "peak_va": "peak_cfs",
@@ -103,7 +103,8 @@ print(f"     {len(pk)} annual peaks: " + ", ".join(f"{s} {n}" for s, n in pk.sit
 
 print("4/5  USGS daily flows...")
 for site in ENSO_FLOW_GAUGES:
-    text = get(DV_URL, format="rdb", sites=site, parameterCd="00060", statCd="00003", startDT="1900-01-01")
+    text = (library.gauge_daily(site, "1900-01-01") or
+            get(DV_URL, format="rdb", sites=site, parameterCd="00060", statCd="00003", startDT="1900-01-01"))
     body = "\n".join(l for l in text.splitlines() if not l.startswith("#"))
     dv = pd.read_csv(io.StringIO(body), sep="\t", dtype=str).iloc[1:]
     col = [c for c in dv.columns if c.endswith("_00060_00003")][0]
@@ -111,10 +112,10 @@ for site in ENSO_FLOW_GAUGES:
     dv.to_csv(OUT / f"usgs_daily_flow_{site}.csv", index=False)
     print(f"     {site}: {len(dv)} days, {dv.date.iloc[0]} to {dv.date.iloc[-1]}")
 print("5/5  Regional rain gauges (NOAA GHCN-Daily)...")
-names = {l[:11]: l[41:71].strip() for l in get(f"{GHCN}/ghcnd-stations.txt").splitlines()}
+names = {l[:11]: l[41:71].strip() for l in library.ghcn("ghcnd-stations.txt").splitlines()}
 lon0, lat0 = REF_POINT
 stations = []
-for line in get(f"{GHCN}/ghcnd-inventory.txt").splitlines():
+for line in library.ghcn("ghcnd-inventory.txt").splitlines():
     sid, lat, lon, element, y0, y1 = line.split()
     if element != "PRCP" or int(y1) - int(y0) < ENSO_RAIN_MIN_YEARS:
         continue
@@ -125,7 +126,7 @@ for line in get(f"{GHCN}/ghcnd-inventory.txt").splitlines():
                              first_year=int(y0), last_year=int(y1)))
 st = pd.DataFrame(stations).sort_values(KM_FROM_REF)
 for sid in st.station:
-    text = get(f"{GHCN}/csv/by_station/{sid}.csv")
+    text = library.ghcn(f"csv/by_station/{sid}.csv")
     cols = ["id", "date", "element", "value", "mflag", "qflag", "sflag", "obstime"]
     df = pd.read_csv(io.StringIO(text), dtype=str, **({} if text.startswith("ID") else {"names": cols}))
     df.columns = cols

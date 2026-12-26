@@ -39,34 +39,21 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import requests
 from scipy import optimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import history
+from floodrisk import history, library
 from floodrisk.config import (FREQ_MIN_YEARS, HISTORY_BELOW_DAM, MM_PER_INCH, PROCESSED, RAW, SNOW_LOOKBACK_DAYS,
                               SNOW_MIN_IN, SNOW_STATION_KM)
 
 OUT, SNOW_DIR = PROCESSED, RAW / "ghcn_snow"
 SNOW_DIR.mkdir(parents=True, exist_ok=True)
-GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 YEARS = [2, 10, 100, 500]
 SNOW_MONTHS = (12, 1, 2, 3, 4)
 
 
 def km(lat1, lon1, lat2, lon2):
     return 6371 * math.hypot(math.radians(lat2 - lat1), math.radians(lon2 - lon1) * math.cos(math.radians(lat1)))
-
-
-def get(url):
-    for attempt in range(4):
-        try:
-            r = requests.get(url, timeout=300)
-            r.raise_for_status()
-            return r.text
-        except requests.RequestException:
-            if attempt == 3:
-                raise
 
 
 def natural(codes):
@@ -88,8 +75,8 @@ nat = (P[P.natural & P.peak_cfs.notna() & (P.peak_cfs > 0) & P.date.notna()]
 
 # ------------------------------------------------------------------ 1. snow stations
 print("1/4  NOAA stations that measured snow depth near the gauges...")
-inv = get(f"{GHCN}/ghcnd-inventory.txt")
-names = {l[:11]: l[41:71].strip() for l in get(f"{GHCN}/ghcnd-stations.txt").splitlines()}
+inv = library.ghcn("ghcnd-inventory.txt")
+names = {l[:11]: l[41:71].strip() for l in library.ghcn("ghcnd-stations.txt").splitlines()}
 cand = {}
 for line in inv.splitlines():
     sid, lat, lon, element, y0, y1 = line.split()
@@ -106,7 +93,7 @@ cols = ["id", "date", "element", "value", "mflag", "qflag", "sflag", "obstime"]
 for sid in cand:
     f = SNOW_DIR / f"{sid}.csv"
     if not f.exists():
-        text = get(f"{GHCN}/csv/by_station/{sid}.csv")
+        text = library.ghcn(f"csv/by_station/{sid}.csv")
         df = pd.read_csv(io.StringIO(text), dtype=str, **({} if text.startswith("ID") else {"names": cols}))
         df.columns = cols
         df = df[(df.element == "SNWD") & df.qflag.isna()][["date", "value"]]

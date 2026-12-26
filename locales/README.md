@@ -12,6 +12,10 @@ file). Without it, the pilot (`wallenpaupack.toml`) is used.
 
 ## Run a new area
 
+In PA, NY, NJ or CT, `python scripts/new_area.py "Town" NY` writes the settings file for you (and the
+menu in [`docs/RUN_ON_YOUR_PC.md`](../docs/RUN_ON_YOUR_PC.md) does all of this by double-click).
+Anywhere in the US, by hand:
+
 1. Copy `ludlow.toml` to `locales/<name>.toml` and set the first block:
 
    ```toml
@@ -34,7 +38,7 @@ file). Without it, the pilot (`wallenpaupack.toml`) is used.
    It takes about an hour and a half. Results go to `data/locales/<name>/processed/`, figures to
    `docs/locales/<name>/figures/`, and the map and report to `docs/locales/<name>/`. Downloads go
    to `data/locales/<name>/raw/`, which is not stored on GitHub. If a step fails, fix it and
-   carry on with `--from <step>` (add `--pass second` for the calibrated pass).
+   carry on with `--resume`, or from a chosen step with `--from <step>` (add `--pass second` for the calibrated pass).
 
 ## What step 00 works out
 
@@ -82,3 +86,16 @@ Two things differ from the pilot, which used PennDOT's records:
 
 NOAA Atlas 14 does not cover a few north-western states (Idaho, Montana, Oregon, Washington and
 Wyoming). Step 01 stops there: those areas need another source of design storms.
+
+## The data library
+
+`python scripts/download_library.py` keeps the source data for whole states (PA, NY, NJ and CT) in
+`data/library/`, which is not stored on GitHub. The fetch steps look there first and go online only for
+what is missing. Without it nothing changes: each area downloads what it needs. `floodrisk/library.py`
+explains how it is filed.
+
+It also outlives two sources. Overture keeps only its last two or so releases online, and USGS switches
+off the stream-gauge service the model reads (`waterservices.usgs.gov`) on 22 February 2027, with the NWIS
+peak-flow page expected to go at about the same time ([USGS notice](https://waterdata.usgs.gov/blog/api-waterservices-decom)). After that date,
+an area outside the library cannot get its gauge records until the steps are moved to USGS's new
+service (`api.waterdata.usgs.gov`).

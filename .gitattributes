@@ -1,0 +1,6 @@
+# Windows needs its own line endings in these two kinds of file, whatever Git is set to
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.toml text eol=lf
+Dockerfile text eol=lf

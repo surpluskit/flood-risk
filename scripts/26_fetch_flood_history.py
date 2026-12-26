@@ -27,6 +27,7 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import library
 from floodrisk.config import (CHECK_NAME, CHECK_SITE, FREQ_MIN_YEARS, HISTORY_BBOX, HISTORY_BELOW_DAM,
                               HISTORY_EVENTS, HISTORY_RAIN_RADIUS_KM, KM_FROM_REF, MM_PER_INCH, PROCESSED, RAW,
                               REF_POINT)
@@ -39,7 +40,6 @@ CHECK_RAIN_KM = 15             # the check gauge's rain gauge: at most this far 
 SITE_URL = "https://waterservices.usgs.gov/nwis/site/"
 PEAK_URL = "https://nwis.waterdata.usgs.gov/nwis/peak"
 DV_URL = "https://waterservices.usgs.gov/nwis/dv/"
-GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"
 
 
 def cached(name, url, **params):
@@ -80,10 +80,13 @@ def rdb(text):
 
 print("1/4  USGS gauges with a flood-peak record...")
 w, s, e, n = HISTORY_BBOX
-cat = rdb(get(SITE_URL, format="rdb", bBox=f"{w},{s},{e},{n}", siteType="ST", siteStatus="all",
+saved = library.gauge_list("peaks_daily", HISTORY_BBOX)
+cat = rdb(saved if saved is not None else
+          get(SITE_URL, format="rdb", bBox=f"{w},{s},{e},{n}", siteType="ST", siteStatus="all",
               seriesCatalogOutput="true", outputDataTypeCd="pk"))
 cat = cat[cat.data_type_cd == "pk"].drop_duplicates("site_no")
-info = rdb(get(SITE_URL, format="rdb", sites=",".join(cat.site_no), siteOutput="expanded", siteStatus="all"))
+info = rdb(library.gauge_rows("details", cat.site_no) or
+           get(SITE_URL, format="rdb", sites=",".join(cat.site_no), siteOutput="expanded", siteStatus="all"))
 g = info[["site_no", "station_nm", "dec_lat_va", "dec_long_va", "drain_area_va"]].merge(
     cat[["site_no", "begin_date", "end_date", "count_nu"]], on="site_no")
 g.columns = ["site_no", "name", "lat", "lon", "usgs_sq_mi", "first_peak", "last_peak", "n_peaks"]
@@ -91,7 +94,8 @@ g.to_csv(OUT / "history_gauges.csv", index=False)
 print(f"     {len(g)} gauges")
 
 print("2/4  Their yearly flood peaks...")
-pk = rdb(get(PEAK_URL, site_no=list(g.site_no), agency_cd="USGS", format="rdb"))
+pk = rdb(library.gauge_rows("peaks", g.site_no) or
+         get(PEAK_URL, site_no=list(g.site_no), agency_cd="USGS", format="rdb"))
 pk = pk[["site_no", "peak_dt", "peak_va", "peak_cd", "gage_ht"]].rename(
     columns={"peak_dt": "date", "peak_va": "peak_cfs", "peak_cd": "codes", "gage_ht": "stage_ft"})
 pk["peak_cfs"] = pd.to_numeric(pk.peak_cfs, errors="coerce")
@@ -103,8 +107,13 @@ frames = []
 for site in g.site_no:
     for ev, (start, end, _) in HISTORY_EVENTS.items():
         try:
-            dv = rdb(cached(f"dv_{site}_{ev}.rdb", DV_URL, format="rdb", sites=site, parameterCd="00060",
-                            statCd="00003", startDT=start, endDT=end))
+            text = library.gauge_daily(site, start, end)
+            if text is None:
+                text = cached(f"dv_{site}_{ev}.rdb", DV_URL, format="rdb", sites=site, parameterCd="00060",
+                              statCd="00003", startDT=start, endDT=end)
+            if not text:
+                continue                                 # the library knows of no daily flows then
+            dv = rdb(text)
         except requests.HTTPError:
             continue                                     # no daily flows at this gauge then
         except FileNotFoundError:
@@ -119,11 +128,11 @@ dv.to_csv(OUT / "history_daily_flow.csv", index=False)
 print(f"     {dv.groupby(['site_no', 'event']).ngroups} gauge-floods with daily flows")
 
 print("4/4  Rain gauges (NOAA GHCN-Daily)...")
-names = {l[:11]: l[41:71].strip() for l in get(f"{GHCN}/ghcnd-stations.txt").splitlines()}
+names = {l[:11]: l[41:71].strip() for l in library.ghcn("ghcnd-stations.txt").splitlines()}
 lon0, lat0 = REF_POINT
 years = {int(start[:4]) for start, _, _ in HISTORY_EVENTS.values()}
 cand = []
-for line in get(f"{GHCN}/ghcnd-inventory.txt").splitlines():
+for line in library.ghcn("ghcnd-inventory.txt").splitlines():
     sid, lat, lon, element, y0, y1 = line.split()
     if element != "PRCP" or not any(int(y0) <= y <= int(y1) for y in years):
         continue
@@ -134,7 +143,7 @@ for line in get(f"{GHCN}/ghcnd-inventory.txt").splitlines():
 rows, keep = [], []
 cols = ["id", "date", "element", "value", "mflag", "qflag", "sflag", "obstime"]
 for st in cand:
-    text = get(f"{GHCN}/csv/by_station/{st['station']}.csv")
+    text = library.ghcn(f"csv/by_station/{st['station']}.csv")
     df = pd.read_csv(io.StringIO(text), dtype=str, **({} if text.startswith("ID") else {"names": cols}))
     df.columns = cols
     df = df[(df.element == "PRCP") & df.qflag.isna()]
@@ -163,7 +172,7 @@ else:
     pk["year"] = pd.to_datetime(pk.date.str.replace("-00", "-01"), errors="coerce").dt.year
     codes = pk.codes.fillna("").str.replace(" ", "")
     natural = pk[pk.peak_cfs.notna() & ~codes.str.contains("1|3|5|6") & ~pk.site_no.isin(HISTORY_BELOW_DAM)]
-    inv = pd.read_csv(io.StringIO(get(f"{GHCN}/ghcnd-inventory.txt")), sep=r"\s+", header=None,
+    inv = pd.read_csv(io.StringIO(library.ghcn("ghcnd-inventory.txt")), sep=r"\s+", header=None,
                       names=["id", "lat", "lon", "element", "y0", "y1"])
     inv = inv[(inv.element == "PRCP") & inv.id.str.startswith("US")]
     best = None
@@ -184,7 +193,7 @@ else:
                       rain_station=st.id, rain_name=names.get(st.id, st.id).title())
         json.dump(chosen, open(OUT / "check_gauge.json", "w"), indent=2)
         print(f"     {r.name}: {overlap} flood years with rain measured at {chosen['rain_name']}")
-        text = get(f"{GHCN}/csv/by_station/{st.id}.csv")
+        text = library.ghcn(f"csv/by_station/{st.id}.csv")
         df = pd.read_csv(io.StringIO(text), dtype=str, **({} if text.startswith("ID") else {"names": cols}))
         df.columns = cols
         df = df[(df.element == "PRCP") & df.qflag.isna()]

@@ -19,6 +19,8 @@ import json
 import pandas as pd
 import requests
 
+from . import library
+
 NTAD_URL = "https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0/query"
 NTAD_YEAR = 2023                      # the NTAD layer's NBI release (June 15, 2023)
 # NTAD's shortened field names -> the NBI item names of FHWA's delimited files
@@ -80,6 +82,11 @@ def fetch_nbi(states, bbox, years):
     """Every NBI record in the box: NTAD's copy, else the first year in `years` that FHWA has published.
 
     Returns (table in the common form, the NBI year used)."""
+    files = library.cell_files("bridges", bbox, ".csv")
+    if files:                                            # the data library's copy (all from NTAD)
+        B = pd.concat([read_bridges(p) for p in files], ignore_index=True)
+        w, s, e, n = bbox
+        return B[B.lon.between(w, e) & B.lat.between(s, n)].drop_duplicates().reset_index(drop=True), NTAD_YEAR
     try:
         return fetch_nbi_ntad(bbox), NTAD_YEAR
     except (requests.RequestException, ValueError, KeyError) as e:
@@ -140,11 +147,15 @@ def normalise_penndot(features):
         "chanrating": B.CHANRATING, "culvrating": B.CULVRATING})
 
 
+def read_bridges(path):
+    return pd.read_csv(path, dtype={"brkey": str, "service_under": str, "wateradeq": str,
+                                    "scourcrit": str, "chanrating": str, "culvrating": str})
+
+
 def load_bridges(processed, state_data):
     """The bridges saved by step 3, in the common form."""
     if state_data == "penndot":
         feats = [f for name in ("bridges_state.geojson", "bridges_local.geojson")
                  for f in json.load(open(processed / name))["features"]]
         return normalise_penndot(feats)
-    return pd.read_csv(processed / "bridges_nbi.csv", dtype={"brkey": str, "service_under": str, "wateradeq": str,
-                                                             "scourcrit": str, "chanrating": str, "culvrating": str})
+    return read_bridges(processed / "bridges_nbi.csv")

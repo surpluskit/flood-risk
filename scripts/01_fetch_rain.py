@@ -18,6 +18,7 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import library
 from floodrisk.config import ATLAS14, MM_PER_INCH, PROCESSED, RAIN_STATIONS, REF_NAME, REF_POINT
 
 OUT = PROCESSED
@@ -26,8 +27,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 # ---------- A) Daily rain history ----------
 print("Downloading daily rain history...")
 for station_id, (name, _, _) in RAIN_STATIONS.items():
-    url = f"https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/{station_id}.csv"
-    text = requests.get(url, timeout=120).text
+    text = library.ghcn(f"csv/by_station/{station_id}.csv")
     first = text.split("\n", 1)[0]
     cols = ["id", "date", "element", "value", "mflag", "qflag", "sflag", "obstime"]
     df = pd.read_csv(io.StringIO(text), dtype=str,

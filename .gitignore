@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 # The same for every other area (Stage 10): only its processed results are kept
 data/locales/*/raw/
+# The four-state data library (tens of GB; scripts/download_library.py fills it)
+data/library/

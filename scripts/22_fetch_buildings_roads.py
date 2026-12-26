@@ -13,53 +13,50 @@ Files go to data/raw/ (re-downloaded, not stored on GitHub).
 
 Run:  python scripts/22_fetch_buildings_roads.py     (about two minutes)
 """
-import os
 import sys
 from pathlib import Path
 
+import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.dataset as ds
-import pyarrow.fs as pfs
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk.config import BBOX, OVERTURE_RELEASE, RAW
+from floodrisk import library
+from floodrisk.config import BBOX, OVERTURE_PINNED, RAW, record_setting
 
-RAW = RAW
 RAW.mkdir(parents=True, exist_ok=True)
-BUCKET = f"overturemaps-us-west-2/release/{OVERTURE_RELEASE}"
-
-# Anonymous access. If this computer reaches the internet through a proxy, use it.
-opts = dict(anonymous=True, region="us-west-2")
-proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-if proxy:
-    opts["proxy_options"] = proxy
-for ca in (os.environ.get("SSL_CERT_FILE"), os.environ.get("REQUESTS_CA_BUNDLE")):
-    if ca and Path(ca).exists():
-        opts["tls_ca_file_path"] = ca
-        break
-fs = pfs.S3FileSystem(**opts)
-
-west, south, east, north = BBOX
-in_box = ((ds.field("bbox", "xmin") < east) & (ds.field("bbox", "xmax") > west) &
-          (ds.field("bbox", "ymin") < north) & (ds.field("bbox", "ymax") > south))
+local = library.overture_local(BBOX, OVERTURE_PINNED)
+if local:
+    release, building_files, road_files = local
+    source = {"buildings": building_files, "roads": road_files}
+    print(f"Using the data library's copy of Overture {release}.")
+else:
+    release = library.overture_pick(OVERTURE_PINNED)
+    fs = library.overture_fs()
+    source = {}
 
 
-def fetch(theme, kind, columns, extra=None, out=None):
-    d = ds.dataset(f"{BUCKET}/theme={theme}/type={kind}/", filesystem=fs, format="parquet")
-    t = d.to_table(filter=in_box if extra is None else in_box & extra, columns=columns)
+def fetch(kind, out):
+    columns = library.OVERTURE_COLUMNS[kind]
+    if kind in source:
+        t = pa.concat_tables([ds.dataset(p).to_table(filter=library.overture_filter(kind, BBOX), columns=columns)
+                              for p in source[kind]])
+        # A feature on the line between two cells is in both files: keep one
+        first = pc.index_in(t["id"], pc.unique(t["id"])).to_pandas().drop_duplicates().index
+        t = t.take(pa.array(first))
+    else:
+        t = library.overture_dataset(kind, release, fs).to_table(
+            filter=library.overture_filter(kind, BBOX), columns=columns)
     pq.write_table(t, out, compression="zstd")
-    print(f"  saved {t.num_rows:>6} {kind}s -> {out}")
+    print(f"  saved {t.num_rows:>6} {kind} -> {out}")
     return t
 
 
-print(f"Downloading building outlines (Overture {OVERTURE_RELEASE})...")
-b = fetch("buildings", "building", ["id", "subtype", "class", "height", "num_floors", "geometry", "bbox"],
-          out=RAW / "overture_buildings.parquet")
-
-print("Downloading roads...")
-r = fetch("transportation", "segment", ["id", "subtype", "class", "names", "connectors", "road_flags",
-                                        "road_surface", "routes", "geometry"],
-          extra=ds.field("subtype") == "road", out=RAW / "overture_roads.parquet")
+print(f"Building outlines (Overture {release})...")
+fetch("buildings", RAW / "overture_buildings.parquet")
+print("Roads...")
+r = fetch("roads", RAW / "overture_roads.parquet")
+record_setting("overture_release", release)
 print(pc.value_counts(r["class"]).to_pylist())
 print("Done.")
