@@ -27,6 +27,9 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import runlog
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = sorted(p for p in (ROOT / "scripts").glob("[0-9][0-9]_*.py"))
 STEP = {int(p.name[:2]): p for p in SCRIPTS}
@@ -65,7 +68,7 @@ def run(step, env):
     t = time.time()
     r = subprocess.run([sys.executable, str(path)], cwd=ROOT, env=env)
     if r.returncode:
-        sys.exit(f"{path.name} failed (exit {r.returncode}). The message above says why. "
+        sys.exit(f"{path.name} failed (exit {r.returncode}) after {time.time() - t:.0f} s. The message above says why. "
                  "Once that is sorted out, carry on from here with --resume.")
     print(f"=== {path.name} done in {time.time() - t:.0f} s", flush=True)
 
@@ -124,4 +127,5 @@ def main():
 
 
 if __name__ == "__main__":
+    runlog.start(skip=("--list",))                       # keeps a copy of everything shown, in logs/
     main()

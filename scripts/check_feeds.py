@@ -14,9 +14,14 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import runlog
+
+if __name__ == "__main__":
+    runlog.start()  # before the other imports, so that a failure in them is logged too
+
 import requests
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import library as lib
 from floodrisk import usgs
 from floodrisk.bridges import NBI_URL, NTAD_OLD_URL, NTAD_URL

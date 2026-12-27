@@ -37,10 +37,15 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import runlog
+
+if __name__ == "__main__":
+    runlog.start()  # before the other imports, so that a failure in them is logged too
+
 import requests
 import shapely
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floodrisk import library as lib
 from floodrisk import usgs
 

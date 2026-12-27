@@ -74,6 +74,10 @@ The data is not put on GitHub: it is far too big, and GitHub is public.
 
 ## If something goes wrong
 
+- **Find out what happened.** Every download, new area, run and source check saves what it showed on
+  screen in the `logs` folder, as a text file named by date, time and job. Open the newest one in Notepad and look
+  at the end. A log with no `Result:` line at the end is still running or was cut off (the PC or Docker
+  stopped). The newest 30 are kept. They stay on your PC and are not put on GitHub.
 - **"Docker is installed but not running."** Open Docker Desktop, wait, try again.
 - **A government website is down.** It happens. Choice 5 shows which one. Wait an hour or a day, then choose 3 again; it carries
   on from the step that failed.

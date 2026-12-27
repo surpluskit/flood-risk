@@ -4,6 +4,8 @@ param([string]$Action = "")
 
 $Root  = Split-Path -Parent $PSScriptRoot
 $Image = "flood-risk"
+# Docker's clock is UTC. This lets the logs show this PC's time instead.
+$LogClock = "FLOODRISK_UTC_OFFSET=" + [int][TimeZoneInfo]::Local.GetUtcOffset([DateTime]::Now).TotalMinutes
 Set-Location $Root
 
 function Say([string]$Text, [string]$Color = "Gray") { Write-Host $Text -ForegroundColor $Color }
@@ -32,9 +34,9 @@ function Build-Image {
 }
 
 # Runs one of the project's Python scripts in Docker, with this folder attached as /work.
-# Sets $script:Code to its result (0 = fine).
+# Sets $script:Code to its result (0 = fine). Each script keeps a log of what it printed in logs\.
 function Invoke-Model([string[]]$Command) {
-    docker run --rm -v "${Root}:/work" $Image python @Command
+    docker run --rm -e $LogClock -v "${Root}:/work" $Image python @Command
     $script:Code = $LASTEXITCODE
 }
 
@@ -91,7 +93,7 @@ function Start-Area([string]$Name, [bool]$Resume) {
         Say "Finished." Green
         Open-Results $Name
     } else {
-        Say "The run stopped before the end. The message above says why." Red
+        Say "The run stopped before the end. The message above says why, and names the log file." Red
         Say "Choose 'Run or finish an area' to carry on from where it stopped."
     }
 }
@@ -131,13 +133,13 @@ function New-Area {
     $state = (Read-Host "State (PA, NY, NJ or CT)").Trim().ToUpper()
     if (@("PA", "NY", "NJ", "CT") -notcontains $state) { Say "Please give PA, NY, NJ or CT." Yellow; return }
     $cmd = @("scripts/new_area.py", $place, $state)
-    $out = docker run --rm -v "${Root}:/work" $Image python @cmd 2>&1
+    $out = docker run --rm -e $LogClock -v "${Root}:/work" $Image python @cmd 2>&1
     $code = $LASTEXITCODE
     $out | ForEach-Object { if ("$_" -notmatch "^AREA ") { Say "$_" } }
     if ($code -eq 3) {
         $county = (Read-Host "Which county").Trim() -replace "(?i)\s+county$", ""
         $cmd += @("--county", $county)
-        $out = docker run --rm -v "${Root}:/work" $Image python @cmd 2>&1
+        $out = docker run --rm -e $LogClock -v "${Root}:/work" $Image python @cmd 2>&1
         $code = $LASTEXITCODE
         $out | ForEach-Object { if ("$_" -notmatch "^AREA ") { Say "$_" } }
     }
