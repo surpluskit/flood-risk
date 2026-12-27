@@ -204,9 +204,10 @@ def nhd(kind, bbox):
             continue
         db = _open(path)
         try:
+            # rowid is the key column whatever its name: "fid" in some states' files, "OBJECTID" in others
             rows = db.execute(
                 f"SELECT t.SHAPE, {', '.join('t.' + c for c in fields)} FROM {kind} t "
-                f"JOIN rtree_{kind}_SHAPE r ON t.fid = r.id "
+                f"JOIN rtree_{kind}_SHAPE r ON t.rowid = r.id "
                 "WHERE r.maxx >= ? AND r.minx <= ? AND r.maxy >= ? AND r.miny <= ?", (w, e, s, n)).fetchall()
         finally:
             db.close()
