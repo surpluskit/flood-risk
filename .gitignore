@@ -7,3 +7,5 @@ __pycache__/
 data/locales/*/raw/
 # The four-state data library (tens of GB; scripts/download_library.py fills it)
 data/library/
+# What each run printed (floodrisk/runlog.py)
+/logs/
