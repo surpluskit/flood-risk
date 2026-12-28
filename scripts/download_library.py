@@ -154,6 +154,20 @@ def streams(states):
     return state_files("streams", states, TNM + "/Hydrography/NHD/State/GPKG/NHD_H_{state}_State_GPKG.zip")
 
 
+def cover_tiles_of(box):
+    """The 3 degree land cover tiles a box touches, named by their south-west corners."""
+    w, s, e, n = box
+    return [f"N{lat:02d}W{-lon:03d}" for lat in range(math.floor(s / 3) * 3, math.ceil(n / 3) * 3, 3)
+            for lon in range(math.floor(w / 3) * 3, math.ceil(e / 3) * 3, 3)]
+
+
+def soil_squares_of(box):
+    """The 0.1 degree soil squares a box touches, by their south-west corners."""
+    w, s, e, n = box
+    return [(i / 10, j / 10) for i in range(math.floor(w * 10), math.ceil(e * 10))
+            for j in range(math.floor(s * 10), math.ceil(n * 10))]
+
+
 class Region:
     """The states' outline, and the cells and soil squares it needs."""
 
@@ -169,10 +183,14 @@ class Region:
     def soil_squares(self):
         area = self.all.buffer(SOIL_DEG)
         shapely.prepare(area)
-        w, s, e, n = area.bounds
-        return [(i / 10, j / 10) for i in range(math.floor(w * 10), math.ceil(e * 10))
-                for j in range(math.floor(s * 10), math.ceil(n * 10))
-                if area.intersects(shapely.box(i / 10, j / 10, (i + 1) / 10, (j + 1) / 10))]
+        return [(x, y) for x, y in soil_squares_of(area.bounds)
+                if area.intersects(shapely.box(x, y, x + 0.1, y + 0.1))]
+
+    def cover_tiles(self):
+        """Only tiles the area touches: one in the corner of its box is open sea, and does not exist."""
+        area = self.all.buffer(WIDE_DEG)
+        return [t for t in cover_tiles_of(area.bounds)
+                if area.intersects(shapely.box(-int(t[4:]), int(t[1:3]), 3 - int(t[4:]), int(t[1:3]) + 3))]
 
 
 def split_rows(text, sites):
@@ -261,26 +279,28 @@ def penndot(region):
 
 
 def land_cover(region):
-    w, s, e, n = region.all.buffer(WIDE_DEG).bounds
-    tiles = [f"N{lat:02d}W{-lon:03d}" for lat in range(math.floor(s / 3) * 3, math.ceil(n / 3) * 3, 3)
-             for lon in range(math.floor(w / 3) * 3, math.ceil(e / 3) * 3, 3)]
-
     def job(t):
         url = lib.COVER_URL.format(t=t)
         big_file(url, lib.DIR / "land_cover" / url.rsplit("/", 1)[-1])
-    return each("land cover", tiles, job, 3)
+    return each("land cover", region.cover_tiles(), job, 3)
+
+
+def rain_candidates(inventory):
+    """The gauges worth keeping, from NOAA's inventory text: (id, lat, lon), wherever they are."""
+    seen = {}
+    for line in inventory.splitlines():
+        sid, lat, lon, element, y0, y1 = line.split()
+        if sid.startswith("US") and element in ("PRCP", "SNWD") and int(y1) - int(y0) >= RAIN_MIN_YEARS:
+            seen[sid] = (sid, float(lat), float(lon))
+    return list(seen.values())
 
 
 def rain_snow(region):
     area = region.all.buffer(WIDE_DEG)
     shapely.prepare(area)
     lib.ghcn("ghcnd-stations.txt")
-    want = {}
-    for line in lib.ghcn("ghcnd-inventory.txt").splitlines():
-        sid, lat, lon, element, y0, y1 = line.split()
-        if (sid.startswith("US") and element in ("PRCP", "SNWD") and int(y1) - int(y0) >= RAIN_MIN_YEARS
-                and shapely.contains_xy(area, float(lon), float(lat))):
-            want[sid] = True
+    want = [sid for sid, lat, lon in rain_candidates(lib.ghcn("ghcnd-inventory.txt"))
+            if shapely.contains_xy(area, lon, lat)]
     todo = [s for s in want if not (lib.DIR / "rain_snow" / f"{s}.csv.gz").exists()]
     return each("rain and snow gauges", todo, lambda s: lib.ghcn(f"csv/by_station/{s}.csv"), 4)
 
