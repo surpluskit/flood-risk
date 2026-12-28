@@ -129,6 +129,10 @@ class Changes(unittest.TestCase):
         with self.assertRaisesRegex(schema.SchemaError, "SCOUR_CRITICAL_113"):
             bridges.normalise_nbi(raw)
 
+    def test_bridge_notes_reach_the_area(self):
+        raw = pd.DataFrame(sample("nbi.json")["CT"]).rename(columns=bridges.NTAD_FIELDS).drop(columns="YEAR_BUILT_027")
+        self.assertIn("YEAR_BUILT_027", bridges.normalise_nbi(raw).attrs["notes"][0])
+
     def test_listed_new_name_and_case(self):
         rows = [{"LATDD": 41.0, **{f.name: "1" for f in schema.SOURCES["nbi"] if f.name not in ("lat", "OWNER_022")}, "owner_022": "01"}]
         notes = schema.conform("nbi", rows)

@@ -142,7 +142,7 @@ def normalise_nbi(raw):
     s = lambda col: raw[col].astype(object).where(raw[col].notna(), "").astype(str).str.strip().str.strip("'")
     num = lambda col: pd.to_numeric(s(col), errors="coerce")
     owner = s("OWNER_022").str.zfill(2)
-    return pd.DataFrame({
+    out = pd.DataFrame({
         "brkey": s("STRUCTURE_NUMBER_008"), "road": s("FACILITY_CARRIED_007"), "crosses": s("FEATURES_DESC_006A"),
         "owner": owner.map(OWNER).fillna("Other (NBI owner code " + owner + ")"),
         "lon": raw.lon.round(6), "lat": raw.lat.round(6),
@@ -155,6 +155,8 @@ def normalise_nbi(raw):
         "chanrating": s("CHANNEL_COND_061").replace("", None),
         "culvrating": s("CULVERT_COND_062").replace("", None),
     }).reset_index(drop=True)
+    out.attrs["notes"] = notes                               # step 3 saves them with the area
+    return out
 
 
 def normalise_penndot(features):

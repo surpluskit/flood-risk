@@ -58,6 +58,7 @@ else:
     years = [NBI_YEAR] if NBI_YEAR else range(date.today().year, date.today().year - 4, -1)
     nbi, year = fetch_nbi(STATES, BBOX, years)
     nbi.to_csv(OUT / "bridges_nbi.csv", index=False)
+    schema.record(OUT, "nbi", nbi.attrs.get("notes", []), len(nbi), show=False)      # (already shown)
     print(f"  saved {len(nbi):>5} bridges and large culverts (NBI {year}) -> {OUT / 'bridges_nbi.csv'}")
     if year != NBI_YEAR:
         record_setting("nbi_year", year)

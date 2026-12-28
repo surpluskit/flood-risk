@@ -198,9 +198,9 @@ def conform_table(source, table):
 
 
 # ------------------------------------------------------------------ what was found, and versions
-def record(folder, source, notes, count):
+def record(folder, source, notes, count, show=True):
     """Show the notes and save them with an area's results."""
-    for n in notes:
+    for n in notes if show else []:
         print(f"  NOTE ({source}): {n}")
     path = Path(folder) / "data_format.json"
     d = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}

@@ -110,7 +110,8 @@ knows and any other names a source has used for them. Data is checked against th
 | A category the model does not know | A note; it is treated as "not rated" or "other" |
 | A new column | Kept, not used |
 
-Notes are shown during the run and saved in the area's `data_format.json`. Menu choice 5 checks the map layers' columns
+Notes are shown during the run and saved in the area's `data_format.json`. (Notes on bridges read from the data
+library are in the download's log instead.) Menu choice 5 checks the map layers' columns
 without running anything.
 
 To follow a renamed column, first check that it means the same thing. Then add the new name to that field's `also` in
