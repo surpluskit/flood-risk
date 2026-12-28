@@ -24,7 +24,7 @@ from pathlib import Path
 import requests
 import shapely
 
-from . import usgs
+from . import schema, usgs
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = Path(os.environ.get("FLOODRISK_LIBRARY") or ROOT / "data" / "library")
@@ -195,8 +195,6 @@ def nhd(kind, bbox):
     if not files or not shapely.union_all([o.buffer(0.0005) for o in files.values()]).covers(area):
         return None
     upper = kind == "NHDWaterbody"                       # the map service's own spelling, layer by layer
-    fields = ["permanent_identifier", "gnis_id", "gnis_name", "reachcode", "ftype", "fcode"]
-    fields += ["areasqkm", "elevation"] if upper else ["lengthkm", "flowdir", "wbarea_permanent_identifier"]
     w, s, e, n = bbox
     best = {}
     for path, outline in files.items():
@@ -204,9 +202,11 @@ def nhd(kind, bbox):
             continue
         db = _open(path)
         try:
+            columns = schema.sql_columns("lakes" if upper else "streams", [r[1] for r in db.execute(f"PRAGMA table_info({kind})")])
+            fields = [ours for ours, _ in columns]
             # rowid is the key column whatever its name: "fid" in some states' files, "OBJECTID" in others
             rows = db.execute(
-                f"SELECT t.SHAPE, {', '.join('t.' + c for c in fields)} FROM {kind} t "
+                f"SELECT t.SHAPE, {', '.join(f't."{c}"' if c else 'NULL' for _, c in columns)} FROM {kind} t "
                 f"JOIN rtree_{kind}_SHAPE r ON t.rowid = r.id "
                 "WHERE r.maxx >= ? AND r.minx <= ? AND r.maxy >= ? AND r.miny <= ?", (w, e, s, n)).fetchall()
         finally:
@@ -217,15 +217,17 @@ def nhd(kind, bbox):
                 continue
             # A feature on a state line is in both states' files: keep the fuller copy
             size = shape.area if upper else shape.length
-            if values[0] in best and best[values[0]][0] >= size:
+            values = dict(zip(fields, values))
+            key = values["PERMANENT_IDENTIFIER" if upper else "permanent_identifier"]
+            if key in best and best[key][0] >= size:
                 continue
-            best[values[0]] = (size, shape, values)
+            best[key] = (size, shape, values)
     features = []
     for key, (_, shape, values) in best.items():
         if shape.geom_type.startswith("Multi") and len(shape.geoms) == 1:
             shape = shape.geoms[0]
         features.append({"type": "Feature", "id": key, "geometry": shapely.geometry.mapping(shape),
-                         "properties": {(c.upper() if upper else c): v for c, v in zip(fields, values)}})
+                         "properties": values})
     return {"type": "FeatureCollection", "features": features}
 
 
@@ -373,8 +375,14 @@ def manifest():
     return json.loads(p.read_text()) if p.exists() else {}
 
 
+def check_versions():
+    """Stop if any part of the library was saved in a layout this code does not read."""
+    for part, info in manifest().items():
+        schema.check_version(info.get("format"), f"The data library's '{part}'")
+
+
 def note(part, **info):
     """Record in manifest.json when a part was downloaded and what it covers."""
     m = manifest()
-    m[part] = {"downloaded": f"{date.today()}", **info}
+    m[part] = {"downloaded": f"{date.today()}", "format": schema.FORMAT, **info}
     write(DIR / "manifest.json", (json.dumps(m, indent=2) + "\n").encode())

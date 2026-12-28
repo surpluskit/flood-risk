@@ -22,8 +22,8 @@ import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import library
-from floodrisk.config import BBOX, OVERTURE_PINNED, RAW, record_setting
+from floodrisk import library, schema
+from floodrisk.config import BBOX, OVERTURE_PINNED, PROCESSED, RAW, record_setting
 
 RAW.mkdir(parents=True, exist_ok=True)
 local = library.overture_local(BBOX, OVERTURE_PINNED)
@@ -58,5 +58,6 @@ fetch("buildings", RAW / "overture_buildings.parquet")
 print("Roads...")
 r = fetch("roads", RAW / "overture_roads.parquet")
 record_setting("overture_release", release)
+schema.record(PROCESSED, "roads", schema.conform("roads", r.select(["class"]).to_pylist()), r.num_rows)
 print(pc.value_counts(r["class"]).to_pylist())
 print("Done.")

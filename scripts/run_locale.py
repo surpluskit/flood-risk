@@ -98,6 +98,13 @@ def main():
         sys.exit(f"There is no area called '{args.locale}'. --list shows the areas.")
     settings = tomllib.loads(path.read_text(encoding="utf-8"))
     fixed, name = "calibration" in settings, settings["name"]
+    from floodrisk import library, schema                # here, so that the log catches a failed import
+    try:
+        library.check_versions()
+        if args.resume or args.start:                    # a run from the beginning replaces the area's data
+            schema.check_area(ROOT / settings.get("outputs", {}).get("processed", f"data/locales/{name}/processed"))
+    except schema.SchemaError as e:
+        sys.exit(str(e))
 
     plan = [("first", s) for s in FIRST] + [("calibrate", 30)]
     if not fixed:

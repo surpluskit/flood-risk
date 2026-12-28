@@ -40,4 +40,4 @@ def soil_code(hydgrp):
     we take the undrained (second) letter."""
     if not hydgrp:
         return UNKNOWN_SOIL
-    return SOIL_CODES[hydgrp.split("/")[-1].strip()]
+    return SOIL_CODES.get(hydgrp.split("/")[-1].strip(), UNKNOWN_SOIL)    # a new rating is noted by schema.py

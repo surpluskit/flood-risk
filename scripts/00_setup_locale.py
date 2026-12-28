@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import library
+from floodrisk import library, schema
 from floodrisk.arcgis import query_layer
 from floodrisk.config import (BBOX, CELL_M, HISTORY_AREA_RAIN_KM, LAKE_MIN_HA, LOCALE, LOCALE_SETTINGS, MM_PER_INCH, NAME,
                               PROCESSED, REF_POINT, _utm_for)
@@ -88,9 +88,20 @@ print(f"Locale '{NAME}': {BBOX}")
 print("1/6  The watershed: HUC-12 units in and upstream of the area (USGS WBD)...")
 w, s, e, n = BBOX
 search = (w - SEARCH_DEG, s - SEARCH_DEG, e + SEARCH_DEG, n + SEARCH_DEG)
-huc = query_layer(WBD, search, page_size=1000, tiles=3)["features"]
+
+
+
+def checked(source, collection):
+    """A layer's features, checked against floodrisk/schema.py and in the project's own format."""
+    collection, notes = schema.conform_features(source, collection)
+    for note in notes:
+        print(f"     NOTE ({source}): {note}")
+    return collection["features"]
+
+
+huc = checked("watersheds", query_layer(WBD, search, page_size=1000, tiles=3))
 props = {f["properties"]["huc12"]: f for f in huc}
-inside = query_layer(WBD, BBOX, page_size=1000)["features"]
+inside = checked("watersheds", query_layer(WBD, BBOX, page_size=1000))
 inside_ids = {f["properties"]["huc12"] for f in inside}
 # Walk upstream: a unit is upstream if its "tohuc" leads to one already in the set
 feeds = {}
@@ -136,7 +147,7 @@ print("2/6  The main lake (USGS NHD)...")
 if LOCALE.get("main_lake"):
     out["main_lake"] = LOCALE["main_lake"]
 else:
-    wb = (library.nhd("NHDWaterbody", BBOX) or query_layer(f"{NHD}/12", BBOX, tiles=2))["features"]
+    wb = checked("lakes", library.nhd("NHDWaterbody", BBOX) or query_layer(f"{NHD}/12", BBOX, tiles=2))
     lakes = [(f["properties"].get("AREASQKM") or 0, f["properties"]["GNIS_NAME"]) for f in wb
              if f["properties"].get("GNIS_NAME") and f["properties"].get("FTYPE") in (390, 436)]
     lakes = sorted(lakes, reverse=True)

@@ -31,6 +31,7 @@ import shapely
 from rasterio.warp import transform, transform_geom
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floodrisk import schema
 from floodrisk.arcgis import query_layer
 from floodrisk.config import BBOX, FIGURES, FT_PER_M, MAIN_LAKE, PROCESSED, RAW, STAGE7_STORMS
 from floodrisk.credits import save_figure
@@ -55,6 +56,8 @@ def fetch():
             print(f"  NOTE: FEMA's flood maps can't be reached ({type(e).__name__}). The comparison is left out; "
                   "run this step and step 33 again later to add it.")
             return None
+        zones, notes = schema.conform_features("flood_zones", zones)
+        schema.record(PROCESSED, "flood_zones", notes, len(zones["features"]))
         part = CACHE.with_name(CACHE.name + ".part")
         part.write_text(json.dumps(zones))
         part.replace(CACHE)
@@ -168,7 +171,11 @@ def figure(S, B):
 
 
 def main():
-    feats = fetch()
+    try:
+        feats = fetch()
+    except schema.SchemaError as e:                      # the rest of the run does not depend on this comparison
+        print(f"  NOTE: FEMA's flood maps have changed: {e}")
+        return leave_out("FEMA's flood map data has changed and can't be read yet")
     if feats is None:
         return leave_out("FEMA's flood map service could not be reached")
     feats = [f for f in feats if f.get("geometry")]
