@@ -20,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import library
+from floodrisk import library, schema
 from floodrisk.arcgis import query_layer, save_geojson
 from floodrisk.bridges import fetch_nbi
 from floodrisk.config import BBOX, NBI_YEAR, PILOT, PROCESSED, record_setting, STATE_DATA, STATES, TERRAIN_BBOX
@@ -31,26 +31,34 @@ OUT.mkdir(parents=True, exist_ok=True)
 NHD = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer"
 PENNDOT = "https://gis.penndot.pa.gov/arcgis/rest/services/opendata"
 
+
+def save(source, collection, name):
+    """Check a layer against floodrisk/schema.py, put it in the project's own format and save it."""
+    collection, notes = schema.conform_features(source, collection)
+    save_geojson(collection, OUT / name)
+    schema.record(OUT, source, notes, len(collection["features"]))
+
+
 print("Downloading streams and lakes (USGS)...")
 # Big areas are fetched in tiles so the server does not time out (the pilot's box: 4 x 4 and 2 x 2)
 span = max(BBOX[2] - BBOX[0], BBOX[3] - BBOX[1])
-save_geojson(library.nhd("NHDFlowline", BBOX) or
-             query_layer(f"{NHD}/6", BBOX, tiles=max(4, math.ceil(span / 0.085 - 0.01))), OUT / "streams.geojson")
-save_geojson(library.nhd("NHDWaterbody", BBOX) or
-             query_layer(f"{NHD}/12", BBOX, tiles=max(2, math.ceil(span / 0.17 - 0.01))), OUT / "waterbodies.geojson")
+save("streams", library.nhd("NHDFlowline", BBOX) or
+     query_layer(f"{NHD}/6", BBOX, tiles=max(4, math.ceil(span / 0.085 - 0.01))), "streams.geojson")
+save("lakes", library.nhd("NHDWaterbody", BBOX) or
+     query_layer(f"{NHD}/12", BBOX, tiles=max(2, math.ceil(span / 0.17 - 0.01))), "waterbodies.geojson")
 
 if STATE_DATA == "penndot":
     print("Downloading culverts and bridges (PennDOT)...")
     for name, service, out in (("penndot_pipes", "rmspipe", "culverts"),
                                ("penndot_state_bridges", "pennsylvaniastatebridges", "bridges_state"),
                                ("penndot_local_bridges", "pennsylvanialocalbridges", "bridges_local")):
-        save_geojson(library.layer(name, BBOX) or query_layer(f"{PENNDOT}/{service}/MapServer/0", BBOX),
-                     OUT / f"{out}.geojson")
+        save(name, library.layer(name, BBOX) or query_layer(f"{PENNDOT}/{service}/MapServer/0", BBOX), f"{out}.geojson")
 else:
     print(f"Downloading bridges (National Bridge Inventory: {', '.join(STATES)})...")
     years = [NBI_YEAR] if NBI_YEAR else range(date.today().year, date.today().year - 4, -1)
     nbi, year = fetch_nbi(STATES, BBOX, years)
     nbi.to_csv(OUT / "bridges_nbi.csv", index=False)
+    schema.record(OUT, "nbi", nbi.attrs.get("notes", []), len(nbi), show=False)      # (already shown)
     print(f"  saved {len(nbi):>5} bridges and large culverts (NBI {year}) -> {OUT / 'bridges_nbi.csv'}")
     if year != NBI_YEAR:
         record_setting("nbi_year", year)

@@ -371,6 +371,8 @@ def main():
     parts = [p for p in PARTS if p in (args.only or args.refresh or PARTS)]
 
     lib.DIR.mkdir(parents=True, exist_ok=True)
+    if not args.refresh:                                 # --refresh is how an older part is replaced
+        lib.check_versions()
     free = shutil.disk_usage(lib.DIR).free / 1e9
     say(f"Library folder: {lib.DIR}  ({size_gb(lib.DIR):.1f} GB so far; {free:.0f} GB free on this disk)")
     if args.plan:

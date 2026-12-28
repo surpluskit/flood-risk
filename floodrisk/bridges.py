@@ -19,7 +19,7 @@ import json
 import pandas as pd
 import requests
 
-from . import library
+from . import library, schema
 
 NTAD_URL = ("https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/"
             "NTAD_National_Bridge_Inventory/FeatureServer/0/query")
@@ -91,7 +91,7 @@ def _read_ntad(url, fields, order, bbox):
         offset += len(page["features"])
         if not page.get("exceededTransferLimit") or not page["features"]:
             break
-    raw = pd.DataFrame(rows, columns=list(fields)).rename(columns=fields)
+    raw = (pd.DataFrame(rows) if rows else pd.DataFrame(columns=list(fields))).rename(columns=fields)
     return normalise_nbi(raw)
 
 
@@ -136,10 +136,13 @@ def fetch_nbi(states, bbox, years):
 
 
 def normalise_nbi(raw):
-    s = lambda col: raw[col].fillna("").astype(str).str.strip().str.strip("'") if col in raw else pd.Series("", index=raw.index)
+    raw, notes = schema.conform_table("nbi", raw)            # stops if a column the model needs is gone
+    for n in notes:
+        print(f"  NOTE (nbi): {n}")
+    s = lambda col: raw[col].astype(object).where(raw[col].notna(), "").astype(str).str.strip().str.strip("'")
     num = lambda col: pd.to_numeric(s(col), errors="coerce")
     owner = s("OWNER_022").str.zfill(2)
-    return pd.DataFrame({
+    out = pd.DataFrame({
         "brkey": s("STRUCTURE_NUMBER_008"), "road": s("FACILITY_CARRIED_007"), "crosses": s("FEATURES_DESC_006A"),
         "owner": owner.map(OWNER).fillna("Other (NBI owner code " + owner + ")"),
         "lon": raw.lon.round(6), "lat": raw.lat.round(6),
@@ -152,6 +155,8 @@ def normalise_nbi(raw):
         "chanrating": s("CHANNEL_COND_061").replace("", None),
         "culvrating": s("CULVERT_COND_062").replace("", None),
     }).reset_index(drop=True)
+    out.attrs["notes"] = notes                               # step 3 saves them with the area
+    return out
 
 
 def normalise_penndot(features):

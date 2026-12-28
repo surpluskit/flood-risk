@@ -4,7 +4,8 @@
 
 It asks each source for a small piece of real data (not just its front page) and downloads nothing
 to keep. OK: it answered as expected. OLD: it answered, but its newest data is older than it should
-be. FAILED: no usable answer; the last column says what the model does without it.
+be. FAILED: no usable answer; the last column says what the model does without it. For the map layers
+it also checks that the columns the model needs are still there (floodrisk/schema.py).
 Exit code 1 if any source failed or is old, back-ups aside.
 """
 import re
@@ -23,8 +24,9 @@ if __name__ == "__main__":
 import requests
 
 from floodrisk import library as lib
+from floodrisk import schema
 from floodrisk import usgs
-from floodrisk.bridges import NBI_URL, NTAD_OLD_URL, NTAD_URL
+from floodrisk.bridges import NBI_URL, NTAD_FIELDS, NTAD_OLD_FIELDS, NTAD_OLD_URL, NTAD_URL
 from floodrisk.config import OVERTURE_PINNED
 
 TNM = "https://prd-tnm.s3.amazonaws.com/StagedProducts"
@@ -72,8 +74,23 @@ def arcgis(url, town, size=0.1, **extra):
     return j["count"]
 
 
-def every_state(url, states=TOWNS, **kw):
-    return ", ".join(f"{s} {arcgis(url, TOWNS[s], **kw):,}" for s in states) + " features"
+def columns(url, source, names=None):
+    """Check a layer's column names. names: {the layer's name: ours}, for a layer that has its own."""
+    j = get(url, params={"f": "json"}).json()
+    if "error" in j:
+        raise OSError(j["error"].get("message") or str(j["error"]))
+    given = [f["name"] for f in j.get("fields") or []]
+    if not given:
+        raise OSError("the layer lists no columns")
+    needed, optional = schema.missing(source, [names.get(c, c) for c in given] if names else given)
+    if needed:
+        raise schema.SchemaError(f"no longer gives {', '.join(needed)}")
+    return f", but no longer {', '.join(optional)}" if optional else ""
+
+
+def every_state(url, states=TOWNS, source=None, names=None, **kw):
+    note = columns(url, source, names) if source else ""
+    return ", ".join(f"{s} {arcgis(url, TOWNS[s], **kw):,}" for s in states) + " features" + note
 
 
 def head_all(urls):
@@ -180,7 +197,7 @@ def fhwa():
 
 
 def fema():
-    return every_state("https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28", size=0.15)
+    return every_state("https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28", source="flood_zones", size=0.15)
 
 
 IN_LIBRARY = "the data library's copy is used if you have downloaded it; otherwise the run stops and can be resumed"
@@ -189,19 +206,19 @@ FEEDS = [  # stage, name, check, what happens without it
     ("1", "Rain and snow gauges (NOAA GHCN-Daily)", rain, IN_LIBRARY),
     ("1", "Design storms (NOAA Atlas 14)", atlas14, "the run stops and can be resumed"),
     ("1", "Elevation (USGS 3DEP)", lambda: head_all([lib.DEM_URL.format(c=c) for c in cells()]), IN_LIBRARY),
-    ("1", "Streams and lakes (USGS NHD, live)", lambda: every_state(f"{HYDRO}/nhd/MapServer/6"), IN_LIBRARY),
+    ("1", "Streams and lakes (USGS NHD, live)", lambda: every_state(f"{HYDRO}/nhd/MapServer/6", source="streams") + columns(f"{HYDRO}/nhd/MapServer/12", "lakes"), IN_LIBRARY),
     ("1", "Streams and lakes (USGS NHD, state files)", lambda: head_all(
         [f"{TNM}/Hydrography/NHD/State/GPKG/NHD_H_{s}_State_GPKG.zip" for s in
          ("Pennsylvania", "New_York", "New_Jersey", "Connecticut")]), "the live service is used"),
-    ("1", "Watersheds (USGS WBD)", lambda: every_state(f"{HYDRO}/wbd/MapServer/6"), "the run stops and can be resumed"),
+    ("1", "Watersheds (USGS WBD)", lambda: every_state(f"{HYDRO}/wbd/MapServer/6", source="watersheds"), "the run stops and can be resumed"),
     ("1", "Place names (USGS GNIS)", lambda: head_all(
         [f"{TNM}/GeographicNames/DomesticNames/DomesticNames_{s}_Text.zip" for s in TOWNS]), "give the area with --at"),
     ("1", "Stream gauge list (USGS)", gauge_list, IN_LIBRARY),
-    ("1", "Culverts (PennDOT)", lambda: every_state(f"{PENNDOT}/rmspipe/MapServer/0", ["PA"]), IN_LIBRARY),
-    ("1", "State bridges (PennDOT)", lambda: every_state(f"{PENNDOT}/pennsylvaniastatebridges/MapServer/0", ["PA"]), IN_LIBRARY),
-    ("1", "Local bridges (PennDOT)", lambda: every_state(f"{PENNDOT}/pennsylvanialocalbridges/MapServer/0", ["PA"], size=0.3), IN_LIBRARY),
-    ("1", "Bridges (US DOT, June 2025)", lambda: every_state(NTAD_URL.removesuffix("/query")), "the back-ups below are tried"),
-    ("1", "Bridges, back-up 1 (US DOT, June 2023)", lambda: every_state(NTAD_OLD_URL.removesuffix("/query")), BACK_UP),
+    ("1", "Culverts (PennDOT)", lambda: every_state(f"{PENNDOT}/rmspipe/MapServer/0", ["PA"], source="penndot_pipes"), IN_LIBRARY),
+    ("1", "State bridges (PennDOT)", lambda: every_state(f"{PENNDOT}/pennsylvaniastatebridges/MapServer/0", ["PA"], source="penndot_state_bridges"), IN_LIBRARY),
+    ("1", "Local bridges (PennDOT)", lambda: every_state(f"{PENNDOT}/pennsylvanialocalbridges/MapServer/0", ["PA"], source="penndot_local_bridges", size=0.3), IN_LIBRARY),
+    ("1", "Bridges (US DOT, June 2025)", lambda: every_state(NTAD_URL.removesuffix("/query"), source="nbi", names=NTAD_FIELDS), "the back-ups below are tried"),
+    ("1", "Bridges, back-up 1 (US DOT, June 2023)", lambda: every_state(NTAD_OLD_URL.removesuffix("/query"), source="nbi", names=NTAD_OLD_FIELDS), BACK_UP),
     ("1", "Bridges, back-up 2 (FHWA state files)", fhwa, BACK_UP),
     ("3", "Soils (USDA SSURGO)", soils, IN_LIBRARY),
     ("3", "Land cover (ESA WorldCover 2021)", lambda: head_all([lib.COVER_URL.format(t=t) for t in ("N39W078", "N42W075", "N39W075")]), IN_LIBRARY),

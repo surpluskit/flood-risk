@@ -24,7 +24,7 @@ from shapely import wkt
 from shapely.geometry import mapping
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import library
+from floodrisk import library, schema
 from floodrisk.config import PROCESSED, RAW
 from floodrisk.curve_numbers import UNKNOWN_SOIL, soil_code
 
@@ -73,6 +73,8 @@ for i in range(0, len(mukeys), 400):
         "FROM mapunit mu LEFT JOIN component c ON c.mukey = mu.mukey "
         f"WHERE mu.mukey IN ({chunk})")
 S = pd.DataFrame(records, columns=["mukey", "symbol", "soil_name", "component", "percent", "hydgrp"])
+S, notes = schema.conform_table("soil_groups", S)
+schema.record(OUT, "soil_groups", notes, len(S))
 S["percent"] = pd.to_numeric(S.percent).fillna(0)
 rated = S[S.hydgrp.notna()].sort_values("percent", ascending=False).drop_duplicates("mukey")
 S = S.drop_duplicates("mukey")[["mukey", "symbol", "soil_name"]].merge(
