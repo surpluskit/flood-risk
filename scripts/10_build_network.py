@@ -20,12 +20,12 @@ from rasterio.warp import transform, transform_geom
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import runoff
+from floodrisk import runoff, sea
 from floodrisk.config import (BANKFULL_DEPTH, BANKFULL_WIDTH, CELL_M, CHANNEL_ROUGHNESS, FT_PER_M, LAKE_MIN_HA,
                               MAIN_LAKE, MAIN_LAKE_HOLDS, PROCESSED, RAW, RESPONSE_TIME_FACTOR, RUNOFF_STORAGE_FACTOR, UTM,
                               VALLEY_ROUGHNESS)
 from floodrisk.curve_numbers import CURVE_NUMBERS
-from floodrisk.hydro import accumulate, route, trace_branches
+from floodrisk.hydro import cells_upstream, route, trace_branches
 from floodrisk.network import height_above_stream, label_units, local_longest_path, trace_links
 
 RAW, OUT = RAW, PROCESSED
@@ -39,17 +39,18 @@ with rasterio.open(RAW / "dem_utm.tif") as src:
     dem, tf = src.read(1), src.transform
 soil = rasterio.open(RAW / "soil_group.tif").read(1)
 cover = rasterio.open(RAW / "land_cover.tif").read(1)
-z, down, step, order = route(dem, CELL_M)
+at_sea = sea.load(RAW)
+z, down, step, order = route(dem, CELL_M, at_sea)
 nrow, ncol = dem.shape
 zf = z.ravel()
-acc = accumulate(down, order, np.ones(z.size))
+acc = cells_upstream(down, order, at_sea)
 
 # ------------------------------------------------------------------ lakes
 print("2/5  Finding lakes and ponds...")
 # Open water in the satellite land-cover map, grouped into separate water bodies.
 # A lake is level; a wide river climbs upstream. Keep only the level part of each
 # water body (within half a metre of its typical surface height), 10 acres or more.
-groups, n_groups = ndimage.label(cover == 80, structure=np.ones((3, 3)))
+groups, n_groups = ndimage.label((cover == 80) if at_sea is None else (cover == 80) & ~at_sea, structure=np.ones((3, 3)))
 min_cells = LAKE_MIN_HA * 1e4 / CELL_M ** 2
 lake_id = np.zeros(z.size, dtype=np.int64)
 lakes = []

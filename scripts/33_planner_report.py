@@ -319,7 +319,20 @@ over the road. The 10 deepest:
 
 {worst_culverts()}""")
     bands, fit = gauged_bands(DATA)
+    fit = [tuple(b) for b in CAL.get("bands_in_fit", [])] or fit
     small, top = fit[0][0], fit[-1][1]
+    if CAL.get("poor_fit"):
+        flows_checked = f"""- **DO NOT RELY ON THESE RESULTS YET: the model does not match the region's stream gauges.** Even after
+  calibration its floods are typically {10 ** CAL["score_after"] ** 0.5:.1f} times too big or too small. The cause has to be found first."""
+    else:
+        flows_checked = f"""- **The flows are checked against the region's stream gauges.** After calibration the model's
+  10- and 100-year floods match the gauges' rain floods to within their own scatter for streams
+  draining {small:.0f} to {top:.0f} square miles."""
+    settings = DATA / "locale_settings.json"
+    on_coast = settings.exists() and json.loads(settings.read_text()).get("sea_share_of_grid", 0) > 0
+    coast = ("""- **Flooding from the sea is not modelled:** no tides, storm surge or waves. Buildings and roads by the shore
+  can be at far more risk than shown here. FEMA's flood maps cover coastal flooding.
+""" if on_coast else "")
     below = [b for b in bands if b not in fit]
     if below and not PILOT:
         r100 = sorted({round(after[f"ratio_100yr_{band_label(b)}"], 1) for b in below})
@@ -550,10 +563,8 @@ deserves extra preparation.
 
 ## How far to trust these numbers
 
-- **The flows are checked against the region's stream gauges.** After calibration the model's
-  10- and 100-year floods match the gauges' rain floods to within their own scatter for streams
-  draining {small:.0f} to {top:.0f} square miles.
-{small_streams}- **The ground model is a 10 m (33 ft) grid**, accurate to a foot or two at best. The edge of a
+{flows_checked}
+{small_streams}{coast}- **The ground model is a 10 m (33 ft) grid**, accurate to a foot or two at best. The edge of a
   flood can be tens of feet off on gentle ground, and any one building can be wrong either way.
 - {unknown_crossings}, as described above.
 - {lake_caveat}

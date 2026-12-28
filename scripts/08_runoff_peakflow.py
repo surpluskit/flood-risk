@@ -21,7 +21,7 @@ from rasterio.features import rasterize
 from rasterio.warp import transform_geom
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import runoff
+from floodrisk import runoff, sea
 from floodrisk.config import ATLAS14, CELL_M, FT_PER_M, MAIN_LAKE, PROCESSED, RAW, UTM
 from floodrisk.curve_numbers import CURVE_NUMBERS
 from floodrisk.hydro import accumulate, longest_path, route
@@ -37,7 +37,7 @@ with rasterio.open(RAW / "dem_utm.tif") as src:
     dem, tf, profile = src.read(1), src.transform, src.profile
 soil = rasterio.open(RAW / "soil_group.tif").read(1)
 cover = rasterio.open(RAW / "land_cover.tif").read(1)
-z, down, step, order = route(dem, CELL_M)
+z, down, step, order = route(dem, CELL_M, sea.load(RAW))
 del z                                            # whole-map grids are big: each goes as soon as it is done with
 
 

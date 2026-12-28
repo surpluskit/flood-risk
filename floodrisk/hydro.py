@@ -85,6 +85,14 @@ def accumulate(down, order, weights):
     return total
 
 
+def cells_upstream(down, order, sea=None):
+    """How many cells drain through each cell. None through the sea, so no stream is traced or looked for there."""
+    acc = accumulate(down, order, np.ones(down.size))
+    if sea is not None:
+        acc[sea.ravel()] = 0
+    return acc
+
+
 def trace_branches(down, is_stream, ncol):
     """Split the stream network into branches (junction to junction).
 
@@ -120,10 +128,14 @@ def longest_path(down, step, order):
     return length
 
 
-def route(dem, cell):
+def route(dem, cell, sea=None):
     """Do all the terrain routing in one go. Returns a small bundle of grids:
-    filled elevations, downstream pointers, step lengths, processing order."""
+    filled elevations, downstream pointers, step lengths, processing order.
+    Water that reaches a sea cell (floodrisk/sea.py) has left the land: it goes no further."""
     z = fill_dips(dem.astype("float64"), 1e-5)
     down, step = flow_pointers(z, float(cell))
+    if sea is not None:
+        cells = np.flatnonzero(sea)
+        down[cells], step[cells] = cells, 0.0
     order = np.argsort(-z, axis=None, kind="stable")
     return z, down, step, order
