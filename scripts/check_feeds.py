@@ -76,7 +76,10 @@ def arcgis(url, town, size=0.1, **extra):
 
 def columns(url, source, names=None):
     """Check a layer's column names. names: {the layer's name: ours}, for a layer that has its own."""
-    given = [f["name"] for f in get(url, params={"f": "json"}).json().get("fields") or []]
+    j = get(url, params={"f": "json"}).json()
+    if "error" in j:
+        raise OSError(j["error"].get("message") or str(j["error"]))
+    given = [f["name"] for f in j.get("fields") or []]
     if not given:
         raise OSError("the layer lists no columns")
     needed, optional = schema.missing(source, [names.get(c, c) for c in given] if names else given)

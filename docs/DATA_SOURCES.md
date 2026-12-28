@@ -97,3 +97,30 @@ or a click-through agreement.
 **Not checked live:** the Met Office, NOAA PSL and PennDOT GIS hosts were blocked from this
 environment. Their terms come from search results that quote those pages, not from reading the
 pages directly. Confirm on the pages themselves before relying on them for a commercial decision.
+
+## When a source changes its columns or categories
+
+Each source's fields are listed once, in `floodrisk/schema.py`, with their units, the categories the model
+knows and any other names a source has used for them. Data is checked against that list as it arrives:
+
+| What changed | What happens |
+|---|---|
+| A column the model needs is missing, or mostly blank or unreadable | The run stops and names it |
+| An optional column is missing | A note; the run carries on without it |
+| A category the model does not know | A note; it is treated as "not rated" or "other" |
+| A new column | Kept, not used |
+
+Notes are shown during the run and saved in the area's `data_format.json`. Menu choice 5 checks the map layers' columns
+without running anything.
+
+To follow a renamed column, first check that it means the same thing. Then add the new name to that field's `also` in
+`floodrisk/schema.py`, keep the old name, and add a sample of the new data in `tests/samples`.
+
+Not covered by the list: stream gauges (`floodrisk/usgs.py`) stop the run if a column is gone, but skip a
+note on a flood that they do not know without saying so. Land cover is a fixed 2021 edition.
+
+**Before saving a change to the code:**
+
+1. Run the tests: `python -m unittest discover -s tests` (see `tests/README.md`).
+2. If it could change results, run an area before and after, then compare: `python scripts/compare_results.py --folders OLD NEW`.
+   Compare two fresh runs, not a fresh run with old saved results: the sources themselves change over time.
