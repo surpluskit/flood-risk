@@ -38,6 +38,7 @@ Open `C:\Automation\flood-risk` and double-click **START-HERE.bat**. (If Windows
 | 3. Run or finish an area | Runs every stage. Stopped halfway? The same choice carries on | 1 to 3 hours |
 | 4. Open an area's map and report | Opens the results | Seconds |
 | 5. Check that the online data sources are working | Tests every source for all four states, and says what happens without any that is down | About a minute |
+| 6. Show how complete everything is | Percent of the source data downloaded for each state, and for each town the percent of its data on this PC and of its model run | Under a minute |
 
 You can close the window during a download or a run and carry on later. You don't have to finish
 choice 1 before running an area: whatever is not in the library yet is fetched for that area alone.

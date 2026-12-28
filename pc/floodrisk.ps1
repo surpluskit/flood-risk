@@ -161,8 +161,9 @@ while ($true) {
     Say "  3. Run or finish an area"
     Say "  4. Open an area's map and report"
     Say "  5. Check that the online data sources are working"
-    Say "  6. Quit"
-    $c = Read-Host "Choose 1-6"
+    Say "  6. Show how complete each state's data and each town's model are"
+    Say "  7. Quit"
+    $c = Read-Host "Choose 1-7"
     switch ($c) {
         "1" { Start-Download }
         "2" { New-Area }
@@ -177,7 +178,8 @@ while ($true) {
         }
         "4" { $a = Select-Area "Which one? (number)"; if ($a) { Open-Results $a.Name } }
         "5" { Invoke-Model @("scripts/check_feeds.py") }
-        "6" { exit 0 }
+        "6" { Invoke-Model @("scripts/completeness.py") }
+        "7" { exit 0 }
         "" { exit 0 }
     }
 }

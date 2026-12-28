@@ -50,16 +50,20 @@ def done_so_far(name):
     return json.loads(p.read_text()) if p.exists() else {}
 
 
+def progress(d):
+    """(steps done, steps in all, in words) for an area, given its settings file's contents."""
+    report = ROOT / d.get("outputs", {}).get("report", f"docs/locales/{d['name']}/REPORT.md")
+    got = done_so_far(d["name"])
+    if got and got["done"] < got["of"]:
+        return got["done"], got["of"], f"stopped after step {got['step']:02d}, {got['done']} of {got['of']} steps done"
+    return (1, 1, "finished") if report.exists() else (0, 1, "not run yet")
+
+
 def list_areas():
     import tomllib
     for p in sorted((ROOT / "locales").glob("*.toml")):
         d = tomllib.loads(p.read_text(encoding="utf-8"))
-        out = d.get("outputs", {})
-        report = ROOT / out.get("report", f"docs/locales/{d['name']}/REPORT.md")
-        got = done_so_far(d["name"])
-        state = (f"stopped after step {got['step']:02d}, {got['done']} of {got['of']} steps done"
-                 if got and got["done"] < got["of"] else "finished" if report.exists() else "not run yet")
-        print(f"{d['name']}|{d['place']}|{state}")
+        print(f"{d['name']}|{d['place']}|{progress(d)[2]}")
 
 
 def run(step, env):
