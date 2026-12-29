@@ -1,0 +1,59 @@
+# Routes to work out: copy this file to routes/my_routes.toml and put your own places in the copy.
+#
+#     docker run --rm -v "${PWD}:/work" flood-risk python scripts/routes.py
+#
+# reads routes/my_routes.toml and writes the maps and GPS files to routes/results. Neither is ever stored on
+# GitHub (see .gitignore), and nothing in them is sent anywhere. THIS file is public: never put a home address in it.
+# To try the example itself:  python scripts/routes.py --settings routes/example.toml
+
+# A place is a point (lon, lat), or a street near a point. The data has no house numbers, so leave the number out:
+# the route starts at the middle of the street.
+[places.potsdam]
+name = "Potsdam, NY"
+lon = -74.9813
+lat = 44.6698
+
+[places.ithaca]
+name = "Ithaca, NY"
+street = "East State Street"
+near = "Ithaca, NY"                 # a town, as USGS names it
+within_miles = 5
+
+[places.new_london]
+name = "New London, CT"
+lon = -72.0995
+lat = 41.3557
+
+# Each pair is worked out both ways, first the quickest way and then the "bug-out" way.
+[[pairs]]
+ends = ["potsdam", "ithaca"]
+
+[[pairs]]
+ends = ["potsdam", "new_london"]
+
+# Car ferries, worked out as an extra to the bug-out route between `from_places` and anywhere else. They
+# depend on sailings, tides and weather. The times are usual ones: check the operator.
+# [[ferries]]
+# name = "Port Jefferson to Bridgeport"
+# from_places = ["..."]
+# near_side = { name = "Port Jefferson", lon = -73.0700, lat = 40.9478 }
+# far_side = { name = "Bridgeport", lon = -73.1840, lat = 41.1730 }
+# crossing_minutes = 75
+# boarding_minutes = 30
+
+[bug_out]
+city_people = 50000                 # a "city" has at least this many people (2020 census)
+town_people = 10000                 # and a "large town" this many
+# How many minutes one minute on such a road counts as, when the way round is chosen. Higher = longer detours.
+interstate_factor = 20
+city_factor = 6
+town_factor = 3
+unpaved_factor = 2
+turn_seconds = 45                   # each turn or exit saved is worth this much detour
+
+[flood]
+waterways_within_miles = 1.0
+
+[data]
+# States to read towns and streams for. Those not in the data library are fetched whole, once.
+states = ["PA", "NY", "NJ", "CT", "MA", "VT"]

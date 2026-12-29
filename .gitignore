@@ -9,3 +9,7 @@ data/locales/*/raw/
 data/library/
 # What each run printed (floodrisk/runlog.py)
 /logs/
+# Routes: the real destinations, the results and the cache may give away a home address, so none is stored on GitHub
+/routes/my_routes.toml
+/routes/results/
+/data/routes_cache/
