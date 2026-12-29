@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "sources": {
+    "streams": {
+      "records": 1911,
+      "notes": []
+    },
+    "lakes": {
+      "records": 1288,
+      "notes": []
+    },
+    "penndot_pipes": {
+      "records": 2106,
+      "notes": []
+    },
+    "penndot_state_bridges": {
+      "records": 121,
+      "notes": []
+    },
+    "penndot_local_bridges": {
+      "records": 29,
+      "notes": []
+    },
+    "roads": {
+      "records": 7364,
+      "notes": []
+    },
+    "soil_groups": {
+      "records": 1816,
+      "notes": []
+    }
+  }
+}

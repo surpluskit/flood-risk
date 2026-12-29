@@ -34,6 +34,16 @@
     }
   ],
   "config_matches": false,
+  "bands_in_fit": [
+    [
+      4.84,
+      30.0
+    ],
+    [
+      30.0,
+      300.0
+    ]
+  ],
   "before": {
     "storage_factor": 1.0,
     "response_factor": 1.0,
@@ -81,5 +91,6 @@
     "mill_brook_500yr_cfs": 3264,
     "mill_brook_500yr_ratio": 3.548,
     "score": 0.00331
-  }
+  },
+  "poor_fit": false
 }
