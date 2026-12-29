@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Storm over {{PLACE}} in 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- One self-contained page (step 34, floodrisk/terrain3d.py). No library and nothing from the internet: plain WebGL 2. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf5,#101c22);--ink:light-dark(#13242e,#e9f0ee);--mute:light-dark(#52636b,#a3b4b9);--line:light-dark(#cfd0c0,#33464e);
+--l1:light-dark(#d9e2cd,#1a2b2d);--l2:light-dark(#ebe8d6,#2a3835);--l3:light-dark(#e2d6bf,#3d423b);--l4:light-dark(#f6f3ec,#5b5f58);--earth:light-dark(#b3a68c,#25302f);
+--lake:light-dark(#b0d0de,#27485a);--road:light-dark(#ffffff,#6d8087);--me:light-dark(#13242e,#ffffff);--dry:light-dark(#6f9bb0,#5f8598);
+--f1:light-dark(#6da7ec,#1c5cab);--f2:light-dark(#3987e5,#2a78d6);--f3:light-dark(#1c5cab,#6da7ec);--f4:light-dark(#0d366b,#b7d3f6);
+--w1:light-dark(#e08848,#a34a17);--w2:light-dark(#c9501c,#e0652b);--w3:light-dark(#7d1f08,#ffb086)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Overpass,system-ui,sans-serif}
+#app{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 340px;height:100dvh}
+#view{position:relative;overflow:hidden;background:var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#gl.held{cursor:grabbing}
+#side{grid-row:1/3;grid-column:2;overflow-y:auto;border-left:1px solid var(--line);padding:16px 18px 24px}
+#time{border-top:1px solid var(--line);padding:8px 16px 12px}
+h1{font-size:25px;line-height:1.1;margin:0 0 6px;font-weight:800}h2{font-size:16px;margin:20px 0 6px}p{margin:0 0 10px}a{color:inherit;font-weight:600}
+.card{position:absolute;background:var(--bg);border-radius:6px;padding:6px 12px;font-size:14px}
+#clock{left:12px;top:12px;pointer-events:none}#clock b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+#tall{left:12px;bottom:12px;max-width:calc(100% - 24px)}#tall label,#ex{display:block}#tall b{font-variant-numeric:tabular-nums}
+#ex{width:200px;height:28px;accent-color:#3987e5}#scale{color:var(--mute)}
+#pad{right:12px;top:12px;padding:0;display:grid;overflow:hidden}
+#pad button{width:44px;padding:0;font-size:20px;border-bottom:1px solid var(--line)}#pad button:last-child{border:0}
+#north i{display:inline-block;font:800 13px/1 system-ui,sans-serif;text-align:center}#north svg{display:block;margin:auto}
+#tip{position:absolute;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;max-width:260px;display:none;z-index:2}
+.name{position:absolute;left:0;top:0;pointer-events:none;font-weight:800;font-size:14px;white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg)}
+.name span{position:absolute;bottom:26px;transform:translateX(-50%)}.name::after{content:"";position:absolute;bottom:0;left:-1px;width:2px;height:26px;background:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--mute);border-radius:6px;overflow:hidden}
+button,select{font:600 15px/1 Overpass,system-ui,sans-serif;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+select{border:1px solid var(--mute);border-radius:6px;background:var(--bg)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#play{background:#1c5cab;color:#fff;border-radius:6px;width:82px}
+:focus-visible{outline:3px solid #3987e5;outline-offset:2px}
+#strip{display:block;width:100%;height:58px;cursor:ew-resize;touch-action:pan-y}
+#t{display:block;width:100%;height:28px;margin:0;accent-color:#3987e5}
+svg text{font-size:12px;fill:var(--mute)}
+dl{display:grid;grid-template-columns:1fr auto;margin:0}dt,dd{margin:0;padding:4px 0;border-bottom:1px solid var(--line)}dt{font-size:14px;color:var(--mute)}dd{font-weight:800;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0;font-size:14px}#key,#widths{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#key li{align-items:start;line-height:1.3;padding:2px 0}#key li i{margin-top:6px}#key li i.dot,#key li i.x{margin-top:3px}li{display:flex;align-items:center;gap:8px;min-height:22px}
+li i{flex:none;width:26px;height:6px;border-radius:3px}li i.dot{width:11px;height:11px;margin:0 7px;border-radius:2px}li i.x{height:auto;font:800 16px/1 sans-serif;color:var(--w3);text-align:center}
+#keep label{display:flex;gap:8px;align-items:center;min-height:30px}input[type=checkbox]{width:18px;height:18px;accent-color:#3987e5}
+.care{border-left:4px solid var(--w2);padding-left:10px}.small{font-size:13px;color:var(--mute)}
+kbd{font:600 13px/1 system-ui,sans-serif;border:1px solid var(--mute);border-radius:4px;padding:1px 5px}
+summary{cursor:pointer;min-height:40px;line-height:40px;font-weight:600}
+#msg{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--bg);font-size:17px;z-index:3}#msg p{max-width:52ch}
+#msg[hidden]{display:none}
+@media(max-width:820px){html,body{height:auto}#app{display:block;height:auto}#view{height:58dvh}#side{border:0;overflow:visible}#time{border-bottom:1px solid var(--line)}}
+</style></head><body>
+<div id="app">
+<div id="view">
+<canvas id="gl" tabindex="0" role="application" aria-label="3D map of the area's terrain, streams, buildings and road crossings, coloured by flooding and washout risk at the time shown. Arrow keys turn and tilt, Shift and arrows move, plus and minus zoom."></canvas>
+<div id="names"></div>
+<div id="clock" class="card"><b id="hour"></b><span id="rainNow"></span></div>
+<div id="pad" class="card" role="group" aria-label="Move the view">
+<button id="north" aria-label="Turn north up" title="North up"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 0L17 13H5Z" fill="var(--w2)"/><text x="11" y="27" text-anchor="middle" style="font-size:13px;font-weight:800;fill:var(--ink)">N</text></svg></button>
+<button data-do="in" aria-label="Zoom in" title="Zoom in">+</button><button data-do="out" aria-label="Zoom out" title="Zoom out">−</button>
+<button data-do="left" aria-label="Turn left" title="Turn left">↺</button><button data-do="right" aria-label="Turn right" title="Turn right">↻</button>
+<button data-do="up" aria-label="Look from higher up" title="Look from higher up">⤒</button><button data-do="down" aria-label="Look from lower down" title="Look from lower down">⤓</button></div>
+<div id="tall" class="card"><label><span id="exText"></span><input id="ex" type="range" min="1" max="12" step="0.5"></label><span id="scale"></span></div>
+<div id="tip"></div>
+<div id="msg" role="status"><p>Building the terrain…</p></div>
+</div>
+<div id="time">
+<svg id="strip" aria-hidden="true"></svg>
+<input id="t" type="range" min="0" max="96" value="0" aria-label="Hours since the rain began">
+<div class="bar"><button id="play">Play</button><div class="seg" role="group" aria-label="Step"><button id="back" aria-label="Back half an hour" title="Back half an hour">−½ h</button><button id="on" aria-label="Forward half an hour" title="Forward half an hour">+½ h</button></div>
+<select id="speed" aria-label="Speed"><option value="1">½ hour a second</option><option value="2">1 hour a second</option><option value="4" selected>2 hours a second</option><option value="8">4 hours a second</option></select>
+<div class="seg" id="storm" role="group" aria-label="Storm"><button data-v="100">100-year</button><button data-v="500">500-year</button></div>
+<div class="seg" id="looks" role="group" aria-label="View"><button data-v="home">Reset</button><button data-v="iso">Isometric</button><button data-v="top">Top-down</button><button data-v="close">Close-up</button></div>
+<button id="fly" aria-pressed="false" style="border:1px solid var(--mute);border-radius:6px">Fly around</button></div>
+</div>
+<div id="side">
+<h1>Storm over {{PLACE}}</h1>
+<p id="lead"></p>
+<p class="care"><b>Screening tool only.</b> The model gives a flow for each 1,000 ft or so of stream, not a water surface. So the lines show how each stream runs, and no flooded area is drawn.</p>
+<h2>Colours</h2><ul id="key"></ul><p class="small">A line with two colours is over its banks (the edges) and hard on them too (the middle).</p>
+<h2>Line width: flow in the stream now</h2><ul id="widths"></ul><p class="small">Cubic feet per second (cfs). A symbol, not the width of the water. Light streaks run downstream; their speed means nothing.</p>
+<h2>At this hour</h2><dl id="now"></dl>
+<p style="margin-top:12px"><a href="index.html">The flat map of the same storm</a></p>
+<h2>Show</h2><div id="keep"></div>
+<details><summary>Controls</summary><p>Drag to turn and tilt. Drag with the right button, or with Shift held, to move. Scroll to zoom. Point at a stream, building or crossing to read it.</p>
+<p>Touch: one finger turns and tilts; two fingers move, zoom and twist.</p>
+<p><kbd>←</kbd> <kbd>→</kbd> turn, <kbd>↑</kbd> <kbd>↓</kbd> tilt, with <kbd>Shift</kbd> move, <kbd>+</kbd> <kbd>−</kbd> zoom, <kbd>Space</kbd> play or pause, <kbd>,</kbd> <kbd>.</kbd> step half an hour, <kbd>R</kbd> reset, <kbd>I</kbd> isometric, <kbd>T</kbd> top-down, <kbd>C</kbd> close-up, <kbd>N</kbd> north up, <kbd>F</kbd> fly around.</p></details>
+<details open><summary>Read it with care</summary>
+<p>It shows where to look first. It is not an engineering study, and must not be used on its own for safety, insurance or construction decisions about a property or road.</p>
+<p>A design storm: 24 hours of rain, the same everywhere on the map, with its hardest burst at hour 12. One step per half hour; between steps the line widths are blended.</p>
+<p id="seaNote"></p>
+<p>Buildings are blocks of one size, not their real shapes, and only those the flood reaches are drawn. They and the crossings stay marked once the flood has got to them. A crossing is marked when its stream comes within 5% of its peak; where no public record describes the pipe, the depth over the road is an estimate.</p>
+<p id="landNote"></p><p id="note"></p></details>
+<p class="small" id="credits"></p>
+</div></div>
+<script type="text/plain" id="d-meta">/*META*/</script>
+<script type="text/plain" id="d-heights">/*HEIGHTS*/</script>
+<script type="text/plain" id="d-flows">/*FLOWS*/</script>
+<script type="text/plain" id="d-sea">/*SEA*/</script>
+<script>
+'use strict';
+(async()=>{
+const $=i=>document.getElementById(i),N=97,FT=3.28084,FOV=35*Math.PI/180,TAN=Math.tan(FOV/2),RAD=Math.PI/180;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stop(text){$('msg').hidden=false;$('msg').innerHTML='<p></p><p><a href="index.html">Open the flat map instead</a></p>';$('msg').firstChild.textContent=text}
+const gl=$('gl').getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+if(!gl)return stop('This view needs WebGL 2, which this browser or PC does not offer. It may be switched off in the browser\'s settings ("hardware acceleration" or "graphics acceleration").');
+if(!window.DecompressionStream)return stop('This browser is too old for the 3D view. It needs Edge or Chrome 80, Firefox 113, Safari 16.4 or later.');
+try{
+// ---------------------------------------------------------------- unpack
+async function unpack(id){const s=atob($(id).textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);$(id).remove();
+return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}
+const D=JSON.parse(new TextDecoder().decode(await unpack('d-meta'))),cols=D.grid.cols,rows=D.grid.rows;
+const Z=new Float32Array(cols*rows);                                    // heights in metres, north row first
+{const b=await unpack('d-heights'),n=cols*rows,v=new Uint16Array(n);
+for(let r=0,i=0;r<rows;r++)for(let c=0;c<cols;c++,i++){const z=b[i]|b[n+i]<<8,d=z&1?-(z>>1)-1:z>>1;
+v[i]=d+(c?v[i-1]:0)+(r?v[i-cols]:0)-(c&&r?v[i-cols-1]:0);Z[i]=D.grid.low+v[i]*D.grid.unit}}
+const nR=D.reaches.length,flow=await unpack('d-flows');                  // [storm][reach][picture], one byte each
+for(let i=0;i<flow.length;i++)if(i%N)flow[i]=flow[i]+flow[i-1]&255;
+const cfs=c=>c?D.flow.low*10**((c-1)/D.flow.per):0;
+let seaBits=$('d-sea').textContent?await unpack('d-sea'):null;
+const [west,south,east,north]=D.bbox,kx=111320*Math.cos((south+north)/2*RAD),WX=(east-west)*kx,WY=(north-south)*111320;
+const X=p=>(p[0]-west)*kx-WX/2,Y=p=>(p[1]-south)*111320-WY/2;            // metres from the middle of the area
+let low=Infinity,top_=-Infinity;for(const z of Z){if(z<low)low=z;if(z>top_)top_=z}
+const relief=Math.max(top_-low,1);
+
+// ---------------------------------------------------------------- state
+const H0=new URLSearchParams(location.hash.slice(1));                     // #t=24&storm=500&view=iso opens it there, paused
+let storm=H0.get('storm')==='500'?'500':'100',f=H0.has('t')?clamp(+H0.get('t')*2||0,0,N-1):calm?28:16,on=!calm&&!H0.has('t'),flying=false,coarse=1,ratio=Math.min(devicePixelRatio||1,2);
+let ex=clamp(+H0.get('ex')||Math.round(.036*Math.min(WX,WY)/relief*2)/2,1,12);
+if(!H0.has('ex'))ex=clamp(ex,1,8);
+const show={contours:true,roads:true,buildings:true,crossings:true,streaks:!calm,rain:!calm};
+const cam={x:0,y:0,z:0,dist:4e4,az:-20*RAD,tilt:55*RAD,ortho:false};
+let W=1,H=1,dirty=true,phase=0,over=-1;
+const si=()=>storm==='100'?0:1,at=(r,f)=>{let v=r[1];for(let i=0;i<r.length&&r[i]<=f;i+=2)v=r[i+1];return v};
+const fmt=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const round2=v=>{if(v<1)return v.toFixed(1);const m=10**Math.max(0,Math.floor(Math.log10(v))-1);return fmt(Math.round(v/m)*m)};
+// the ground's height at a point: the same triangles as are drawn
+function ground(x,y){const s=coarse,gx=clamp((x/WX+.5)*(cols-1),0,cols-1)/s,gy=clamp((.5-y/WY)*(rows-1),0,rows-1)/s,i=Math.floor(gx),j=Math.floor(gy),u=gx-i,v=gy-j;
+const h=(a,b)=>Z[Math.min(b*s,rows-1)*cols+Math.min(a*s,cols-1)],a=h(i+1,j),b=h(i,j+1);
+if(u+v<1){const o=h(i,j);return o+u*(a-o)+v*(b-o)}const o=h(i+1,j+1);return o+(1-u)*(b-o)+(1-v)*(a-o)}
+
+// ---------------------------------------------------------------- shaders
+const COMMON=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform sampler2D hgt;uniform mat4 vp;uniform vec4 eye;uniform vec3 back;uniform vec2 size,res;uniform ivec2 n;uniform int stp;uniform float ex,pxm,lift,ratio;
+float hh(ivec2 p){return texelFetch(hgt,clamp(p,ivec2(0),n-1),0).r;}
+vec2 place(ivec2 p){return vec2(float(p.x)/float(n.x-1)-.5,.5-float(p.y)/float(n.y-1))*size;}
+float ground(vec2 w){vec2 g=clamp(vec2(w.x/size.x+.5,.5-w.y/size.y),0.,1.)*vec2(n-1)/float(stp),i=floor(g),f=g-i;ivec2 p=ivec2(i)*stp,q=ivec2(stp,0);
+float a=hh(p+q),b=hh(p+q.yx);if(f.x+f.y<1.){float o=hh(p);return o+f.x*(a-o)+f.y*(b-o);}float o=hh(p+stp);return o+(1.-f.x)*(b-o)+(1.-f.y)*(a-o);}
+vec3 nearer(vec3 p,float m){vec3 d=eye.w>0.?eye.xyz-p:back;return p+normalize(d)*(lift*m+(eye.w>0.?length(d)*.002*m:0.));}
+float zoomed(float w){return clamp(sqrt(pxm/w/.15),.4,2.)*ratio;}
+`;
+const SRC={
+land:[`layout(location=0)in vec2 cell;layout(location=1)in vec2 corner;out vec2 w;out float h;
+void main(){ivec2 p=min(ivec2(corner)+ivec2(cell)*stp,n-1);h=hh(p);w=place(p);gl_Position=vp*vec4(w,h*ex,1.);}`,
+`in vec2 w;in float h;out vec4 o;uniform sampler2D slope,drape,fine,seaT;uniform vec4 box;uniform vec3 l1,l2,l3,l4,lake,ink;uniform vec2 span;uniform float every,lines,hasSea;
+void main(){vec2 uv=vec2(w.x/size.x+.5,.5-w.y/size.y),g=texture(slope,uv).rg;vec3 nrm=normalize(vec3(-g*ex,1.));
+float lit=dot(nrm,normalize(vec3(-.9,.9,1.15))),flat_=.67,sh=1.+(lit-flat_)*(lit>flat_?.45:.62);
+float t=clamp((h-span.x)/(span.y-span.x),0.,1.);vec3 c=t<.33?mix(l1,l2,t/.33):t<.7?mix(l2,l3,(t-.33)/.37):mix(l3,l4,(t-.7)/.3);c*=sh;
+float k=h*3.28084/every,fw=max(fwidth(k),1e-6),near=1.-smoothstep(.7,1.5,abs(fract(k-.5)-.5)/fw),k5=k/5.,big=1.-smoothstep(1.,2.,abs(fract(k5-.5)-.5)/(fw/5.));
+float steep=smoothstep(.004,.012,length(g));c=mix(c,ink,lines*steep*max(near*.22*(1.-smoothstep(.2,.45,fw)),big*.42*(1.-smoothstep(.2,.45,fw/5.))));
+float s=hasSea>0.?texture(seaT,uv).r:0.;c=mix(c,lake,smoothstep(.42,.58,s));c=mix(c,ink,.35*hasSea*smoothstep(.3,.5,s)*(1.-smoothstep(.5,.7,s)));
+vec2 b=(w-box.xy)/box.zw;vec4 d=all(greaterThan(b,vec2(0.)))&&all(lessThan(b,vec2(1.)))?texture(fine,vec2(b.x,1.-b.y)):texture(drape,uv);
+o=vec4(c*(1.-d.a)+d.rgb*mix(1.,sh,.5),1.);}`],
+side:[`uniform float base;out float d;flat out int s;void main(){int i=gl_VertexID/2,a=n.x-1,b=n.y-1;ivec2 p;
+int m=i*stp;int ca=(a+stp-1)/stp*stp,cb=(b+stp-1)/stp*stp;
+if(m<=ca){p=ivec2(m,b);s=0;}else if(m-stp<=ca+cb){p=ivec2(a,b-(m-stp-ca));s=1;}else if(m-2*stp<=2*ca+cb){p=ivec2(a-(m-2*stp-ca-cb),0);s=2;}else{p=ivec2(0,m-3*stp-2*ca-cb);s=3;}
+p=clamp(p,ivec2(0),n-1);d=float(gl_VertexID&1);gl_Position=vp*vec4(place(p),d>.5?base:hh(p)*ex,1.);}`,
+`in float d;flat in int s;uniform vec3 earth;out vec4 o;void main(){o=vec4(earth*(s==0?.95:s==1?.82:s==2?.8:1.02)*(1.-.25*d),1.);}`],
+line:[`layout(location=0)in vec4 ab;layout(location=1)in vec4 more;uniform sampler2D now;uniform float outer,low,per;
+out vec2 q;flat out vec2 e,along;flat out float hw;flat out vec4 st;
+void main(){int id=int(more.x);st=floor(texelFetch(now,ivec2(id&255,id>>8),0)*255.+.5);
+float lg=st.r>0.?(st.r-1.)/per+log(low)/2.302585:-1.;
+vec3 A=vec3(ab.xy,ground(ab.xy)*ex),B=vec3(ab.zw,ground(ab.zw)*ex);float m=outer>.5?1.:1.6;
+vec4 a=vp*vec4(nearer(A,m),1.),b=vp*vec4(nearer(B,m),1.);
+if(min(a.w,b.w)<=0.||min(a.z/a.w,b.z/b.w)<-1.){gl_Position=vec4(2.,2.,2.,1.);return;}
+float w=(1.2+1.3*pow(10.,lg*.27))*zoomed(a.w);if(outer>.5)w+=st.a>0.?6.*ratio:1.6*zoomed(a.w);hw=w*.5;
+vec2 pa=a.xy/a.w*res*.5,pb=b.xy/b.w*res*.5,d=pb-pa;float len=length(d);vec2 u=len>1e-3?d/len:vec2(1.,0.),v=vec2(-u.y,u.x);
+float ends=(gl_VertexID&1)==0?-1.:1.,sidey=(gl_VertexID&2)==0?-1.:1.,r=hw+ratio;vec2 p=(ends<0.?pa:pb)+u*ends*r+v*sidey*r;q=p-pa;e=d;
+along=more.yz;vec4 c=ends<0.?a:b;gl_Position=vec4(p/(res*.5),c.z/c.w,1.);}`,
+`in vec2 q;flat in vec2 e,along;flat in float hw;flat in vec4 st;uniform vec3 fl[5],wa[4],dry,bg,ink;uniform float outer,phase,streaks;out vec4 o;
+void main(){float t=clamp(dot(q,e)/max(dot(e,e),1e-6),0.,1.),l=length(q-e*t),cov=clamp(hw-l+.5,0.,1.);if(cov<.05)discard;int F=int(st.g),S=int(st.b);vec3 c;
+if(outer>.5)c=st.a>0.?ink:bg;else{c=S>0?wa[S]:F>0?fl[F]:dry;if(S>0&&F>0&&hw>1.8*ratio)c=mix(c,fl[F],clamp(abs(q.x*e.y-q.y*e.x)/max(length(e),1e-3)-hw*.6+.5,0.,1.));if(st.r>62.){float k=fract(mix(along.x,along.y,t)-phase);c=mix(c,vec3(1.),streaks*.6*k*k*k*smoothstep(1.,2.2,hw/ratio));}}
+o=vec4(c,cov);}`],
+block:[`layout(location=0)in vec3 v;layout(location=1)in vec3 nr;layout(location=2)in vec2 at;layout(location=3)in float cls;flat out vec3 c;uniform vec3 kinds[5];
+void main(){vec3 p=vec3(at,ground(at)*ex);vec4 k=vp*vec4(p,1.);if(cls<.5||k.w<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
+float s=max(12.,max((cls>2.5?4.7:4.)*zoomed(k.w),2.8*ratio)/(pxm/k.w));p=nearer(p,1.8);p+=v*vec3(s,s,s*.9);c=kinds[int(cls)]*(nr.z>.5?1.12:nr.x!=0.?.72:.88);gl_Position=vp*vec4(p,1.);}`,
+`flat in vec3 c;out vec4 o;void main(){o=vec4(c,1.);}`],
+cross:[`layout(location=0)in vec2 at;layout(location=1)in float cls;out vec2 q;flat out float r;flat out float k;
+void main(){vec4 a=vp*vec4(nearer(vec3(at,ground(at)*ex),2.6),1.);k=cls;if(cls<.5||a.w<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
+r=max(5.4*zoomed(a.w),3.2*ratio);q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;q*=r+3.*ratio;gl_Position=vec4(a.xy/a.w+q/(res*.5),a.z/a.w,1.);}`,
+`in vec2 q;flat in float r;flat in float k;uniform vec3 bad,bg,me;out vec4 o;void main(){vec2 p=abs(q);
+if(k<1.5){float a=abs(p.x-p.y)*.7071,b=max(p.x,p.y)-r,w=max(r*.2,ratio*.8);float i=clamp(w-a+.5,0.,1.)*clamp(.5-b,0.,1.),u=clamp(w+1.4*ratio-a+.5,0.,1.)*clamp(1.4*ratio-b+.5,0.,1.);if(u<.05)discard;o=vec4(mix(bg,bad,i),u);}
+else{float d=length(q),u=clamp(r*.8-d+.5,0.,1.);if(u<.05)discard;o=vec4(mix(me,bg,clamp(r*.5-d+.5,0.,1.)),u);}}`],
+rain:[`uniform float t,many;out float a;float rnd(float i){return fract(sin(i*12.9898)*43758.5453);}
+void main(){float i=float(gl_VertexID/2),e=float(gl_VertexID&1),y=1.1-2.3*fract(rnd(i+.5)+t*(.7+.6*rnd(i+9.)));gl_Position=vec4(rnd(i)*2.1-1.+(y-e*.045)*.06,y-e*.045,-.99,1.);}`,
+`uniform vec3 c;out vec4 o;void main(){o=vec4(c,.38);}`]};
+function program(name){const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,SRC[name][0]],[gl.FRAGMENT_SHADER,SRC[name][1]]]){const h=gl.createShader(k);gl.shaderSource(h,COMMON+s);gl.compileShader(h);
+if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(name+': '+gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(name+': '+gl.getProgramInfoLog(p));
+const u={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)-1;i>=0;i--){const n=gl.getActiveUniform(p,i).name.replace('[0]','');u[n]=gl.getUniformLocation(p,n)}return {p,u}}
+const prog={};for(const k in SRC)prog[k]=program(k);
+
+// ---------------------------------------------------------------- textures: heights, slopes, sea, and what is painted on the ground
+const UNIT={hgt:0,slope:1,drape:2,fine:3,seaT:4,now:5};
+function texture(unit,filter){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,filter],[gl.TEXTURE_MAG_FILTER,filter]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t}
+gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+if(Math.max(cols,rows)>gl.getParameter(gl.MAX_TEXTURE_SIZE))throw Error('the terrain is too big for this graphics card');
+texture(0,gl.NEAREST);gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,cols,rows,0,gl.RED,gl.FLOAT,Z);
+{const s=new Float32Array(cols*rows*2),dx=WX/(cols-1),dy=WY/(rows-1);for(let r=0,i=0;r<rows;r++)for(let c=0;c<cols;c++,i++){const l=Math.max(c-1,0),g=Math.min(c+1,cols-1),u=Math.max(r-1,0),d=Math.min(r+1,rows-1);
+s[2*i]=(Z[r*cols+g]-Z[r*cols+l])/((g-l)*dx);s[2*i+1]=(Z[u*cols+c]-Z[d*cols+c])/((d-u)*dy)}
+texture(1,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,cols,rows,0,gl.RG,gl.FLOAT,s);if(gl.getExtension('EXT_color_buffer_float')){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}}
+texture(4,gl.LINEAR);if(seaBits){const w=(cols-1)*D.grid.finer+1,h=(rows-1)*D.grid.finer+1,b=new Uint8Array(w*h);for(let i=0;i<b.length;i++)b[i]=seaBits[i>>3]>>(7-(i&7))&1?255:0;gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,w,h,0,gl.RED,gl.UNSIGNED_BYTE,b)}
+else gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,1,1,0,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array(1));
+const drapes=[texture(2,gl.LINEAR),texture(3,gl.LINEAR)],aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+const near=[X(D.close),Y(D.close),X(D.close.slice(2)),Y(D.close.slice(2))],box=[near[0],near[1],near[2]-near[0],near[3]-near[1]];
+function paint(){                                                        // lakes and roads, drawn flat and laid over the terrain
+const most=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),4096);
+for(const [k,x0,y0,w,h,size] of [[0,-WX/2,-WY/2,WX,WY,most],[1,...box,2048]]){const s=size/Math.max(w,h),cv=document.createElement('canvas');cv.width=Math.round(w*s);cv.height=Math.round(h*s);const c=cv.getContext('2d');
+const line=(g,shut)=>{c.beginPath();g.forEach((p,i)=>{const x=(X(p)-x0)*s,y=cv.height-(Y(p)-y0)*s;i?c.lineTo(x,y):c.moveTo(x,y)});if(shut)c.closePath()};
+c.fillStyle=css.lake;c.lineCap=c.lineJoin='round';for(const l of D.lakes){line(l,1);c.fill()}
+if(show.roads)for(const kind of [0,1,2])for(const [t,,g] of D.roads){if(t!==kind||!k&&!t)continue;const wide=k?[9,16,18][t]:[0,34,46][t];line(g);c.strokeStyle=css.mute;c.globalAlpha=.55;c.lineWidth=wide*s+(k?3:2);c.stroke();c.globalAlpha=1;line(g);c.strokeStyle=t===2?css.me:css.road;c.lineWidth=wide*s;c.stroke()}
+gl.activeTexture(gl.TEXTURE2+k);gl.bindTexture(gl.TEXTURE_2D,drapes[k]);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}dirty=true}
+const SW=256,SH=Math.ceil(nR/SW),state=new Uint8Array(SW*SH*4);texture(5,gl.NEAREST);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,SW,SH,0,gl.RGBA,gl.UNSIGNED_BYTE,state);
+
+// ---------------------------------------------------------------- shapes
+const vao={};
+function buffer(data,use){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,use||gl.STATIC_DRAW);return b}
+function attr(i,n,type,stride,off,each){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,type,false,stride,off);if(each)gl.vertexAttribDivisor(i,1)}
+function start(k){vao[k]=gl.createVertexArray();gl.bindVertexArray(vao[k])}
+const TILE=64,tiles=[],patch={};let corners;
+{for(const s of [1,2]){const m=TILE/s,v=new Uint8Array((m+1)*(m+1)*2),x=new Uint16Array(m*m*6);for(let j=0,i=0;j<=m;j++)for(let k=0;k<=m;k++){v[i++]=k;v[i++]=j}
+for(let j=0,i=0;j<m;j++)for(let k=0;k<m;k++){const a=j*(m+1)+k,c=a+m+1;x.set([a,c,a+1,c+1,a+1,c],i);i+=6}start('land'+s);buffer(v);attr(0,2,gl.UNSIGNED_BYTE,0,0);
+patch[s]=x.length;const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,x,gl.STATIC_DRAW);if(!corners)corners=buffer(new Float32Array(Math.ceil(cols/TILE)*Math.ceil(rows/TILE)*2),gl.DYNAMIC_DRAW);else gl.bindBuffer(gl.ARRAY_BUFFER,corners);attr(1,2,gl.FLOAT,0,0,1)}
+for(let r=0;r<rows-1;r+=TILE)for(let c=0;c<cols-1;c+=TILE){let a=Infinity,b=-Infinity;const r1=Math.min(r+TILE,rows-1),c1=Math.min(c+TILE,cols-1);for(let j=r;j<=r1;j++)for(let i=c;i<=c1;i++){const z=Z[j*cols+i];if(z<a)a=z;if(z>b)b=z}
+tiles.push([c,r,(c/(cols-1)-.5)*WX,(c1/(cols-1)-.5)*WX,(.5-r1/(rows-1))*WY,(.5-r/(rows-1))*WY,a,b])}}
+start('none');
+const seg=[];                                                            // streams, cut to the grid's spacing so they lie on the ground
+D.reaches.forEach((e,id)=>{const p=e.g.map(q=>[X(q),Y(q)]),L=p.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-p[i][0],q[1]-p[i][1]),0)||1;let d=0;
+for(let i=1;i<p.length;i++){const [a,b]=[p[i-1],p[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.ceil(l/22));for(let j=0;j<k;j++){const u=j/k,v=(j+1)/k;
+seg.push(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v,id,(d+l*u)/L,(d+l*v)/L,L)}d+=l}});
+const lines=new Float32Array(seg),nS=lines.length/8;start('line');buffer(lines);attr(0,4,gl.FLOAT,32,0,1);attr(1,4,gl.FLOAT,32,16,1);
+const cube=[];for(const [ax,s] of [[2,1],[0,1],[0,-1],[1,1],[1,-1]]){const u=(ax+1)%3,v=(ax+2)%3,n=[0,0,0];n[ax]=s;for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){const p=[0,0,0];p[ax]=s*.5;p[u]=a*.5;p[v]=b*.5;p[2]+=.5;cube.push(...p,...n)}}
+const nB=D.buildings.length,bAt=new Float32Array(D.buildings.flatMap(b=>[X(b),Y(b)])),bNow=new Uint8Array(nB);start('block');buffer(new Float32Array(cube));attr(0,3,gl.FLOAT,24,0);attr(1,3,gl.FLOAT,24,12);buffer(bAt);attr(2,2,gl.FLOAT,0,0,1);const bBuf=buffer(bNow,gl.DYNAMIC_DRAW);attr(3,1,gl.UNSIGNED_BYTE,0,0,1);
+const nC=D.crossings.length,cAt=new Float32Array(D.crossings.flatMap(c=>[X(c.p),Y(c.p)])),cNow=new Uint8Array(nC);start('cross');buffer(cAt);attr(0,2,gl.FLOAT,0,0,1);const cBuf=buffer(cNow,gl.DYNAMIC_DRAW);attr(1,1,gl.UNSIGNED_BYTE,0,0,1);
+gl.bindVertexArray(null);
+
+// ---------------------------------------------------------------- what every stream, building and crossing is doing at time f
+let shown='';
+function moment(){const s=si(),i=Math.floor(f),u=i<N-1?f-i:0,o=s*nR*N,key=[s,i].join(),same=key===shown;shown=key;
+for(let k=0;k<nR;k++){const p=o+k*N+i,a=flow[p],b=u?flow[p+1]:a;state[4*k]=a+(b-a)*u+.5;if(!same){const v=at(D.reaches[k].s[s],i);state[4*k+1]=v>>2;state[4*k+2]=v%4}state[4*k+3]=k===over?1:0}
+gl.activeTexture(gl.TEXTURE5);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,SW,SH,gl.RGBA,gl.UNSIGNED_BYTE,state);if(same)return;
+for(let k=0;k<nB;k++)bNow[k]=at(D.buildings[k][2+s],i);gl.bindBuffer(gl.ARRAY_BUFFER,bBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,bNow);
+for(let k=0;k<nC;k++){const c=D.crossings[k];cNow[k]=c.t[s]>=0&&c.t[s]<=i?1:c.m?2:0}gl.bindBuffer(gl.ARRAY_BUFFER,cBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,cNow)}
+
+// ---------------------------------------------------------------- the camera
+let M=new Float32Array(16),eye=[0,0,0],back=[0,0,1],pxm=1;
+let far0=1e5;const least=()=>300,most=()=>far0;
+function look(){let {az,tilt,dist}=cam;const T=[cam.x,cam.y,cam.z];let s,c,b;
+for(;;){s=Math.sin(tilt);c=Math.cos(tilt);b=[-Math.sin(az)*s,-Math.cos(az)*s,c];eye=T.map((t,i)=>t+b[i]*dist);
+if(cam.ortho||tilt<=0||Math.abs(eye[0])>WX/2||Math.abs(eye[1])>WY/2||eye[2]>ground(eye[0],eye[1])*ex+dist*.03+15)break;tilt=Math.max(0,tilt-.03)}
+back=b;const r=[Math.cos(az),-Math.sin(az),0],u=[Math.sin(az)*c,Math.cos(az)*c,s],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],A=W/H;
+if(cam.ortho){const h=dist*TAN,F=2*(WX+WY)+relief*ex*4;eye=T.map((t,i)=>t+b[i]*F/2);pxm=H*ratio/2/h;
+M=[r[0]/h/A,u[0]/h,2*b[0]/-F,0,r[1]/h/A,u[1]/h,2*b[1]/-F,0,r[2]/h/A,u[2]/h,2*b[2]/-F,0,-dot(r,eye)/h/A,-dot(u,eye)/h,2*dot(b,eye)/F-1,1]}
+else{const n=Math.max(dist*.02,5),F=dist+2*(WX+WY)+relief*ex*2,p=(F+n)/(n-F),q=2*F*n/(n-F),k=1/TAN;pxm=H*ratio/2/TAN;const z=dot(b,eye);
+M=[r[0]*k/A,u[0]*k,b[0]*p,-b[0],r[1]*k/A,u[1]*k,b[1]*p,-b[1],r[2]*k/A,u[2]*k,b[2]*p,-b[2],-dot(r,eye)*k/A,-dot(u,eye)*k,-z*p+q,z]}
+M=new Float32Array(M)}
+function project(x,y,z){const w=M[3]*x+M[7]*y+M[11]*z+M[15];return [(1+(M[0]*x+M[4]*y+M[8]*z+M[12])/w)*W/2,(1-(M[1]*x+M[5]*y+M[9]*z+M[13])/w)*H/2,w,(M[2]*x+M[6]*y+M[10]*z+M[14])/w]}
+const mid=()=>(low+top_)/2*ex;
+function fit(az,tilt,ortho,left=16){                                        // where to stand to see the whole area, clear of the buttons
+const kept={...cam},room=[left,20,72,24];Object.assign(cam,{x:0,y:0,z:mid(),az,tilt,ortho,dist:2*WX});
+for(let k=0;k<14;k++){look();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const x of [-WX/2,WX/2])for(const y of [-WY/2,WY/2])for(const z of [low*ex-WX*.02,low*ex+(top_-low)*ex*.6]){const p=project(x,y,z);x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+slide((room[0]+W-room[2]-x0-x1)/2,(room[1]+H-room[3]-y0-y1)/2);cam.dist*=Math.max((x1-x0)/(W-room[0]-room[2]),(y1-y0)/(H-room[1]-room[3]))}
+const {x,y,z,dist}=cam;Object.assign(cam,kept);return {x,y,z,dist,az,tilt,ortho}}
+const VIEWS={home:()=>fit(-20*RAD,50*RAD,false),iso:()=>fit(45*RAD,Math.acos(Math.tan(30*RAD)),true),top:()=>fit(0,0,true,W>800?W*.23:16),
+close:()=>{const x=X(D.refp),y=Y(D.refp);return {x,y,z:ground(x,y)*ex,dist:5200,az:-20*RAD,tilt:55*RAD,ortho:false}}};
+let trip=null,follow=false;
+function go(to,ms=700){to={...cam,...to};let d=(to.az-cam.az)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;to.az=cam.az+d;cam.ortho=to.ortho;follow=false;
+if(calm||!ms){Object.assign(cam,to);trip=null}else trip={from:{...cam},to,t0:performance.now(),ms};dirty=true}
+function moved(){trip=null;follow=true;cam.x=clamp(cam.x,-WX/2,WX/2);cam.y=clamp(cam.y,-WY/2,WY/2);cam.tilt=clamp(cam.tilt,0,84*RAD);cam.dist=clamp(cam.dist,least(),most());dirty=true}
+const turn=(a,b)=>{cam.az+=a;cam.tilt+=b;moved()};
+function slide(px,py){const m=2*cam.dist*TAN/H,c=Math.max(Math.cos(cam.tilt),.3),a=-px*m,b=py*m/c;cam.x+=a*Math.cos(cam.az)+b*Math.sin(cam.az);cam.y+=-a*Math.sin(cam.az)+b*Math.cos(cam.az)}
+const shift=(px,py)=>{slide(px,py);moved()};
+function under(px,py){                                                    // the ground under a point of the screen, or null
+const h=cam.dist*TAN,a=(2*px/W-1)*h*W/H,b=(1-2*py/H)*h,r=[Math.cos(cam.az),-Math.sin(cam.az),0],u=[back[1]*r[2]-back[2]*r[1],back[2]*r[0]-back[0]*r[2],back[0]*r[1]-back[1]*r[0]];
+const p=[0,1,2].map(i=>r[i]*a+u[i]*b),o=cam.ortho?eye.map((e,i)=>e+p[i]):eye,d=cam.ortho?back.map(v=>-v):p.map((v,i)=>v-back[i]*cam.dist),l=Math.hypot(...d);
+const t0=Math.max(0,(o[2]-top_*ex)/(-d[2]/l||1e-9)),t1=(o[2]-low*ex)/(-d[2]/l);if(d[2]>=0)return null;for(let k=0;k<=400;k++){const t=t0+(t1-t0)*k/400,x=o[0]+d[0]/l*t,y=o[1]+d[1]/l*t;if(Math.abs(x)<WX/2&&Math.abs(y)<WY/2&&o[2]+d[2]/l*t<=ground(x,y)*ex+1)return [x,y]}return null}
+function zoom(k,px,py){const p=px===undefined?null:under(px,py),d=clamp(cam.dist*k,least(),most());k=d/cam.dist;cam.dist=d;if(p){cam.x=p[0]+(cam.x-p[0])*k;cam.y=p[1]+(cam.y-p[1])*k}moved()}
+function hidden(x,y,z){                                                    // is there a hill between this point and the eye?
+const d=cam.ortho?back:eye.map((e,i)=>e-[x,y,z][i]),l=cam.ortho?1:Math.hypot(...d),far=cam.ortho?WX+WY:l;for(let t=60;t<far;t*=1.12){const a=x+d[0]/l*t,b=y+d[1]/l*t,c=z+d[2]/l*t;if(Math.abs(a)>WX/2||Math.abs(b)>WY/2||c>top_*ex)return false;if(ground(a,b)*ex>c+8*ex)return true}return false}
+
+// ---------------------------------------------------------------- drawing
+const css={},P={},probe=document.body.appendChild(document.createElement('i'));probe.hidden=true;
+function colours(){for(const n of 'bg ink mute l1 l2 l3 l4 earth lake road me dry f1 f2 f3 f4 w1 w2 w3'.split(' ')){probe.style.color=`var(--${n})`;css[n]=getComputedStyle(probe).color;P[n]=css[n].match(/[\d.]+/g).slice(0,3).map(v=>v/255)}paint()}
+const every=[5,10,20,40,50,100,200,500].find(v=>relief*FT/v<=18)||1000;
+function use(k){const {p,u}=prog[k];gl.useProgram(p);for(const t in UNIT)if(u[t])gl.uniform1i(u[t],UNIT[t]);
+const set=(n,fn,...a)=>{if(u[n])gl[fn](u[n],...a)};set('vp','uniformMatrix4fv',false,M);set('eye','uniform4f',...eye,cam.ortho?0:1);set('back','uniform3f',...back);set('size','uniform2f',WX,WY);set('res','uniform2f',gl.canvas.width,gl.canvas.height);
+set('n','uniform2i',cols,rows);set('stp','uniform1i',coarse);set('ex','uniform1f',ex);set('pxm','uniform1f',pxm);set('lift','uniform1f',3*ex*coarse+(cam.ortho?cam.dist*.002:0));set('ratio','uniform1f',ratio);
+for(const n of 'l1 l2 l3 l4 lake ink earth dry bg me'.split(' '))set(n,'uniform3fv',P[n]);return u}
+function draw(now){look();moment();gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.clearColor(...P.bg,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);
+const seen=[];for(const t of tiles){let l=0,r=0,b=0,u=0,k=0;for(const x of [t[2],t[3]])for(const y of [t[4],t[5]])for(const z of [t[6]*ex,t[7]*ex]){const w=M[3]*x+M[7]*y+M[11]*z+M[15],a=M[0]*x+M[4]*y+M[8]*z+M[12],c=M[1]*x+M[5]*y+M[9]*z+M[13];l+=a<-w;r+=a>w;b+=c<-w;u+=c>w;k+=w<=0}if(l<8&&r<8&&b<8&&u<8&&k<8)seen.push(t[0],t[1])}
+let u=use('land');gl.uniform4f(u.box,...box);gl.uniform2f(u.span,low,top_);gl.uniform1f(u.every,every);gl.uniform1f(u.lines,show.contours?1:0);gl.uniform1f(u.hasSea,seaBits?1:0);
+gl.bindVertexArray(vao['land'+coarse]);gl.bindBuffer(gl.ARRAY_BUFFER,corners);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Float32Array(seen));gl.drawElementsInstanced(gl.TRIANGLES,patch[coarse],gl.UNSIGNED_SHORT,0,seen.length/2);
+u=use('side');gl.uniform1f(u.base,low*ex-WX*.02);gl.bindVertexArray(vao.none);gl.drawArrays(gl.TRIANGLE_STRIP,0,2*(2*Math.ceil((cols-1)/coarse)+2*Math.ceil((rows-1)/coarse)+4));
+gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);u=use('line');gl.uniform3fv(u.fl,[P.dry,P.f1,P.f2,P.f3,P.f4].flat());gl.uniform3fv(u.wa,[P.dry,P.w1,P.w2,P.w3].flat());gl.uniform1f(u.low,D.flow.low);gl.uniform1f(u.per,D.flow.per);gl.uniform1f(u.phase,phase%1);gl.uniform1f(u.streaks,show.streaks?1:0);
+gl.bindVertexArray(vao.line);gl.depthMask(false);for(const o of [1,0]){gl.uniform1f(u.outer,o);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nS)}gl.depthMask(true);
+if(show.crossings){u=use('cross');gl.uniform3fv(u.bad,P.w3);gl.bindVertexArray(vao.cross);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nC)}gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+if(show.buildings){u=use('block');gl.uniform3fv(u.kinds,[P.bg,P.bg,P.f3,P.w2,P.w3].flat());gl.bindVertexArray(vao.block);gl.drawArraysInstanced(gl.TRIANGLES,0,30,nB)}
+const R=rainAt(Math.floor(f));if(show.rain&&on&&R>0){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);u=use('rain');gl.uniform1f(u.t,now/1100%1e4);gl.uniform3fv(u.c,P.f3);gl.bindVertexArray(vao.none);gl.drawArrays(gl.LINES,0,2*Math.round(Math.min(320,16+R*130)))}
+labels()}
+const names=[[D.ref,X(D.refp),Y(D.refp)]];if(D.lakeAt)names.push([D.lake,X(D.lakeAt),Y(D.lakeAt)]);
+for(const n of names){const d=document.createElement('div');d.className='name';d.append(document.createElement('span'));$('names').append(d);n.push(d)}
+let scaleKey='';
+function labels(){names.forEach(([n,x,y,d],k)=>{const [a,b,w,z]=project(x,y,ground(x,y)*ex),off=w<=0||z>1||a<0||a>W||b<20||b>H;d.style.display=off?'none':'';d.style.transform=`translate(${a}px,${b}px)`;d.firstChild.textContent=k?`${n} +${fmt(D.storms[storm].lake[Math.floor(f)],1)} ft`:n});
+$('north').firstChild.style.transform=`rotate(${-cam.az}rad)`;
+const m=2*cam.dist*TAN/H*110,mi=[.05,.1,.25,.5,1,2,5,10,20].reduce((a,b)=>Math.abs(Math.log(b*1609/m))<Math.abs(Math.log(a*1609/m))?b:a),px=mi*1609.34/m*110,zf=clamp(Math.sqrt(pxm/ratio/(cam.ortho?1:cam.dist)/.15),.4,2),key=[mi,Math.round(px),zf.toFixed(2),ex].join();
+if(key===scaleKey)return;scaleKey=key;$('scale').innerHTML=`<i style="display:inline-block;width:${px}px;max-width:200px;border-bottom:2px solid;margin-right:6px"></i>${mi<1?fmt(mi*5280)+' ft':mi+(mi===1?' mile':' miles')}${cam.ortho?'':' at the middle of the view'}`;
+$('widths').innerHTML=[10,100,1000,1e4,1e5].filter((q,i)=>!i||q<biggest*1.5).map(q=>`<li><i style="background:var(--dry);height:${((1.2+1.3*q**.27)*zf).toFixed(1)}px"></i>${fmt(q)} cfs</li>`).join('')}
+let biggest=0;for(const e of D.reaches)biggest=Math.max(biggest,...e.q);
+
+// ---------------------------------------------------------------- the panels
+const rainAt=i=>D.storms[storm].rain[Math.min(i+1,N-1)]*2,cum={};for(const y of ['100','500']){let s=0;cum[y]=D.storms[y].rain.map(v=>s+=v)}
+const stats=[['Rain so far',f=>fmt(cum[storm][f],1)+' in'],[D.creek+' '+D.creekAt,f=>fmt(D.storms[storm].creek[f])+' cfs'],[D.lake+' rise',f=>fmt(D.storms[storm].lake[f],1)+' ft'],['Buildings by streams reached',f=>fmt(D.storms[storm].wet[f])],['…at high or severe washout risk',f=>fmt(D.storms[storm].bad[f])],['Road crossings under about 1 ft or more',f=>fmt(D.storms[storm].roads[f])],['Miles of stream tearing out banks or fills now',f=>fmt(D.storms[storm].miles[f])]];
+for(const [n] of stats){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=n;$('now').append(a,b)}const dds=$('now').querySelectorAll('dd');
+let told='';
+function info(){const i=Math.floor(f),key=storm+i;if(key===told)return;told=key;$('t').value=i;$('t').setAttribute('aria-valuetext','Hour '+i/2);$('hour').textContent='Hour '+fmt(i/2,1);const R=rainAt(i);$('rainNow').textContent=`${storm}-year storm. `+(R>0?fmt(R,2)+' in/hour of rain':'Rain has stopped');stats.forEach((r,k)=>dds[k].textContent=r[1](i));const l=$('strip').querySelector('.cur');if(l){l.setAttribute('x1',sx(i));l.setAttribute('x2',sx(i))}}
+let sw=300;const sx=i=>8+i/(N-1)*(sw-16);
+function strip(){sw=$('strip').clientWidth||300;const S=D.storms[storm],r=S.rain.map(v=>v*2),q=S.creek,mr=Math.max(...r)||1,mq=Math.max(...q)||1,b=42,bw=Math.max(1,(sw-16)/(N-1)-1),pk=q.indexOf(mq);
+$('strip').innerHTML=r.map((v,i)=>v&&i?`<rect x="${sx(i-1)}" y="${b-v/mr*32}" width="${bw}" height="${v/mr*32}" fill="var(--f1)" opacity=".55"/>`:'').join('')+`<path d="M${q.map((v,i)=>sx(i)+' '+(b-v/mq*32)).join('L')}" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M8 ${b+.5}H${sw-8}" stroke="var(--line)"/>`+
+[0,12,24,36,48].map(h=>`<text x="${sx(h*2)}" y="56" text-anchor="${h?h===48?'end':'middle':'start'}">${h?h:'hour 0'}</text>`).join('')+`<text x="${sw-8}" y="11" text-anchor="end"></text><line class="cur" y1="2" y2="${b}" x1="${sx(Math.floor(f))}" x2="${sx(Math.floor(f))}" stroke="var(--w2)" stroke-width="2"/>`;
+$('strip').querySelector('text[y="11"]').textContent=`Bars: rain, peak ${fmt(mr,1)} in/hour. Line: ${D.creek}, peak ${fmt(mq,mq<20?1:0)} cfs at hour ${fmt(pk/2,1)}`}
+function lead(){const S=D.storms[storm],m=Math.max(...S.creek);$('lead').textContent=`In a ${storm}-year storm, ${fmt(cum[storm][N-1],1)} inches of rain fall in a day. ${D.creek} ${D.creekAt} peaks near ${fmt(m)} cubic feet per second at hour ${fmt(S.creek.indexOf(m)/2,1)}.`}
+function sync(){for(const b of $('storm').children)b.setAttribute('aria-pressed',b.dataset.v===storm);$('play').textContent=on?'Pause':'Play';$('fly').setAttribute('aria-pressed',flying);
+$('exText').innerHTML=ex===1?'Heights drawn <b>true to scale</b>':`Heights drawn <b>${ex}×</b> taller than life`;$('ex').value=ex;dirty=true}
+function seek(i){f=clamp(i,0,N-1);info();dirty=true}
+const step=d=>{on=false;sync();seek(Math.floor(f)+d)},play=()=>{if(!on&&f>=N-1)f=0;on=!on;sync();info()};
+$('key').innerHTML=[['dry','Within its banks, or not assessed'],['f1','Under 1 ft over the banks'],['f2','1 to 3 ft'],['f3','3 to 6 ft'],['f4','Over 6 ft'],['w1','Bank widening likely'],['w2','Road fills at risk'],['w3','Banks very likely torn out']].map(k=>`<li><i style="background:var(--${k[0]})"></i>${k[1]}</li>`).join('')+[['f3','Building reached by water'],['w2','Building at high risk'],['w3','Building at severe risk']].map(k=>`<li><i class="dot" style="background:var(--${k[0]})"></i>${k[1]}</li>`).join('')+'<li><i class="x">✕</i>Road crossing closed</li>';
+for(const [k,n] of [['contours',`Contour lines, every ${every} ft`],['roads','Roads'],['buildings','Buildings'],['crossings','Road crossings'],['streaks','Streaks showing which way the water runs'],['rain','Rain, while playing']]){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=show[k];c.onchange=()=>{show[k]=c.checked;if(k==='roads')paint();dirty=true};l.append(c,n);$('keep').append(l)}
+$('seaNote').textContent=(seaBits?'The sea is drawn flat, at one level: tides and storm surge are not modelled. ':'')+`Lakes are drawn at their usual size; ${D.lake} rises as the figures say, ${D.lakeNote}, but its new edge is not drawn.`;
+$('landNote').textContent=`The ground is the national 10 m terrain averaged to a point every ${Math.round(WX/(cols-1))} m, so small banks and road fills are smoothed away. It runs from ${fmt(low*FT)} to ${fmt(top_*FT)} ft.`;
+$('note').textContent=D.note;$('credits').textContent=D.credits;$('looks').querySelector('[data-v=close]').title=D.ref;
+
+// ---------------------------------------------------------------- mouse, touch, keys
+const cv=$('gl'),held=new Map();let was=null;
+const spot=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);held.set(e.pointerId,spot(e));was=null;cv.classList.add('held');if(e.pointerType==='touch')hover(...spot(e));else $('tip').style.display='none';if(flying){flying=false;sync()}};
+cv.onpointermove=e=>{const p=spot(e),q=held.get(e.pointerId);if(!q){hoverAt=p;return}held.set(e.pointerId,p);
+if(held.size===1){const dx=p[0]-q[0],dy=p[1]-q[1];if(!dx&&!dy)return;$('tip').style.display='none';if(e.buttons&6||e.shiftKey)shift(dx,dy);else turn(dx*.006,-dy*.005)}
+else if(held.size===2){const [a,b]=[...held.values()],s=[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1]),Math.atan2(b[1]-a[1],b[0]-a[0])];if(was){shift(s[0]-was[0],s[1]-was[1]);zoom(was[2]/Math.max(s[2],1),s[0],s[1]);let d=s[3]-was[3];if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;turn(-d,0)}was=s}};
+cv.onpointerup=cv.onpointercancel=e=>{held.delete(e.pointerId);was=null;if(!held.size)cv.classList.remove('held')};
+cv.onpointerleave=()=>{hoverAt=null;$('tip').style.display='none';if(over>=0){over=-1;dirty=true}};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*(e.deltaMode?30:1),-240,240)*.0014),...spot(e))},{passive:false});
+let hoverAt=null;
+function hover(x,y){look();const s=si(),i=Math.floor(f),z=(a,b)=>ground(a,b)*ex,got=[];
+if(show.crossings)for(let k=0;k<nC;k++)if(cNow[k]){const p=project(cAt[2*k],cAt[2*k+1],z(cAt[2*k],cAt[2*k+1])),d=Math.hypot(p[0]-x,p[1]-y);if(p[2]>0&&d<12)got.push([d-6,3,k,cAt[2*k],cAt[2*k+1]])}
+if(show.buildings)for(let k=0;k<nB;k++)if(bNow[k]){const p=project(bAt[2*k],bAt[2*k+1],z(bAt[2*k],bAt[2*k+1])),d=Math.hypot(p[0]-x,p[1]-4-y);if(p[2]>0&&d<9)got.push([d-3,2,k,bAt[2*k],bAt[2*k+1]])}
+for(let k=0;k<nS;k++){const a=lines[8*k],b=lines[8*k+1],p=project(a,b,z(a,b)),d=Math.hypot(p[0]-x,p[1]-y);if(p[2]>0&&d<11)got.push([d,1,lines[8*k+4],a,b])}
+got.sort((a,b)=>a[0]-b[0]);const best=got.slice(0,40).find(g=>!hidden(g[3],g[4],z(g[3],g[4]))),t=$('tip'),was=over;over=best&&best[1]===1?best[2]:-1;if(was!==over)dirty=true;if(!best){t.style.display='none';return}
+const [,kind,k]=best;if(kind===1){const e=D.reaches[k],v=at(e.s[s],i);t.textContent=`${e.n||'Unnamed stream'}, ${e.a} sq mi. `+(e.x?'Not assessed (lake or below the dam).':`About ${round2(cfs(flow[(s*nR+k)*N+i]))} cfs now, peak ${fmt(e.q[s])}. `+['Within its banks','Under 1 ft over its banks','1 to 3 ft over its banks','3 to 6 ft over its banks','Over 6 ft over its banks'][v>>2]+['.','; widening likely.','; road fills at risk.','; banks very likely torn out.'][v%4])}
+else if(kind===2)t.textContent='Building: '+['','','water reaches it','high washout risk','severe washout risk'][bNow[k]];
+else{const o=D.crossings[k];t.textContent=`${o.r}${o.w?' over '+o.w:''}: ${cNow[k]===1?'closed, ':''}${o.d[s]==null?'depth not modelled':'up to '+fmt(o.d[s],1)+' ft over the road'}${o.e?' (estimated)':''}`}
+t.style.display='block';t.style.left=Math.min(x+14,W-t.offsetWidth-6)+'px';t.style.top=(y>H-90?y-t.offsetHeight-10:y+16)+'px'}
+const DO={in:()=>zoom(.75),out:()=>zoom(1.33),left:()=>turn(.26,0),right:()=>turn(-.26,0),up:()=>turn(0,-.12),down:()=>turn(0,.12)};
+$('pad').onclick=e=>{const k=e.target.closest('button');if(!k)return;if(k.id==='north')go({az:0},400);else DO[k.dataset.do]()};
+const view=k=>{flying=false;sync();go(VIEWS[k]())},fly=()=>{flying=!flying;if(flying&&cam.tilt<.3)go({tilt:55*RAD,ortho:false},500);sync()};
+$('looks').onclick=e=>{const v=e.target.dataset.v;if(v)view(v)};$('fly').onclick=fly;$('play').onclick=play;$('back').onclick=()=>step(-1);$('on').onclick=()=>step(1);
+$('storm').onclick=e=>{if(e.target.dataset.v){storm=e.target.dataset.v;sync();lead();strip();info()}};
+$('t').oninput=e=>{on=false;sync();seek(+e.target.value)};
+$('ex').oninput=e=>{const k=+e.target.value/ex;ex=+e.target.value;cam.z*=k;if(trip){trip.from.z*=k;trip.to.z*=k}sync()};
+const drag=e=>{const b=$('strip').getBoundingClientRect();on=false;sync();seek(Math.round((e.clientX-b.left-8)/(sw-16)*(N-1)))};$('strip').onpointerdown=e=>{$('strip').setPointerCapture(e.pointerId);drag(e)};$('strip').onpointermove=e=>{if(e.buttons)drag(e)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName,k=e.key,free=t!=='INPUT'&&t!=='SELECT';
+const arrow={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[k];
+if(arrow){if(!free||t==='SUMMARY')return;if(e.shiftKey)shift(arrow[0]*50,arrow[1]*50);else turn(arrow[0]*.09,-arrow[1]*.06)}
+else if(k===' '){if(t==='BUTTON'||t==='SUMMARY'||!free)return;play()}
+else if(t==='SELECT')return;else{const a={'+':DO.in,'=':DO.in,'-':DO.out,_:DO.out,',':()=>step(-1),'.':()=>step(1),r:()=>view('home'),i:()=>view('iso'),t:()=>view('top'),c:()=>view('close'),n:()=>go({az:0},400),f:fly}[k.length===1?k.toLowerCase():k];if(!a)return;a()}e.preventDefault()});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();stop('The graphics card stopped this view. Reload the page to start it again.');dead=true});
+
+// ---------------------------------------------------------------- the clock
+let last=performance.now(),dead=false,slow=0,frames=0,first=true;
+function tick(t){if(dead)return;const gap=t-last,dt=clamp(gap,0,100);last=t;
+if(on){f+=dt/1000*+$('speed').value;if(f>=N-1){f=N-1;on=false;sync()}info()}
+if(show.streaks&&on)phase+=dt/1000*.9;
+if(flying&&!trip){cam.az+=dt/1000*.16;follow=true;dirty=true}
+if(trip){const k=clamp((t-trip.t0)/trip.ms,0,1),e=k*k*(3-2*k);for(const n of ['x','y','z','az','tilt'])cam[n]=trip.from[n]+(trip.to[n]-trip.from[n])*e;cam.dist=trip.from.dist*(trip.to.dist/trip.from.dist)**e;dirty=true;if(k===1)trip=null}
+else if(follow){const z=ground(cam.x,cam.y)*ex,far=clamp(cam.dist/most(),0,1),goal=z+(mid()-z)*far*far,d=goal-cam.z;if(Math.abs(d)>cam.dist*2e-4){cam.z+=d*(1-Math.exp(-dt/120));dirty=true}}
+if(on||dirty){dirty=false;draw(t);frames++;
+// a slow graphics card gets half the terrain detail, then fewer pixels
+if(gap<400&&!first){slow=slow*.93+(gap>55?.07:0);if(slow>.75){slow=0;if(coarse===1)coarse=2;else if(ratio>1){ratio=1;size()}}}first=false}else first=true;
+if(hoverAt&&!held.size){hover(...hoverAt);hoverAt=null}
+requestAnimationFrame(tick)}
+let sized=false;
+function size(){W=Math.max($('view').clientWidth,1);H=Math.max($('view').clientHeight,1);cv.width=Math.round(W*ratio);cv.height=Math.round(H*ratio);strip();far0=VIEWS.home().dist*1.7;if(!sized){sized=true;const v=VIEWS[H0.get('view')]?H0.get('view'):'home';go(VIEWS[v](),0)}scaleKey='';dirty=true}
+new MutationObserver(colours).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colours);
+colours();sync();lead();size();info();draw(performance.now());$('msg').hidden=true;
+new ResizeObserver(size).observe($('view'));requestAnimationFrame(tick);
+window.viewer={cam,moved,ground,project,get frames(){return frames},get coarse(){return coarse},get hour(){return f/2},cfs:(s,k,i)=>cfs(flow[(s*nR+k)*N+i]),D};       // for trying it out from the browser's console
+}catch(e){console.error(e);stop('The 3D view could not start: '+e.message)}
+})();
+</script></body></html>
