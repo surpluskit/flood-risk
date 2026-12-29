@@ -70,7 +70,7 @@ for gid in np.flatnonzero(ndimage.sum(np.ones_like(groups), groups, np.arange(1,
     lake_id[cells] = len(lakes) + 1
     lakes.append(dict(lake=len(lakes) + 1, outlet=int(cells[np.argmax(acc[cells])]),
                       surface_m2=float(cells.size * CELL_M ** 2)))
-L = pd.DataFrame(lakes)
+L = pd.DataFrame(lakes, columns=["lake", "outlet", "surface_m2"])
 # Names from the USGS map, and which one is the main lake
 named = [f for f in json.load(open(OUT / "waterbodies.geojson"))["features"] if f["properties"].get("GNIS_NAME")]
 L["name"] = ""
@@ -80,7 +80,21 @@ for f in named:
     hit = np.bincount(lake_id[mask], minlength=len(L) + 1)[1:]
     if hit.max(initial=0) > 0.3 * mask.sum():
         L.loc[int(np.argmax(hit)), "name"] = f["properties"]["GNIS_NAME"]
-assert (L.name == MAIN_LAKE).sum() == 1, f"could not find {MAIN_LAKE} in the land-cover map"
+if not (L.name == MAIN_LAKE).any():
+    # A small pond can be mostly tree cover or marsh in the satellite map (Potsdam's Close Pond).
+    # The main lake must exist, so take its outline from the USGS map instead.
+    shapes = [(transform_geom("EPSG:4326", UTM, f["geometry"]), 1) for f in named
+              if f["properties"]["GNIS_NAME"] == MAIN_LAKE]
+    if shapes:
+        cells = np.flatnonzero(rasterize(shapes, out_shape=dem.shape, transform=tf, dtype="uint8").ravel())
+        cells = cells[lake_id[cells] == 0]
+        if cells.size:
+            number = len(L) + 1
+            lake_id[cells] = number
+            L.loc[len(L)] = [number, int(cells[np.argmax(acc[cells])]), float(cells.size * CELL_M ** 2), MAIN_LAKE]
+            L = L.astype({"lake": "int64", "outlet": "int64", "surface_m2": "float64"})
+            print(f"     {MAIN_LAKE} is not open water in the land-cover map; its USGS outline is used")
+assert (L.name == MAIN_LAKE).sum() == 1, f"could not find {MAIN_LAKE} in the land-cover map or the USGS map"
 in_lake = lake_id > 0
 print(f"     {len(L)} lakes and ponds of {LAKE_MIN_HA} ha or more; "
       f"{MAIN_LAKE}: {L[L.name == MAIN_LAKE].surface_m2.iloc[0] / 4046.86:,.0f} acres")
