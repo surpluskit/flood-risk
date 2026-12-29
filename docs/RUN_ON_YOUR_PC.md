@@ -94,6 +94,13 @@ The data is not put on GitHub: it is far too big, and GitHub is public.
   at the first step and says so; choose a centre nearer to one.
 - **Culvert age and condition are saved but not used** by the model yet.
 - **It is a screening tool**, not an engineering study.
+- **The storm in 3D.** Open `docs\locales\<area>\animation\3d.html` (or the link on the flat storm animation) by
+  double-clicking it: no internet needed. Drag to turn and tilt, right-drag to move, scroll to zoom; *Isometric*,
+  *Top-down* and *Fly around* are at the bottom, and *Controls* on the right lists the keys. It draws the model's flow
+  for each stretch of stream, half hour by half hour, on the terrain. It does not draw flooded areas, because the
+  model does not work them out. Heights are drawn taller than life; the slider at the bottom left says by how much.
+  It needs an up-to-date browser with WebGL 2, and is about 1 MB an area. An area run before 3D was added gets it when
+  step 34 is run again; the area's downloads must still be on the PC.
 
 ## If something goes wrong
 
