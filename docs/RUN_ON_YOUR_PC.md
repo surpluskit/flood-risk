@@ -29,7 +29,8 @@ needed: the model reads its data from files. It works on ordinary PCs and on Win
 ## Use it
 
 Open `C:\Automation\flood-risk` and double-click **START-HERE.bat**. (If Windows shows a blue
-"protected your PC" box, choose *More info*, then *Run anyway*.) The menu:
+"protected your PC" box, choose *More info*, then *Run anyway*.) A window opens. Choose on the
+left, then press the button on the right. The choices:
 
 | Choice | What it does | How long |
 |---|---|---|
@@ -39,12 +40,33 @@ Open `C:\Automation\flood-risk` and double-click **START-HERE.bat**. (If Windows
 | 4. Open an area's map and report | Opens the results | Seconds |
 | 5. Check that the online data sources are working | Tests every source for all four states, and says what happens without any that is down | About a minute |
 | 6. Show how complete everything is | Percent of the source data downloaded for each state, and for each town the percent of its data on this PC and of its model run | Under a minute |
+| 7. Archive a town | Puts a town away, so it no longer shows in the lists | Seconds |
+| 8. Bring back an archived town | Puts it back as it was | Seconds |
 
-You can close the window during a download or a run and carry on later. You don't have to finish
-choice 1 before running an area: whatever is not in the library yet is fetched for that area alone.
+While a job runs, the window shows what it prints, and for an area which step it is on. **Leave the
+window open: closing it, or pressing Stop, stops the job** (it asks first). What was finished is saved,
+and the same choice carries on later. You can open other areas' results meanwhile; everything else waits.
+You don't have to finish choice 1 before running an area: whatever is not in the library yet is fetched
+for that area alone.
+
+**Prefer text?** The *Text menu* button opens the same choices as a plain text menu. To go straight
+there, run `C:\Automation\flood-risk\START-HERE.bat text`. It also opens by itself if the window cannot.
 
 Results go to `docs\locales\<area>` (map, report, figures) and `data\locales\<area>\processed`
 (the numbers, as files Excel can open).
+
+## Archiving a town
+
+Archiving moves a town's settings, data and results into `archive\<area>`, in the same folder layout.
+Nothing is deleted, and choice 8 moves it all back.
+
+- **It is refused** for a town that is running (however the run was started), for Lake Wallenpaupack (the
+  pilot, which the rest of the project relies on), and if that town already has an archive.
+- **If a file is open** in another program, the move may fail. Everything is then put back; close the
+  program and try again.
+- **Git sees moved files.** The menu never runs Git. For a town that is on GitHub (Ludlow, Meadowbrook
+  Road), Git lists its files as deleted, and new ones in `archive`, until you commit that or bring the
+  town back. Links to its results in the README do not work while it is archived.
 
 ## What is downloaded, and why not everything
 
@@ -104,7 +126,9 @@ The data is not put on GitHub: it is far too big, and GitHub is public.
 - `scripts/download_library.py` fills the library (`--states`, `--only`, `--refresh`, `--plan`);
   `floodrisk/library.py` is how the steps read it.
 - `scripts/new_area.py` writes an area's settings; `scripts/run_locale.py` runs it (`--resume`, `--list`).
-- `pc/floodrisk.ps1` is the menu. Any script can be run by hand:
+- `scripts/archive_town.py` archives a town and brings it back (`archive`, `restore`, `--list`).
+- `pc/window.ps1` is the window and `pc/floodrisk.ps1` the text menu. Both are built from the list of
+  choices in `pc/common.ps1`: an entry added there appears in both. Any script can be run by hand:
 
   ```powershell
   docker run --rm -v C:\Automation\flood-risk:/work flood-risk python scripts/run_locale.py --list

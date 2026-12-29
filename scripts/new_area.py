@@ -115,6 +115,9 @@ def main():
         print(f"AREA {slug}\nThe area '{slug}' is already set up ({path.relative_to(ROOT)}).")
         return
 
+    if (ROOT / "archive" / slug).exists():
+        sys.exit(f"'{slug}' is archived (in archive/{slug}). Bring it back from the menu instead of adding it again.")
+
     box = [round(lon - HALF_W, 3), round(lat - HALF_H, 3), round(lon + HALF_W, 3), round(lat + HALF_H, 3)]
     # PennDOT's records stop at the state line. A box that crosses it would show no culverts or
     # bridges on the far side, so such an area uses the national data throughout.
