@@ -52,6 +52,7 @@ BANDS, FIT_BANDS = history.gauged_bands(OUT)  # FIT_BANDS: the gauged range
 MIN_BAND_REACHES = 5                            # a band needs this many model reaches to be scored
 STORAGE_GRID = [1.0, 1.25, 1.5, 1.75, 2.0, 2.5]
 RESPONSE_GRID = [1, 2, 3, 4, 5, 6, 8, 10, 12]
+POOR_SCORE = 0.03                               # typically 1.5 times out (10 ** sqrt(0.03)): not a fit to rely on
 
 net = Network(RAW / "network.npz", WEIR_COEF, ROUTE_STEP_MIN)
 base_tp = net.tp_s / float(net.response_factor)          # textbook response, whatever the network was built with
@@ -113,7 +114,8 @@ def evaluate(storage_factor, response_factor, years=(10, 100), keep=None):
         if keep is not None:
             keep[f"peak_cfs_{T}"] = peak[ru].round(0)
         for lo, hi in BANDS:
-            row[f"ratio_{T}yr_{lo:g}-{hi:g}"] = round(float(np.median(ratio[(ra >= lo) & (ra < hi)])), 3)
+            these = ratio[(ra >= lo) & (ra < hi)]        # (none, if the area has no streams of that size)
+            row[f"ratio_{T}yr_{lo:g}-{hi:g}"] = round(float(np.median(these)), 3) if len(these) else float("nan")
         if HAVE_CHECK:
             row[f"{CHECK_KEY}_{T}yr_cfs"] = round(float(peak[mb_unit]))
             if f"rain_q{T}_cfs" in MB and pd.notna(MB[f"rain_q{T}_cfs"]):
@@ -168,8 +170,13 @@ summary = dict(
     use_storage_factor=s_use, use_response_factor=r_use, score_before=before["score"], score_after=after["score"],
     equally_good_on_grid=near[["storage_factor", "response_factor", "score"]].to_dict("records"),
     config_matches=bool(abs(RUNOFF_STORAGE_FACTOR - s_use) < 1e-9 and abs(RESPONSE_TIME_FACTOR - r_use) < 1e-9),
-    before=before, after=after)
+    bands_in_fit=[[float(lo), float(hi)] for lo, hi in FIT_BANDS],    # the gauged sizes this area has streams in
+    before=before, after=after, poor_fit=bool(after["score"] > POOR_SCORE))
 json.dump(summary, open(OUT / "calibration_summary.json", "w"), indent=2)
+if summary["poor_fit"]:
+    print(f"WARNING: the model does not match the gauges well here, even at its best (typically {10 ** after['score'] ** 0.5:.1f} "
+          "times out). Do not rely on this area's results until the cause is found. Look for the size band that is furthest "
+          "from 1 above.")
 if not summary["config_matches"]:
     print(f"NOTE: the calibrated settings (storage x{s_use}, response x{r_use}) differ from the ones in use. "
           "Rerun steps 08 onwards (scripts/run_locale.py does this), or pin them under [calibration] in the "

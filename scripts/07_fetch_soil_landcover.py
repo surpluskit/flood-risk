@@ -19,7 +19,7 @@ import pandas as pd
 import rasterio
 import requests
 from rasterio.features import rasterize
-from rasterio.warp import Resampling, reproject, transform_bounds, transform_geom
+from rasterio.warp import transform_bounds, transform_geom
 from shapely import wkt
 from shapely.geometry import mapping
 
@@ -104,16 +104,7 @@ print(f"  {len(polygons):,} polygons, {len(mukeys)} soil types. Share of area by
 
 # ------------------------------------------------------------------ land cover
 print("Downloading land cover (ESA WorldCover 10 m)...")
-# Tiles are 3x3 degrees, named by their south-west corner. Each tile the area touches is painted
-# onto the grid in turn (0 = no data, so one tile never blanks another's cells).
-cover = np.zeros(grid["shape"], dtype="uint8")
-for lat0 in range(int(np.floor(south / 3) * 3), int(np.ceil(north / 3) * 3), 3):
-    for lon0 in range(int(np.floor(west / 3) * 3), int(np.ceil(east / 3) * 3), 3):
-        tile = f"{'N' if lat0 >= 0 else 'S'}{abs(lat0):02d}{'E' if lon0 >= 0 else 'W'}{abs(lon0):03d}"
-        with rasterio.open(library.cover_tile(tile)) as src:
-            reproject(rasterio.band(src, 1), cover, dst_transform=grid["transform"], dst_crs=grid["crs"],
-                      resampling=Resampling.nearest, src_nodata=0, dst_nodata=0, init_dest_nodata=False)
-        print(f"  tile {tile}")
+cover = library.cover_grid(grid["shape"], grid["transform"], grid["crs"])
 with rasterio.open(RAW / "land_cover.tif", "w", **profile) as dst:
     dst.write(cover, 1)
 codes, counts = np.unique(cover, return_counts=True)

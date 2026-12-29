@@ -92,6 +92,26 @@ def cover_tile(tile):
     return raster(COVER_URL.format(t=tile), "land_cover")
 
 
+def cover_grid(shape, transform, crs):
+    """The satellite land cover (ESA WorldCover codes) painted onto a grid; 0 = no data."""
+    import numpy as np
+    import rasterio
+    from rasterio.transform import array_bounds
+    from rasterio.warp import Resampling, reproject, transform_bounds
+    west, south, east, north = transform_bounds(crs, "EPSG:4326", *array_bounds(*shape, transform))
+    # Tiles are 3x3 degrees, named by their south-west corner. Each tile the area touches is painted
+    # onto the grid in turn (0 = no data, so one tile never blanks another's cells).
+    cover = np.zeros(shape, dtype="uint8")
+    for lat0 in range(math.floor(south / 3) * 3, math.ceil(north / 3) * 3, 3):
+        for lon0 in range(math.floor(west / 3) * 3, math.ceil(east / 3) * 3, 3):
+            tile = f"{'N' if lat0 >= 0 else 'S'}{abs(lat0):02d}{'E' if lon0 >= 0 else 'W'}{abs(lon0):03d}"
+            with rasterio.open(cover_tile(tile)) as src:
+                reproject(rasterio.band(src, 1), cover, dst_transform=transform, dst_crs=crs,
+                          resampling=Resampling.nearest, src_nodata=0, dst_nodata=0, init_dest_nodata=False)
+            print(f"  tile {tile}")
+    return cover
+
+
 # ------------------------------------------------------------------ NOAA rain and snow records
 def _get(url, **params):
     for attempt in range(4):

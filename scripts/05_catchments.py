@@ -27,9 +27,9 @@ from rasterio.warp import Resampling, calculate_default_transform, reproject, tr
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import library
-from floodrisk.config import BBOX, CELL_M, CROSSING_SNAP_M, NOT_DRIVABLE, PROCESSED, RAW, STATE_DATA, UTM
-from floodrisk.hydro import accumulate, fill_dips, flow_pointers, trace_branches
+from floodrisk import library, sea
+from floodrisk.config import BBOX, CELL_M, CROSSING_SNAP_M, NOT_DRIVABLE, PROCESSED, RAW, STATE_DATA, UTM, record_setting
+from floodrisk.hydro import accumulate, cells_upstream, route, trace_branches
 
 RAW, OUT = RAW, PROCESSED
 STREAM_MIN_KM2 = 0.10        # a channel "starts" once 0.10 km2 (25 acres) drains to it
@@ -61,18 +61,22 @@ with rasterio.open(RAW / "dem_utm.tif", "w", dtype="float32", nodata=-9999, **pr
     dst.write(dem, 1)
 print(f"     grid {dem.shape[1]} x {dem.shape[0]} cells of {CELL_M} m")
 
+# The sea, on a coast: where every stream ends
+at_sea = sea.make(RAW, dem, tf, UTM)
+if at_sea.any():
+    print(f"     sea: {at_sea.mean():.0%} of the grid. Streams end there, and it sheds no runoff")
+    record_setting("sea_share_of_grid", round(float(at_sea.mean()), 3))
+
 # ------------------------------------------------------------------ 2. flow direction
 print("2/6  Filling false dips, then finding flow directions...")
 # Real terrain data has small false dips (and flat lakes) that would trap
 # water. Fill them so every cell has a downhill path to the map edge.
-z = fill_dips(dem.astype("float64"), 1e-5)
+z, down, step_len, order = route(dem, CELL_M, at_sea)      # order: highest cells first
 nrow, ncol = z.shape
-# "Downstream pointer": for every cell, the index of the cell it drains into.
-down, step_len = flow_pointers(z, float(CELL_M))
+# down, the "downstream pointer": for every cell, the index of the cell it drains into.
 
 print("3/6  Counting how much land drains through each cell...")
-order = np.argsort(-z, axis=None, kind="stable")          # highest cells first
-acc = accumulate(down, order, np.ones(z.size)).reshape(z.shape)   # cells upstream
+acc = cells_upstream(down, order, at_sea).reshape(z.shape)   # cells upstream
 area_km2 = acc * CELL_KM2
 # Does a catchment reach the edge of our terrain? Then part of it may be
 # missing and its area is only a minimum. Track that honestly.

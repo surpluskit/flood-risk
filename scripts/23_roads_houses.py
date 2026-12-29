@@ -49,7 +49,8 @@ from floodrisk.config import (BANKFULL_WIDTH, BANK_ZONE_M, BANK_ZONE_RISE_M, BBO
                               OVERTURE_RELEASE, PROCESSED, RAW, ROAD_FILL_FAIL_WM2, ROAD_SAMPLE_M, SIZE_ASSUMED,
                               STAGE7_STORMS, STREAM_MIN_KM2, STRUCTURE_SOURCE, UTM, VALLEY_ROUGHNESS, flow_note)
 from floodrisk.exposure import HAZARD_MEANS, drain_points, hazard_class, local_speed, washout_index
-from floodrisk.hydro import accumulate, route
+from floodrisk import sea
+from floodrisk.hydro import cells_upstream, route
 
 RAW, OUT = RAW, PROCESSED
 YEARS = STAGE7_STORMS
@@ -103,8 +104,9 @@ print("1/6  Tracing where every patch of ground drains...")
 with rasterio.open(RAW / "dem_utm.tif") as src:
     dem, tf = src.read(1).astype("float64"), src.transform
 nrow, ncol = dem.shape
-zf, down, step, order = route(dem, CELL_M)
-acc = accumulate(down, order, np.ones(dem.size))
+at_sea = sea.load(RAW)
+zf, down, step, order = route(dem, CELL_M, at_sea)
+acc = cells_upstream(down, order, at_sea)
 is_stream = acc * (CELL_M / 1000) ** 2 >= STREAM_MIN_KM2
 
 # Stream reaches (Stage 2 lines) and their floods (Stage 5)
