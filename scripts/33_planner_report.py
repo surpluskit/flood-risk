@@ -333,7 +333,7 @@ over the road. The 10 deepest:
     coast = ("""- **Flooding from the sea is not modelled:** no tides, storm surge or waves. Buildings and roads by the shore
   can be at far more risk than shown here. FEMA's flood maps cover coastal flooding.
 """ if on_coast else "")
-    below = [b for b in bands if b not in fit]
+    below = [b for b in bands if b[1] <= small]          # (sizes above the fit are ones this area has no streams of)
     if below and not PILOT:
         r100 = sorted({round(after[f"ratio_100yr_{band_label(b)}"], 1) for b in below})
         r500 = sorted({round(after[f"ratio_500yr_{band_label(b)}"], 1) for b in below})

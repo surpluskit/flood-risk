@@ -10,6 +10,9 @@ region-wide storms over the area at LOW RESOLUTION: one picture per half hour, o
   washout   the stream-power class of every reach in that half hour, and the buildings and road
             crossings of Stage 7 as the flood gets to them
 
+It also builds animation/3d.html: the same storms, half hours and colours on the area's terrain, in a viewer that
+turns, tilts and zooms (floodrisk/terrain3d.py). It is left out if the terrain (step 02) is not on this PC.
+
 Nothing is recalibrated here: at the flood's peak each reach and building has the class steps 15 and
 23 gave it (checked below). Damage does not undo itself, so a building or crossing stays marked.
 Two simplifications, said on the page too: a road crossing is marked when its stream comes within
@@ -29,7 +32,7 @@ import shapely
 import shapely.geometry
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floodrisk import runoff, storms
+from floodrisk import runoff, storms, terrain3d
 from floodrisk.config import (ATLAS14, BBOX, BUILDING_FAIL_WM2, CHANNEL_ROUGHNESS, FT_PER_M, ID_COL, MAIN_LAKE,
                               MAIN_LAKE_HOLDS, MAP_DIR, NOT_DRIVABLE, PLACE, PROCESSED, RAW, REF_NAME, REF_POINT,
                               ROAD_FILL_FAIL_WM2, ROUTE_STEP_MIN, STORM_TYPES, STREAM_POWER_CLASSES, VALLEY_ROUGHNESS,
@@ -49,6 +52,7 @@ CFS = 35.3147
 CLOSE_KM = 1.6                       # half the width of the close-up round the reference point
 OVER_BANK_FT = [0.01, 1, 3, 6]       # flood shades
 NEAR_PEAK = 0.95
+LINK_3D = '<p><a href="3d.html">See the same storm in 3D</a>, on the area\'s terrain, from any side.</p>\n'
 CLASS_NO = {"Flooded": 2, "High": 3, "Severe": 4}
 
 
@@ -103,7 +107,7 @@ focus_name = E.loc[focus_rank, "name"] if isinstance(E.loc[focus_rank, "name"], 
 
 # ------------------------------------------------------------------ run both storms and take a picture every half hour
 data = {"storms": {}}
-reach_runs, building_runs, crossing_on = {}, {}, {}
+reach_runs, building_runs, crossing_on, flows = {}, {}, {}, {}
 for y in YEARS:
     storm = f"{y}yr"
     hours = STORM_TYPES["region"]["hours"]
@@ -113,6 +117,7 @@ for y in YEARS:
     peak_frame = np.minimum(np.ceil(flow.argmax(axis=1) / PER_FRAME).astype(int), FRAMES - 1)
     # Each picture shows the highest flow of the half hour before it, so no peak falls between two pictures
     Q = np.stack([flow[:, max(0, (f - 1) * PER_FRAME + 1):f * PER_FRAME + 1].max(axis=1) for f in range(FRAMES)], axis=1)
+    flows[y] = np.where(assessed[:, None], Q * CFS, 0)
     H = [flood_hydraulics(np.maximum(Q[:, f], 1e-3), slope, w, bank, valley_area, valley_width, step,
                           CHANNEL_ROUGHNESS, VALLEY_ROUGHNESS) for f in range(FRAMES)]
     over_ft = np.stack([h["over_bank_m"] for h in H], axis=1) * FT_PER_M
@@ -188,11 +193,13 @@ data["crossings"] = [dict(p=pt(X.lon[i], X.lat[i]), r=X.road[i], w=X.stream[i] i
                           k=X.structure[i], t=[int(crossing_on[y][i]) for y in YEARS],
                           d=[None if pd.isna(X[f"over_road_depth_ft_{y}"][i]) else round(float(X[f"over_road_depth_ft_{y}"][i]), 2) for y in YEARS],
                           e=int(X["over_road_estimated_100"][i]), m=int(i in mine.index)) for i in np.flatnonzero(seen)]
-data["lakes"] = []
+data["lakes"], main_shapes = [], []
 for f in json.load(open(PROCESSED / "waterbodies.geojson"))["features"]:
     if f["properties"].get("FTYPE") in (390, 436) and (f["properties"].get("AREASQKM") or 0) >= 0.02:
         g = shapely.simplify(shapely.geometry.shape(f["geometry"]), 0.0001)
         data["lakes"] += [[pt(*c[:2]) for c in p.exterior.coords] for p in getattr(g, "geoms", [g]) if not p.is_empty]
+        if f["properties"].get("GNIS_NAME") == MAIN_LAKE:
+            main_shapes.append(g)
 dlat = CLOSE_KM / 111.32
 dlon = dlat / np.cos(np.radians(REF_POINT[1]))
 close = [REF_POINT[0] - dlon, REF_POINT[1] - dlat, REF_POINT[0] + dlon, REF_POINT[1] + dlat]
@@ -213,11 +220,25 @@ data |= dict(place=PLACE, ref=REF_NAME, refp=pt(*REF_POINT), bbox=list(BBOX), cl
              note=flow_note("", "").strip(),
              credits=" ".join(SOURCES[k] for k in ("3dep", "nhd", "atlas14", "ssurgo", "esa", STRUCTURES, "overture")))
 
+# ------------------------------------------------------------------ the pages
+OUT.mkdir(parents=True, exist_ok=True)
+ground = terrain3d.terrain(RAW, BBOX)
+if ground is None:
+    print("  NOTE: no 3D view: this area's terrain is not on this PC (step 02 fetches it)")
+    (OUT / "3d.html").unlink(missing_ok=True)
+else:
+    drawn = [row[k] for k in order if k in geo]
+    middle = max(main_shapes, key=shapely.area).representative_point() if main_shapes else None
+    page = terrain3d.page(PLACE, data | dict(lakeAt=middle and pt(middle.x, middle.y)), np.stack([flows[y][drawn] for y in YEARS]), ground)
+    (OUT / "3d.html").write_text(page, encoding="utf-8")
+    print(f"wrote {OUT / '3d.html'} ({len(page.encode()) / 1e6:.1f} MB): {ground[0].shape[1]} x {ground[0].shape[0]} heights, "
+          f"{'with' if ground[1] is not None else 'no'} sea")
+
 page = TEMPLATE.read_text()
 payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
-assert "/*DATA*/null" in page
+assert "/*DATA*/null" in page and "<!--LINK3D-->" in page
+page = page.replace("<!--LINK3D-->", LINK_3D if ground is not None else "")
 page = page.replace("{{PLACE}}", re.sub(r"[<>&]", "", PLACE)).replace("/*DATA*/null", payload)
-OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "index.html").write_text(page)
 print(f"wrote {OUT / 'index.html'} ({len(page) / 1e6:.1f} MB): {len(data['reaches'])} reaches, {len(B)} buildings, "
       f"{len(data['crossings'])} crossings, {FRAMES} pictures per storm; chart stream: {focus_name} {focus_at}")

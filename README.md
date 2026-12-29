@@ -1504,7 +1504,8 @@ PennDOT's culvert and bridge records, like the pilot. The pilot's own results ar
 
 **Storm animation (step 34).** Rain, flood and washout risk for the 100- and 500-year storms, one picture per
 half hour and one colour per ~300 m of stream. It reruns the Stage 4 flows through the Stage 5 hydraulics;
-at each flood's peak it matches the published classes (over 98% of reaches, checked on every build).
+at each flood's peak it matches the published classes (over 98% of reaches, checked on every build). It also writes `animation/3d.html`: the same storms
+on the terrain, in a viewer that turns, zooms and flies around. No flooded surface is drawn, because the model does not make one.
 
 ## Where the data comes from
 

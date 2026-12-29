@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Routes and flood checks</title>
+<!-- Built by scripts/routes.py. Edit floodrisk/routes_template.html, not this file. -->
+<style>
+/*LEAFLET_CSS*/
+</style>
+<style>
+:root { --ink:#1b1b1b; --muted:#5f6368; --line:#dadce0; --bg:#fafafa; --accent:#1f5f8b; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); }
+#app { display:flex; height:100%; }
+#side { width:400px; flex:none; overflow-y:auto; background:var(--bg); border-right:1px solid var(--line); padding:14px 16px 24px; }
+#map { flex:1; background:#eaf0f4; }
+h1 { font-size:18px; margin:0 0 4px; }
+h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:18px 0 6px; }
+p { margin:6px 0; }
+.small { font-size:12px; color:var(--muted); }
+.warn { background:#fff4e5; border:1px solid #f0c27b; border-radius:6px; padding:8px 10px; font-size:12.5px; margin:10px 0; }
+.ends { display:grid; grid-template-columns:1fr auto 1fr; gap:6px; align-items:end; }
+.ends label { font-size:12px; color:var(--muted); display:block; }
+select { width:100%; padding:6px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; color:var(--ink); }
+button { font:inherit; cursor:pointer; }
+#swap { padding:6px 10px; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:6px; font-weight:600; }
+.kinds { display:flex; flex-direction:column; gap:6px; margin:8px 0; }
+.kinds button { display:flex; justify-content:space-between; gap:8px; text-align:left; padding:7px 10px; border:1px solid var(--accent);
+  background:#fff; color:var(--accent); border-radius:6px; font-weight:600; }
+.kinds button span { font-weight:400; white-space:nowrap; }
+.kinds button.on { background:var(--accent); color:#fff; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+.stat b { display:block; font-size:18px; }
+.stat span { font-size:11.5px; color:var(--muted); }
+.layer label { font-weight:600; cursor:pointer; display:flex; gap:6px; align-items:center; margin:5px 0; }
+.key { display:inline-block; width:12px; height:12px; border-radius:50%; border:1px solid #333; flex:none; }
+.list { list-style:none; margin:0; padding:0; }
+.list li { background:#fff; border:1px solid var(--line); border-radius:6px; margin:5px 0; }
+.list button { display:grid; grid-template-columns:62px 1fr; gap:6px; width:100%; text-align:left; border:0; background:none; padding:6px 8px; color:inherit; }
+.list button:hover, .list button:focus-visible { background:#eef4f8; }
+.list .m { color:var(--muted); font-size:12px; padding-top:1px; }
+.list .hi { border-left:4px solid #b3261e; }
+.list .lo { border-left:4px solid #e8b63a; }
+.leg { font-weight:600; margin:10px 0 4px; }
+details { margin:6px 0; }
+summary { cursor:pointer; font-weight:600; }
+table.t { border-collapse:collapse; width:100%; font-size:12.5px; }
+table.t td, table.t th { padding:2px 6px 2px 0; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+table.t td.n, table.t th.n { text-align:right; }
+.leaflet-popup-content { font-size:13px; line-height:1.4; min-width:220px; }
+.leaflet-popup-content h3 { font-size:14px; margin:0 0 4px; }
+.town { background:none; border:0; box-shadow:none; color:#4a4f55; font-size:11px; padding:0; white-space:nowrap; }
+.town::before { display:none; }
+.credits { font-size:11px; color:var(--muted); }
+.credits p { margin:4px 0; }
+@media (max-width: 760px) {
+  #app { flex-direction:column; }
+  #side { width:auto; height:55%; border-right:none; border-bottom:1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side">
+  <h1>Routes and flood checks</h1>
+  <p class="small">Click a turn or a flagged place to see it on the map. The same routes are in the <b>gpx</b> folder, for a GPS or phone app.</p>
+  <div class="warn"><b>Screening tool only.</b> It knows nothing of today's roads: closures, floods, snow, roadworks and traffic
+    are not in it. In an emergency follow official orders and 511, and never drive through water on a road.</div>
+  <div class="ends">
+    <div><label for="from">From</label><select id="from"></select></div>
+    <button id="swap" title="Show the way back" aria-label="Swap direction">&#8646;</button>
+    <div><label for="to">To</label><select id="to"></select></div>
+  </div>
+  <div class="kinds" id="kinds"></div>
+  <div class="stats" id="stats"></div>
+  <div id="notes"></div>
+  <h2>Show on the map</h2>
+  <div class="layer">
+    <label><input type="checkbox" data-layer="flags" checked> <i class="key" style="background:#b3261e"></i><i class="key" style="background:#e8b63a"></i> Flagged for floods (red: high)</label>
+    <label><input type="checkbox" data-layer="crossings"> <i class="key" style="background:#3f8fc4"></i> Named streams crossed</label>
+    <label><input type="checkbox" data-layer="others" checked> <i class="key" style="background:#9aa0a6"></i> The other routes for this trip</label>
+    <label><input type="checkbox" data-layer="towns" checked> <i class="key" style="background:#d9c7dd"></i> Cities and large towns</label>
+    <label><input type="checkbox" id="online"> Background map from the internet</label>
+  </div>
+  <p class="small">The background is off because it comes from USGS, which would then see which area you are looking at, down to the
+    streets around both ends if you zoom in. The routes themselves are never sent.</p>
+  <h2 id="flagtitle">Flagged places, in driving order</h2>
+  <div id="flags"></div>
+  <h2>Turn by turn</h2>
+  <div id="turns"></div>
+  <h2>How this was worked out</h2>
+  <div class="small" id="method"></div>
+  <div class="credits" id="credits"></div>
+</aside>
+<div id="map"></div>
+</div>
+<script>
+/* Leaflet 1.9.4 (https://leafletjs.com), included unchanged under its licence:
+/*LEAFLET_LICENSE*/
+*/
+/*LEAFLET_JS*/
+</script>
+<script>
+"use strict";
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => s === null || s === undefined ? "" : String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = (v, d = 0) => Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const hours = m => `${Math.floor(Math.round(m) / 60)} h ${String(Math.round(m) % 60).padStart(2, "0")} min`;
+const total = (r, f) => r.legs.reduce((a, l) => a + (f(l) || 0), 0);
+const minutes = r => total(r, l => l.minutes) + (r.sea_minutes || 0);
+const COLOUR = {direct: "#1f5f8b", bugout: "#2e7d32", ferry: "#6a3d9a"};
+
+const map = L.map("map", {preferCanvas: true, zoomSnap: 0.5});
+L.control.scale({imperial: true, metric: false}).addTo(map);
+map.attributionControl.addAttribution("Roads © OpenStreetMap contributors, Overture Maps Foundation");
+const land = map.createPane("land"); land.style.zIndex = 210;
+const landLayer = L.layerGroup(D.base.states.map(r => L.polygon(r, {pane: "land", color: "#9aa5ad", weight: 1, fillColor: "#fbfaf6", fillOpacity: 1,
+  interactive: false, renderer: L.canvas({pane: "land"})}))).addTo(map);
+const tiles = L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
+  {maxZoom: 19, maxNativeZoom: 16, attribution: "<a href='https://www.usgs.gov/programs/national-geospatial-program/national-map'>USGS The National Map</a>"});
+$("online").checked = false;
+$("online").onchange = e => { if (e.target.checked) { map.removeLayer(landLayer); tiles.addTo(map); } else { map.removeLayer(tiles); landLayer.addTo(map); } };
+
+const groups = {towns: L.layerGroup(), others: L.layerGroup(), crossings: L.layerGroup(), flags: L.layerGroup()};
+const main = L.layerGroup().addTo(map);
+document.querySelectorAll("input[data-layer]").forEach(cb => {
+  const show = () => cb.checked ? groups[cb.dataset.layer].addTo(map) : map.removeLayer(groups[cb.dataset.layer]);
+  cb.onchange = show; show();
+});
+const labels = [];
+for (const t of D.base.towns) {
+  const city = t.people >= D.rules.city_people;
+  for (const r of t.rings) L.polygon(r, {color: "#a98fb0", weight: 0.6, fillColor: "#d9c7dd", fillOpacity: city ? 0.7 : 0.4, interactive: false}).addTo(groups.towns);
+  labels.push([t.people, L.marker(t.at, {opacity: 0, interactive: false, keyboard: false}).bindTooltip(esc(t.name), {permanent: true, direction: "center", className: "town"})]);
+}
+labels.sort((a, b) => b[0] - a[0]);
+function relabel() {                                     // the biggest first, and only where there is room
+  const taken = [], view = map.getBounds().pad(0.1);
+  for (const [people, m] of labels) {
+    const p = map.latLngToContainerPoint(m.getLatLng());
+    const show = view.contains(m.getLatLng()) && !taken.some(q => Math.abs(q.x - p.x) < 80 && Math.abs(q.y - p.y) < 22);
+    if (show) { taken.push(p); m.addTo(groups.towns); } else groups.towns.removeLayer(m);
+  }
+}
+map.on("moveend", relabel);
+
+// ------------------------------------------------------------------ choosing
+let from = D.routes[0].from, to = D.routes[0].to, kind = 0, highlight = null;
+const trips = f => D.routes.filter(r => r.from === f);
+const options = (el, keys, chosen) => el.innerHTML = keys.map(k => `<option value="${esc(k)}"${k === chosen ? " selected" : ""}>${esc(D.places[k].name)}</option>`).join("");
+const unique = a => [...new Set(a)];
+
+function spot(lat, lon, html) {
+  map.setView([lat, lon], Math.max(map.getZoom(), 13), {animate: false});
+  L.popup().setLatLng([lat, lon]).setContent(html).openOn(map);
+}
+function item(cls, mile, html, go) {
+  const li = document.createElement("li"); li.className = cls;
+  const b = document.createElement("button");
+  b.innerHTML = `<span class="m">${mile}</span><span>${html}</span>`;
+  b.onclick = go; li.appendChild(b);
+  return li;
+}
+function lists(host, r, pick, make, none) {
+  host.innerHTML = "";
+  r.legs.forEach((l, i) => {
+    if (r.legs.length > 1) host.insertAdjacentHTML("beforeend", `<div class="leg">${i ? "After the ferry" : "To the ferry"}</div>`);
+    const ul = document.createElement("ul"); ul.className = "list";
+    const got = pick(l);
+    got.forEach(x => ul.appendChild(make(x, l)));
+    if (!got.length) ul.innerHTML = `<p class="small">${none}</p>`;
+    host.appendChild(ul);
+  });
+}
+
+function draw(fit) {
+  const tos = unique(trips(from).map(r => r.to));
+  if (!tos.includes(to)) to = tos[0];
+  options($("from"), unique(D.routes.map(r => r.from)), from);
+  options($("to"), tos, to);
+  const set = D.routes.filter(r => r.from === from && r.to === to);
+  if (kind >= set.length) kind = 0;
+  const r = set[kind];
+  $("kinds").innerHTML = "";
+  set.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = i === kind ? "on" : "";
+    b.setAttribute("aria-pressed", i === kind);
+    b.innerHTML = `${esc(s.title)}<span>${num(total(s, l => l.miles))} mi, ${hours(minutes(s))}</span>`;
+    b.onclick = () => { kind = i; draw(true); };
+    $("kinds").appendChild(b);
+  });
+
+  const flags = r.legs.flatMap(l => l.flood ? l.flood.flags : []);
+  const high = flags.filter(f => f.level === 2).length;
+  const miles = total(r, l => l.miles), inter = total(r, l => l.interstate_miles);
+  $("stats").innerHTML = [
+    [num(miles, 0) + " mi", "distance by road"],
+    [hours(minutes(r)), r.sea_minutes ? `with no traffic, ferry ${r.crossing} min and ${r.boarding} min to board` : "driving with no traffic or stops"],
+    [num(inter, 1) + " mi", `on interstates (${num(100 * inter / miles)}%)`],
+    D.flood ? [`${flags.length} (${high} high)`, "places flagged for floods"] : ["–", "flood check not run"],
+  ].map(([v, t]) => `<div class="stat"><b>${v}</b><span>${t}</span></div>`).join("");
+
+  // what a reader should know about this route
+  const met = r.legs.flatMap(l => l.towns), out = [];
+  const list = k => met.filter(t => t[5] === k && !t[4]).map(t => `${esc(t[0])} (${num(t[3], 1)} mi)`).join(", ");
+  out.push(`<p><b>Cities passed through:</b> ${list("city") || "none"}.<br><b>Large towns:</b> ${list("large town") || "none"}.` +
+    (met.some(t => t[4]) ? `<br><span class="small">Not counting where the trip starts or ends: ${unique(met.filter(t => t[4]).map(t => esc(t[0]))).join(", ")}.</span>` : "") + "</p>");
+  if (r.kind !== "direct" && inter >= 0.05) out.push(`<div class="warn">This bug-out route still uses ${num(inter, 1)} miles of interstate
+    (${esc(unique(r.legs.flatMap(l => l.interstates)).join(", "))}): every way round it was far worse, usually because of a bridge.</div>`);
+  if (r.kind === "ferry") out.push(`<div class="warn">Depends on the ferry sailing, and on space for the car. Check times and book with the operator.
+    Storms that flood roads usually stop ferries too.</div>`);
+  const dirt = total(r, l => l.unpaved_miles);
+  if (dirt >= 0.1) out.push(`<p>${num(dirt, 1)} miles are on roads recorded as unpaved.</p>`);
+  const works = r.legs.flatMap(l => l.works.map(m => num(m + l.offset)));
+  if (works.length) out.push(`<p>The road data marks roadworks near mile ${works.join(", ")}: check before you go.</p>`);
+  const edge = total(r, l => l.edge_miles);
+  if (edge >= 0.5) out.push(`<div class="warn">${num(edge, 1)} miles run close to the edge of the road data that was loaded. A better way may lie outside it.</div>`);
+  if (D.flood) {
+    const c = k => total(r, l => l.flood.crossings[k]), nc = k => total(r, l => l.flood.not_checked[k]);
+    const water = {};
+    r.legs.forEach(l => l.flood.waterways.forEach(([n, ft, m]) => { const w = water[n] = water[n] || [ft, 0]; w[0] = Math.min(w[0], ft); w[1] += m; }));
+    const rows = Object.entries(water).sort((a, b) => b[1][1] - a[1][1]);
+    out.push(`<p>Crosses mapped streams <b>${num(c("all"))}</b> times (${num(c("on_bridges"))} on a mapped bridge). <b>${num(total(r, l => l.flood.zone_miles), 1)} miles</b> of
+      road are in FEMA's 100-year flood zone, and ${num(total(r, l => l.flood.beside_miles))} miles run within 330 ft of a stream.</p>`);
+    out.push(`<details><summary>${rows.length} named waterways within ${D.limit} mile${D.limit === 1 ? "" : "s"}</summary><table class="t"><tr><th>Waterway</th><th class="n">Nearest</th><th class="n">Miles near</th></tr>` +
+      rows.map(([n, [ft, m]]) => `<tr><td>${esc(n)}</td><td class="n">${num(ft)} ft</td><td class="n">${num(m, 1)}</td></tr>`).join("") + "</table></details>");
+    const gaps = [["fema", "no digital FEMA flood map"], ["streams", "no stream map to hand"], ["bridges", "no bridge records to hand"]].filter(([k]) => nc(k) >= 0.1)
+      .map(([k, t]) => `${num(nc(k), 1)} miles have ${t}` + (k !== "fema" ? "" : " (" + r.legs.flatMap(l => l.flood.fema_gaps.map(([a, b]) =>
+        `mile ${num(a + l.offset)}–${num(b + l.offset)}`)).join(", ") + ")"));
+    const areas = r.legs.flatMap(l => l.flood.modelled).map(([n, m]) => `${esc(n)} (${num(m, 1)} mi)`);
+    out.push(`<div class="warn"><b>${gaps.length ? "Not checked:" : "What was checked:"}</b> ${gaps.length ? gaps.join("; ") + ". No flag there does not mean no risk." : "every mile has FEMA, stream and bridge data to go by."}
+      ${areas.length ? "The town flood model covers only " + areas.join(", ") + "." : "No finished town flood model covers any of it."}
+      Small culverts, landslides and dam failures are not assessed.</div>`);
+  }
+  out.push(`<p><a href="${esc(r.gpx)}" download>GPS file for this route (GPX)</a></p>`);
+  $("notes").innerHTML = out.join("");
+
+  // map
+  main.clearLayers(); groups.others.clearLayers(); groups.flags.clearLayers(); groups.crossings.clearLayers(); map.closePopup();
+  set.forEach(s => { if (s !== r) s.legs.forEach(l => L.polyline(l.line, {color: "#9aa0a6", weight: 3, opacity: 0.8}).bindTooltip(esc(s.title)).addTo(groups.others)); });
+  const lines = r.legs.map(l => L.polyline(l.line, {color: COLOUR[r.kind], weight: 4.5, opacity: 0.95}).addTo(main));
+  if (r.sea) L.polyline(r.sea, {color: COLOUR.ferry, weight: 3, dashArray: "4 8"}).bindTooltip("Car ferry (drawn straight)").addTo(main);
+  const mark = (p, letter, colour) => L.marker([p.lat, p.lon], {title: p.name, icon: L.divIcon({className: "", iconSize: [24, 24],
+    html: `<div style="width:24px;height:24px;border-radius:50%;background:${colour};color:#fff;font-weight:700;text-align:center;line-height:22px;border:1.5px solid #fff;box-shadow:0 0 3px #000">${letter}</div>`})})
+    .bindPopup(`<h3>${esc(p.name)}</h3>${esc(p.note)}`).addTo(main);
+  mark(D.places[from], "A", "#1b1b1b"); mark(D.places[to], "B", "#1b1b1b");
+  const flagHtml = f => `<h3>${esc(f.water ? f.water : f.road)}</h3>${f.water ? esc(f.road) + "<br>" : ""}${f.why.map(esc).join("<br>")}`;
+  r.legs.forEach(l => {
+    if (!l.flood) return;
+    l.flood.list.forEach(([m, n, b, lon, lat]) => L.circleMarker([lat, lon], {radius: 3.5, color: "#1d4e70", weight: 0.8, fillColor: "#3f8fc4", fillOpacity: 0.9})
+      .bindPopup(`<h3>${esc(n)}</h3>Mile ${num(m + l.offset, 1)}${b ? ", on a bridge" : ", no bridge mapped"}`).addTo(groups.crossings));
+    [...l.flood.flags].sort((a, b) => a.level - b.level).forEach(f => L.circleMarker([f.lat, f.lon], {radius: f.level === 2 ? 6 : 4.5, color: "#222", weight: 1,
+      fillColor: f.level === 2 ? "#b3261e" : "#e8b63a", fillOpacity: 0.95}).bindPopup(() => flagHtml(f)).addTo(groups.flags));
+  });
+  if (fit) map.fitBounds(L.featureGroup(lines).getBounds().pad(0.05), {animate: false});
+
+  $("flagtitle").textContent = `Flagged places, in driving order (${flags.length})`;
+  lists($("flags"), r, l => l.flood ? l.flood.flags : [], (f, l) => item(f.level === 2 ? "hi" : "lo",
+    `mile ${num(f.mile + l.offset, 1)}${f.to > f.mile ? "–" + num(f.to + l.offset, 1) : ""}`,
+    `<b>${esc(f.road)}${f.water ? (f.crosses ? " at " : " near ") + esc(f.water) : ""}</b><br><span class="small">${f.why.map(esc).join("<br>")}</span>`,
+    () => spot(f.lat, f.lon, flagHtml(f))), D.flood ? "None found in the data that was checked." : "The flood check was not run.");
+  lists($("turns"), r, l => l.turns, (t, l) => item("", `mile ${num(t.mile + l.offset, 1)}`,
+    `${esc(t.text)}${t.miles ? `<br><span class="small">${num(t.miles, 1)} miles</span>` : ""}`, () => spot(t.lat, t.lon, esc(t.text))), "");
+}
+$("from").onchange = e => { from = e.target.value; draw(true); };
+$("to").onchange = e => { to = e.target.value; draw(true); };
+$("swap").onclick = () => { [from, to] = [to, from]; draw(false); };
+
+const R = D.rules;
+$("method").innerHTML = `
+  <p><b>Direct</b> is the quickest legal way for a car. Both use parkways that ban trucks, trailers and tall vehicles. <b>Bug-out</b> is the quickest once a minute on an interstate counts as ${R.interstate_factor},
+  a minute in a city as ${R.city_factor}, in a large town as ${R.town_factor} and on an unpaved road as ${R.unpaved_factor}, and each turn as ${R.turn_seconds} seconds more, to keep it simple. So it may still touch one
+  where every other way is far worse. A city has ${num(R.city_people)} people or more and a large town ${num(R.town_people)} or more (2020 census, places with
+  their own outline). Change these in your settings file and run it again.</p>
+  <p><b>Drive time</b> is the signed speed limit where the road data has one, or a usual one for that class of road, less a share for how traffic normally
+  moves on it, plus a few seconds for each junction and turn. It has no congestion: allow far more around New York City at busy times.</p>
+  <p><b>Turns and one-way streets</b> come from OpenStreetMap through Overture Maps, and each direction is worked out on its own. A turn banned only at some hours is
+  treated as always banned. Mistakes in that map are possible: signs on the road decide. Tolls are not shown.</p>
+  <p><b>Red flags:</b> a bridge that inspectors rate as at risk from scour or often overtopped (3 or below), a stretch of 1,300 ft or more in FEMA's 100-year zone or any in its floodway,
+  or a road the town model closes in a 100-year storm. <b>Yellow:</b> shorter stretches in the zone, bridges with unknown foundations, and roads that close only in a 500-year storm.
+  A bridge record is matched to the route by place and road name, so check the bridge itself. For twin bridges it may be the one carrying the other direction.</p>`;
+$("credits").innerHTML = `<p>Made ${esc(D.made)}. Roads: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, release ${esc(D.release)}.
+  Streams: USGS National Hydrography Dataset. Towns and state lines: US Census Bureau through USGS. Flood zones: FEMA National Flood Hazard Layer.
+  Bridges: FHWA National Bridge Inventory${D.nbi.length ? " (" + D.nbi.join(", ") + ")" : ""}.</p>
+  <p>Map library: Leaflet 1.9.4 (BSD 2-Clause).</p>`;
+draw(true);
+</script>
+</body>
+</html>
