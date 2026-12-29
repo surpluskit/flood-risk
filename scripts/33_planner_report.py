@@ -327,7 +327,7 @@ over the road. The 10 deepest:
     else:
         flows_checked = f"""- **The flows are checked against the region's stream gauges.** After calibration the model's
   10- and 100-year floods match the gauges' rain floods to within their own scatter for streams
-  draining {small:.0f} to {top:.0f} square miles."""
+  draining {small:.{0 if small >= 0.5 else 1}f} to {top:.0f} square miles."""
     settings = DATA / "locale_settings.json"
     on_coast = settings.exists() and json.loads(settings.read_text()).get("sea_share_of_grid", 0) > 0
     coast = ("""- **Flooding from the sea is not modelled:** no tides, storm surge or waves. Buildings and roads by the shore
