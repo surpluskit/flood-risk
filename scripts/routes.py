@@ -42,7 +42,7 @@ import numpy as np
 import requests
 import shapely
 
-from floodrisk import corridor, library, roadnet, routing, towns
+from floodrisk import corridor, library, roadnet, routing, runlog, towns
 from floodrisk.roadnet import MILE
 
 CACHE = Path(os.environ.get("FLOODRISK_ROUTES_CACHE") or ROOT / "data" / "routes_cache")
@@ -215,6 +215,7 @@ def background(states_outline, places_near, box):
 
 
 def main():
+    runlog.start(skip=("-h", "--help"))                  # keeps a copy of everything shown, in logs/ (never on GitHub)
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--settings", type=Path, default=SETTINGS)
     ap.add_argument("--out", type=Path)

@@ -90,6 +90,22 @@ function Open-Results($Town) {
     return "Opened the map, and the folder with the report and figures: $folder"
 }
 
+# Opens an area's storm in 3D. Gives back what to tell the user.
+function Open-Storm3D($Town) {
+    $folder = if ($Town.Name -eq "wallenpaupack") { Join-Path $Root "docs" } else { Join-Path $Root "docs\locales\$($Town.Name)" }
+    $page = Join-Path $folder "animation\3d.html"
+    if (-not (Test-Path $page)) { return "There is no 3D view for $($Town.Place) yet. Running the area makes one." }
+    Start-Process $page
+    return "Opened the storm in 3D: $page"
+}
+
+function Open-Routes {
+    $page = Join-Path $Root "routes\results\index.html"
+    if (-not (Test-Path $page)) { return "No routes have been worked out yet. Choose 'Work out my routes' first." }
+    Start-Process $page
+    return "Opened the routes. The GPS files are in $(Join-Path $Root 'routes\results\gpx')"
+}
+
 # ---------------------------------------------------------------- adding an area
 function Test-Names { return Test-Path (Join-Path $Root "data\library\names") }
 $NamesIntro   = "Getting the place names first (a few MB)..."
@@ -165,6 +181,25 @@ $Menu = @(
         Title = "Show how complete each state's data and each town's model are"; Note = ""
         Detail = "Reads only what is on this PC. Under a minute."
         Job = { @{ Command = @("scripts/completeness.py"); Good = "Done."; Bad = "That did not work. See above." } } }
+
+    @{  Id = "storm3d"; Needs = "town"; Button = "Open it in 3D"
+        Title = "Watch an area's storm in 3D"; Note = ""
+        Detail = "Opens the 100- and 500-year storms on the area's terrain in your browser: play, scrub through time, turn and fly around."
+        Show = { param($t) Open-Storm3D $t } }
+
+    @{  Id = "routes"; Needs = ""; Button = "Work them out"; Check = $true
+        Title = "Work out my routes"; Note = "direct and bug-out, with flood checks"
+        Detail = "Works out every route in routes\my_routes.toml, both ways: the quickest, and one that keeps off interstates and away from " +
+                 "cities. Flags flood risks along each. About 5 minutes; the first time, about 20 more to fetch the roads. Your places stay on this PC."
+        Guard = { "routes" }
+        Job = { @{ Command = @("scripts/routes.py"); Awake = $true; Good = "The routes are done."
+                   Bad = "The routes were not worked out. The message above says why." } }
+        After = { Open-Routes } }
+
+    @{  Id = "openroutes"; Needs = ""; Button = "Open the routes"
+        Title = "Open my routes"; Note = ""
+        Detail = "Opens the routes worked out last time in your browser: map, turns, and places to check for floods."
+        Show = { Open-Routes } }
 
     @{  Id = "archive"; Needs = "town"; Button = "Archive it..."; Check = $true
         Title = "Archive a town"; Note = "puts it away; nothing is deleted"

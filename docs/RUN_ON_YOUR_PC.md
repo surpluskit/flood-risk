@@ -40,8 +40,11 @@ left, then press the button on the right. The choices:
 | 4. Open an area's map and report | Opens the results | Seconds |
 | 5. Check that the online data sources are working | Tests every source for all four states, and says what happens without any that is down | About a minute |
 | 6. Show how complete everything is | Percent of the source data downloaded for each state, and for each town the percent of its data on this PC and of its model run | Under a minute |
-| 7. Archive a town | Puts a town away, so it no longer shows in the lists | Seconds |
-| 8. Bring back an archived town | Puts it back as it was | Seconds |
+| 7. Watch an area's storm in 3D | Opens the 3D storm viewer in your browser | Seconds |
+| 8. Work out my routes | Direct and bug-out routes between your places, with flood checks. Put the places in `routes\my_routes.toml` first (copy `routes\example.toml`); Git ignores that file and the results | About 5 minutes; 20 more the first time |
+| 9. Open my routes | Opens the routes worked out last time | Seconds |
+| 10. Archive a town | Puts a town away, so it no longer shows in the lists | Seconds |
+| 11. Bring back an archived town | Puts it back as it was | Seconds |
 
 While a job runs, the window shows what it prints, and for an area which step it is on. **Leave the
 window open: closing it, or pressing Stop, stops the job** (it asks first). What was finished is saved,
@@ -58,7 +61,7 @@ Results go to `docs\locales\<area>` (map, report, figures) and `data\locales\<ar
 ## Archiving a town
 
 Archiving moves a town's settings, data and results into `archive\<area>`, in the same folder layout.
-Nothing is deleted, and choice 8 moves it all back.
+Nothing is deleted, and choice 11 moves it all back.
 
 - **It is refused** for a town that is running (however the run was started), for Lake Wallenpaupack (the
   pilot, which the rest of the project relies on), and if that town already has an archive.
