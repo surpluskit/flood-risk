@@ -171,7 +171,7 @@ def show_states():
         print(f"  {LABELS[p]:<20}" + "".join(f"{f'{percent(*got[s][p])}%' if p in got[s] else '-':>7}" for s in states))
     print(f"  {'OVERALL':<20}" + "".join(f"{f'{overall(got[s])}%':>7}" for s in states))
     short = [LABELS[p] for p in dl.PARTS if any(p in got[s] and got[s][p][0] < got[s][p][1] for s in states)]
-    print(f"\n  Not complete: {', '.join(short)}. Menu choice 1 fetches what is missing." if short else
+    print(f"\n  Not complete: {', '.join(short)}. 'Download the source data' in the menu fetches what is missing." if short else
           "\n  Everything is downloaded.")
 
 
@@ -199,5 +199,5 @@ if __name__ == "__main__":
     if lib.active():
         show_states()
     else:
-        print("The data library has not been started: menu choice 1 downloads it.")
+        print("The data library has not been started: 'Download the source data' in the menu starts it.")
     show_areas()

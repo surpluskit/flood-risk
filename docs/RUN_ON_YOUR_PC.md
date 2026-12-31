@@ -29,27 +29,35 @@ needed: the model reads its data from files. It works on ordinary PCs and on Win
 ## Use it
 
 Open `C:\Automation\flood-risk` and double-click **START-HERE.bat**. (If Windows shows a blue
-"protected your PC" box, choose *More info*, then *Run anyway*.) A window opens. Choose on the
-left, then press the button on the right. The choices:
+"protected your PC" box, choose *More info*, then *Run anyway*.) A window opens with two
+sections. Choose one, then what to do. **Back** (or Esc) goes up a page, on every page.
+
+**Operations**
 
 | Choice | What it does | How long |
 |---|---|---|
-| 1. Download the data | Fetches the four states' source data into `data\library` | Most of a day, once |
-| 2. Add a new area | Asks for a town and state, and sets up a box about 28 by 24 km round it | A minute |
-| 3. Run or finish an area | Runs every stage. Stopped halfway? The same choice carries on | 1 to 3 hours |
-| 4. Open an area's map and report | Opens the results | Seconds |
-| 5. Check that the online data sources are working | Tests every source for all four states, and says what happens without any that is down | About a minute |
-| 6. Show how complete everything is | Percent of the source data downloaded for each state, and for each town the percent of its data on this PC and of its model run | Under a minute |
-| 7. Watch an area's storm in 3D | Opens the 3D storm viewer in your browser | Seconds |
-| 8. Work out my routes | Direct and bug-out routes between your places, with flood checks. Put the places in `routes\my_routes.toml` first (copy `routes\example.toml`); Git ignores that file and the results | About 5 minutes; 20 more the first time |
-| 9. Open my routes | Opens the routes worked out last time | Seconds |
-| 10. Archive a town | Puts a town away, so it no longer shows in the lists | Seconds |
-| 11. Bring back an archived town | Puts it back as it was | Seconds |
+| Open an area's map and report | Opens the results | Seconds |
+| Watch an area's storm in 3D | Opens the 3D storm viewer in your browser | Seconds |
+| Run or finish an area | Runs every stage. Stopped halfway? The same choice carries on | 1 to 3 hours |
+| Open my routes | Opens the routes worked out last time | Seconds |
+| Work out my routes | Direct and bug-out routes between your places, with flood checks. Put the places in `routes\my_routes.toml` first (copy `routes\example.toml`); Git ignores that file and the results | About 5 minutes; 20 more the first time |
+
+**Administration**
+
+| Choice | What it does | How long |
+|---|---|---|
+| Add a new area | Asks for a town and state, and sets up a box about 28 by 24 km round it | A minute |
+| Archive a town | Puts a town away, so it no longer shows in the lists | Seconds |
+| Bring back an archived town | Puts it back as it was | Seconds |
+| Download the source data | Fetches the four states' source data into `data\library` | Most of a day, once |
+| Show how complete everything is | Percent of the source data downloaded for each state, and for each town the percent of its data on this PC and of its model run | Under a minute |
+| Check the online data sources | Tests every source for all four states, and says what happens without any that is down | About a minute |
 
 While a job runs, the window shows what it prints, and for an area which step it is on. **Leave the
 window open: closing it, or pressing Stop, stops the job** (it asks first). What was finished is saved,
-and the same choice carries on later. You can open other areas' results meanwhile; everything else waits.
-You don't have to finish choice 1 before running an area: whatever is not in the library yet is fetched
+and the same choice carries on later. You can move between pages and open other areas' results
+meanwhile (the strip at the bottom shows the job on every page); everything else waits.
+You don't have to finish the download before running an area: whatever is not in the library yet is fetched
 for that area alone.
 
 **Prefer text?** The *Text menu* button opens the same choices as a plain text menu. To go straight
@@ -61,7 +69,7 @@ Results go to `docs\locales\<area>` (map, report, figures) and `data\locales\<ar
 ## Archiving a town
 
 Archiving moves a town's settings, data and results into `archive\<area>`, in the same folder layout.
-Nothing is deleted, and choice 11 moves it all back.
+Nothing is deleted, and *Bring back an archived town* moves it all back.
 
 - **It is refused** for a town that is running (however the run was started), for Lake Wallenpaupack (the
   pilot, which the rest of the project relies on), and if that town already has an archive.
@@ -112,7 +120,7 @@ The data is not put on GitHub: it is far too big, and GitHub is public.
   at the end. A log with no `Result:` line at the end is still running or was cut off (the PC or Docker
   stopped). The newest 30 are kept. They stay on your PC and are not put on GitHub.
 - **"Docker is installed but not running."** Open Docker Desktop, wait, try again.
-- **A government website is down.** It happens. Choice 5 shows which one. Wait an hour or a day, then choose 3 again; it carries
+- **A government website is down.** It happens. *Check the online data sources* shows which one. Wait an hour or a day, then run the area again; it carries
   on from the step that failed.
 - **Memory.** If a run stops with `exit 137` or `exit -9`, Docker ran out of memory. Open
   Notepad, paste the two lines below, and save as `C:\Users\<you>\.wslconfig` (choose *All files*,

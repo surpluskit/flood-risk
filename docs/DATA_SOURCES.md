@@ -111,7 +111,7 @@ knows and any other names a source has used for them. Data is checked against th
 | A new column | Kept, not used |
 
 Notes are shown during the run and saved in the area's `data_format.json`. (Notes on bridges read from the data
-library are in the download's log instead.) Menu choice 5 checks the map layers' columns
+library are in the download's log instead.) *Check the online data sources* in the menu checks the map layers' columns
 without running anything.
 
 To follow a renamed column, first check that it means the same thing. Then add the new name to that field's `also` in

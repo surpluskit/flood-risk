@@ -126,7 +126,17 @@ function Read-NewArea([string[]]$Lines) {
 }
 
 # ---------------------------------------------------------------- the menu
-# One entry per choice; both menus are built from this list, in this order. To add a choice, add an entry.
+# Both menus are the same pages: Home, a section, a choice. Every page but Home goes back to the one above it.
+# Two levels only, and one page at a time: a new page replaces the last one, so nothing old is left to act on.
+$Sections = @(
+    @{ Id = "operations"; Icon = 0xE707; Title = "Operations"; Detail = "See results, run models and plan routes" }
+    @{ Id = "admin"; Icon = 0xE713; Title = "Administration"; Detail = "Add and archive towns, and look after the source data" }
+)
+function Get-SectionItems([string]$Id) { return @($Menu | Where-Object { $_.Section -eq $Id }) }
+function Get-Choice([string]$Id) { return $Menu | Where-Object { $_.Id -eq $Id } | Select-Object -First 1 }
+
+# One entry per choice, in the order shown. To add a choice, add an entry.
+#   Section  the page it is on. Icon: its picture (a character of Windows' own symbol font)
 #   Title, Note, Detail   the name, a few words beside it, and the explanation the window shows
 #   Needs    "" nothing | "town" one from the list | "archived" one from the archive | "place" a new town's name
 #   Button   the window's button
@@ -139,22 +149,18 @@ function Read-NewArea([string[]]$Lines) {
 #   After    runs when the job went well, and gives back what to say
 # Ask, Job, Guard, Show and After are given the chosen town (Name, Place, State).
 $Menu = @(
-    @{  Id = "download"; Needs = ""; Button = "Start the download"; Check = $true
-        Title = "Download the data for PA, NY, NJ and CT"; Note = "once; can be stopped and carried on"
-        Detail = "Fetches the source data for all four states into data\library: about 35 GB. It can take most of a day. " +
-                 "You can stop at any time; choosing this again carries on."
-        Guard = { "download_library" }
-        Ask = { "This downloads the source data for PA, NY, NJ and CT into data\library: about 35 GB. It can take most of a day. " +
-                "You can close this window at any time; choosing this again carries on.`n`nStart now?" }
-        Job = { @{ Command = @("scripts/download_library.py"); Awake = $true; Good = "The data library is complete."
-                   Bad = "Not everything arrived. What did is saved. Choose this again to fetch the rest." } } }
+    @{  Id = "open"; Section = "operations"; Icon = 0xE707; Needs = "town"; Button = "Open the map and report"
+        Title = "Open an area's map and report"; Note = "in your browser"
+        Detail = "Opens the map in your browser, and the folder with the report and figures."
+        Show = { param($t) Open-Results $t } }
 
-    @{  Id = "add"; Needs = "place"; Button = "Add this area"
-        Title = "Add a new area"; Note = ""
-        Detail = "Sets up a box about 28 by 24 km round a town, village or township in PA, NY, NJ or CT. Takes about a minute." }
+    @{  Id = "storm3d"; Section = "operations"; Icon = 0xE768; Needs = "town"; Button = "Open it in 3D"
+        Title = "Watch an area's storm in 3D"; Note = "in your browser"
+        Detail = "Opens the 100- and 500-year storms on the area's terrain in your browser: play, scrub through time, turn and fly around."
+        Show = { param($t) Open-Storm3D $t } }
 
-    @{  Id = "run"; Needs = "town"; Button = "Run or finish it"; Check = $true
-        Title = "Run or finish an area"; Note = ""
+    @{  Id = "run"; Section = "operations"; Icon = 0xE9D2; Needs = "town"; Button = "Run or finish it"; Check = $true
+        Title = "Run or finish an area"; Note = "one to three hours"
         Detail = "Runs every stage for one area: one to three hours. If it stopped halfway, this carries on from there."
         Guard = { param($t) $t.Name }
         Ask = { param($t) if ($t.State -eq "finished") { "$($t.Place) is finished. Run it all again, replacing its results?" } else { "" } }
@@ -167,28 +173,13 @@ $Menu = @(
                          "Choose 'Run or finish an area' to carry on from where it stopped." } }
         After = { param($t) Open-Results $t } }
 
-    @{  Id = "open"; Needs = "town"; Button = "Open the map and report"
-        Title = "Open an area's map and report"; Note = ""
-        Detail = "Opens the map in your browser, and the folder with the report and figures."
-        Show = { param($t) Open-Results $t } }
+    @{  Id = "openroutes"; Section = "operations"; Icon = 0xE8F0; Needs = ""; Button = "Open the routes"
+        Title = "Open my routes"; Note = "map, turns and flood checks"
+        Detail = "Opens the routes worked out last time in your browser: map, turns, and places to check for floods."
+        Show = { Open-Routes } }
 
-    @{  Id = "feeds"; Needs = ""; Button = "Check the sources"
-        Title = "Check that the online data sources are working"; Note = ""
-        Detail = "Tests every source for all four states, and says what happens without any that is down. About a minute."
-        Job = { @{ Command = @("scripts/check_feeds.py"); Good = "The check is done."; Bad = "The check found a problem. See above." } } }
-
-    @{  Id = "complete"; Needs = ""; Button = "Show it"
-        Title = "Show how complete each state's data and each town's model are"; Note = ""
-        Detail = "Reads only what is on this PC. Under a minute."
-        Job = { @{ Command = @("scripts/completeness.py"); Good = "Done."; Bad = "That did not work. See above." } } }
-
-    @{  Id = "storm3d"; Needs = "town"; Button = "Open it in 3D"
-        Title = "Watch an area's storm in 3D"; Note = ""
-        Detail = "Opens the 100- and 500-year storms on the area's terrain in your browser: play, scrub through time, turn and fly around."
-        Show = { param($t) Open-Storm3D $t } }
-
-    @{  Id = "routes"; Needs = ""; Button = "Work them out"; Check = $true
-        Title = "Work out my routes"; Note = "direct and bug-out, with flood checks"
+    @{  Id = "routes"; Section = "operations"; Icon = 0xE895; Needs = ""; Button = "Work them out"; Check = $true
+        Title = "Work out my routes"; Note = "direct and bug-out; about 5 minutes"
         Detail = "Works out every route in routes\my_routes.toml, both ways: the quickest, and one that keeps off interstates and away from " +
                  "cities. Flags flood risks along each. About 5 minutes; the first time, about 20 more to fetch the roads. Your places stay on this PC."
         Guard = { "routes" }
@@ -196,12 +187,11 @@ $Menu = @(
                    Bad = "The routes were not worked out. The message above says why." } }
         After = { Open-Routes } }
 
-    @{  Id = "openroutes"; Needs = ""; Button = "Open the routes"
-        Title = "Open my routes"; Note = ""
-        Detail = "Opens the routes worked out last time in your browser: map, turns, and places to check for floods."
-        Show = { Open-Routes } }
+    @{  Id = "add"; Section = "admin"; Icon = 0xE710; Needs = "place"; Button = "Add this area"
+        Title = "Add a new area"; Note = "about a minute"
+        Detail = "Sets up a box about 28 by 24 km round a town, village or township in PA, NY, NJ or CT. Takes about a minute." }
 
-    @{  Id = "archive"; Needs = "town"; Button = "Archive it..."; Check = $true
+    @{  Id = "archive"; Section = "admin"; Icon = 0xE7B8; Needs = "town"; Button = "Archive it..."; Check = $true
         Title = "Archive a town"; Note = "puts it away; nothing is deleted"
         Detail = "Moves a town's settings, data and results into the archive folder, so it no longer shows in the lists. " +
                  "Nothing is deleted, and you can bring it back. The pilot and a town that is running cannot be archived."
@@ -211,12 +201,32 @@ $Menu = @(
                 @{ Command = @("scripts/archive_town.py", "archive", $t.Name) + @($Running | ForEach-Object { "--running=$_" })
                    Quick = $true; Good = "Archived."; Bad = "It was not archived. The message above says why." } } }
 
-    @{  Id = "restore"; Needs = "archived"; Button = "Bring it back"
-        Title = "Bring back an archived town"; Note = ""
+    @{  Id = "restore"; Section = "admin"; Icon = 0xE7A7; Needs = "archived"; Button = "Bring it back"
+        Title = "Bring back an archived town"; Note = "puts it back as it was"
         Detail = "Moves an archived town's settings, data and results back to where they were."
         Ask = { param($t) "Bring back $($t.Place) ($($t.Name))?" }
         Job = { param($t) @{ Command = @("scripts/archive_town.py", "restore", $t.Name); Quick = $true
                              Good = "Brought back."; Bad = "It was not brought back. The message above says why." } } }
+
+    @{  Id = "download"; Section = "admin"; Icon = 0xE896; Needs = ""; Button = "Start the download"; Check = $true
+        Title = "Download the source data"; Note = "PA, NY, NJ and CT; 35 GB, once"
+        Detail = "Fetches the source data for all four states into data\library: about 35 GB. It can take most of a day. " +
+                 "You can stop at any time; choosing this again carries on."
+        Guard = { "download_library" }
+        Ask = { "This downloads the source data for PA, NY, NJ and CT into data\library: about 35 GB. It can take most of a day. " +
+                "You can close this window at any time; choosing this again carries on.`n`nStart now?" }
+        Job = { @{ Command = @("scripts/download_library.py"); Awake = $true; Good = "The data library is complete."
+                   Bad = "Not everything arrived. What did is saved. Choose this again to fetch the rest." } } }
+
+    @{  Id = "complete"; Section = "admin"; Icon = 0xE9D5; Needs = ""; Button = "Show it"
+        Title = "Show how complete everything is"; Note = "each state's data and each town's model"
+        Detail = "Reads only what is on this PC. Under a minute."
+        Job = { @{ Command = @("scripts/completeness.py"); Good = "Done."; Bad = "That did not work. See above." } } }
+
+    @{  Id = "feeds"; Section = "admin"; Icon = 0xE774; Needs = ""; Button = "Check the sources"
+        Title = "Check the online data sources"; Note = "are they working? about a minute"
+        Detail = "Tests every source for all four states, and says what happens without any that is down. About a minute."
+        Job = { @{ Command = @("scripts/check_feeds.py"); Good = "The check is done."; Bad = "The check found a problem. See above." } } }
 )
 
 # Why this choice cannot start now, or "".
