@@ -158,8 +158,8 @@ Steepness, more than size, sets the power: short steep tributaries do the most d
 |---|---|---|
 | Blooming Grove Creek | 3.3 | 2,427 |
 | Middle Creek | 2.5 | 2,505 |
-| West Falls Creek | 1.3 | 1,898 |
 | Tinkwig Creek | 1.3 | 1,265 |
+| West Falls Creek | 1.3 | 1,898 |
 | Kirkham Creek | 1.2 | 3,433 |
 | Steam Mill Run | 1.2 | 3,768 |
 | Little Blooming Grove Creek | 1.1 | 2,417 |
