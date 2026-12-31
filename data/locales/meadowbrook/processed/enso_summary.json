@@ -712,11 +712,11 @@
       "peak_index": -1.05
     },
     {
-      "date": "1986-03-15",
+      "date": "1914-03-28",
       "peak_cfs": 12600,
-      "label": "1985-86",
-      "phase": "Neutral",
-      "peak_index": -0.4
+      "label": "1913-14",
+      "phase": "El Niño",
+      "peak_index": 0.73
     }
   ],
   "reaches_up_to_major_or_severe_super_la_nina_100yr": 121,

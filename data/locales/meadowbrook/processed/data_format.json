@@ -28,6 +28,10 @@
     "soil_groups": {
       "records": 1816,
       "notes": []
+    },
+    "flood_zones": {
+      "records": 210,
+      "notes": []
     }
   }
 }
